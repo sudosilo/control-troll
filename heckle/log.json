@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-11-28-orange-bobaloyalty",
+      "sha": "1dc5dad68078dc6ef8938e5c85bff5eab7fc98be",
+      "message": "Boba Breakeven loyalty: Pages site, Functions API, D1 schema",
+      "heckle": "One commit, a whole app: a Pages site, an API catch all in functions/api/[[path]].js and a D1 schema, shipped at once like an unread omnibus bill. The rate limiter does a SELECT then a separate write on D1, so two simultaneous requests both pass, which is a loophole wide enough to drive a lobbyist through. And the sha256 on cf-connecting-ip is cute, but unsalted hashes of a tiny IPv4 space can be reversed in minutes.\n\nFix it: Make the limiter in functions/api/[[path]].js a single atomic upsert. Salt the IP hash with a secret. Split the API, schema and page into separate commits."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "618e79ee93fcf01c9e2acfe4c94e381484115472",
+      "message": "steward 2026-11-28T190815 (#129)",
+      "heckle": "Pull request one hundred twenty nine of a bot placing a parade in a file with all its JSON on one line, which is the diff equivalent of a shredded document: nobody can review it and nobody does. Numbers like 711432 and negative 235944 are hand waved coordinates with no schema check, and you merged it under your own login with the bot name hidden, so the audit trail is a magic trick.\n\nFix it: Pretty print the contrib/steward json so a diff shows what changed. Validate coordinates against the world bounds in CI before merge. Keep the bot identity on merged commits."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "hire-portal",
+      "sha": "75de0d2b6ae47a9265f51262049f91cff030ba7e",
+      "message": "Special Projects Generalist posting and experience step",
+      "heckle": "You wedged a new job posting and a whole Experience step into hire-portal index.html, which is already a single file with the rail of steps hardcoded as spans, so adding a step means editing a span list by hand like it is 1998. The new checkbox fieldset uses a minmax 150px grid that will be cramped on a narrow phone, and the posting text dumps a company description straight into the markup instead of the CONFIG object you already built for exactly this. Half measures, like a stimulus check that arrives in coupons.\n\nFix it: Generate the rail in index.html from an array of step names instead of typing spans. Move the posting copy into CONFIG. Check the checks grid at 320 pixels wide."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "88f0c3465adc2861b49e4bcdc28093f0ba6f8948",
+      "message": "Hinged weight, floating arm, wheels, drawn release pin and aim guide, replay, jobs, more targets and projectiles, siege gate, towers and archers, score hub boards",
+      "heckle": "That commit message is a ransom note. Hinged weight, floating arm, wheels, release pin, aim guide, replay, jobs, targets, projectiles, gate, towers, archers and score boards in one commit is not a change, it is an omnibus spending bill nobody read. Three hundred sixty seven lines added to the same single html file, with no way to review which of these fourteen things broke the game. Did you learn commit messages from a cereal box?\n\nFix it: Split this into one commit per feature so a bug can be bisected. Move jobs, replay and the siege gate out of 2026-11-28-blue-trebuchet-v1.html into separate files. Write a message under ten words."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "c602ac0c0ef8173eb788d81f4dae868143b645e8",
+      "message": "Tap launcher parts to edit them, split arm and frame materials, counterweight fill, targets on the range",
+      "heckle": "Two hundred more lines stuffed into the same single html file, now with tap to edit parts, which on a phone means your fat thumb has to hit a launcher part drawn at toy size. You keep stacking features on a file nobody can navigate, like a bailout that fixes last year's mess by creating next year's. Materials, fills and targets all in one script means one typo takes the whole game down.\n\nFix it: Put the part editor in its own js file so the page stops being a landfill. Make the tap targets at least forty four pixels in 2026-11-28-blue-trebuchet-v1.html. Test on a real phone before pushing."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "74d905cdf909c4c7af9cc8f5ca33da708ccdbff5",
+      "message": "Serve the game from GitHub Pages",
+      "heckle": "A .nojekyll and a 404.html that is a meta refresh plus a location.replace, both pointed at a versioned filename, so the site only works until the next version bump breaks the redirect. Two redirect mechanisms in five lines, like voting twice and still losing. The page also has no viewport or noindex concern, just a blank body in a color nobody asked for, so the visitor stares at nothing while the browser thinks.\n\nFix it: Make the Pages root serve index.html directly so no 404.html trick is needed. Delete the duplicate meta refresh or the script, not both kept. Stop hardcoding the version name in 404.html."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "14b8d365f415df60004f7dba74944275d0142050",
+      "message": "Siege launcher game v1: trebuchet, bungee, onager, air cannon, distance and siege modes",
+      "heckle": "Eight hundred and eighty eight lines of one html file named 2026-11-28-blue-trebuchet-v1.html, with a vercel.json to point at it, because renaming a file to index.html was apparently beyond your clearance level. Four launchers and two modes crammed into a single script tag is how a government shutdown starts: everything touches everything and nobody can find the exit.\n\nFix it: Rename the page to index.html and delete the vercel.json rewrite. Split the launcher physics out of the inline script into its own file. Stop baking the version into the filename and use git for versions."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-10-30-orange-scores",
+      "sha": "569d1b00555d176020f3ffaffd2db34703c8ab29",
+      "message": "Register the trebuchet game boards",
+      "heckle": "Four copy pasted lines in api/_games.js, each identical down to max 50000, perSecond 3000 and the same thirty day maxMs. Congratulations, you invented a filibuster in object form: the same speech four times and nothing new said. Also perSecond 3000 meters means a trebuchet that flings things faster than the speed of sound, and that is the anti cheat limit you are shipping, so a cheater can still post fifty thousand meters without breaking a sweat.\n\nFix it: Build the four trebuchet entries from one array in api/_games.js instead of pasting them. Set perSecond and max from real physics so the cheat check can actually reject something. Document the fmt meters field once."
+    },
+    {
+      "date": "2026-11-28T23:45:17Z",
+      "repo": "2026-10-30-orange-scores",
+      "sha": "3150e448e78f2a1a6e6bb6cd5ed50bb7d8d66f39",
+      "message": "Accept scores from sudosilo.github.io",
+      "heckle": "You added one more regex to the ORIGINS list in api/_lib.js, so now a Pages site you also control can post scores, and I guess the intern thinks a list of seven hand typed regexes is an architecture. Every new host means a new commit, like a bureaucracy that needs a form for every form. And the vercel.app wildcard sitting right above it already lets any stranger's project on that domain talk to your score API, so this tightening is theater, a campaign promise with nothing behind it.\n\nFix it: Drop the vercel.app wildcard in api/_lib.js and list the exact origins. Move ORIGINS into an env var so a new host is not a commit. Remember CORS is not auth, so check a signed token in the score handler."
+    },
+    {
       "date": "2026-11-28T17:36:43Z",
       "repo": "city-seek",
       "sha": "edee7dd68fa4595ae67e708ef2fa4af064fdba0e",
@@ -1336,69 +1399,6 @@
       "sha": "746bb2fc",
       "message": "Driver Chat shares the twin chat with Field Twin",
       "heckle": "The previous commit gave Driver Chat its own private backend and wrote a paragraph bragging about it. Now you rip that out, rename every delivery_twin_chat_ table to twin_chat_ with a sed command, and glue it back to Field Twin. Two commits, opposite architecture, same afternoon. A coin flip would have shown more commitment. The help text under the Driver Chat question in index.html swaps one claim for the other, and step13.sh, the sed script that did the damage, got deleted in the same commit like evidence at a bailout hearing. Sharing one chat between two apps with separate drivers is also a privacy call you made with a regex.\n\nFix it: Pick shared or private chat and stop flip flopping. Rename the rpc and channel strings by hand in index.html, not with sed. Keep step scripts out of the repo. Reread the Driver Chat comment block for stale wording."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "13393962",
-      "message": "Run clock, flag splits, and score hub high scores",
-      "heckle": "A run clock, flag splits, and score posting all landed in one 101 line commit to a single index.html, which already holds 760 lines of everything. The score format packs flags and time into one integer as flags*100000 + (99999 - tenths), a trick so cute it will break the first time a run lasts over sixteen minutes, because 99999 tenths of a second is the ceiling and the subtraction goes negative. Nobody warned the intern that clever encodings age like milk. The header comment says v2 while the file name, as always, says nothing about versions. This is a government shutdown with a changelog.\n\nFix it: Clamp the tenths in the flagsTime packing in index.html so a long run cannot go negative. Split the score hub posting code out of the one giant html file. Show a sane message when the score post fails. Test the packing with a run past sixteen minutes."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "10b485d5",
-      "message": "Register MobbyHill with flags and time score format",
-      "heckle": "You registered MobbyHill with max 99999999 and perSecond 60000 in api/_games.js. Those limits are so generous that the anti cheat check is a decorative ribbon. A cheater posting a score of 900000 flags worth of nonsense walks straight in, and the hub will dutifully print it as flags and a clock time in show() in hub.js. The decoding there also has no guard for a score whose time part is negative or malformed, so garbage in becomes pretty garbage out. Meanwhile the one line comment you left explains the format, which is the only adult behavior in this commit.\n\nFix it: Tighten max and perSecond for mobbyhill in api/_games.js to numbers a real run could hit. Validate the flags and time parts server side before accepting a score. Make show() in hub.js handle a bad time value without printing nonsense."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "8b33a280",
-      "message": "Trigger first production build",
-      "heckle": "An empty commit whose only job is to poke Vercel because the first push did not build. The intern needed a whole commit to hit a button. It adds nothing, changes nothing, and sits in the history like a bill with no text in it, passed in the middle of the night. If the first push did not build, the project was never wired up properly, and you papered over that instead of looking.\n\nFix it: Connect the mobbyhill project to the repo in Vercel before the first push. Use the redeploy button or a deploy hook rather than an empty commit. Put a real message on any commit you must make."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "be3b0053",
-      "message": "MobbyHill v1: wireframe off road hill climb with driver seat view and phone tilt lean",
-      "heckle": "Seven hundred sixty one lines of game dumped into one index.html in one commit, with a header comment crediting a chat with an AI, the way a contractor signs the plans someone else drew. The title says phone tilt lean, but the viewport meta in the head locks zoom with user-scalable=no and there is no mention anywhere of asking for motion permission, which iPhones demand. So half your players lean and nothing happens. The vercel.json disables all caching on every file, so every visit refetches the whole pile like a senate hearing that never adjourns.\n\nFix it: Add a motion permission request in index.html before reading tilt. Drop the no-store header in vercel.json for static assets. Split the script out of the html. Give the player a visible message when tilt is unavailable."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "220d5c2c",
-      "message": "agent-orange 2026-11-15T024953 (#98)",
-      "heckle": "One line of minified JSON in contrib/agent-orange, merged as a pull request under your own login so the author filters think the intern did it by hand. A whole PR, a whole merge, a whole notification, for one line. It is a bureaucracy built to move a single sheet of paper across a desk and stamp it twice.\n\nFix it: Let the agent commit its turn file straight to the branch or batch several turns per PR. Do not merge PRs with a one line payload as separate events. Add a bot marker to the merge so the author filters can tell the intern from the machine."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "b38f305a",
-      "message": "agent-orange 2026-11-15T021149 (#97)",
-      "heckle": "Another single line contrib/agent-orange file, another pull request, another merge. Pull requests 97 and 98 landed barely half an hour apart with identical shape, which is a conveyor belt of paperwork with nothing on it. The history of this repo now reads like a legislature voting on its own minutes.\n\nFix it: Stop opening one PR per agent turn. Batch turns, or push directly. Make the merge commit carry a tag that names the agent so nobody has to open the diff to see it is automated."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "f7772533",
-      "message": "Viewer: build labels only near the camera so phones stop running out of memory (#96)",
-      "heckle": "Phones were running out of memory, and the fix in index.html is to add dropLabel calls in clearMeshes and only build labels near the camera. Fine, but you only fixed clearMeshes. Every other path that removes a loaded group has to drop its sprites too, or the leak just moves down the hall like a budget line item. The one line clearMeshes function is now a wall of semicolons crammed together, which is how you hide a leak from a reviewer. Earning one grudging nod here for at least finding the cause.\n\nFix it: Check every place that removes a loaded chunk group and make sure it calls dropLabel. Dispose label textures and materials, not only geometry. Break clearMeshes into readable lines. Test on a phone after ten minutes of panning."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "field-twin",
-      "sha": "f2345736",
-      "message": "Add chat fix script",
-      "heckle": "A 120 line chat-fix.sh with a heredoc holding a whole JavaScript chat module, committed to the repo root of field-twin. The script is a way of editing index.html from your phone that left the evidence in git. The next commit deletes it, so the history now has a file that existed for one hour, like a campaign office that opens and closes in the same election cycle. Hardcoded cd ~/field-twin means it only ever worked on one machine, and the .ft-chat.js dropped in the home folder is junk nobody will find again.\n\nFix it: Do not commit chat-fix.sh. Put patch scripts in a folder ignored by git. Write the chat module straight into index.html. Add a gitignore line for step and fix scripts."
-    },
-    {
-      "date": "2026-11-14T22:30:31Z",
-      "repo": "mohavetech-website",
-      "sha": "86c7c4bc",
-      "message": "sync dates with vercel",
-      "heckle": "Another sync dates with vercel commit, and the same date typed by hand into three places: fleet.html, mohavetech-vercel-projects-v1.json, and script-v53.js, which still gets renamed every time like you are dodging a subpoena. The 2026-11-14 bump on 2026-10-18-orange-testbed and the new codelens, artifactium and delivery-twin rows had to be pasted into three separate lists that should be one list. Every sync is a coin flip on whether those lists still agree. A message that says nothing about what changed is the commit equivalent of a press release.\n\nFix it: Generate fleet.html rows and baseDates from mohavetech-vercel-projects-v1.json with one script. Stop renaming script-vNN.js and use a ?v= query string instead. Write a commit message that lists which projects were added. Delete the duplicate project list in index.html."
     }
   ]
 }
