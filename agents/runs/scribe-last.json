@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 163745,
+ "duration_api_ms": 161684,
  "stop_reason": "end_turn",
- "session_id": "92ab8a56-df17-43a7-ba09-34815341b122",
- "total_cost_usd": 0.7278090999999999,
+ "session_id": "a9754c93-8547-4963-a2d6-f0275d8357bc",
+ "total_cost_usd": 0.7126998,
  "usage": {
-  "input_tokens": 58,
-  "cache_creation_input_tokens": 83385,
-  "cache_read_input_tokens": 1753239,
-  "output_tokens": 21870,
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 81157,
+  "cache_read_input_tokens": 1699346,
+  "output_tokens": 21790,
   "output_tokens_details": {
-   "thinking_tokens": 6219
+   "thinking_tokens": 6592
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 83385,
+   "ephemeral_1h_input_tokens": 81157,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 622,
-    "cache_read_input_tokens": 95973,
-    "cache_creation_input_tokens": 813,
+    "output_tokens": 790,
+    "cache_read_input_tokens": 93347,
+    "cache_creation_input_tokens": 1211,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 813
+     "ephemeral_1h_input_tokens": 1211
     },
     "type": "message"
    }
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 58,
-   "outputTokens": 21870,
-   "cacheReadInputTokens": 1753239,
-   "cacheCreationInputTokens": 83385,
+   "inputTokens": 54,
+   "outputTokens": 21790,
+   "cacheReadInputTokens": 1699346,
+   "cacheCreationInputTokens": 81157,
    "webSearchRequests": 0,
-   "costUSD": 0.7276798999999999,
+   "costUSD": 0.7125706,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 6219,
+   "thinkingTokens": 6592,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 83385,
+   "cacheCreationEphemeral1hInputTokens": 81157,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,17 +101,17 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 29,
+ "num_turns": 28,
  "subtype": "success",
  "api_error_status": null,
- "result": "I documented 12 repos this run, hit the cap, and pushed one docs commit to each. All pushes went through and I reached every repo.\n\nFive were backfills, the new 2026-11-27 repos: sodashelf, whatareyou, lumbricus, familytree and parallaxwire. The other seven were updates: rocketbench, ghostwing, hopper, field-twin, cliprig, manualrebuild and ascend. I also pushed the refreshed profile README to the sudosilo repo, and committed `scribe/state.json`, `scribe/repos.json`, `scribe/publish.json` and the notes to control-troll main as \"scribe state\".\n\nNo backfills remain. About 16 repos still have real changes waiting for the next run. The biggest are hubview, with 189 commits since the last run, and mohavetech-website, with 47 bot sync commits. The others are itchy-troll, the testbed, blue-agent, downfree-foundry, scores, shared-server, fleetindex, filecensus, birdix, final-vector, rogue-rail, artifactium, centipede and pajamastan-space-administration.\n\nOver 100 more repos only have footer seal commits or developer README cleanups. I left them untouched, since they change nothing a user sees and only need a lastSha refresh.\n\nNone of the new repos needed a root `vercel.json` change. Only parallaxwire is live at its own address. The `.vercel.app` names for whatareyou, lumbricus and familytree answer 200 but serve a different page, so I gave those no homepage.\n\nThe release and repo-setting jobs are queued in `publish.json` for the scribe-publish workflow; I haven't confirmed that workflow ran.\n\n`agents/notes/general.md` is now well over 40 lines. I added three notes and did not condense it.",
- "ttft_ms": 1060,
+ "result": "I documented 12 repos this run, and nothing is left unpushed; the backfill queue is not empty, though. Four were new backfills: 2026-11-28-blue-trebuchet, 2026-11-28-blue-supplydrop, 2026-11-28-orange-balloondrop and 2026-11-28-orange-bobaloyalty. The other eight had real feature commits: dronecamp, rogue-rail, final-vector, pajamastan-space-administration, shared-server, mobbyhill, downfree-foundry and artifactium. Each got one docs commit, and the profile README in sudosilo/sudosilo and the control-troll state were pushed too.\n\nBackfills left: control-troll, heckle-troll and sudosilo are skipped on purpose. sudosilo.github.io is also not documented. It only redirects to another site, so I gave it an empty repos.json entry and left it alone. All other repos with a state.json entry were already documented.\n\nAbout 150 repos still show a newer push time. Nearly all of them got only a creator seal footer commit on 11-25 or 11-28, so I left them untouched. That is a coverage gap, because their changelogs and state were not updated. Real feature commits remain in 2026-11-22-orange-hubview (190 commits), mohavetech-website, the testbed, 2026-11-27-orange-parallaxwire, hire-portal, 2026-11-25-blue-cliprig, two filecensus and fleetindex repos, and a few more. I stopped at the cap of 12 for those.\n\n- **dronecamp:** it moved to GitHub Pages and dronecamp.vercel.app now returns 404, so its README and homepage now point to sudosilo.github.io/dronecamp.\n- **final-vector:** the old final-vector-six name returns 404, so its links now use final-vector.vercel.app.\n- **bobaloyalty:** it has no root index.html or vercel.json, but its deploy workflow runs only Pages and a Cloudflare Worker, so a docs push there just redeploys.\n- **Releases and settings:** publish.json holds the release and settings jobs for the scribe-publish workflow, which I did not run.\n\nI added notes to agents/notes. agents/notes/general.md is still far over the 40 line limit, at roughly 130 lines of mixed agent logs. I did not condense it, since it holds other agents' notes and needs its own pass.",
+ "ttft_ms": 1440,
  "type": "result",
- "duration_ms": 317110,
- "uuid": "ff7fa1aa-f028-4e4e-8b5d-c9f65389b294",
- "ttft_stream_ms": 782,
- "time_to_request_ms": 303,
- "first_content_frame_ms": 783,
+ "duration_ms": 339202,
+ "uuid": "f194ef7b-4252-4dee-93bc-5c7047ac100b",
+ "ttft_stream_ms": 1165,
+ "time_to_request_ms": 440,
+ "first_content_frame_ms": 1166,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -132,17 +132,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 58,
-   "outputTokens": 21870,
-   "cacheReadInputTokens": 1753239,
-   "cacheCreationInputTokens": 83385,
+   "inputTokens": 54,
+   "outputTokens": 21790,
+   "cacheReadInputTokens": 1699346,
+   "cacheCreationInputTokens": 81157,
    "webSearchRequests": 0,
-   "costUSD": 0.7276798999999999,
+   "costUSD": 0.7125706,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 6219,
+   "thinkingTokens": 6592,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 83385,
+   "cacheCreationEphemeral1hInputTokens": 81157,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
