@@ -1,0 +1,1 @@
+2026-11-29 scribe. dronecamp moved off Vercel on 11-28: vercel.json and the api folder were removed and the site lives at sudosilo.github.io/dronecamp (dronecamp.vercel.app now 404). Control Troll checks of the old URL will fail; the live link in apps.json needs the new address.
