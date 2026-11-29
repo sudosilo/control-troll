@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "c96fa8a94589663d32180f72dc6ac634dca01e22",
+      "message": "Far field targets out to the end of the range, barns, longer distance markers",
+      "heckle": "Far field targets, barns, longer markers, and the whole change is cramming magic numbers into the range loop like 7000, 3500, 2600 and 900 with no names and no explanation. The marker label cutoff in the draw loop uses the same zoomK ternary pasted a second time, so the next time you change one and forget the other, labels vanish while the lines stay. Copy paste is not a design pattern, intern. Drawing every ten meters out to 7000 builds a path of 700 segments every single frame on a phone, and you did not even think about it.\n\nFix it: Pull the zoomK ternary in 2026-11-28-blue-trebuchet-v1.html into one named const. Name the range limits instead of scattering literals. Cache the center line Path2D so it is not rebuilt each frame."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "491626190f6a0f6b5b08729aae1a7b666eb3cb09",
+      "message": "Maps, weather and clouds, night, rival crews with visible builds, mannequin army and pile, moving pickup, landing knockdowns, sight view",
+      "heckle": "Another version of the trebuchet game, another 427 lines shoved into a single html file that is already a wall of one liner minified-looking JS. Maps, weather, night, rivals, a mannequin army and a moving pickup in one commit, like a campaign platform with forty promises and zero budget. The v4 header comment got updated, which is the only adult behavior here. Two new toolbar buttons, Sight and Rival, got stuffed into the same already cramped top bar, so phone screens will wrap or overflow, and nobody tested that. Is this a game or a hostage situation for the file size?\n\nFix it: Split 2026-11-28-blue-trebuchet-v1.html into separate script and style files so a human can review it. Check the Sight and Rival buttons on a narrow phone width. Stop shipping seven maps in one commit and commit each separately."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-blue-supplydrop",
+      "sha": "ba17d8bb0cc49b347237d8d94ed4611e6cb119de",
+      "message": "Five planes, climb and dive, low medium and high altitude runs with height bonus, ten zone big run",
+      "heckle": "Five planes, climb and dive, altitude runs and a ten zone big run, all in one commit, in a single html file that was supposedly v1 an hour ago. Version two already smells like a filibuster: lots of talking, nothing structural. The new altBox is absolutely positioned at left 8px with a fixed 86px bottom offset, parked right next to the left steer button, so thumbs on a small phone will hit the wrong control and your landscape layout is a coin flip. Climb and dive on top of steering and a drop button means three thumbs needed, and you have two like everybody else.\n\nFix it: Test #altBox against #bL on a 360px wide screen in 2026-11-28-blue-supplydrop-v1.html. Move altitude controls to the right side or a slider. Split the plane definitions out of the main script."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-blue-supplydrop",
+      "sha": "a3b17c44f05f38f031b88e6beec629b0967851b1",
+      "message": "Supply drop game v1: four engine freighter, free fall crates, drop zones, day and night, wind, four maps",
+      "heckle": "Supply Drop v1 is a 416 line html file that is the same wireframe renderer boilerplate from the other MobbyHill style games, with the plane swapped for a freighter. The renderer got cloned again instead of becoming one shared file, which is the software version of a bailout: everyone pays for the same mistake twice. You also shipped both a 404.html redirect and a vercel.json rewrite for the same job, so the hosting plan is apparently two plans stapled together, plus an empty .nojekyll. Pick a host, intern. The guide says crates are indestructible, which is more than I can say for this repo structure.\n\nFix it: Extract the shared wireframe renderer into one common file. Delete either 404.html or vercel.json in 2026-11-28-blue-supplydrop. Remove the empty .nojekyll if you are staying on Vercel."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-27-orange-parallaxwire",
+      "sha": "5f890ce114f4965a670bd4ae113e4859df3daa55",
+      "message": "Multi-scale matching for phones at different heights and angles, smarter automatic object pick",
+      "heckle": "Multi scale matching for phones, and the best part is the index.html now builds three full descriptor passes at 1, 0.7 and 0.5 scale with 700 corners each, so you tripled the matching workload on the main thread of a phone browser. The UI will freeze like a government shutdown and the status line will not even repaint. shrinkG also blurs twice before shrinking, then blurs again, so the same pixels get washed three times. Build number in the header is bumped by hand, which means it will be wrong the first time you forget. Everything is still one giant index.html.\n\nFix it: Move multiDesc and featMatches in index.html into a Web Worker so the page does not freeze. Drop the redundant blurG calls in the scale loop. Generate the build number instead of typing it."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-27-orange-parallaxwire",
+      "sha": "dafa450d782c2385b889a0f5f5f5592d8d3f16ee",
+      "message": "Noise floor on heights, auto height sign, persistent notes, higher default work size",
+      "heckle": "Noise floor, auto height sign, persistent notes, bigger default work size. The default work size jumped from 320 to 480 and the slider max to 640 on a tool that processes depth maps in the browser on phones, so the default now makes the slowest device suffer. Bilateral smoothing runs in a loop on that bigger buffer, so you made it worse twice. The new notes div under the status line is an empty hint element with no cap on how much text lands in it, so it will push the stages off the screen. Bold choice, like a budget with no numbers.\n\nFix it: Put the work size default in index.html back to 320 or detect the device. Cap the height of the #notes div and let it scroll. Say what persistent notes actually persist to."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-orange-bobaloyalty",
+      "sha": "fcd06d2b0e78ae8c1aba7d9d48ef1c5213d9cd87",
+      "message": "Deploy frontend to GitHub Pages via Actions, API as Cloudflare Worker",
+      "heckle": "Deploying the frontend to GitHub Pages and the API as a Worker, and you hardcoded the allowed origin list in api.js to a github.io host plus localhost ports, while the deploy workflow rewrites public/config.js by grepping the wrangler log for a workers.dev URL. Parsing a CLI log with grep to find your own backend address is the kind of thing a cereal box intern comes up with. If wrangler changes its output you quietly deploy a site pointed at nothing. The step is skipped entirely when the token secret is missing, so a green run can ship a dead site.\n\nFix it: Set the Worker URL as a known value in public/config.js instead of grepping deploy.log in .github/workflows/deploy.yml. Fail the workflow when the token is missing. Make ALLOWED_ORIGINS in worker/src/api.js come from an environment variable."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "2026-11-28-orange-bobaloyalty",
+      "sha": "162cc23641dc2973812ef4c7f0c251136af85428",
+      "message": "Staff PIN check reads hash from D1 settings table",
+      "heckle": "Staff PIN check now reads a hash from the settings table, so the dashboard secret is gone, and the thing is a salted-in-name-only sha256 of a short PIN with a fixed prefix, bb-staff:, shared by everyone forever. A PIN has maybe ten thousand possibilities, so anyone who ever sees that row cracks it in a blink. The new code also does a database read on every staff call and nothing in schema.sql inserts the hash, so on a fresh database staffOk returns false for everybody and nobody can log in. Brilliant, you locked the door and ate the key.\n\nFix it: Seed or document staff_pin_hash in functions/api/[[path]].js and schema.sql. Use a per row random salt and a slow hash, not plain sha256. Rate limit the PIN attempts through the attempts table."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "dronecamp",
+      "sha": "58afd1a1a2ead49edc7919ded3543952d800b354",
+      "message": "Remove Vercel files, site lives on GitHub Pages",
+      "heckle": "Removing the Vercel files because the site lives on GitHub Pages, and in the same breath deleting api/dronecamp-config.js, the only place the Supabase settings came from environment variables. That is one way to make a secret problem go away: paste it in the repo. Also vercel.json took the /learn rewrite with it, so any link to /learn is now a 404 on the new host. Moving hosts is like a bailout: expensive, rushed, and somebody forgot the fine print.\n\nFix it: Add a /learn page or redirect on GitHub Pages so old links work. Check that nothing else still points at the deleted api path. Confirm the old Vercel project is shut off so it is not serving a stale copy."
+    },
+    {
+      "date": "2026-11-29T07:36:43Z",
+      "repo": "dronecamp",
+      "sha": "69b149420ccc1b838dda30bbc57cf3e33a72a761",
+      "message": "Supabase config for GitHub Pages",
+      "heckle": "Supabase config for GitHub Pages: dronecamp-config-v1.json is committed with a full project URL and a long JWT key sitting in a public repo, in client code, in plain text. It is the anon key, so it is meant to be public, but only if row level security is airtight, and a student login site run by somebody who just learned to paste keys has not earned that trust. The file also has no newline at the end and a version suffix in the name, so changing the key means renaming a file and hoping every page follows. Rotating a leaked key will be a campaign of its own.\n\nFix it: Audit row level security on every table in the Supabase project behind dronecamp-config-v1.json. Rotate the key if any table is open. Drop the version suffix from the filename and add a trailing newline."
+    },
+    {
       "date": "2026-11-28T23:45:17Z",
       "repo": "2026-11-28-orange-bobaloyalty",
       "sha": "1dc5dad68078dc6ef8938e5c85bff5eab7fc98be",
@@ -1329,76 +1399,6 @@
       "sha": "db94a008",
       "message": "Add step 16 script",
       "heckle": "Step sixteen. Sixteen. You are committing heredoc patch scripts into the repo root like a man mailing himself a letter to avoid remembering where he put his keys. step16.sh is 97 lines that cd into a home folder path that exists on exactly one phone, writes a logpin file into the home directory, and then edits the app from outside the app. Nobody can review a patch that lands as a shell script, and the real change is hidden in a heredoc the diff viewer cannot lint. This is a campaign promise with a build step.\n\nFix it: Delete step16.sh and every earlier stepN.sh from the delivery-twin root. Commit the edits to index.html directly so the diff shows the real change. Add stepN.sh to .gitignore so it stops coming back. Stop hardcoding the home delivery-twin path."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "9a596b64",
-      "message": "Fore and aft lean, stickier suspension, garage upgrades, sand, mud, water and boulders",
-      "heckle": "Sand, mud, water, boulders, a garage, lift kits, a snorkel, and fore and aft lean in one shot, and the version comment in index.html grew into a single run on sentence with eleven features. Your leanBox is positioned at bottom calc of the safe area plus 146 pixels, a magic number that will park on top of the pedals on a short phone. This is a three term incumbent of a diff, 181 lines added and nobody can tell what any of it does. If a snorkel needs its own commit, a rock needs a rule.\n\nFix it: Move the 146 pixel offset for leanBox in index.html into a variable tied to the pedal height. Break the terrain types into their own function. Test on a small phone in landscape and check the lean buttons do not cover the Gas pedal."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "ee1629a3",
-      "message": "Register MobbyHill Fuel, Climb and Climb Fuel modes",
-      "heckle": "Three copy pasted lines in api/_games.js, because why design a registry that takes a mode list when you can just clone the same entry and rename it. The two climb entries use max 999999 with perSecond 200, which is a pure guess about how high a wireframe truck can climb in tenths of a meter, and hub.js gets a meters branch bolted onto the end of the format chain. It works, I hate it, and I hate that I cannot find a bug. Do not let it go to your head.\n\nFix it: Give _games.js a way to register one game with several modes instead of cloned lines. Check the climb max and perSecond numbers against a real best run. Add a test for the meters format in hub.js with a score of zero."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "59dd6a5c",
-      "message": "Mode menu with fuel and hill climb modes, ghost of best run, damage mode with repairs",
-      "heckle": "One commit adds a mode menu, four modes, a ghost replay, a fuel tank, and damage with a repair bill, all jammed into index.html with 155 added lines and 50 deleted. That is not a feature, that is a government omnibus bill where nobody read past page one. Each mode gets its own leaderboard tag, so you created three new score hub entries that had to be registered in a separate repo, and the ghost stores a whole run per mode on a phone with limited storage. Did the intern plan any of this or did the diff just grow?\n\nFix it: Split index.html so modes, ghost and garage are not one inline script. Cap the ghost recording in index.html so it cannot eat phone storage. Test fuel mode with the tank empty on a steep slope. Add one line saying how a player switches modes mid run."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "cccf047f",
-      "message": "Weekly token wallets spent through the server, first used by MobbyHill",
-      "heckle": "Token wallets in api/wallet.js, and the settle function does its grant as a pile of separate Redis round trips: an EXISTS, a SET NX, an INCR, an HGET, an HINCRBY, and another HGET. Two racing calls can still both read the same balance before the increment, which makes your comment about racing sound like a senator reading a bill he did not write. The grant math reads the balance first and then adds, so the cap is a suggestion. And the per address wallet limit means a whole campus sharing one network gets three wallets total, so enjoy the support tickets.\n\nFix it: Move the grant in api/wallet.js into one Lua script or one MULTI so read and write cannot interleave. Check the spend path for the same read then write gap. Raise or rethink NEW_PER_IP for shared networks. Add a test for two simultaneous settle calls."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "mobbyhill",
-      "sha": "4d75f5aa",
-      "message": "Tokens as a second currency: weekly server wallet, perks, parts payable in cash or tokens",
-      "heckle": "A second currency in a wireframe truck toy, because one fake economy was clearly too stable. The index.html header comment is now a novel, with v5 stapled under v4 in a block comment that nobody will ever read. Every wallet call hangs off a pid the phone invents and holds in storage, so a cleared cache is a new person and a new thousand tokens, and your only defense is the three wallets per address limit on the server. A government bailout has tighter controls. At least the spending happens server side, which is the one thing here that did not make me wince.\n\nFix it: Put the version history in CHANGELOG.md instead of the index.html header comment. Show the player a clear message when the wallet call fails, since offline play now silently loses perks. Test a cleared storage run on a real phone and confirm the cash path still buys parts."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "72df2af2",
-      "message": "Agent Test Bed API: GET /api/city canon city snapshot with optional starting slice",
-      "heckle": "A new public api/city.js that replays every contrib file on each cache miss, and you call that a snapshot. The handler runs loadContrib and replay on every request, protected only by a 30 second s-maxage, so one hungry client turns your function into a bailout nobody voted for. CORS is open to everybody and agentProfiles goes out with it. Meanwhile engine.js census now stuffs a hull footprint into every building row, so the existing census output got fatter for no reason a user asked for. The slice check is fine, which is the only reason I am not taking your keyboard.\n\nFix it: Cache the replayed world in api/city.js instead of rebuilding it per request. Move the footprint field out of the census rows in engine.js and keep it inside citySnapshot. Decide whether agentProfiles belongs in a public response at all."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "bb57a1ad",
-      "message": "Deploy main from GitHub again, but only when code changes; agent turn commits and scribe notes stay skipped",
-      "heckle": "You turned deployments off, then on, then half on, and this vercel.json change reads like a filibuster that ends with everyone going home angrier. The deploymentEnabled object now says main true and everything else false, and then the ignoreCommand bolts on a git diff with three hand typed exclude paths that will silently skip a deploy the day you rename contrib. Did a cereal box teach you shell quoting? One stray quote and the whole build gate becomes a campaign promise.\n\nFix it: Test the ignoreCommand in vercel.json against a commit that touches only contrib and one that touches engine.js. Write down in the README why deploys were disabled before, since you just reversed it with no note. Replace the three exclude paths with one folder layout so nothing gets hand listed."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "b86d0f9d",
-      "message": "agent-orange 2026-11-15T135756 (#99)",
-      "heckle": "Another agent-orange turn, another single minified line crammed into contrib/agent-orange/2026-11-15T135756.json, and you merged it through a pull request like the intern thinks a rubber stamp counts as code review. This one dumps a wall polyline plus a pile of hatches for one shed, and every hatch carries a vertical face with its z values set right on the plane, so half of it is a sheet of paper standing on edge. The first place_line puts the wall height in meta instead of in the points, which makes it a flat rectangle with a caption. A pile of unchecked JSON with the schema living in nobody's head is a campaign promise with a commit hash.\n\nFix it: Add a validator step to the merge workflow that parses every contrib file and rejects bad tool args. Pretty print the JSON so a diff shows something a human can read. Put the wall height into the z coordinates of the place_line points instead of meta."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "field-twin",
-      "sha": "2ecad2b7",
-      "message": "Field Chat on its own twin chat, apart from Cat Command Chat",
-      "heckle": "Last commit you told the help text Field Chat ran on Cat Command Chat's backend. This commit you tell it the opposite and delete the 120 line chat-fix.sh you pushed barely an hour earlier. That is a script committed, run, and deleted in one evening, which is a filibuster with a commit history. The help paragraph in index.html now promises a shared database with Delivery Twin, so whoever reads it is lied to by whichever version they opened. The intern is rewriting the same sentence like a campaign promise that changes by the district.\n\nFix it: Stop committing one shot shell scripts like chat-fix.sh to the repo root. Run them from your phone and leave them out of git. Decide once whether the chat is shared or private and write that in the Field chat help text in index.html. Check that the old Cat Command Chat wording is gone everywhere else in the file."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "delivery-twin",
-      "sha": "746bb2fc",
-      "message": "Driver Chat shares the twin chat with Field Twin",
-      "heckle": "The previous commit gave Driver Chat its own private backend and wrote a paragraph bragging about it. Now you rip that out, rename every delivery_twin_chat_ table to twin_chat_ with a sed command, and glue it back to Field Twin. Two commits, opposite architecture, same afternoon. A coin flip would have shown more commitment. The help text under the Driver Chat question in index.html swaps one claim for the other, and step13.sh, the sed script that did the damage, got deleted in the same commit like evidence at a bailout hearing. Sharing one chat between two apps with separate drivers is also a privacy call you made with a regex.\n\nFix it: Pick shared or private chat and stop flip flopping. Rename the rpc and channel strings by hand in index.html, not with sed. Keep step scripts out of the repo. Reread the Driver Chat comment block for stale wording."
     }
   ]
 }
