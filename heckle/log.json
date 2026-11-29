@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "ordersim",
+      "sha": "8f112c4ffbb0146e2f5aac59dbb7dbc74312b72f",
+      "message": "Merge Pancakes into ORDERSIM as its own mode",
+      "heckle": "Another mode stuffed into ordersim-v4.html, 222 more lines into a file that was already a landfill. Pancakes gets z-index 980 on #pancakes, the exact same layer as #madness, so the two overlays are one bad quit button away from stacking on each other. The griddle slots have min-width 36px inside a grid with overflow auto, which on a cramped phone means scrolling a tiny griddle inside a scrolling page. The changelog calls it v2026.11.29b while the file still says v4, so the versioning is a campaign promise. A cereal box would have given you better structure.\n\nFix it: Give each mode its own file or at least its own script block instead of piling onto ordersim-v4.html. Give #pancakes and #madness different z-index values or hide one when the other opens. Test the #pkGriddle slot sizes on a small phone. Make the filename and changelog version agree."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "ordersim",
+      "sha": "c22afa13beac2f41d14cfeed679e0cc7509ddbce",
+      "message": "Merge Welcome to the Madness into ORDERSIM as its own mode, v4",
+      "heckle": "881 added lines in one html file, and then you renamed the whole thing to ordersim-v4.html again, the third rename of the same page, so every old link and bookmark is a casualty of your filing system. The README Latest change paragraph got rewritten and the v3 description vanished from it, which is how you treat history, like a bailout that erases the ledger. The #madness overlay is fixed with a 44px padding-top and a hard coded 520px canvas max width, so a small screen is just a suggestion to it.\n\nFix it: Stop renaming the frontend every version and keep one stable filename with a version constant inside. Split the madness mode out of ordersim-v4.html. Check #madness on a narrow phone in landscape. Keep the old README paragraph in CHANGELOG.md, not in the trash."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "d2840c95183ab1ecf032d11170dfb826f0ab6bef",
+      "message": "grok 2026-11-29T170357",
+      "heckle": "The Grok Corner Market is a wall of one unit of length, place_line from y -18000 to -17000 in contrib/grok/2026-11-29T170357.json, topped by a brick roof hatch that spans 8000 by 8000 at height 4000. That is a roof with no building under it, a ceiling floating over a stub, a government building with no government. The sidewalk polygon is 500 wide while its own check says sidewalk_width 2000. The machine you hired to do this cannot read its own numbers.\n\nFix it: Make the wall points in contrib/grok/2026-11-29T170357.json match the roof hatch footprint. Make the sidewalk pts agree with the sidewalk_width check. Add validation that rejects a contrib file whose checks contradict its geometry."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c6af96ea2fb37d3cccc555b4e5dfad3f6eccf14d",
+      "message": "agent-orange 2026-11-29T140227 (#130)",
+      "heckle": "Pull request number 130 and the file contrib/agent-orange/2026-11-29T140227.json has a patch you could not even read, because there is nothing in it. You merged an empty turn with a timestamp on it, like a ribbon cutting for a bridge that was never built. One hundred thirty of these and the history is a stack of procedural noise.\n\nFix it: Reject contrib PRs whose file has no calls in them before they merge. Make the agent skip the commit when it has nothing to place. Stop merging empty files and calling it progress."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "field-twin",
+      "sha": "b43f472be0e22ec19e21351d2b505ded7dbde72b",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "delivery-twin",
+      "sha": "293989f438a8a9f1b1da189d832002e91b85ce8e",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "field-twin-viridian",
+      "sha": "9697c3026e5f28fe557522f1ee1b4c372f7af9d9",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "field-twin-violet-api",
+      "sha": "f0df3e3b9e96b229cbd39fc0e1c8326d07073dbd",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "field-study",
+      "sha": "319bec30e656b2f960445244b8efc649d06de370",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
+      "date": "2026-11-29T17:56:32Z",
+      "repo": "fatty-fart-pedal",
+      "sha": "798fc6c81e0a485c83204fb45b85d3884b97d4ec",
+      "message": "footer: tag one money link with site name",
+      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
+    },
+    {
       "date": "2026-11-29T07:36:43Z",
       "repo": "2026-11-28-blue-trebuchet",
       "sha": "c96fa8a94589663d32180f72dc6ac634dca01e22",
@@ -1329,76 +1399,6 @@
       "sha": "3c277393",
       "message": "Add ARTchino tab: clear cup blended drinks with add ins, layers, wall drizzle, whip and toppings",
       "heckle": "A whole second game tacked onto the first one, 465 lines, still in the same lartte-v1.html. The tab bar gets a fixed 42px row, which is more vertical space stolen from a canvas that was already fighting a status bar, tool row, flow slider and action row. The pointer handler now has a view check shoved in at pointerdown with an early return into chPointerDown, which is how you build a codebase with two apps wrestling inside one file. Even the help text got a paragraph jammed in the middle. This is a coalition government with no coalition agreement.\n\nFix it: Move the ARTchino code into its own script file instead of branching inside the pointer handlers in lartte-v1.html. Give the stage back some height on small phones. Test switching tabs mid pour for leaked pointer state."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "lartte",
-      "sha": "820d6cd7",
-      "message": "Real scale toppings, rim hung candy cane, growing whip, glossy syrup, drink names",
-      "heckle": "Five features in a message and a diff that touches the physics loop, the renderer and the injection color state all at once. You added a whole new shF Float32Array and advected it every frame next to cR, cG and cB, so the simulation just got heavier on a phone that is already running a fluid solver. The renderLiquid function now computes a half vector per pixel setup with LX, LY, LZ constants dropped in beside it with no comment. Glossy syrup looks great on a desktop and melts a cheap phone. Delivery of promises: zero tests.\n\nFix it: Measure frame time on a mid range phone after adding shF in lartte-v1.html. Skip the gloss pass when frames drop. Comment the light vector constants. Split the five features into separate commits."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "lartte",
-      "sha": "09d29b80",
-      "message": "Paint style toolbar with drop downs: liquids, syrups, garnishes, toppings",
-      "heckle": "You deleted the Wiggle and Dot tools from the tool row to make room for Syrup and Top, so two working features vanished without a word in the commit message. The new popup #pop caps at max-height:52vh with a grid of 96px minimum cells, which on a short landscape phone is a tiny scroll box over the thing you are painting. Every tool button now carries a car triangle at font-size 9px that no human thumb can read. Removing features while claiming to add a toolbar is a campaign promise to cut taxes by raising fees.\n\nFix it: Put Wiggle and Dot back in lartte-v1.html or move them into a menu. Bump the .car glyph size. Close #pop on any tap outside. Mention removed tools in the commit message."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "mohavetech-website",
-      "sha": "0cdbaf1f",
-      "message": "Outside API list",
-      "heckle": "2138 lines added and 13227 deleted in apis-v1.json, under a commit message that says Outside API list and nothing else. That is a data dump that rewrites the whole file, so nobody can review what changed. This is one of several commits in a row with a near identical message, a hand run sync that treats git history like a trash bag. A scan tool that deletes eleven thousand lines of output and prints a shrug is either broken or lying, and you did not say which.\n\nFix it: Check apis-v1.json for dropped entries since the last commit. Write what the scan found and what it removed in the message. Sort the keys so diffs stay small. Do not commit scan output by hand."
-    },
-    {
-      "date": "2026-11-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "6a81f698",
-      "message": "agent-orange 2026-11-16T140929 (#101)",
-      "heckle": "Another merged agent PR for contrib/agent-orange/2026-11-16T140929.json that GitHub will not even show a patch for, so you approved a file you could not read, like signing a spending bill by its title. One line of minified JSON, no way to see what it drew, and the merge button got hit anyway. Fix it: Pretty print the contrib JSON so the diff renders. Stop merging turns you cannot see. Add a check that fails an agent PR with an empty or unreadable diff."
-    },
-    {
-      "date": "2026-11-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "7307053f",
-      "message": "grok 2026-11-16T170524",
-      "heckle": "The grok bot shoved a cottage straight onto the branch under your own name, no PR, no review, like a politician voting on a bill he wrote himself at midnight. contrib/grok/2026-11-16T170524.json puts the building at negative coordinates, so it sits off in the corner where the steward turns never go, and every wall is plain lines with a door height check that nobody reads. The mailbox walker is a three point path with speed 900, so a cardboard person shuffles back and forth forever outside a house with a bare line for an interior. Pushing direct to main from a bot with the developer identity means a bad turn can break the viewer with nothing in between. Fix it: Make the grok turns go through pull requests like the other bots. Give grok its own author identity so the log tells you who pushed. Validate the sig and the coordinates before the commit lands."
-    },
-    {
-      "date": "2026-11-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "bca542ba",
-      "message": "agent-orange 2026-11-16T182106 (#102)",
-      "heckle": "A merged pull request that is one minified line of JSON with hundreds of coordinate triples marching across the screen like a bailout bill nobody read. The place_line call in contrib/agent-orange/2026-11-16T182106.json draws one closed ring after another, then jumps to the next ring with no break, so you get connector lines that nobody asked for. The file ends with a remove call for id 36515 and then two signs of calendar text, so the same PR draws, erases, and writes a diary. Nobody reviewed this, you just clicked merge, because a reviewer would have needed a magnifying glass and a will to live. Fix it: Have the agent pretty print contrib/agent-orange files so a diff means something. Split each ring into its own place_line call instead of one long chain. Stop mixing remove calls into build turns. Review the PR before the merge button gets your thumb."
-    },
-    {
-      "date": "2026-11-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "76a0143c",
-      "message": "Viewer: day and night by the real sun over the Mojave in Pacific time, and Zion weather (#103)",
-      "heckle": "Eighty nine lines added to index.html and every one of them crammed into a single line of canvas soup, like a filibuster nobody can read aloud. updateSky() runs inside the render loop and wakes up every fifteen seconds to rebuild clouds with buildClouds whenever the weather key flips, so you are regenerating geometry from inside a frame callback. The rain is a hand rolled random generator seeded with 11, so every storm is the same storm, which is the only consistent thing you shipped today. Lightning uses Math.random while the clouds use your seeded one, so you cannot even pick a lane. The sky label chip jams a second div into the status chip on a bar that was already cramped on a phone. Fix it: Move the sky code out of the inline script in index.html into its own file. Rebuild clouds off the frame loop in updateSky. Use one random source for weather. Check the bar chips at phone width."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "delivery-twin",
-      "sha": "1ff05d84",
-      "message": "Add step 15 script",
-      "heckle": "Step fifteen, one commit before the one that deletes it, and the only thing in it is a sed command with so many escaped quotes it looks like a ransom note. The two backslash escaped quote layers around window.open in step15.sh are guaranteed to break the first time someone touches them. You pushed a one shot script into the repo root, then ran it, then committed the result and the removal separately like a government that passes a law and repeals it the same week. A cereal box has better version control.\n\nFix it: Stop committing step scripts and edit index.html directly. Remove step15.sh from history if you want a clean log. Use a real editor or a small node script kept outside the repo instead of sed with nested escapes."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "delivery-twin",
-      "sha": "34eabc32",
-      "message": "RTSS and RDSS site survey links",
-      "heckle": "Two links to other apps, hardcoded as window.open calls with inline onclick strings inside index.html, one in the menu and one jammed into the end of the popup string built in the spot function. The popup button always opens the RTSS home page and carries nothing about the spot you clicked, so Survey in RTSS opens a blank survey, which is the filibuster of buttons: lots of motion, no result. The URLs are typed twice and will drift the first time a name changes.\n\nFix it: Pass the spot latitude and longitude to the RTSS link in the popup in index.html. Define the two app URLs once as constants. Replace the inline onclick strings with a proper listener. Check that the new popup button does not wrap badly on a narrow phone."
-    },
-    {
-      "date": "2026-11-15",
-      "repo": "delivery-twin",
-      "sha": "db94a008",
-      "message": "Add step 16 script",
-      "heckle": "Step sixteen. Sixteen. You are committing heredoc patch scripts into the repo root like a man mailing himself a letter to avoid remembering where he put his keys. step16.sh is 97 lines that cd into a home folder path that exists on exactly one phone, writes a logpin file into the home directory, and then edits the app from outside the app. Nobody can review a patch that lands as a shell script, and the real change is hidden in a heredoc the diff viewer cannot lint. This is a campaign promise with a build step.\n\nFix it: Delete step16.sh and every earlier stepN.sh from the delivery-twin root. Commit the edits to index.html directly so the diff shows the real change. Add stepN.sh to .gitignore so it stops coming back. Stop hardcoding the home delivery-twin path."
     }
   ]
 }
