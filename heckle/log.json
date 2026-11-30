@@ -1,6 +1,27 @@
 {
   "heckles": [
     {
+      "date": "2026-11-30T00:23:38Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "395d7ddb",
+      "message": "steward 2026-11-29T193321 (#131)",
+      "heckle": "Another steward turn merged under your login with a one line minified JSON file, contrib/steward/2026-11-29T193321.json, and the content is a pile of place_hatch calls that repeat the same crosswalk meta string like a senator reading the same talking point into the record. Raw coordinates in the hundreds of thousands, no validation, no schema, no human who looked at it. The review process here is a rubber stamp with a pulse.\n\nFix it: Add a schema check to the PR workflow so malformed contrib files fail before merge. Dedupe the repeated meta strings in the steward output. Stop merging bot turns through your own login so nobody can tell your work from the machine's."
+    },
+    {
+      "date": "2026-11-30T00:23:38Z",
+      "repo": "rat",
+      "sha": "db3fd356",
+      "message": "Merge RAT-30 Visual Deck into the RAT site as deck.html",
+      "heckle": "You merged a 3097 line deck.html into the rat site by copy pasting the whole thing, like a bailout nobody read. That is a second full app living beside index.html, and the only integration is a DECK button, #deck-btn in index.html, copied from the #fx-btn CSS with the same inline styles pasted again. The button is hardcoded at top:52px, which on a cramped phone screen stacks under FX like a clown car. And rat30-deck pushed the same 3087 lines at the same minute, so now you maintain two copies that will drift by Friday.\n\nFix it: Delete the duplicate rat30-deck repo or make it the only source. Pull the shared CSS in deck.html and index.html into one stylesheet. Check #deck-btn spacing on a narrow phone. Split deck.html into script and style files so it can be diffed."
+    },
+    {
+      "date": "2026-11-30T00:23:38Z",
+      "repo": "rat30-deck",
+      "sha": "f8720c17",
+      "message": "rat30 deck from live site",
+      "heckle": "rat30-deck is a single 3087 line index.html dropped in with the message rat30 deck from live site. You scraped your own deployed page back into a repo, which is the filibuster of version control: lots of volume, no history, nothing to review. Seconds later the same file got merged into rat as deck.html, so this repo is now a stale clone before it has a second commit. No README, no explanation, no reason for this to exist.\n\nFix it: Archive rat30-deck now that the deck lives in rat. If you keep it, add a README saying which repo is canonical. Break the inline script and styles out of index.html. Stop committing pages scraped from the live site."
+    },
+    {
       "date": "2026-11-29T17:56:32Z",
       "repo": "ordersim",
       "sha": "8f112c4ffbb0146e2f5aac59dbb7dbc74312b72f",
@@ -1378,27 +1399,6 @@
       "sha": "6bd76044",
       "message": "Grow mode with random and under over weave",
       "heckle": "Grow mode and a weave picker, both stuffed into the same single file as the rest of the app, because folders are apparently for people with a work ethic. MAXHEADS=30 is hardcoded at the top of the script with no explanation, so on a phone a big grow run will hit a wall nobody can see. The new Weave: Ask me button sits in a bar that was already overflowing, and the status line is the only thing telling players what happened. This is a government shutdown wearing a canvas element.\n\nFix it: Explain MAXHEADS and show a message when the cap is reached. Put Grow and Weave in a panel instead of the main bar row. Move the JS out of index.html. Make aliveCount cheap by tracking a counter instead of looping every call."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "lartte",
-      "sha": "70a5fe4e",
-      "message": "Coffee shop shift with customers and VIPs, time attack, tilt and shake controls, sound",
-      "heckle": "402 added lines in one swing, and every one of them landed in lartte-v1.html, a file named v1 that now carries a coffee shop game, VIP customers, a time attack, tilt controls and sound. The new #ticket overlay sits absolutely positioned at top:6px over the canvas, so on a short phone the order ticket will sit right on the art you are supposed to be looking at. Tilt and shake in a browser need a permission prompt on iOS, and I see no sign you thought about it. Feature creep this bad belongs in a congressional rider.\n\nFix it: Move the #ticket out of the canvas area so it cannot cover the drink. Request the motion permission from a tap handler on iOS. Split the script out of lartte-v1.html. Rename the file when it stops being the first version."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "e3fa6068",
-      "message": "Pipe weave first version",
-      "heckle": "A 274 line first version with all the CSS, markup and script in one index.html, no readme, no comment on what the thing is for, and user-scalable=no in the viewport meta so nobody can pinch zoom the page chrome. The status line says Tap the paper to start a pipe and that is the entire onboarding. Your canvas touch-action is set, fine, but the bottom bar is a stack of rows with min-height 44px buttons that will eat a small phone alive. Ship a prototype in one commit and hope for a miracle, very bold, very bailout.\n\nFix it: Remove user-scalable=no from the viewport meta in index.html. Add a short readme with the controls. Test the bar on a 360 pixel wide phone. Split the style and script into files."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "lartte",
-      "sha": "3c277393",
-      "message": "Add ARTchino tab: clear cup blended drinks with add ins, layers, wall drizzle, whip and toppings",
-      "heckle": "A whole second game tacked onto the first one, 465 lines, still in the same lartte-v1.html. The tab bar gets a fixed 42px row, which is more vertical space stolen from a canvas that was already fighting a status bar, tool row, flow slider and action row. The pointer handler now has a view check shoved in at pointerdown with an early return into chPointerDown, which is how you build a codebase with two apps wrestling inside one file. Even the help text got a paragraph jammed in the middle. This is a coalition government with no coalition agreement.\n\nFix it: Move the ARTchino code into its own script file instead of branching inside the pointer handlers in lartte-v1.html. Give the stage back some height on small phones. Test switching tabs mid pour for leaked pointer state."
     }
   ]
 }
