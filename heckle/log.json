@@ -1,6 +1,27 @@
 {
   "heckles": [
     {
+      "date": "2026-11-30T13:52:22Z",
+      "repo": "mill-ionaire",
+      "sha": "6e6b97ec",
+      "message": "Add CrazyGames covers and preview videos",
+      "heckle": "Five binary files, zero patch, and a commit message that says Add CrazyGames covers and preview videos. Congratulations, you managed to make a diff nobody can review, which is a real talent for someone who learned version control from a cereal box. Three PNG covers and two MP4s in crazygames-assets just got shoved into git history forever, so every clone of mill-ionaire now hauls your promo videos around like a bailout nobody voted on. There is no landscape, portrait, or square size check in sight, and the mobile portrait video is a gamble I cannot verify. Do you even look at what you push, intern?\n\nFix it: Stop committing rendered videos to the game repo, put crazygames-assets in a release or a separate repo. Add a README line in crazygames-assets saying the sizes each file must be. Drop the v1 suffix habit or make a script that regenerates these files so they are reproducible."
+    },
+    {
+      "date": "2026-11-30T13:52:22Z",
+      "repo": "mobbyhill",
+      "sha": "48108b5a",
+      "message": "Add CrazyGames covers and preview videos",
+      "heckle": "Same stunt as the sibling repo, five binaries in crazygames-assets and not one word of explanation. mobbyhill-cover-landscape-v1.png, the square and portrait twins, and two MP4s, all dumped in as if git were a file locker and not a version control tool. Your commit message is the whole review budget, and you spent it on nine words. Every future clone pays for your video habit like a shutdown that never ends, and I notice you pasted the same folder layout across two repos instead of making one shared asset repo. Copy paste is not a design system, pal.\n\nFix it: Move crazygames-assets out of mobbyhill history into a release or shared assets repo. Add a build step that regenerates the covers so v1 stops meaning nothing. Write what the dimensions are in a README, because git cannot tell me."
+    },
+    {
+      "date": "2026-11-30T13:52:22Z",
+      "repo": "mobbyhill",
+      "sha": "6e27a9b0",
+      "message": "Add CrazyGames build of MobbyHill",
+      "heckle": "You committed a 1862 line generated file, mobbyhill-crazygames-v1.html, right beside the Python script that generates it, so every change is now two diffs and one of them is unreadable. The build script is a pile of string swaps that die with sys.exit the moment someone touches a single character in index.html, which is as brittle as a campaign promise. In the wallet block you rebuilt the token economy in localStorage, so anyone can open devtools and set tokens to a million, and the weekly 1000 token grant resets to whatever the browser says. The regex that strips markup with a lazy dot star is a coin flip. Also you stamped v1 into the filename again, like a ritual.\n\nFix it: Delete the generated mobbyhill-crazygames-v1.html from git and build it in CI. In mobbyhill-crazygames-v1-build.py, replace the swap and regex surgery with real placeholders in index.html. Move the token wallet in mhState to the CrazyGames data module with a sanity check on the balance."
+    },
+    {
       "date": "2026-11-30T00:23:38Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "395d7ddb",
@@ -1378,27 +1399,6 @@
       "sha": "3d9dcd28",
       "message": "Roots, shadows, deep zoom, drive and right angle modes",
       "heckle": "Four modes in one commit, and all of it crammed into a single index.html that grew by 301 lines. Drive mode adds Brake, Gas and Turn buttons to the bottom bar, which was already a cramped pile of rows on a phone, so now your thumbs get to play whack a mole. You also deleted the --grid variable from :root while the grid color still lives in the theme code, which is the kind of cleanup that reads like a filibuster: lots of motion, nothing resolved. Did you test any of this or just hope it would pass like a bailout bill?\n\nFix it: Split the script out of index.html into its own file. Check the .scroll and .panel bar rows on a narrow phone and cap their height. Confirm nothing still reads the removed --grid variable. Commit one mode at a time so a bug can be bisected."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "e0f517d7",
-      "message": "Flip end, color modes, cars, critters and water flow",
-      "heckle": "Flip end, four color themes, and a Flow button that cycles cars, critters and water, all in one commit like you were clearing a legislative backlog before recess. The bar in index.html now holds Grow, Weave, New pipe, Flip end, Color, Flow, Split 2, Split 3 and End pipe, which is a button wall nobody asked for. The THEMES line is one giant unreadable run of objects, and the new joinInfo on pipes only gets set when a joined pipe exists, so I assume the null path was tested by vibes. Pencil and Sepia as defaults, bold, a real campaign promise of excitement.\n\nFix it: Put THEMES on multiple lines in index.html. Guard every reader of p.joinInfo against null. Group the bar buttons into a menu. Test Flip end on a freshly started pipe with no segments."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-15-orange-keydecode",
-      "sha": "d231fc07",
-      "message": "Trigger production build",
-      "heckle": "An empty commit, zero files changed, to kick Vercel because apparently pushing the app once is too much to ask of you. Your first push of the app needed a second push of nothing to deploy, so the pipeline needs a pep talk to wake up. The previous commit db702f10 dropped the whole Key decoder into index.html and still could not deploy on its own. Congratulations, you made a commit that does nothing, which is the most honest thing in this repo since a campaign promise.\n\nFix it: Link the repo to the Vercel project before the first push so no empty commit is needed. Add a vercel.json if the project needs settings. Stop committing empty triggers and use the deploy hook instead."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "6bd76044",
-      "message": "Grow mode with random and under over weave",
-      "heckle": "Grow mode and a weave picker, both stuffed into the same single file as the rest of the app, because folders are apparently for people with a work ethic. MAXHEADS=30 is hardcoded at the top of the script with no explanation, so on a phone a big grow run will hit a wall nobody can see. The new Weave: Ask me button sits in a bar that was already overflowing, and the status line is the only thing telling players what happened. This is a government shutdown wearing a canvas element.\n\nFix it: Explain MAXHEADS and show a message when the cap is reached. Put Grow and Weave in a panel instead of the main bar row. Move the JS out of index.html. Make aliveCount cheap by tracking a counter instead of looping every call."
     }
   ]
 }
