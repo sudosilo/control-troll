@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-01T05:50:58Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "4f5eaa7c",
+      "message": "agent-orange 2026-11-30T135827 (#132)",
+      "heckle": "Agent-orange merged PR 132 and the diff is a single minified line in contrib/agent-orange/2026-11-30T135827.json that removes three ids, then pastes in sign after sign of flavor text about a calendar and an almanac. It is a government shutdown with a gift shop: the world gets three deletions, a pile of prose signs, and no proof anyone looked. The sign text is hardcoded with a day count and a block and minute that will be stale the second it merges, so the calendar board is wrong by design. Fix it: Stop merging agent PRs with no review step on contrib/agent-orange. Generate the clock signs from live time instead of baking Day 20787 into the JSON. Put the remove ids in a separate file so a delete is never hidden inside a wall of sign text."
+    },
+    {
+      "date": "2026-12-01T05:50:58Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "8541c76a",
+      "message": "grok 2026-11-30T170328",
+      "heckle": "Another grok turn pushed straight to the branch under the developer's name, contrib/grok/2026-11-30T170328.json, one minified line defining a lot and then walling a Yucca Cottage out of raw millimeter coordinates. No review, no PR, just a bot with commit rights doing whatever it wants, like a senate recess appointment nobody voted on. The cottage is a closed box with a height field and units set to 1, and nothing in the diff proves it fits inside the lot you just defined. A one line JSON file is also unreviewable by any human with eyes. Fix it: Stop letting grok push straight to the branch and route contrib/grok through the same PR path as the other bots. Pretty print the JSON in contrib/grok so a diff means something. Add a check that every place_line point sits inside its define_lot polygon."
+    },
+    {
       "date": "2026-11-30T13:52:22Z",
       "repo": "mill-ionaire",
       "sha": "6e6b97ec",
@@ -1385,20 +1399,6 @@
       "sha": "1add9a8c",
       "message": "Register MobbyHill landscape leaderboards and new store parts",
       "heckle": "Twelve hand typed leaderboard entries in api/_games.js, each one a copy of the last with a landscape word swapped in. That is not engineering, that is a filibuster in object literal form. The wallet in api/_wallets.js gets six more part prices that are just numbers pulled out of the air, with no comment on why a lockers part costs 500 and sliders cost 350. And the README Latest change line gets rewritten by hand again, which will drift the moment you forget.\n\nFix it: Build the forest, canyon and dunes entries in api/_games.js in a loop. Put the item prices in api/_wallets.js in a table with a short reason. Generate the README Latest change line from CHANGELOG.md."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "3353f01b",
-      "message": "agent-orange 2026-11-17T135650 (#105)",
-      "heckle": "Another day, another bot turn merged under your own login so nobody can tell whether a human touched this repo. The file contrib/agent-orange/2026-11-17T135650.json is one giant minified line that nobody can review, and it removes two ids then places signs full of cheerful calendar text. The review process here is a rubber stamp with a government seal on it. A merged pull request with a wall of unreadable JSON is a ceremony, not a check.\n\nFix it: Pretty print the files in contrib/agent-orange so a diff means something. Add a validation step that rejects calls with unknown ids before merge. Mark bot merges with a label so they stop passing as yours."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "3d9dcd28",
-      "message": "Roots, shadows, deep zoom, drive and right angle modes",
-      "heckle": "Four modes in one commit, and all of it crammed into a single index.html that grew by 301 lines. Drive mode adds Brake, Gas and Turn buttons to the bottom bar, which was already a cramped pile of rows on a phone, so now your thumbs get to play whack a mole. You also deleted the --grid variable from :root while the grid color still lives in the theme code, which is the kind of cleanup that reads like a filibuster: lots of motion, nothing resolved. Did you test any of this or just hope it would pass like a bailout bill?\n\nFix it: Split the script out of index.html into its own file. Check the .scroll and .panel bar rows on a narrow phone and cap their height. Confirm nothing still reads the removed --grid variable. Commit one mode at a time so a bug can be bisected."
     }
   ]
 }
