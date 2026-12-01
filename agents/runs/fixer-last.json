@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 33551,
+ "duration_api_ms": 17448,
  "stop_reason": "end_turn",
- "session_id": "451a22ab-a71e-40a7-813f-13e7c86befec",
- "total_cost_usd": 0.1805688,
+ "session_id": "103fb7c7-4c5b-4f41-86f4-4e4c166be8c5",
+ "total_cost_usd": 0.12640679999999999,
  "usage": {
-  "input_tokens": 26,
-  "cache_creation_input_tokens": 25955,
-  "cache_read_input_tokens": 403051,
-  "output_tokens": 3612,
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 22256,
+  "cache_read_input_tokens": 176346,
+  "output_tokens": 1959,
   "output_tokens_details": {
-   "thinking_tokens": 497
+   "thinking_tokens": 238
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 25955,
+   "ephemeral_1h_input_tokens": 22256,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 339,
-    "cache_read_input_tokens": 38730,
-    "cache_creation_input_tokens": 626,
+    "output_tokens": 269,
+    "cache_read_input_tokens": 35096,
+    "cache_creation_input_tokens": 561,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 626
+     "ephemeral_1h_input_tokens": 561
     },
     "type": "message"
    }
@@ -39,31 +39,31 @@
  },
  "modelUsage": {
   "claude-sonnet-5-5": {
-   "inputTokens": 26,
-   "outputTokens": 3612,
-   "cacheReadInputTokens": 403051,
-   "cacheCreationInputTokens": 25955,
+   "inputTokens": 14,
+   "outputTokens": 1959,
+   "cacheReadInputTokens": 176346,
+   "cacheCreationInputTokens": 22256,
    "webSearchRequests": 0,
-   "costUSD": 0.18029710000000002,
+   "costUSD": 0.12627660000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 497,
+   "thinkingTokens": 238,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 25955,
+   "cacheCreationEphemeral1hInputTokens": 22256,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 302,
+   "outputTokens": 19,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00027170000000000004,
+   "costUSD": 0.00013020000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 283,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -101,51 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 13,
+ "num_turns": 7,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked one job this run, 2026-11-26-orange-bingo, and skipped the rest.\n\nBingo is live and fine. It had no spec file, so Control Troll used its default check, which needs 20 characters of visible text. The join screen shows only a title and a Join Game button, so it failed. I added a small spec that looks for both, and the pull request is at github.com/sudosilo/control-troll/pull/6.\n\nI skipped the other ten jobs. Four already have open test pull requests: j30p4rdy, tower-builder-one, rtss-sigma and tile-spinner. Two were logged within the last 3 days with the same error. Those are the unmerged orange-casino pull request and campus-ebutuoy. Four more were logged within 3 days as needs decision or repo not found: snapshot-engine-pied, mission-operator, locker-screen and ghost-kitchen-builder. The curl checks showed the same statuses as before.\n\nI added the log entry and notes to fix-log.json and agents/notes, and pushed them to main.",
- "ttft_ms": 1079,
+ "result": "Only one job needed a log entry this run, and I changed no code.\n\nSnapshot-engine-pied still returns 404 at its root. No sudosilo repo matches the name. The only snapshot repos are signal-snapshot and signal-snapshot-backend, and they serve other apps. I logged it as repo not found. The developer needs to say where its code lives or retire the link.\n\nI skipped the other jobs. Mission-operator was logged exactly three days ago with the same error, so it is still inside the skip window. The orange casino app has a fix pull request that is still open: github.com/sudosilo/2026-11-26-orange-casino/pull/1. Everything else in fixes.json beyond the first three jobs was not touched.\n\nI committed the log entry and a note in agents/notes/general.md to control-troll main with the message \"fix log\".",
+ "ttft_ms": 1127,
  "type": "result",
- "duration_ms": 40761,
- "uuid": "65ca91ec-3def-4539-84e7-81f506996773",
- "ttft_stream_ms": 800,
- "time_to_request_ms": 364,
- "first_content_frame_ms": 800,
+ "duration_ms": 22903,
+ "uuid": "df4a5f5d-e46b-475e-ad70-791e0cc4054d",
+ "ttft_stream_ms": 851,
+ "time_to_request_ms": 374,
+ "first_content_frame_ms": 851,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-sonnet-5-5": {
-   "inputTokens": 26,
-   "outputTokens": 3612,
-   "cacheReadInputTokens": 403051,
-   "cacheCreationInputTokens": 25955,
+   "inputTokens": 14,
+   "outputTokens": 1959,
+   "cacheReadInputTokens": 176346,
+   "cacheCreationInputTokens": 22256,
    "webSearchRequests": 0,
-   "costUSD": 0.18029710000000002,
+   "costUSD": 0.12627660000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 497,
+   "thinkingTokens": 238,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 25955,
+   "cacheCreationEphemeral1hInputTokens": 22256,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 302,
+   "outputTokens": 19,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00027170000000000004,
+   "costUSD": 0.00013020000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 283,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
- }
+ },
+ "written_at": "2026-12-01T03:57:46.675Z"
 }
