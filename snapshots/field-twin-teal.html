@@ -5050,7 +5050,7 @@ function showInfo() {
   html += '<div class="question">Field chat</div>';
   html += '<div>Field Chat is the chat shared by Field Twin and Delivery Twin, where it is called Driver Chat. It runs on this app\'s own database and never reaches Cat Command Chat. Join with an invite code from a member, and members make codes with the Invite code button. With Field Chat alerts on, a new message from someone else flashes the screen in rainbow colors for a moment, on the full map, the floating window and the companion screen alike.</div>';
   html += '<div class="question">FT Companion screen</div>';
-  html += '<div>FT Companion is a small dashboard screen board, a Waveshare ESP32 C6 with its own GPS and motion sensor. In the phone app, switch FT Companion on and the phone links to it by Bluetooth, or by USB cable through an OTG adapter. Once linked it draws the streets around you and the route with each turn, its GPS takes over following the route, it flashes for Field Chat, and its road roughness readings are saved with where they were measured. The line under the switch says what the link is doing.</div>';
+  html += '<div>FT Companion is a small dashboard screen board, a Waveshare ESP32 C6 with its own GPS and motion sensor. In the phone app, switch FT Companion on and the phone links to it by Bluetooth, or by USB cable through an OTG adapter. Once linked it draws the streets around you and the route with each turn, its GPS takes over following the route, it flashes for Field Chat, and its road roughness readings are saved with where they were measured. A round screen wired to it works as a gauge, with a compass that turns to the way you drive, your speed, a blue pointer to the next turn and a road roughness arc. The line under the switch says what the link is doing.</div>';
   html += '<div class="question">Receipts</div>';
   html += '<div>Fields the reader was unsure of are highlighted. The pin goes at your location or the receipt address, your choice. The entry is filed under the date printed on the receipt. Before saving, the app checks for a receipt you already saved with the same total plus the same printed date and time, or the same date and store, or with no date the same store nearby, and warns you. Spend lists any likely duplicates already saved.</div>';
   html += '<div class="question">Map</div>';
@@ -9406,7 +9406,7 @@ function ftkSiteLine(t) {
       +   '</span>'
       + '</div>'
       // BLUE PHONE: donate pill, always visible under the seal row.
-      + '<a class="mtg-donate" href="' + CONFIG.donate + '" target="_blank" rel="noopener">'
+      + '<a class="mtg-donate" href="' + CONFIG.donate + '?client_reference_id=' + ((location.hostname.replace(/\.vercel\.app$/,'').replace(/[^A-Za-z0-9_-]/g,'-')) || 'unknown') + '" target="_blank" rel="noopener">'
       +   '<svg class="mtg-donate-coin" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">'
       +       '<circle cx="20" cy="20" r="19" fill="#d9b25a" stroke="#8a6a24" stroke-width="1.5"/>'
       +       '<circle cx="20" cy="20" r="14.5" fill="#f2d68a" stroke="#b08a3a" stroke-width="1"/>'
