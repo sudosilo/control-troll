@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "da6991906e",
+      "message": "Field Twin Companion firmware build 13",
+      "heckle": "Build 13 and the only thing in it is a rewritten binary at field-twin-companion/firmware/field-twin-companion-v1.bin. Congratulations, you committed a compiled blob and called it a day. Nobody can review it, nobody can diff it, and git now hauls another copy of it around forever like a bailout nobody voted on. Your version control is a filing cabinet for mystery meat.\n\nFix it: Stop committing the .bin into the source tree and attach it to a release instead. Add the firmware folder to .gitignore. Write the build number into the commit message along with what changed, since build 13 tells me nothing."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "558a0eac95",
+      "message": "Field Twin Companion: rim shaped speed and signal readouts; app recovers from a stuck Bluetooth write",
+      "heckle": "You wrote rndArcText in field-twin-companion-v1.ino to print letters one at a time around a circle with hand rolled sinf and cosf and magic offsets like 3 * size and 4 * size. It is a filibuster in trigonometry form and it will clip the moment the font changes. Over in FieldTwinCompanion.kt the stuck write watchdog is a postDelayed that compares writeSerial, and when it fires it just flips busy to false and moves on, so a write that was merely slow can overlap the next one. Smooth, intern.\n\nFix it: Give the watchdog in FieldTwinCompanion.kt a cancel when onCharacteristicWrite arrives instead of racing it. Name the magic numbers in rndArcText. Stop bumping FTC_VERSION by hand in the .ino."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "c20cb42248",
+      "message": "Companion installer: tell the phone user to release the board from Field Twin first",
+      "heckle": "One paragraph and one regex in field-twin-companion-v1-flash.html. You are telling people in prose to go close another app and swipe it away, which is a workaround dressed up as a feature. The claimInterface check is fine, but the real bug is that your own app grabs the USB board and will not let go, and you papered over it with a sentence. Government shutdown energy, where nobody fixes the cause and everybody gets a notice.\n\nFix it: Make Field Twin release the USB link on its own when the installer page opens. Keep the claimInterface message in the catch block in field-twin-companion-v1-flash.html. Add a retry button instead of making users reload."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "c26b571f0c",
+      "message": "Field Twin Companion firmware build 12",
+      "heckle": "Build 12 is another rewritten blob at field-twin-companion/firmware/field-twin-companion-v1.bin with no patch to look at and a message that says nothing. You have now stacked a dozen compiled binaries into history like a campaign promise you keep reissuing. Every clone pays for your laziness.\n\nFix it: Move the firmware binary out of git history and into a release asset. Stop making one commit per build. Put the version and the change in the message."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "e5d718a640",
+      "message": "Field Twin Companion: clear center, corner readouts, night mode from sunset",
+      "heckle": "The sunset math in gpsTick of field-twin-companion-v1.ino hand rolls days since 1970 from the calendar date with era and yoe variables, in a firmware loop, because apparently a time library was too much for you. The phone now spams ftcSend('Z|') every 30 seconds from a bare setInterval in index.html at line 7494 that never gets cleared, and it only guards on ftcState. This is a bailout of a feature held together with copied algorithm.\n\nFix it: Use the platform time function instead of the date arithmetic in gpsTick. Hold the interval id in index.html and clear it on unlink. Send the clock once on link and again only when it drifts. Stop editing the changelog and firmware together in one commit."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "4f998f62f3",
+      "message": "Field Twin Companion firmware build 11",
+      "heckle": "Build 11, same story. A binary at field-twin-companion/firmware/field-twin-companion-v1.bin changed and the message is two words and a number. A senior dev would ask what you shipped. You would not be able to answer, because the blob does not say.\n\nFix it: Release the firmware as an asset and stop tracking the .bin. Write real messages. Tag the version that matches FTC_VERSION."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "1a0a8023e2",
+      "message": "Field Twin Companion: small speed tag, status words instead of dots, lighter street map, bigger command queue",
+      "heckle": "drawStatusWords in field-twin-companion-v1.ino is a pile of string lengths multiplied by 6 to center text, with the connection test (bleLinked || usbLinked()) pasted in twice in one function. Then you deleted a line from drawSpeedAt elsewhere in the same commit with no word about it. Four unrelated changes in one commit is how you hide a regression, and I assume that is the plan.\n\nFix it: Compute the phone state once in drawStatusWords and reuse it. Measure text with the display library instead of the times six guess. Split this commit into one change per commit. Say what the bigger command queue number is and why."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "13439081fe",
+      "message": "Field Twin Companion firmware build 10",
+      "heckle": "Build 10 and your history is a landfill of compiled blobs. The only file touched is field-twin-companion/firmware/field-twin-companion-v1.bin and I cannot read a byte of it. Treating a repo like a USB stick is not version control.\n\nFix it: Stop tracking the firmware .bin in git. Publish builds as releases with notes. Put what changed in the commit message."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "67cd960e51",
+      "message": "Field Twin Companion: phone compass sets north on the round screen when parked or without GPS",
+      "heckle": "The compass block in index.html around line 7473 does a pile of sin and cos on alpha, beta and gamma with variables named E, N and U, then falls back to 360 minus alpha when the phone lies flat. It has no comment on which phone it was tested on and no permission request for deviceorientation, which iOS blocks until a user gesture. The abs flag is a global in disguise and the whole thing is an IIFE nobody can test. Sure, ship it.\n\nFix it: Ask for the orientation permission in the click handler in index.html. Pull the heading math into one named function so it can be tested. Check the tilt thresholds on more than one phone before calling it done."
+    },
+    {
+      "date": "2026-12-04T14:58:34Z",
+      "repo": "field-twin",
+      "sha": "5e4efb363a",
+      "message": "Field Twin Companion installer: flash from a phone over WebUSB",
+      "heckle": "You added a whole second install path to field-twin-companion-v1-flash.html with a fixed height 66px status box and a progress bar, plus copy pasted button CSS that duplicates the esp-web-install-button styling line for line as .btn. Also the page pulls esp-web-tools from unpkg at a pinned version, so the installer dies whenever that CDN has a bad day. Flashing hardware from a script tag you do not host is brave and dumb in equal parts.\n\nFix it: Reuse one button class in field-twin-companion-v1-flash.html instead of cloning the CSS. Vendor the esp-web-tools file into the repo. Let the status box grow instead of clipping at 66px."
+    },
+    {
       "date": "2026-12-04T04:27:26Z",
       "repo": "2026-12-03-green-espilo",
       "sha": "74b3a5ef",
@@ -1329,76 +1399,6 @@
       "sha": "0c6c2cc9",
       "message": "agent-orange 2026-11-18T202050 (#111)",
       "heckle": "Another day, another robot dumps a one line JSON file into contrib/agent-orange and you merge it like a senator signing a bill he never read. This one claims a chunk, declares the same port value of 5486 on all four edges like a copy paste campaign promise, then defines an agricultural lot with a single minified line nobody on earth can review. A pull request with no reviewer, no tests and no description is a rubber stamp with extra steps, and you are the stamp.\n\nFix it: Pretty print the contrib/agent-orange JSON so a diff means something. Add a validator step that rejects duplicate port values on every edge of a chunk. Make the merge check the file against the chunk it claims before it lands."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c00e5a3c",
-      "message": "grok 2026-11-18T170239",
-      "heckle": "The grok bot pushed straight to the branch under your name again, no pull request, no gate, no adult supervision, like a executive order nobody voted on. Its contrib/grok file builds a cottage out of place_line calls with negative coordinates, a wall height of 3658 repeated per segment, and door checks buried in the meta of one wall. All of it is crammed on a single line, so the intern who approved this setup could not find a bug in it with a flashlight.\n\nFix it: Make grok open pull requests like the other bots instead of pushing to the branch. Put the wall height once per building rather than on every line segment. Move the door checks out of wall meta into their own call. Format contrib/grok files so a human can read them."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "688b4e89",
-      "message": "agent-orange 2026-11-18T135537 (#110)",
-      "heckle": "This merge removes two ids, 36638 and 36637, then plants a sign symbol whose text is a whole calendar essay about orbits, hectodays and farm season. Stuffing paragraphs of lore into meta.text on a sign is how you build a bloated map that loads like a government website. The remove calls fire by raw numeric id with nothing proving those ids still belong to the thing the bot meant, which is a bailout with no audit.\n\nFix it: Verify remove ids against the object type and owner before they delete anything in contrib/agent-orange. Cap the length of meta.text on place_symbol calls. Store the calendar text once in data and let the sign point at it."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-17-orange-campusapi",
-      "sha": "f0957697",
-      "message": "campus: education genres (history, disasters, safety and more), profiles, course embed fallback, creator seal",
-      "heckle": "You cloned your own YouTube backend, renamed the header comment, and shipped 682 lines of index.js like a filibuster that finally ran out of speakers. Every route in there, /sources/remove, /sources/genre, /entry, /clip, is wide open behind app.use(cors()) with no auth at all, so any stranger can delete your course list from a browser console. The database is sql.js rewriting the entire file with fs.writeFileSync on every change, which is a bailout plan for a problem you invented. The .gitignore lists *.db twice, which tells me nobody read it, least of all the intern who wrote it. And package.json still says name backend with an empty description and a test script that just errors out.\n\nFix it: Put a shared secret check in front of the write routes in index.js. Lock cors() down to the campus origin. Debounce the writeFileSync save in index.js or move to a real database. Delete the duplicate *.db line in .gitignore. Give package.json a real name and description."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-17-orange-campus",
-      "sha": "3a27dca0",
-      "message": "campus: education genres (history, disasters, safety and more), profiles, course embed fallback, creator seal",
-      "heckle": "A single index.html with 934 added lines, all the CSS, all the markup and all the script crammed into one file like a omnibus spending bill nobody read. The viewport meta has user-scalable=no, so anyone with bad eyes gets zero zoom, nice work. The body is overflow hidden with every screen absolutely positioned and scrolling on its own, which is a coin flip on small phones. API_BASE is hardcoded to a Railway URL in the client, and the page loads the YouTube iframe_api from a CDN with no failure path I can see. Profiles live in a getProfile() call and get shoved into query strings, so identity is whatever the intern types. The commit message promises a creator seal and I can barely find it in this wall of text.\n\nFix it: Remove user-scalable=no from the viewport meta in index.html. Split the inline style and script into separate files. Move API_BASE into one config spot. Add an error state for when the iframe_api fails to load. Stop sending the profile name as a bare query string to /transcript."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-17-orange-campus",
-      "sha": "dbac570d",
-      "message": "trigger production build from GitHub",
-      "heckle": "An empty commit to poke Vercel, because apparently the intern's deploy pipeline needs a nudge like a stalled bill needs a lobbyist. No files, no change, no explanation beyond the message, and I get to read it anyway. If your first push needs a manual kick every single time, the problem is the Vercel project link, not the git log.\n\nFix it: Check the Vercel project Git connection for this repo. Stop spamming empty commits into the history of 2026-11-17-orange-campus."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "3c5210a8",
-      "message": "Register Raineurysm Puzzle on the score hub",
-      "heckle": "One line added to api/_games.js and you wrapped it in two changelog edits and a README rewrite, like holding a press conference to announce a parking ticket. The entry for raineurysm-puzzle sets max 60000 and perSecond 300, numbers pulled out of thin air with no comment explaining them, while every other game gets a note about its format. The maxMs of 30 days is a hand pasted line copied from mill-ionaire with the arithmetic changed. The registry is a hand pasted list that grows one copy paste at a time, and it will rot exactly like every other hand pasted list you own.\n\nFix it: Add a comment in api/_games.js saying where 60000 and 300 came from. Replace the copy pasted entries with a shared defaults object. Trim the CHANGELOG.md entry so it does not repeat the README."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "0b908660",
-      "message": "Neighborhood preset: curvy main streets with straight side streets",
-      "heckle": "A preset called Neighborhood landed in index.html, and the way you got there was editing a hint paragraph by one word, adding the word straight to a wall of text nobody reads. That hint paragraph is a single giant line of prose jammed in a p tag like a campaign promise with no budget behind it. The select now has Nautilus, Willow, Crystal, Neighborhood, Your pattern and Custom, a menu that reads like the intern named things as they came to mind. The preset logic itself is stuffed into the same one file as everything else in this toy, so every tweak makes the diff harder to read than the last.\n\nFix it: Break the steps hint paragraph in index.html into short separate lines. Move the preset definitions out of index.html into their own small file. Put the preset options in a sensible order in the select."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "blue-agent",
-      "sha": "9cb020b9",
-      "message": "Detailer key v1: per-agent Anthropic key for the detailer, Railway login and DNS fix built in",
-      "heckle": "You committed blue-agent-detailer-key-v1.sh, a shell script that makes you paste a secret key into a phone terminal, which is how a toddler would run key rotation if toddlers had root. The only validation is a case statement checking the prefix, so any typo with the right first letters sails through to production like a bailout with no strings. Then you print the last four characters of the key to the console for fun. The repo is a junk drawer of one shot scripts with versions baked into filenames. The set -e plus the pull and the deploy in one blob means a half failed run leaves the service in a mystery state.\n\nFix it: Stop shipping one shot scripts in the repo root and keep one parameterized setup script. Check the key length and charset in blue-agent-detailer-key-v1.sh, not just the prefix. Quit echoing any part of the key. Add a trap so a failed deploy says what state the service is in. Delete the filename version suffix and let git do its job."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "eace1938",
-      "message": "Hidden growth dots during play, scaled cars and critters, 30 plus presets, new steps, rule switching, surprise me",
-      "heckle": "One commit that hides dots, scales cars and critters, adds thirty presets, new steps, rule switching and a Surprise me button. That is not a commit, that is an omnibus spending bill with a rider for every senator. All of it landed as 124 added lines in one index.html that was already a single file wall of canvas code, so good luck finding anything when the pinch bug returns. The bEdit toggle sits next to Save image, Clear and Zoom in a row that was cramped on a phone before you added a fourth button. And a button labeled Edit dots: On that is hidden during play is a label that lies half the time.\n\nFix it: Split this into five commits, one per feature. Move the preset tables out of index.html into their own file. Check the toolbar row around bEdit and bSurprise at phone width and let it wrap. Make the bEdit label match what is actually visible during play. Give Surprise me a seed so a bad result can be reproduced."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "c7399561",
-      "message": "Clean single shape sides in isometric, open space under bridges",
-      "heckle": "A fix titled clean single shape sides, which is a polite way of saying the last commit drew the sides wrong and nobody noticed until you looked at it. In drawIsoBody you stuffed bo, BL and BR into the same comma chain of var declarations until the line reads like a ransom note, and the function now hauls around GL, GR, BL and BR with names a single letter apart. One typo swapping L and R and your bridges render inside out, and nothing here would tell you. Sixteen lines added and fifteen removed with no test, no screenshot, no nothing, just vibes and a prayer.\n\nFix it: Break the var chain in drawIsoBody in index.html into named objects so left and right cannot be swapped quietly. Rename GL, GR, BL and BR to something a human can read. Add a tiny render check for the bridge case. Stop patching the isometric view one tweak per commit and batch your fixes."
     }
   ]
 }
