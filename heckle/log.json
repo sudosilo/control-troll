@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "b725cf4d",
+      "message": "Big PDFs save page by page, missing pages fetched from the cloud instead of breaking sync (v32)",
+      "heckle": "Version 32 and you dumped another 2927 line copy of the whole app into 2026-11-25-blue-manualrebuild-v32.html. That is the fourth time today the intern has photocopied the building instead of fixing the door. Your changelog entry is a novel, the README Latest change line repeats it word for word, and a 500 page PDF still has to survive on a phone. Saving per page is the right idea, which pains me to type, but the proof is nowhere in this diff because nothing here is a test.\n\nFix it: Stop forking the html on every version and edit one file, git already keeps history. Delete the v1 through v31 html files that nothing serves. Cut the README Latest change line down to one sentence and point at CHANGELOG.md. Write one real test for the page-by-page save before you call a 500 page claim true."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "d53c11fe",
+      "message": "Diagram fallback names boxes with the built in reader, finds colored cables, legend labels, drawing colors (v31)",
+      "heckle": "Another day, another 2910 line copy pasted html file, this one called v31, as if numbering your mistakes makes them a release schedule. The built in reader that guesses box names and cable colors from pixels is a heuristic held together with hope, and the changelog admits it exists because the Claude path kept failing. You built a fallback for a feature that was broken ten minutes earlier. That is a bailout after the crash, not engineering.\n\nFix it: Find out why the Claude diagram call fails instead of bolting a pixel guesser on top in 2026-11-25-blue-manualrebuild-v31.html. Stop duplicating the whole page for one fix. Trim the README Latest change paragraph, which is a copy of the changelog. Show an honest error when the reader is only guessing."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "70ada578",
+      "message": "Diagram always reads when empty, reads boxes and cables from the drawing when Claude cannot, longer server time for Claude calls (v30)",
+      "heckle": "You wrote that an empty Diagram tab used to give up for good after one failed try. Giving up forever after one failure is a bug an intern ships on day one, and you shipped it in v26 and found it in v30. Then you papered over it in vercel.json by listing every api file by name with its own maxDuration, which is a filibuster in config form. It will rot the moment you add a route.\n\nFix it: Replace the long per file functions list in vercel.json with the api glob and one maxDuration. Check the new 6000 token cap in api/2026-11-25-blue-manualrebuild-v6-vision.js does not truncate big diagram JSON, since a cut off reply will not parse. Retry with backoff instead of a permanent give up flag. Stop forking v30.html."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "e4ac1451",
+      "message": "Remove the footer advertisement, edge to edge present view with X, double tap a page to present it (v29)",
+      "heckle": "You removed the footer ad and wrote the changelog like you cured a disease. It took 2860 new lines in a fresh v29 file to delete a footer, which is a government shutdown level of overhead for deleting a div. The round X that always closes the present view is the kind of thing that should have existed before anyone presented anything to an audience. Double tap to open full screen will also fight the double tap zoom on phones unless you handled it, and nothing here shows you did.\n\nFix it: Delete a footer by editing the one live html file, not by cloning it. Test double tap against browser zoom on a real phone and set touch-action on the page element. Make the X big enough for a thumb. Shorten the README Latest change line."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "df69ee83",
+      "message": "Present slides narrator: Claude written scripts, spoken aloud with captions and auto advance (v28)",
+      "heckle": "A narrator that makes Claude write a script per slide and then reads it aloud, all through a task flag bolted onto api/2026-11-25-blue-manualrebuild-v6-vision.js, which was named for vision and now also does talking. The comment says GREEN PHONE EDIT, so the intern is leaving signatures on the walls like a tagger. The secs value is clamped, fine, but the page text still goes into the prompt with 8000 characters per slide and no cost check, so a long deck is a paid campaign promise.\n\nFix it: Move narrate into its own api route so the vision file stops being a junk drawer. Cache narration per slide so replays do not pay Claude again. Cap total slides narrated per request. Strip the GREEN PHONE EDIT comments before they become folklore."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "a861bcb5",
+      "message": "Board outline, small parts, numbered callouts with legend, parts list beside 3D (v27)",
+      "heckle": "The changelog for v27 lists board outline detection, small surface mount parts, red balloon skipping, round part heights, numbered callouts and a legend, all in one commit with a 3009 line html copy. That is six features in a trench coat. When one of them breaks, and one will, nobody can bisect it because the intern stuffed the whole omnibus bill into a single push.\n\nFix it: Split features into separate commits so a bad one can be reverted alone. Stop copying 2026-11-25-blue-manualrebuild-v27.html wholesale. Tune the small part detection against more than one board and keep a sample image in the repo. Compress the changelog entry to what a user needs to know."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "1caf7ba4",
+      "message": "Diagram tab: block and wiring diagrams rebuilt as draggable, editable 3D boxes, connectors and cables (v26)",
+      "heckle": "A whole Diagram tab, 2957 lines of html, and the first thing the follow up commits had to do was make it load at all, which tells me v26 shipped without the intern ever opening an empty tab. The prompt in diagramPrompt in the vision api trusts Claude to return clean JSON with pixel boxes, and the handler has no schema check on what comes back. Optimism is not validation.\n\nFix it: Validate the diagram JSON in api/2026-11-25-blue-manualrebuild-v6-vision.js before sending it to the client, dropping links whose ids do not exist. Open every new tab empty before pushing. Stop numbering a file per version. Cut the README paragraph to one line."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "e5cd3994",
+      "message": "Board tracing from the color page: parts by color, copper traces, Net tool, board Tune (v25)",
+      "heckle": "Boards read from the cleaned up scan turned green boards white so nothing could be found. Read that again. The previous version could not find a single part on a green board and the intern called it done and pushed it. v25 now traces everything that differs from the board color, which on a dirty photo is every scratch and shadow. This is a campaign promise with a color picker.\n\nFix it: Add a threshold slider default that ignores tiny noise blobs in 2026-11-25-blue-manualrebuild-v25.html. Keep a test board image in the repo so tracing can be checked after each change. Delete old versioned html files. Make the Net tool say so when a trace goes nowhere."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "68ea4774",
+      "message": "Add photo button on each figure card, photos of the real part shown on the page (v24)",
+      "heckle": "Add photo on every figure card, saved into the book and synced, in a fresh 2718 line v24 html copy. Photos in a synced book will probably swell the sync payload, and the same day you had to fix big PDFs breaking sync. The intern keeps stuffing everything into one pile and acts surprised when the pile falls over. The offer to open the figure on the Photo tab right after adding is a popup nobody asked for.\n\nFix it: Downscale photos before saving them into the book in 2026-11-25-blue-manualrebuild-v24.html. Store images separately from the book json so sync stays small. Make the post add prompt skippable and remember the choice. Stop cloning the whole page per version."
+    },
+    {
+      "date": "2026-12-04T22:33:17Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "8dc020bb",
+      "message": "Page navigator on the page numbers, saved place per manual restored after reload (v23)",
+      "heckle": "A page navigator and a saved place per manual, and the commit is 2697 new lines because the intern copied the entire app to v23 once more. The only thing saved about this change is the footprint of the mess: README.md Latest change gets rewritten to a paragraph again and api/_2026-11-25-blue-manualrebuild-app.js changes two lines for reasons the commit never explains. Two mystery lines in a file with an underscore prefix, every single version.\n\nFix it: Explain what the two line change in api/_2026-11-25-blue-manualrebuild-app.js is, or stop touching it each version. Edit the live html in place. Store the saved place under a key tied to the manual id and clear it when the manual is deleted. Keep README Latest change to one sentence."
+    },
+    {
       "date": "2026-12-04T14:58:34Z",
       "repo": "field-twin",
       "sha": "da6991906e",
@@ -1329,76 +1399,6 @@
       "sha": "b30c3daa",
       "message": "City skin with 3D towers in iso, full River tile set, skin-aware names",
       "heckle": "Two hundred lines landing in a single index.html, and the new City skin is a pile of body.c selectors bolted onto a file that already had body.g, body.k and whatever else you stapled on last week. Skins as copy pasted CSS blocks is a zoning board approving every shack that shows up with a form. Light grey and blue also means the dark themes that rescued your eyes are now optional, which is how you get a game that looks like a tax portal. Iso towers drawn inline in the same file means one typo and the whole map goes down, and you ship with no tests like a campaign promise ships with no plan.\n\nFix it: Move each skin into a data object instead of a new body class in index.html. Split the drawing code out of the page into its own script file. Check the City skin on a phone width, because the bottom bar is cramped. Add one smoke test that loads every skin."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "b0d96017",
-      "message": "Circuit style with AC and DC boards, schematic parts and legend; Cyber, Color Pop and Escher Remix skins with new tile patterns",
-      "heckle": "Four new skins and a circuit style in one commit, all dumped into the same index.html like a spending bill with nine riders nobody read. The .cp-body, .cp-line and .cp-hot classes are hardcoded hex colors, #24382c and #ff7a00 sprayed everywhere instead of the CSS variables you already defined, so the skins you just added cannot even be themed. The .ps-power .valve-arrow selector got patched with a comma instead of a real rule, which is duct tape on a bailout. Pretty sure the intern thinks a commit is a place to hide things.\n\nFix it: Replace the hardcoded hex values in the .cp-* rules in index.html with the existing CSS variables. Split the circuit, cyber and Escher skins into separate commits next time. Pull the SVG part builders out of the one giant file. Test the legend on a narrow phone screen."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "5f5f17cb",
-      "message": "Synth sounds with mute button, one way check valves, vault difficulty levels; shuffled vault chips; no stale clear cards after leaving Pipes",
-      "heckle": "This commit is five features and a bug fix wearing a trench coat. Synth sounds, a mute button, check valves, vault difficulty and a stale card fix all landed together in index.html, so if any one breaks you get to bisect a sandwich. The new .sound-btn has a 36 pixel hit area jammed next to the hamburger in .top-left with a 4 pixel gap, which on a phone is a fat finger lottery. Audio that starts with no mute memory is also how you get yelled at on a bus. The stale clear card fix tells me you knew the state handling was shaky and shipped anyway.\n\nFix it: Store the mute choice in localStorage so it survives a reload. Widen the gap between .menu-btn and .sound-btn in index.html. One feature per commit from here on. Add a guard that resets card state whenever the mode changes, not only when leaving Pipes."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "96614bf8",
-      "message": "Tile Spinner Vault accepts difficulty-scaled scores up to 3000",
-      "heckle": "You raised the vault max from 1000 to 3000 and doubled perSecond to 200 in api/_games.js, which is a cheat code with a changelog. Anyone who can hit the score endpoint can now post a 3000 in two seconds and sit atop the board like a lobbyist at a committee hearing. The perSecond limit is the only thing guarding the leaderboard, and you loosened it because your own client got rejected. That is fixing the referee instead of the game. Also this is the third changelog line for a single afternoon, in a file full of v2026.11.18b and c, which reads like a filibuster in version numbers.\n\nFix it: Validate the difficulty multiplier on the server in api/_games.js instead of just raising max. Tie perSecond to the difficulty so Easy cannot post an Expert score. Merge the same day changelog entries in CHANGELOG.md into one."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "76b39c4e",
-      "message": "Pipe styles (classic, water mains, streets, power lines) and Big boards in three sizes; hide vault panel outside Play",
-      "heckle": "Pipe styles and three Big board sizes in one shot, and the CSS grew pole, house, house-lit and pseg classes with colors sprinkled in as raw hex like #7a5a3a and #ffd23a. The .ps-streets, .ps-power and .ps-water pipe-base overrides are three copies of the same rule with different paint, the kind of cloning that gets a department defunded. The statA line now checks P.big in a ternary inside the render function, so every mode keeps getting one more special case welded onto the same if chain. That chain is a tax code at this point.\n\nFix it: Collapse the three .ps-* pipe-base rules in index.html into one rule driven by CSS variables. Replace the mode if chain in the stats render with a lookup table. Keep the new hex colors in one palette block. Check the Big boards on a small phone."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "646cc1a7",
-      "message": "Vault: blank ring on every junction, five hide digits, the rest are decoys",
-      "heckle": "A blank ring on every junction and most of them decoys. Congratulations, you built a game where the main mechanic is clicking on nothing. The hint text now literally says most rings are empty decoys, which is you admitting the design needs an apology on screen. The vault-ring rule gained a transition on fill, stroke and opacity all at once, on every ring on a big board, which is a nice way to make a cheap phone cry. And the dashed .vault-spot.empty rings at 0.45 opacity will be nearly invisible outside, so players will be tapping fog.\n\nFix it: Drop the transition on stroke and opacity in .vault-ring in index.html for large boards. Raise the contrast of .vault-spot.empty so decoys are readable in sunlight. Rewrite the hint text so it explains the goal instead of confessing the design."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "7a93320c",
-      "message": "Post Rush, Pipes and Vault scores to the score hub; tap outside a card to close it",
-      "heckle": "You wired score posting into the game card with a three letter tag input, which means the entire leaderboard identity system is a text box and a prayer. No auth, no rate limit on the client, and a shared hub that now trusts whatever the page sends it. The .post-tag field is 76 pixels wide with letter spacing of 0.2em, which on a phone will clip a three letter tag like a cheap suit. Tap outside a card to close it also means a stray thumb during a score entry throws the whole run away. Nice touch for the intern who loves lost data.\n\nFix it: Do not close the card in the index.html tap handler while the .post-tag input has focus or text. Add a client side cooldown on the score post. Widen .post-tag so the letters are not clipped. Make the server in the score hub reject empty tags."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "c7be0935",
-      "message": "Register Tile Spinner rush, pipes and vault boards",
-      "heckle": "Three new boards stuffed into api/_games.js, and look at the numbers you made up. Rush max 500 at one per second, vault max 1000 at 100 per second, pipes max 100000 over 400 days. Those limits are guesses with decimal places missing, like a budget projection written on a napkin. The vault one was wrong within the hour, since the very next commit had to raise it, so you shipped a config you never tested against your own game. The changelog entry labelled v2026.11.18b also skips a plain v2026.11.18 on the same day, a version scheme invented while falling down stairs.\n\nFix it: Play each board once and set max and perSecond from real runs in api/_games.js. Write the vault limit with its difficulty multiplier from the start. Fix the version label in CHANGELOG.md so it is not a b with no a."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tilespinneratlas",
-      "sha": "b81c6d3d",
-      "message": "Vault digits sit on the real yellow match dots; pips track real match progress; near-match hint glow",
-      "heckle": "So the vault digits were NOT sitting on the real match dots until now. That means the previous vault commit shipped a puzzle whose answers were in the wrong place, and you are patching a bug the same afternoon like an agency issuing a correction to its own press release. The new vertexProgress function has a hex branch, a square branch and a pile of special cases in the same index.html, and it calls tileMap.get with a template string key for every vertex on every render, which is a garbage collector protest waiting to happen. Fifty one lines deleted and ninety added to move dots, and not one test.\n\nFix it: Cache the tileMap key strings in vertexProgress in index.html instead of rebuilding them every render. Put the hex and square branches into separate small functions. Add a test that the vault digits land on lit match vertices for every grid type."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "280dbfdf",
-      "message": "Completion chimes, record celebration, player outlines, bot opponents",
-      "heckle": "Bot opponents, chimes, outlines and a record celebration in one commit to index.html, and the bot logic landed in a file that also holds the rules text as raw HTML. You even jammed two paragraphs on one line with a stray closing p tag like a rider on a defense bill. The how to play text now says bots take their turns on their own, with zero word on how smart they are, because the answer is probably a random number generator wearing a tie. A chime per tile rising in pitch means a ten tile castle sounds like an ice cream truck having a stroke, and there is no mention of a volume control or mute anywhere.\n\nFix it: Add a mute toggle for the chimes in index.html. Split the two rules paragraphs onto separate lines. Add a bot turn delay setting so players can follow what it did. Move the bot code out of the page file."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "0c6c2cc9",
-      "message": "agent-orange 2026-11-18T202050 (#111)",
-      "heckle": "Another day, another robot dumps a one line JSON file into contrib/agent-orange and you merge it like a senator signing a bill he never read. This one claims a chunk, declares the same port value of 5486 on all four edges like a copy paste campaign promise, then defines an agricultural lot with a single minified line nobody on earth can review. A pull request with no reviewer, no tests and no description is a rubber stamp with extra steps, and you are the stamp.\n\nFix it: Pretty print the contrib/agent-orange JSON so a diff means something. Add a validator step that rejects duplicate port values on every edge of a chunk. Make the merge check the file against the chunk it claims before it lands."
     }
   ]
 }
