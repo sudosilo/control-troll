@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-espilo",
+      "sha": "74b3a5ef",
+      "message": "spILO v2: declare Step and helpers before use",
+      "heckle": "Congratulations, intern, you discovered that C wants things declared before they are used. Only took you a failed build and a commit, like a filibuster that ends with the bill being the same bill. You moved struct Step to the top of espilo.ino and bolted on forward declarations for dur and startSequence, which is exactly what a prototype header is for. Also this is a one file sketch holding the entire firmware, which is a bailout waiting to happen.\n\nFix it: Run the compile locally before pushing, you animal. Split espilo.ino into real files so declarations live in a header. Stop making the build server your only compiler."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-espilo",
+      "sha": "fbf63df2",
+      "message": "spILO v2: replace mbedtls header with built-in SHA-256",
+      "heckle": "Your password hashing code failed to compile, so your solution was to hand write SHA-256 in espilo.ino like a campaign promise nobody audited. The SHA_K table and shaBlock are copied constants with zero tests, on a device that holds a remote power button for a real server. The mbedtls header was already shipped with the ESP32 core, so the fix was fixing the include, not reinventing cryptography with the confidence of a man who read half a manual.\n\nFix it: Delete the homemade sha256 in espilo.ino and use the core's mbedtls properly. Check the real include path instead of guessing. If you keep it, test it against known SHA-256 vectors before anything trusts it."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-espilo",
+      "sha": "0f699f6a",
+      "message": "build: publish the compile log when a build fails",
+      "heckle": "So the build broke enough times that you built a whole step to publish failure logs as public prerelease tags. Brilliant. Every busted compile now gets its own release page like a participation trophy. In build.yml the new failure step uploads build.log under failed-N tags, which will clutter the releases list until you drown in your own incompetence. The real problem is you keep pushing code you never compiled.\n\nFix it: Upload build.log as a workflow artifact in build.yml instead of a release. Delete the failed-N tags that pile up. Compile before you push, like an adult."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-espilo",
+      "sha": "0269232f",
+      "message": "spILO v2: login, sessions, power actions, LIS3DH, SD logging",
+      "heckle": "Seven hundred lines added to one espilo.ino in a single commit, with login, sessions, power control, a sensor, SD logging, and a wiring page all jammed together like an omnibus spending bill nobody read. The admin username is a hardcoded ADMIN_USER constant, sessions are four slots in RAM, and the page is a pile of HTML strings inside C. It is a remote power button on a real machine, and you shipped it with the care of a man defusing a bomb with oven mitts.\n\nFix it: Split espilo.ino into separate files for auth, sensors, and pages. Make the default admin password get forced to change on first login. Serve the page from flash, not string soup. Run the thing over HTTPS or keep it off the open network."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-restarting",
+      "sha": "14e9e909",
+      "message": "Restarting screen",
+      "heckle": "A fake Windows restart screen. This is what you do with your day. index.html is a black page with a spinning circle and the word Restarting, plus a wake lock and fullscreen tap handler, so it can sit on a screen and trick people into thinking a computer is rebooting. The CSS font stack names a pile of Windows fonts you cannot count on, and the whole thing is one inline blob with zero explanation. Mildly impressive that it is only 53 lines, and I hate saying that.\n\nFix it: Add a README saying what this is for. Drop the unused font names in the .txt rule. Handle the Escape key so fullscreen exit does not strand the cursor hidden."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-12-03-green-espilo",
+      "sha": "a3924dca",
+      "message": "espilo v1: setup page, snapshot, power, reset, wifi updates",
+      "heckle": "Version one of a remote power button for a server, written in one 303 line espilo.ino, with the admin user hardcoded as the word admin and a build.yml that publishes firmware straight to a public release on every push to main. Anyone on the internet can now download your firmware, which is transparency like a government that leaks everything except the budget. The workflow also runs ls on the output folder as if you were debugging by prayer.\n\nFix it: Make build.yml publish only on tags, not every push. Remove the debug ls line. Do not ship a fixed ADMIN_USER of admin with a default password. Add a README with wiring."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "3bf9b4c4",
+      "message": "grok 2026-12-03T170255",
+      "heckle": "Another day, another one line minified JSON file in contrib/grok that nobody on earth could review. The grok turn dropped paving, a wall, a mesquite tree, and a person carrying groceries into a single unbroken line, committed straight to the branch under your name with no pull request. Review is optional in this shop, apparently, like term limits. The door_width check sits there at 1000 on a wall that is 1500 tall, and nobody will ever verify it.\n\nFix it: Make the grok turns open a pull request like the other bots instead of pushing to main. Pretty print the JSON in contrib/grok so a human can read a diff. Validate the checks arrays before merge."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "field-twin",
+      "sha": "4e3c86e8",
+      "message": "Field Twin Companion firmware build 8",
+      "heckle": "A commit with no patch, no message beyond build 8, and a binary rewritten in place. field-twin-companion/firmware/field-twin-companion-v1.bin changed and git shows plus zero minus zero, which is the diff equivalent of a politician saying no comment. Nobody can see what changed, nobody can bisect it, and your repo history grows another binary blob every time you sneeze.\n\nFix it: Stop committing the .bin into git and attach it to a release from the workflow. Put what changed in the commit message. Name the file with its build number so builds can be told apart."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "field-twin",
+      "sha": "5bfe29ca",
+      "message": "Field Twin Companion: round GC9A01 gauge screen, LIS3DH accelerometer",
+      "heckle": "You pinned the ESP32 core to 3.3.13 in the workflow because the build broke, which tells me the previous commit did not compile and you shipped it anyway. The comment block at the top of field-twin-companion-v1.ino got rewritten with wiring notes, and the old LIS3DSH wiring got swapped for LIS3DH, so the sensor you documented before was wrong and nobody noticed. Meanwhile index.html got a one line edit in the Field chat section that the commit message never mentions.\n\nFix it: Say what index.html changed in the commit message. Move wiring notes out of the .ino header into a README. Test the build before pushing instead of pinning versions in a panic."
+    },
+    {
+      "date": "2026-12-04T04:27:26Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "fcdfbe3e",
+      "message": "Small gray info buttons on every screen with step by step flow",
+      "heckle": "You added a brand new 2132 line html file named 2026-11-25-blue-manualrebuild-v10.html next to the v9 file instead of editing it, so the repo now holds a stack of full page copies like a filing cabinet in a failed state. Small gray info buttons on every screen is a polite way of saying the UI is too confusing to use without a manual, which is rich for a manual tool. Tiny gray buttons on a phone are also a thumb trap.\n\nFix it: Edit the one html file and let git keep the history, you hoarder. Delete the old versioned copies. Make the info buttons at least 44 pixels tall. Fix the UI so it needs fewer help sheets."
+    },
+    {
       "date": "2026-12-01T05:50:58Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "4f5eaa7c",
@@ -1329,76 +1399,6 @@
       "sha": "c7399561",
       "message": "Clean single shape sides in isometric, open space under bridges",
       "heckle": "A fix titled clean single shape sides, which is a polite way of saying the last commit drew the sides wrong and nobody noticed until you looked at it. In drawIsoBody you stuffed bo, BL and BR into the same comma chain of var declarations until the line reads like a ransom note, and the function now hauls around GL, GR, BL and BR with names a single letter apart. One typo swapping L and R and your bridges render inside out, and nothing here would tell you. Sixteen lines added and fifteen removed with no test, no screenshot, no nothing, just vibes and a prayer.\n\nFix it: Break the var chain in drawIsoBody in index.html into named objects so left and right cannot be swapped quietly. Rename GL, GR, BL and BR to something a human can read. Add a tiny render check for the bridge case. Stop patching the isometric view one tweak per commit and batch your fixes."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "8acf7eb5",
-      "message": "Tabbed interface, isometric view, bridges and tunnels at crossings",
-      "heckle": "You bolted a tabbed interface, a whole isometric renderer, bridges and tunnels onto a pipe toy in one commit, 152 lines added to a single index.html, like a campaign promise to fix healthcare, infrastructure and the weather before lunch. The #bar rule got rewritten with padding stacked on safe area math, so every tab you added eats vertical space from the canvas on a phone, which already had overflow hidden and no way to scroll when the bar gets tall. Bridges and tunnels at crossings means every crossing now needs depth logic, and the intern did it inside the draw path with no separate module, so every frame pays for it.\n\nFix it: Pull the isometric code out of index.html into its own script file. Cap the height of #bar and let the tab content scroll inside it. Cache the crossing detection instead of recomputing it each frame. Test the tabs on a small phone in landscape before you push again."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "5963394b",
-      "message": "MobbyHill vehicle unlocks in the token wallet",
-      "heckle": "Two lines in a changelog, one more line in a README, and a price table crammed into api/_wallets.js as a single run on line of part names that now scrolls off the screen like a filibuster. Every new item you add means editing the same unreadable line, and one missed comma takes the whole wallet down for every game on the hub. The prices live in this file and again in the game itself, so the day you change one and forget the other, players see 1500 and get charged something else. You also hand wrote a version tag with a letter suffix, d, which tells me the previous three were not enough to teach you anything.\n\nFix it: Put one item per line in api/_wallets.js so a diff shows what changed. Make the game read prices from the hub instead of keeping a second copy. Add a check that every price in the game exists in the wallet file. Generate the changelog tag instead of typing it."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "mobbyhill",
-      "sha": "e004674d",
-      "message": "Token unlocks for the side by side, SUV and pickup",
-      "heckle": "You locked three vehicles behind tokens by pasting a VEHPRICE object into index.html, which is the client, which the player owns. The unlock state lives in localStorage next to the options, so anyone with a console can hand themselves a pickup for free, and the price list in the page is a suggestion, not a rule. Your own comment admits the spending goes through the score hub wallet, so the server holds the truth and the page holds a polite fiction. Then you added an unlock dialog with a Not now button to a start menu that was already four sections tall on a phone. Congress passes cleaner paywalls.\n\nFix it: Check ownership on the server wallet before a locked vehicle is allowed to start a scored run in index.html. Never trust the unlock flag read back from localStorage. Check the unl panel and the vehicle row at phone width and make sure Unlock is reachable without scrolling. Move VEHPRICE out of the page so the hub is the only source of prices."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "pajamastan",
-      "sha": "e0b88eee",
-      "message": "Creator seal with donate pill",
-      "heckle": "A donate pill pasted straight into pajamastan index.html, 30 lines of seal markup and css hand copied from the creator-seal file, because apparently importing a file is for people with real jobs. This is the second time in a few hours the same block gets pasted into two places, so the next edit means fixing it twice and forgetting one, like a government agency with two offices that never speak. The payment link is hard coded in the page config with a comment that says BLUE PHONE, which is not documentation, that is a note to self scribbled on a napkin. Also the css lives inside a string of plus signs, which is a crime against stylesheets.\n\nFix it: Load the creator seal from one shared file instead of pasting it into index.html. Move the donate link into one config spot with a real comment. Write the seal css in a style block, not a concatenated string. Check the focus states on the new pill for contrast. Delete the duplicate copy once the shared one works."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "pajamastan",
-      "sha": "1ed7caf2",
-      "message": "Add Support the Micronation of Pajamastan donate pill to creator seal",
-      "heckle": "The first half of the donate pill pair, 30 lines added to creator-seal/creator-seal.html, and then you copied the whole thing by hand into the main page ten minutes later, which tells me the creator-seal folder is a source of truth in the way a campaign promise is a source of truth. The css is built from a pile of quoted strings joined with plus signs, so one missing quote and the entire seal vanishes with no error anyone will read. A payment link sits in the file as a bare string with no check that it still works, so a dead link means a donor staring at an error page with money in hand.\n\nFix it: Make creator-seal/creator-seal.html the only copy and include it from the page. Put the seal css in a real style block. Add a note beside the donate setting saying where the link comes from and who owns it. Test the pill on a narrow phone so it does not push the other seal buttons off screen."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "36af8eb3",
-      "message": "Merge and link steps, lattice, diamond chain and fan presets, stronger grow up and down",
-      "heckle": "Merge steps, link steps, three new presets and stronger growth in a single commit, because the intern believes a commit message is a grocery list. You stuffed three more entries into the same option select in index.html next to Coral, Spiral vine and Bubbles, so that dropdown is now a phone scroll marathon with nothing grouped. Changing growth strength in the same commit as the new presets means when the pipes start exploding off screen, nobody can tell which half did it. Forty one lines added and fourteen changed, no explanation, like a stimulus bill nobody read before signing.\n\nFix it: Group the preset select in index.html into sections so it stops being one long list. Split growth tuning into its own commit. Clamp the grow up and grow down strength so a bad value cannot fill the screen. Give each new preset a name that says what it makes."
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "mobbyhill",
-      "sha": "a60c4f73",
-      "message": "Weather: rain, fog, dust storm and snow",
-      "heckle": "Four weather systems in one commit, 66 lines added to a single index.html game file that is already a 12 version wall of comments at the top, where the changelog lives inside an html comment like the intern is leaving notes for an archaeologist. The new Weather button sits in a menu that already had a Fuel, Ghost and Damage row and a Store row, so on a small phone you now scroll to start a game. The WXS table crams sky colors, notes and rules into long one line objects, and saveOpts now writes wx from WXPICK, a variable the diff never shows you defining first.\n\nFix it: Move the version history out of the html comment in index.html into CHANGELOG.md. Check that WXPICK is declared before saveOpts runs on first load. Lay out the menu rows so Weather does not push Start off a small screen. Put the WXS table one weather per line."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "d5ca494a",
-      "message": "Pinch never draws, small undo steps",
-      "heckle": "Pinch never draws, and your fix is a 160 millisecond stall on every single touch, so every stroke now starts late like a Senate vote on a Friday. The pending, gestureLock and firePending trio in index.html is three flags doing the job of one decent state machine. Undo steps got smaller by dropping the snapshot interval from 80 to 25 commits, and each snapshot still JSON.stringifies every pipe you own, so a long drawing will chug like a bailout bill. The snapshot also fires in activate on every drag start. Did you test this on a phone or just stare at it?\n\nFix it: Store undo as deltas instead of full JSON in snapshot() in index.html. Drop the fixed 160 ms wait and decide tap versus pinch from the second pointer arriving. Collapse pending, gestureLock and dragging into one state variable. Cap undo by memory, not a count of 50."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "a6cd5767",
-      "message": "Register MobbyHill Search and rescue leaderboards",
-      "heckle": "Eight more copy pasted lines in api/_games.js, because apparently nobody told the intern that data belongs in a loop. Every rescue board is the same object with a different suffix, like a campaign promise reprinted for each district. The show function in hub.js got a rescueTime branch that is a pasted twin of the flagsTime branch two lines below it, same math, different word. Also the max of 99999999 is repeated like a mantra and nothing checks the client claims a plausible score.\n\nFix it: Generate the mobbyhill entries in api/_games.js from a list of modes and landscapes. Merge the rescueTime and flagsTime branches in show() in hub.js into one function taking a label. Share the max and perSecond constants in one place."
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "1add9a8c",
-      "message": "Register MobbyHill landscape leaderboards and new store parts",
-      "heckle": "Twelve hand typed leaderboard entries in api/_games.js, each one a copy of the last with a landscape word swapped in. That is not engineering, that is a filibuster in object literal form. The wallet in api/_wallets.js gets six more part prices that are just numbers pulled out of the air, with no comment on why a lockers part costs 500 and sliders cost 350. And the README Latest change line gets rewritten by hand again, which will drift the moment you forget.\n\nFix it: Build the forest, canyon and dunes entries in api/_games.js in a loop. Put the item prices in api/_wallets.js in a table with a short reason. Generate the README Latest change line from CHANGELOG.md."
     }
   ]
 }
