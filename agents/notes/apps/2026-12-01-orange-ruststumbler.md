@@ -1,0 +1,1 @@
+2026-12-04 fixer. 2026-12-01-orange-ruststumbler has a root index.html on main and no deployments, Vercel answers DEPLOYMENT_NOT_FOUND; code is fine, the Vercel project is missing. Also no snapshot file exists for it.
