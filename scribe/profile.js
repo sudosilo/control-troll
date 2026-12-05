@@ -1,26 +1,52 @@
-// Builds the profile README for the sudosilo/sudosilo repo from scribe/repos.json.
+// Builds the profile README for the sudosilo/sudosilo repo as a short statistics page.
+// The full app list lives on mohave.wtf, so this page only counts and summarizes.
 // Usage: node scribe/profile.js > README.md
-const repos = require("./repos.json").repos;
-const ORDER = ["Games", "Music and Visualizers", "Restaurant Tech", "Field and Equipment", "Maps and Research", "Tools", "Pajamastan", "Backends and Infrastructure"];
-const strip = (u) => u.replace(/^https?:\/\//, "");
-const list = Object.entries(repos).filter(([, r]) => r.summary && !r.private);
+const fs = require("fs");
+const path = require("path");
+const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", f), "utf8")); } catch (e) { return d; } };
+
+const repos = read("scribe/repos.json", { repos: {} }).repos;
+const published = read("scribe/published.json", { releases: [] });
+const status = read("status.json", { apps: [] });
+const history = read("history.json", { days: {} });
+
+const all = Object.values(repos);
+const live = all.filter((r) => r.urls && r.urls.length).length;
+const count = (cat) => all.filter((r) => r.category === cat).length;
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+
+const apps = (status.apps || []).filter(Boolean);
+const up = apps.filter((a) => a.up).length;
+const clean = apps.filter((a) => a.up && (a.tests || []).every((t) => t.pass)).length;
+const tests = apps.reduce((n, a) => n + (a.tests || []).length, 0);
+const days = Object.keys(history.days || {}).sort();
+const checked = status.checkedAt ? new Date(new Date(status.checkedAt).getTime() - 7 * 3600 * 1000).toISOString().slice(0, 10) : null;
+
+const cats = [
+  [count("Games"), "game", "games"],
+  [count("Tools"), "tool", "tools"],
+  [count("Music and Visualizers"), "music and visualizer app", "music and visualizer apps"],
+  [count("Backends and Infrastructure"), "backend", "backends"],
+  [count("Field and Equipment"), "field and equipment app", "field and equipment apps"],
+  [count("Restaurant Tech"), "restaurant tech app", "restaurant tech apps"],
+  [count("Maps and Research"), "maps and research app", "maps and research apps"],
+  [count("Pajamastan"), "Pajamastan project", "Pajamastan projects"],
+].filter((c) => c[0]).map((c) => plural(c[0], c[1], c[2]));
+
 const out = [];
 out.push("sudosilo");
-out.push("This account holds a large set of small web apps, games, tools, and backends. Every live app is loaded and clicked through every morning by Control Troll, an automated test system, and every update gets a changelog entry and a release. " + list.length + " repos are documented so far.");
-for (const cat of ORDER) {
-  const items = list.filter(([, r]) => r.category === cat).sort((a, b) => (a[1].name || a[0]).localeCompare(b[1].name || b[0]));
-  if (!items.length) continue;
-  const lines = items.map(([name, r]) => {
-    const link = r.urls && r.urls[0] ? " Live at " + strip(r.urls[0]) + "." : "";
-    return (r.name || name) + ". " + r.summary.replace(/\.$/, "") + "." + link;
-  });
-  out.push(cat);
-  out.push(lines.join("  \n"));
+out.push("Solo developer shipping small web apps, games, tools, and backends, most of them built and deployed from a phone. The full catalog, sorted and searchable, lives at mohave.wtf.");
+out.push("By the numbers. " + all.length + " repos and " + live + " live apps: " + cats.slice(0, -1).join(", ") + ", and " + cats[cats.length - 1] + ". " + (published.releases || []).length + " releases published, each with a changelog entry.");
+if (apps.length) {
+  out.push("Health. Every live app is opened and clicked through each morning by Control Troll. On the last check" + (checked ? ", " + checked : "") + ", " + up + " of " + apps.length + " apps loaded and " + clean + " passed all of their tests, out of " + tests + " scripted tests in total. The daily record goes back " + days.length + " days, to " + (days[0] || "the start") + ".");
 }
-const recent = list.filter(([, r]) => r.latest).sort((a, b) => b[1].latest.date.localeCompare(a[1].latest.date)).slice(0, 10);
+out.push("How it runs. Four automated workers keep the account maintained. The morning check tests every app. A fix agent opens pull requests for anything broken. A scribe writes the changelogs, releases, and READMEs. HeckleTroll reviews every new commit and posts what it finds.");
+
+const recent = Object.entries(repos).filter(([, r]) => r.latest && r.summary && !r.private)
+  .sort((a, b) => b[1].latest.date.localeCompare(a[1].latest.date)).slice(0, 5);
 if (recent.length) {
   const gist = (t) => { const s = t.split(". ").filter((x) => !/^First release\.?$/.test(x)); return (s[0] || t).replace(/\.?$/, "."); };
-  out.push("Recent changes");
+  out.push("Latest updates");
   out.push(recent.map(([name, r]) => r.latest.date + ". " + (r.name || name) + ". " + gist(r.latest.text)).join("  \n"));
 }
 out.push("Updated automatically by the scribe.");
