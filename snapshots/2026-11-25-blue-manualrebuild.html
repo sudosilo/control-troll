@@ -35,6 +35,17 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 <div id="rm"></div>
 <button type="button" class="link" id="toSign">Back to sign in</button>
 </form>
+<form id="mf" hidden>
+<h1 id="mfT">Two-factor</h1>
+<div id="mfHelp" style="font-size:13px;color:#4a5262;line-height:1.45"></div>
+<img id="mfQr" alt="Code to scan" hidden style="width:200px;height:200px;align-self:center;background:#fff">
+<a id="mfLink" hidden class="link" style="text-align:center;padding:10px;border:1px solid #2f6fdb;border-radius:8px;text-decoration:none;color:#2f6fdb">Open in my authenticator app</a>
+<input id="mfKey" hidden readonly style="font-family:ui-monospace,monospace;font-size:13px" aria-label="Setup key">
+<input id="mfCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="x" aria-label="Six digit code" required>
+<button>Confirm</button>
+<div id="mfM" style="font-size:13px;color:#6b7385;min-height:18px"></div>
+<button type="button" class="link" id="mfOut">Sign out</button>
+</form>
 <iframe id="app" hidden allow="clipboard-write; clipboard-read"></iframe>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -43,21 +54,57 @@ window.__mrSB=sb;
 window.__mrSignOut=async()=>{await sb.auth.signOut();location.reload();};
 window.__mrToken=async()=>{const s=await sb.auth.getSession();return s.data.session?s.data.session.access_token:'';};
 const f=document.getElementById('f'),m=document.getElementById('m'),fr=document.getElementById('app');
+/* GREEN PHONE EDIT: two-factor. Every login needs a six digit code from an authenticator app before the app loads.
+   The first time, the page shows a code to scan and asks for the first six digits to confirm it. */
+const mf=document.getElementById('mf'),mfM=document.getElementById('mfM');let MF=null;
+async function gate(){
+  const a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(a.error)throw a.error;
+  if(a.data.currentLevel==='aal2')return loadApp();
+  const L=await sb.auth.mfa.listFactors();if(L.error)throw L.error;
+  const ok=(L.data.totp||[]).filter(x=>x.status==='verified');f.hidden=true;mf.hidden=false;document.getElementById('mfCode').value='';mfM.textContent='';
+  ['mfQr','mfLink','mfKey'].forEach(id=>document.getElementById(id).hidden=true);
+  if(ok.length){MF={id:ok[0].id};document.getElementById('mfT').textContent='Two-factor code';document.getElementById('mfHelp').textContent='Open your authenticator app and type the six digit code for Manual Rebuild.'}
+  else{for(const x of (L.data.all||[]))if(x.status!=='verified')await sb.auth.mfa.unenroll({factorId:x.id});
+    const e=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Manual Rebuild '+new Date().toISOString().slice(0,16)});if(e.error){document.getElementById('mfT').textContent='Two-factor is not switched on yet';document.getElementById('mfHelp').textContent='The login service refused to start two-factor setup: '+(e.error.message||e.error)+'. Reload this page once it is switched on.';MF=null;return}
+    MF={id:e.data.id,secret:e.data.totp.secret};document.getElementById('mfT').textContent='Set up two-factor';
+    document.getElementById('mfHelp').textContent='One time setup. Add Manual Rebuild to an authenticator app such as Aegis: scan the code, tap Open in my authenticator app, or copy the setup key. Then type the six digit code it shows.';
+    const q=document.getElementById('mfQr');q.src=e.data.totp.qr_code;q.hidden=false;const l=document.getElementById('mfLink');l.href=e.data.totp.uri;l.hidden=false;
+    const k=document.getElementById('mfKey');k.value=e.data.totp.secret;k.hidden=false}
+  document.getElementById('mfCode').focus()}
+mf.addEventListener('submit',async ev=>{ev.preventDefault();if(!MF)return;mfM.textContent='Checking';
+  const code=document.getElementById('mfCode').value.replace(/\D/g,'');if(code.length!==6){mfM.textContent='Type the six digits, spaces are fine.';return}
+  const r=await sb.auth.mfa.challengeAndVerify({factorId:MF.id,code});
+  if(r.error){mfM.textContent=await mfWhy(code);fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'failed',email:'two-factor code'})}).catch(()=>{});return}
+  mf.hidden=true;await loadApp()});
+/* when a code is refused, work out why from the setup key: a phone clock that is off, or an authenticator entry from an older setup */
+async function totpAt(secret,step){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',s=secret.replace(/=+$/,'').toUpperCase();let bits='';for(const c of s){const v=A.indexOf(c);if(v<0)continue;bits+=v.toString(2).padStart(5,'0')}
+  const key=new Uint8Array(Math.floor(bits.length/8));for(let i=0;i<key.length;i++)key[i]=parseInt(bits.slice(i*8,i*8+8),2);
+  const msg=new Uint8Array(8);let x=step;for(let i=7;i>=0;i--){msg[i]=x&255;x=Math.floor(x/256)}
+  const k=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-1'},false,['sign']),h=new Uint8Array(await crypto.subtle.sign('HMAC',k,msg)),o=h[19]&15;
+  return String((((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3])%1e6).padStart(6,'0')}
+async function mfWhy(code){if(!MF.secret)return'That code did not match. Use the newest code and try again.';const now=Math.floor(Date.now()/30000);
+  for(let d=0;d<=120;d++)for(const s of d?[d,-d]:[0]){if(await totpAt(MF.secret,now+s)===code){
+    if(Math.abs(s)<=1)return'That code is right for this setup but the login service refused it. Wait for the next code and try once more.';
+    const min=Math.round(Math.abs(s)/2);return'The code is from this setup, but the clock on the phone with the authenticator is about '+min+' minute'+(min===1?'':'s')+' '+(s>0?'ahead':'behind')+'. Turn on automatic date and time on that phone, then type the newest code.'}}
+  return'That code is not from this setup. Delete the Manual Rebuild entries in the authenticator app, scan the code on this screen again, and type the newest code.'}
+document.getElementById('mfOut').onclick=()=>window.__mrSignOut();
 async function loadApp(){
 m.textContent='Loading';
-const r=await fetch('/api/2026-11-25-blue-manualrebuild-v4-app',{headers:{Authorization:'Bearer '+await window.__mrToken()}});
-if(!r.ok){f.hidden=false;m.textContent=r.status===401?'Sign in again':'Could not load the app';return;}
+const tool=new URLSearchParams(location.search).get('tool')==='botross'?'botross':'';if(tool)document.title='Bot Ross';
+const r=await fetch('/api/2026-11-25-blue-manualrebuild-v4-app'+(tool?'?tool='+tool:''),{headers:{Authorization:'Bearer '+await window.__mrToken()}});
+if(r.status===428)return gate();
+if(!r.ok){f.hidden=false;m.textContent=r.status===403?'This login has no access to Manual Rebuild':r.status===401?'Sign in again':'Could not load the app';return;}
 fr.srcdoc=await r.text();f.hidden=true;fr.hidden=false;
 }
 const s=await sb.auth.getSession();
-if(s.data.session)await loadApp();else f.hidden=false;
+if(s.data.session){try{await gate()}catch(e){f.hidden=false;m.textContent='Sign in again'}}else f.hidden=false;
 const rf=document.getElementById('rf'),rm=document.getElementById('rm');
 document.getElementById('toReq').onclick=()=>{f.hidden=true;rf.hidden=false;rm.textContent='';};
 document.getElementById('toSign').onclick=()=>{rf.hidden=true;f.hidden=false;};
 rf.addEventListener('submit',async ev=>{ev.preventDefault();rm.textContent='Sending';
 try{const r=await fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',name:document.getElementById('rn').value,email:document.getElementById('re').value,note:document.getElementById('rt').value})});
 const d=await r.json().catch(()=>({}));rm.textContent=r.ok?'Request sent. You will get a login once it is approved.':(d.error||'Could not send the request');if(r.ok)rf.reset();}catch(e){rm.textContent='Could not send the request';}});
-f.addEventListener('submit',async ev=>{ev.preventDefault();m.textContent='Signing in';const r=await sb.auth.signInWithPassword({email:document.getElementById('e').value,password:document.getElementById('p').value});if(r.error){m.textContent='Sign in failed';return;}await loadApp();});
+f.addEventListener('submit',async ev=>{ev.preventDefault();m.textContent='Signing in';const r=await sb.auth.signInWithPassword({email:document.getElementById('e').value,password:document.getElementById('p').value});if(r.error){m.textContent='Sign in failed';fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'failed',email:document.getElementById('e').value})}).catch(()=>{});return;}try{await gate()}catch(e){m.textContent='Two-factor could not start: '+(e.message||e)}});
 </script>
 </body>
 </html>
