@@ -719,6 +719,30 @@
       "outcome": "needs decision",
       "pullRequest": null,
       "note": "Repo has a good root index.html but Vercel says DEPLOYMENT_NOT_FOUND and no deployments exist, so the developer must create or link the Vercel project."
+    },
+    {
+      "date": "2026-12-05",
+      "app": "snapshot-engine-pied",
+      "kind": "down",
+      "outcome": "fixed",
+      "pullRequest": "https://github.com/sudosilo/control-troll/pull/7",
+      "note": "The host is the live deploy of signal-snapshot-backend, whose /health returns 200, so the pull request points the daily check at /health."
+    },
+    {
+      "date": "2026-12-05",
+      "app": "j30p4rdy",
+      "kind": "test-failing",
+      "outcome": "needs decision",
+      "pullRequest": "https://github.com/sudosilo/control-troll/pull/1",
+      "note": "Pull request 1 with the splash button click is still open and unmerged, so main keeps the old failing test."
+    },
+    {
+      "date": "2026-12-05",
+      "app": "tower-builder-one",
+      "kind": "test-failing",
+      "outcome": "needs decision",
+      "pullRequest": "https://github.com/sudosilo/control-troll/pull/2",
+      "note": "Pull request 2 with the new ids is still open and unmerged, so main keeps the old failing test."
     }
   ]
 }
