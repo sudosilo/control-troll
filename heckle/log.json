@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "62a92c8b",
+      "message": "Tell Claude: notes Claude keeps and uses first (v45)",
+      "heckle": "Version 45 and you copied another 3266 line page into 2026-11-25-blue-manualrebuild-v45.html like a toddler photocopying his own hand. Meanwhile api/2026-11-25-blue-manualrebuild-v8-ask.js grew a whole second endpoint hiding behind if b.mode === 'note', so one route now does two jobs badly, like a omnibus bill nobody read. The note path takes a client supplied scope and context and pastes them straight into the prompt with no real limit on who calls it. Your rate limit is an in memory Map, which resets every cold start. Hell of a security model, intern.\n\nFix it: Stop minting a new full html file per version and edit one file in git. Split the note mode into its own route instead of an if in v8-ask.js. Move the rate limit into something that survives a cold start. Wrap the note and scope fields so they cannot rewrite the prompt."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "d54ee043",
+      "message": "3D snap picture shows on the page view and figure cards, clearer switch (v44)",
+      "heckle": "Another 3194 lines of identical html pasted into 2026-11-25-blue-manualrebuild-v44.html, eleven minutes after the last one. At this rate the repo is a landfill with a changelog. The only real change is a snap picture on the page view, and you shipped it by duplicating the entire app, which is the software version of a bailout: pay everything, fix nothing. The two line edit to api/_2026-11-25-blue-manualrebuild-app.js is just repointing at the new file again, a ritual you perform every commit like a cargo cult.\n\nFix it: Delete the old versioned html files and keep one. Stop editing the app api file by hand just to repoint a filename. Put the version in a query string or build step. Keep the README Latest change line from growing by hand each push."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "65418447",
+      "message": "Unmerge button on merged parts (v43)",
+      "heckle": "An unmerge button, and the price is 3186 fresh lines in 2026-11-25-blue-manualrebuild-v43.html. You added a way to undo merges to an app whose own repo history cannot undo a copy paste. The merge feature in v39 needed an undo because nobody thought about it first, a filibuster of regret, delivered a day later. Three more files get touched for the ritual: CHANGELOG.md, README.md and api/_2026-11-25-blue-manualrebuild-app.js, all just to say a new file exists.\n\nFix it: Fold the unmerge logic into the one real html file instead of a new copy. Write merge and unmerge together so the undo is not an afterthought. Automate the CHANGELOG and README line so you stop hand typing them. Drop the filename repointing in the app api file."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "14052ca2",
+      "message": "3D arrows lie along the blocks, arrow colors, flip and delete (v42)",
+      "heckle": "Version 42, 3159 more lines in 2026-11-25-blue-manualrebuild-v42.html, to make 3D arrows lie flat. Eleven minutes earlier in v41 the arrows rose out of their block and dropped into the other, so you are now two commits into arguing with yourself about where an arrow goes, like a committee that cannot agree on a budget. Flip and delete got bundled into the same push, so when this breaks nobody can tell which feature did it. Reviewing this diff is a hostage situation.\n\nFix it: Commit arrow layout, colors, flip and delete separately. Pick one arrow routing and delete the v41 behavior instead of keeping both pages. Stop duplicating the html per version. Put a test on the arrow geometry so you quit guessing by eye on a phone."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "8e8716a9",
+      "message": "3D arrows rise out of their block, run above every block and drop into the other (v41)",
+      "heckle": "3129 lines pasted into 2026-11-25-blue-manualrebuild-v41.html for arrows that rise, run, and drop. The description reads like a plumbing quote and the diff reads like a ransom note made from the previous page. Seven minutes after v40 you were already fixing arrows again, which tells me you ship before you look, like a campaign promise made at a rally. Same CHANGELOG, README and api repoint dance as every other push, because apparently automation is for other people.\n\nFix it: Look at the arrows in 3D before you commit them. Stop copying the whole html into a new versioned file. Collapse the v38 to v41 arrow changes into one clean commit. Script the README and api filename update so a human is not doing it by hand."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "a493e3b6",
+      "message": "Small corner part card with shape and sliders folded under a menu (v40)",
+      "heckle": "Version 40 hides the shape and sliders behind a menu in a small corner card, which on a cramped phone screen means the thing the technician actually needs is now one more tap away. Congratulations, you solved clutter by burying the controls, the UI equivalent of a government shutdown. It cost another 3123 lines duplicated into 2026-11-25-blue-manualrebuild-v40.html, four minutes after v39. A corner card on a phone also fights thumbs and the browser edge.\n\nFix it: Test the corner card at real phone width so it does not cover the 3D view. Keep the sliders visible when a part is selected instead of one menu deeper. Stop copying the whole page per version. Merge v39 and v40 changes into one commit so the history means something."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "d93d1d47",
+      "message": "Pick many and merge in 3D, Snap the 3D view into the book in place of the drawing (v39)",
+      "heckle": "Two big features in one commit, pick many with merge, and snap the 3D view into the book in place of the drawing, dumped as 3107 lines in 2026-11-25-blue-manualrebuild-v39.html. Bundling those is like attaching a rider to a spending bill and calling it governance. Replacing the drawing with a snap means the original drawing is gone from that page, and the very next version needed an unmerge button, which proves you merged without thinking about undo. Same README, CHANGELOG and api repoint ritual again.\n\nFix it: Keep the original drawing next to the snap so nothing is lost. Split merge and snap into two commits. Write undo before you ship merge. Quit duplicating the entire html file for every version."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "3a0fc7a4",
+      "message": "Arrows between blocks found and editable, stay attached in 3D explode; nested blocks spread from their parent (v38)",
+      "heckle": "Version 38 crams arrow detection, arrow editing, 3D explode attachment and nested block spreading into one commit, and the message alone is a run on sentence that needed a lawyer. It adds 3070 lines in 2026-11-25-blue-manualrebuild-v38.html, a clone of v37 with a few edits, which is how a developer who learned to code from a cereal box handles source control. Four of those features will break each other and you will blame the phone.\n\nFix it: Break arrows, explode and nesting into separate commits. Edit the existing html file instead of adding another. Stop editing api/_2026-11-25-blue-manualrebuild-app.js just to point at the new copy. Add a short note in CHANGELOG.md that explains what actually broke last time."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-12-03-snug-wars",
+      "sha": "b668b8e1",
+      "message": "Astronauts vs Aliens",
+      "heckle": "A fresh 1017 line index.html named Astronauts vs Aliens, and the repo is called snug-wars, so even the name and the title fight each other. It is a single file with game styles, markup and logic all fused together, background colors hardcoded in a dozen places beside the CSS variables you bothered to define, and the viewport locks user-scalable=no, which blocks pinch zoom for everyone. A Claude commit then replaced the whole thing as Rocket Builder to Snug Wars, so you are shipping a game that was a different game yesterday, like a party that switched platforms mid campaign.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Pull the hardcoded colors into the existing CSS variables. Split the script out of index.html. Pick one name for the game and the repo and use it."
+    },
+    {
+      "date": "2026-12-05T07:56:31Z",
+      "repo": "2026-12-04-blue-cydgame",
+      "sha": "212fd7d5",
+      "message": "First proof firmware with auto screen detect and web flasher",
+      "heckle": "A first proof firmware that guesses which display controller it has, and when the guess is wrong you are supposed to press the BOOT button and cycle profiles until the picture stops looking like a ransom note. That is not auto detect, that is a coin flip with a user manual. The workflow in 2026-12-04-blue-cydgame-build.yml installs esp32 core and LovyanGFX with no version pinned, so one upstream release and your build dies like a filibustered nominee. It also deploys to Pages on every push to main with cancel-in-progress on.\n\nFix it: Pin the esp32 core and LovyanGFX versions in the workflow install step. Read the real panel id in 2026-12-04-blue-cydgame-v1.ino instead of cycling profiles by hand. Add a build check before the Pages deploy job. Document the profile cycle in the README."
+    },
+    {
       "date": "2026-12-04T22:33:17Z",
       "repo": "2026-11-25-blue-manualrebuild",
       "sha": "b725cf4d",
@@ -1329,76 +1399,6 @@
       "sha": "198c20df",
       "message": "War skin: army map with trenches, bases, HQs and marching soldiers",
       "heckle": "A War skin with trenches, bases, HQs and marching soldiers, all in the same index.html that is already groaning. The new body.w block is a pile of hardcoded olive and khaki hex colors with a Courier New font, copy pasted from the other skins with the paint changed. Marching soldiers means a new animation loop, and I see no sign anyone checked what it does to a phone battery. Your skin system is now a heap of body letters like w, c and ww, which reads like a ransom note.\n\nFix it: Give the skin classes real names instead of w, c and ww in index.html. Share one skin template and override only the colors. Cap the soldier animation frame rate and pause it when the tab is hidden. Stop growing a single file past the point of sanity."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "8e504911",
-      "message": "steward 2026-11-19T193753 (#113)",
-      "heckle": "Another steward pull request, another one line minified JSON blob in contrib/steward, merged with a button click like a rubber stamp. The payload is a place_hatch call for a crosswalk on a street, with six digit coordinates and a hatch spacing of 610. Nobody can review a single minified line, and the merge is the only quality gate, which is government efficiency at its finest. The bot cannot even keep its timestamp name consistent without human cleanup.\n\nFix it: Pretty print the contrib/steward JSON so a diff means something. Add a schema check that rejects a bad place_hatch call before merge. Stop merging these by hand and let a workflow validate and merge them."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "repofind",
-      "sha": "f379fae8",
-      "message": "Add Teardown tab, merge Pipeline Builder in as Builder tab",
-      "heckle": "Seven hundred and forty nine lines into index.html for a Teardown tab with sixty one hand typed products, and a Pipeline Builder smashed in as a tab, like merging two failing departments and calling it reform. The second style block is a late patch tacked on after the first one, with fresh pb and td classes beside the comic skin rules. The changelog line is one giant paragraph that nobody will read. Every layer is marked known or inferred, which is a polite way of admitting you are guessing.\n\nFix it: Move the sixty one product records out of index.html into a data file. Fold the second style block into the main stylesheet. Cut the CHANGELOG.md entry down to two sentences. Check the new tabs on a small phone."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "f7f4c435",
-      "message": "grok 2026-11-19T172357",
-      "heckle": "The grok bot pushed straight to the branch again with no pull request, no review and no gate, like a senator voting on a bill he never read. The file contrib/grok/2026-11-19T172357.json is one minified line of place_line calls with negative coordinates for a Mesquite House wall, plus door checks stuffed into meta arrays. Nothing proves the walls close or the door checks pass. A direct push under the developer login means the history cannot tell the bot from the intern.\n\nFix it: Make the grok bot open a pull request like the other bots. Validate the door height and door width checks in the JSON before it lands. Format the file so a human can read it. Give the bot its own commit author."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "fbb7dbd6",
-      "message": "Per pipe and shifting line colors",
-      "heckle": "Per pipe and shifting colors, in a single index.html, with a new inkMode global and a pipeInk function that returns a raw hsl string rebuilt on every call. The strokeEdgeShift function breaks an edge into six point chunks inside a loop, so the draw path does string building per segment like it is paying by the allocation. Three modes named all, pipe and shift live in loose var globals with matching display names in another object, so adding a fourth means editing three places. Nice little rainbow, intern, shame about the plumbing.\n\nFix it: Cache the hsl strings in pipeInk in index.html instead of rebuilding them per segment. Put the ink modes in one table. Check that p.ink and p.hue exist for old saved pipes. Test shifting mode on a long pipe for frame drops."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "a8316010",
-      "message": "Full screen button",
-      "heckle": "A Full screen button, wired by hand with a fixed position hack, in a file that already has too many buttons. The new #fsBtn sits absolute at the bottom right with a z-index of 5 and fades to 0.55 opacity in full screen, so it hovers over the canvas right where a thumb will draw. The body.fs rule hides the bar and status pill, so once you are in there the only way out is the ghost button. There is no sign of a real fullscreen API fallback for phones that refuse it.\n\nFix it: Check that requestFullscreen actually exists in index.html and fall back gracefully on iPhones. Move #fsBtn away from the drawing area. Give the player an obvious exit that is not a faded button."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-11-19-blue-just-five-more",
-      "sha": "71d50c6a",
-      "message": "High scores: post each shift to the Score Hub, per task boards in the review and the menu",
-      "heckle": "Fifty five lines added to just-five-more-v1.html so the game can post scores to a public hub, and I see the board styles stacked right on top of the math styles like laundry on a chair. A three letter name input with text-transform uppercase is the only identity check, so anyone can post anything. The fixed height 150px board will clip on a small phone, and the grid of two buttons with 12px text is cramped. Posting every shift to a hub with no proof the score is real is a rigged election with extra steps.\n\nFix it: Validate the score on the server in the hub instead of trusting the client in just-five-more-v1.html. Let the board height flex on small screens. Handle a failed post with a visible retry. Debounce the post button so one shift cannot spam the hub."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "97c058d6",
-      "message": "Connector tiles for every edge combination and auto hole filling",
-      "heckle": "An IIFE that brute forces every four edge combination out of the letters C, R, F and W with four nested loops, then pushes filler tiles into DEFS at load time. It is clever in the way a lit match in a barn is clever. The weights are a magic .12 and the lake flag is a one line ternary nobody can read. Every page load now burns cycles building tiles that could be a static list. The nested loops use a, b, c and e as variable names, because apparently d was taken and imagination was not.\n\nFix it: Name the loop variables and the .12 weight in index.html. Build the connector list once and check it in instead of generating it on load. Add a test that no edge pattern is missing. Explain the lake rule in a comment."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "46519f3c",
-      "message": "Highways, roundabouts, intersections, fabric weaves, stair presets and skin, picture stamps, radiant pop and under the sea themes, fish, fill canvas",
-      "heckle": "One commit, 171 lines added to a single index.html, and it ships fourteen picture stamps, eleven new pattern styles, two fill buttons and a new rules hint paragraph like a bailout bill with every rider the committee could staple on. The stampSel dropdown hardcodes fourteen options in markup while the drawing for each lives somewhere else, so adding a fifteenth means editing two places, which is how an intern builds a filibuster. The pattern select is now a wall of twenty something options on a phone screen. The commit message is a grocery list, because you could not decide what the commit was about, and neither could I. Did you learn version control from the back of a cereal box?\n\nFix it: Split this into one commit per feature so the history is readable. Build the stamp options from a single stamps object in index.html instead of hand typing the select. Group the pattern select with optgroups so mobile users can find anything. Move the rules hint text out of the markup into data."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "c35a8ab5",
-      "message": "City skin redrawn as detailed illustrations with cached tile art and lit 3D buildings",
-      "heckle": "You redrew the whole City skin and managed to touch 220 lines of a single index.html, rewriting every body.c selector like a campaign promise nobody asked for. Swapping blue and yellow for beige and teal is a paint job on a file that still holds every skin as hand pasted CSS blocks, so the next skin means another stack of body.x lines. The message claims cached tile art and lit 3D buildings, yet the diff is mostly color values, so either the message lies or the real work is buried where nobody can review it. Hex codes repeated forty times with no variables is how you get a government shutdown in stylesheet form. I have seen interns with more discipline and less caffeine.\n\nFix it: Define the skin colors as CSS custom properties in index.html and reference them from the body.c rules. Split the cache and building drawing into its own commit. Move SKINS and the skin CSS out of the single file. Write a commit message that matches the diff."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "b30c3daa",
-      "message": "City skin with 3D towers in iso, full River tile set, skin-aware names",
-      "heckle": "Two hundred lines landing in a single index.html, and the new City skin is a pile of body.c selectors bolted onto a file that already had body.g, body.k and whatever else you stapled on last week. Skins as copy pasted CSS blocks is a zoning board approving every shack that shows up with a form. Light grey and blue also means the dark themes that rescued your eyes are now optional, which is how you get a game that looks like a tax portal. Iso towers drawn inline in the same file means one typo and the whole map goes down, and you ship with no tests like a campaign promise ships with no plan.\n\nFix it: Move each skin into a data object instead of a new body class in index.html. Split the drawing code out of the page into its own script file. Check the City skin on a phone width, because the bottom bar is cramped. Add one smoke test that loads every skin."
     }
   ]
 }
