@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 56076,
+ "duration_api_ms": 50363,
  "stop_reason": "end_turn",
- "session_id": "3e78d250-e22d-4e6d-b035-37f03bc03b25",
- "total_cost_usd": 0.23933690000000002,
+ "session_id": "b1a116e3-fae8-4302-a626-1572a5f45872",
+ "total_cost_usd": 0.20934970000000003,
  "usage": {
-  "input_tokens": 22,
-  "cache_creation_input_tokens": 35004,
-  "cache_read_input_tokens": 348161,
-  "output_tokens": 6426,
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 30048,
+  "cache_read_input_tokens": 286884,
+  "output_tokens": 6030,
   "output_tokens_details": {
-   "thinking_tokens": 648
+   "thinking_tokens": 515
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 35004,
+   "ephemeral_1h_input_tokens": 30048,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 205,
-    "cache_read_input_tokens": 47818,
-    "cache_creation_input_tokens": 588,
+    "output_tokens": 149,
+    "cache_read_input_tokens": 42982,
+    "cache_creation_input_tokens": 468,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 588
+     "ephemeral_1h_input_tokens": 468
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 6426,
-   "cacheReadInputTokens": 348161,
-   "cacheCreationInputTokens": 35004,
-   "webSearchRequests": 0,
-   "costUSD": 0.23913610000000002,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 648,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 35004,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 160,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002008,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 142,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 6030,
+   "cacheReadInputTokens": 286884,
+   "cacheCreationInputTokens": 30048,
+   "webSearchRequests": 0,
+   "costUSD": 0.20922040000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 515,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 30048,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 11,
+ "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 10 commits, all in 2026-11-25-blue-manualrebuild, and did not write a fleet verdict because the last one was written at 14:59Z today. The `heckle log` commit is pushed to main.\n\nThe cap of 10 left two commits unheckled: v22 in 2026-11-25-blue-manualrebuild and the testbed grok turn. I skipped the six mohavetech-website sync commits because they come from a bot.\n\n`agents/notes/general.md` is now 142 lines, well over the 40-line limit in `rules.md`, so it still needs condensing. I added one new note and did not condense it.",
- "ttft_ms": 1019,
+ "result": "I heckled 10 commits (8 in 2026-11-25-blue-manualrebuild, 1 in 2026-12-03-snug-wars, 1 in 2026-12-04-blue-cydgame). I didn't write a fleet verdict because the last one is under 7 days old.\n\nI read general.md but didn't condense it. It's 143 lines against the 40-line limit in rules.md, and condensing would have meant rewriting another agent's notes.",
+ "ttft_ms": 1171,
  "type": "result",
- "duration_ms": 77638,
- "uuid": "4de5b84d-ea6f-4fac-b316-2ae421cc777f",
- "ttft_stream_ms": 745,
- "time_to_request_ms": 378,
- "first_content_frame_ms": 746,
+ "duration_ms": 70494,
+ "uuid": "ea3a46e3-ee7f-428c-8e30-eac2857ac4ff",
+ "ttft_stream_ms": 895,
+ "time_to_request_ms": 354,
+ "first_content_frame_ms": 895,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 6426,
-   "cacheReadInputTokens": 348161,
-   "cacheCreationInputTokens": 35004,
-   "webSearchRequests": 0,
-   "costUSD": 0.23913610000000002,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 648,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 35004,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 160,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002008,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 142,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 6030,
+   "cacheReadInputTokens": 286884,
+   "cacheCreationInputTokens": 30048,
+   "webSearchRequests": 0,
+   "costUSD": 0.20922040000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 515,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 30048,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-04T22:34:48.422Z"
+ "written_at": "2026-12-05T07:57:56.831Z"
 }
