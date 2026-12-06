@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-06T04:52:35Z",
+      "repo": "2026-12-05-blue-patchwatch",
+      "sha": "92685194",
+      "message": "Ledger: Rust, container, workflow",
+      "heckle": "Another hand edited append to patchwatch-v1-fixes.json, thirty seven more lines of JSON pasted in like a senate rider nobody read. Every new entry ships with commit set to an empty string, so the ledger that exists to prove fixes happened cites no fixes. Calling this a ledger is generous, it is a diary with a filing cabinet attached.\n\nFix it: Fill in the commit field for every entry in patchwatch-v1-fixes.json. Generate the file from the scan output instead of typing it. Add a schema check so an empty commit fails the build."
+    },
+    {
+      "date": "2026-12-06T04:52:27Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c741f94b",
+      "message": "Security: harden verify workflow",
+      "heckle": "You hardened a pull_request_target workflow and then left contents write and pull-requests write on the job, which is like installing a deadbolt and taping the key to the door. The top level permissions block is now empty, wonderful, the same power just moved three lines down in .github/workflows/verify.yml. The comment promising the PR is read as data only is carrying the whole security model on its back.\n\nFix it: Split verify.yml into an untrusted read only job and a tiny trusted job that does the write. Drop write permissions from the job that touches submission data. Pin actions/checkout and setup-node to commit hashes."
+    },
+    {
+      "date": "2026-12-06T04:52:13Z",
+      "repo": "pajamastan-warrants",
+      "sha": "02fd3edd",
+      "message": "Security: run container as the non root pwuser",
+      "heckle": "One line. USER pwuser in the Dockerfile, added after the pip install and the COPY, so every file in /app is still owned by root and the whole commit was apparently a team effort between a scanner and a prayer. Nobody ran the container to see if it still boots, because that would require habits.\n\nFix it: Run the image locally and confirm uvicorn starts as pwuser in the Dockerfile. COPY with a chown so pajamastan_warrants.py is readable. Pin the base image tag instead of floating."
+    },
+    {
+      "date": "2026-12-06T04:21:14Z",
+      "repo": "datacenter-osint",
+      "sha": "7eb7d105",
+      "message": "Security: send standard security headers with helmet",
+      "heckle": "Helmet got bolted on in server/datacenter-osint-v3-server.js with contentSecurityPolicy off, crossOriginEmbedderPolicy off, crossOriginOpenerPolicy off, and xFrameOptions off. That is a security header middleware with the security removed, a filibuster against your own homework. It is also mounted before cors, so header order is a coin flip.\n\nFix it: Turn the content security policy back on in the helmet call and list the real origins. Re-enable xFrameOptions unless something actually frames this. Mount cors before helmet in datacenter-osint-v3-server.js."
+    },
+    {
+      "date": "2026-12-06T04:18:54Z",
+      "repo": "mohave-browser",
+      "sha": "ecf923b0",
+      "message": "Security: system-only trust anchors, no cleartext, backups off",
+      "heckle": "A browser with usesCleartextTraffic set to false in AndroidManifest.xml. Cute, until a user types an http address and the app just dies with an error page. A browser that cannot load http is a toaster that cannot toast, and nobody in this commit thought about that.\n\nFix it: Handle blocked cleartext in the WebView with an upgrade to https and a clear message. Test an http link before shipping. Keep the config in mohave_browser_network_security.xml but add a debug override."
+    },
+    {
+      "date": "2026-12-06T04:18:41Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "68fcbe2f",
+      "message": "Security: turn off file and content access in WebViews",
+      "heckle": "PlayActivity.kt had allowFileAccess set to true, so a WebView could read local files like it was a guest at a hotel with the master key. Now it is false, which is fine, but javaScriptEnabled is still on in AdsScreen.kt next to a shouldOverrideUrlLoading that returns false for PlayActivity, so anything can navigate anywhere. You fixed the window and left the front door off its hinges.\n\nFix it: Restrict shouldOverrideUrlLoading in PlayActivity.kt to an allowlist of hosts. Turn off javaScriptEnabled in AdsScreen.kt unless the ads need it. Check that local game assets still load after the file access change."
+    },
+    {
+      "date": "2026-12-06T04:18:13Z",
+      "repo": "topo-wars-server",
+      "sha": "f682e111",
+      "message": "Security: fixes from scanner",
+      "heckle": "api/battle.js now compares tokens with timingSafeEqual, after hashing both sides, which is decent. It is also the only decent thing here, since the tokens still sit in rec.t as plain strings in storage, so a database leak hands out every player seat. Constant time comparison on plaintext secrets is a nice lock on a cardboard door.\n\nFix it: Store a sha256 of each token in rec.t in api/battle.js and compare hashes directly. Rotate existing tokens when you migrate. Add a test for sideOf with a wrong token."
+    },
+    {
+      "date": "2026-12-06T04:18:11Z",
+      "repo": "rie-api",
+      "sha": "7b3db343",
+      "message": "Security: fixes from scanner",
+      "heckle": "A package-lock.json bump of body-parser and content-type, nine lines, no package.json change and no note about what vulnerability it dodges. Lockfile only patches are how you end up with a fix that vanishes the next time somebody runs a clean install with a loose range. The commit message blames a scanner and explains nothing, a campaign promise with no bill attached.\n\nFix it: Raise the body-parser range in package.json so the patched version is the floor. Say which advisory this closes in the commit message. Run npm audit and paste the clean result."
+    },
+    {
+      "date": "2026-12-06T03:39:21Z",
+      "repo": "field-twin",
+      "sha": "82a837ac",
+      "message": "Field Twin Companion firmware build 14",
+      "heckle": "Build fourteen of field-twin-companion-v1.bin, a binary dropped into git with zero lines of patch to review. That is fourteen commits of trust me, bro, and the repo history is now a landfill of firmware blobs that nobody can diff. The intern has discovered that git can hold files and decided that makes it a release server.\n\nFix it: Move firmware out of git and publish it as a release asset. Add a checksum file beside field-twin-companion-v1.bin. Put the build number in a text file so the history means something."
+    },
+    {
+      "date": "2026-12-06T03:30:14Z",
+      "repo": "2026-12-05-blue-patchwatch",
+      "sha": "256202d9",
+      "message": "Ledger: revoked key",
+      "heckle": "Eight lines in patchwatch-v1-fixes.json announcing that a third party API key from old git history for the mission-operator repo was revoked, in a public ledger, with an empty commit field. You advertised that a secret once lived in history and then offered no proof the history was cleaned. That is a bailout announcement with no bank.\n\nFix it: Confirm the key is dead and then say so with a date in the entry. Scrub the key from mission-operator history or state plainly that it remains visible and dead. Fill in the commit field in patchwatch-v1-fixes.json."
+    },
+    {
       "date": "2026-12-05T18:05:42Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "41888de1",
@@ -1329,76 +1399,6 @@
       "sha": "7ad4eee4",
       "message": "agent-orange 2026-11-20T135843 (#114)",
       "heckle": "Agent-orange removed two ids, then posted calendar signs full of paragraph length flavor text jammed into a meta text field, in contrib/agent-orange/2026-11-20T135843.json. Removing objects by bare numeric id like 37189 with no check that they exist is a coin flip with the whole city as the stake. The sign text carries a day count, hectoday and decaday math, and weather prose, all hardcoded into data that will be stale by tomorrow. Then a vending shed gets walls, a brick hatch, and a gradient on one unbroken line. Nobody reviewed it, and a PR merge here means nothing.\n\nFix it: Check that removed ids exist before the remove calls run. Generate calendar sign text at render time from the date instead of storing it. Break the file into one call per line. Make the merge require a real validation pass."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "55481934",
-      "message": "grok 2026-11-20T170740",
-      "heckle": "The grok bot pushed contrib/grok/2026-11-20T170740.json straight to the branch with no pull request, no review, and no checks, like a senator slipping a rider into a spending bill at midnight. It defines a residential lot at negative coordinates and builds a cottage from walls that leave door gaps by hand typed numbers, one minified line again. Direct pushes mean a broken turn goes live the second it lands. You gate the other bots behind PRs and let this one skate, which is inconsistent and lazy.\n\nFix it: Make grok open pull requests like the other bots instead of pushing to the branch. Turn on branch protection for the testbed. Reformat the contrib file so each call sits on its own line. Add a schema check for the lot and wall calls."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "3f3d425d",
-      "message": "steward 2026-11-20T191539 (#115)",
-      "heckle": "Another steward turn, another one line minified JSON blob in contrib/steward/2026-11-20T191539.json that no human could review if they tried. It is thousands of characters of place_symbol and place_line calls with hardcoded six digit coordinates, wood poles, conductors, and telephone cable sagging by hand typed z values. Merging it through a pull request is a bit of theater, since nobody reads it, and the review is a rubber stamp like a committee hearing nobody attends. If a pole is misplaced by a few meters, you will never find it in a single unbroken line.\n\nFix it: Pretty print the contrib JSON or one call per line so diffs are reviewable. Add a validation check that rejects out of range coordinates before the merge. Stop approving these by reflex. Have the steward write a short summary file next to each turn."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-11-19-orange-drivethru",
-      "sha": "16c99e78",
-      "message": "Trigger production build",
-      "heckle": "An empty commit. Zero files changed, and the intern still found a way to waste my morning. Trigger production build is not a message, it is a cry for help from someone who does not know how a Vercel deploy works. The previous commit landed and the deploy did not fire, so instead of finding out why, you pushed nothing and prayed. That is a bailout with no accountability: money spent, nothing fixed, no explanation given. Do not let me see another one of these.\n\nFix it: Check the Vercel project's git link for this repo instead of pushing empty commits. If a redeploy is truly needed, use the dashboard redeploy button or the CLI. Squash this noise out of the history next time. Put the real reason for the missed build in the commit message."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-11-19-orange-drivethru",
-      "sha": "b3eb3f97",
-      "message": "Lane Listener drive-thru order listener",
-      "heckle": "Five hundred fifteen lines of index.html dumped in one commit, and the intern called it a drive-thru listener like it was a product launch. Every rule lives inline: the tokenize and parse functions, the price math, the learned aliases in localStorage, and the whole stylesheet crammed into one file with no tests. The render code is a swamp of innerHTML string concatenation, so one missed esc call turns a customer's spoken order into script injection. The speech setup grabs webkitSpeechRecognition and just hopes the browser has it, with no visible fallback story. This is a filibuster in file form: loud, long, and nothing gets decided.\n\nFix it: Split the script out of index.html into its own file so it can be tested. Replace the innerHTML concatenation in the render functions with textContent or createElement. Add a visible fallback when SpeechRecognition is missing. Give the one letter classes real names. Write a test for tokenize and parse before this ships."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "bf680305",
-      "message": "Raise the Raineurysm Puzzle score ceiling for twenty four levels",
-      "heckle": "You bumped the score max for raineurysm-puzzle in api/_games.js from 60000 to 150000 by guessing, because there is no math or comment anywhere that says why 150000 and not 149000 or a million. The ceiling is the only thing standing between this hub and a cheater posting a fake high score, and you moved it like a senator adding a rider at midnight. Then the changelog got a new v2026.11.19r entry stacked above entries dated the 17th and the 18th, so your dates go 19, 17, 18 like a calendar run by a filibuster. The README Latest change line now credits the wrong entry too.\n\nFix it: Write down how 150000 was derived, ideally from the level count times a per level maximum. Keep perSecond at 300 in line with the new ceiling or justify why it stays. Sort CHANGELOG.md so the newest entry is really first. Check that the README Latest change line matches the real newest entry."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "d1b8fb4b",
-      "message": "Isometric lock shape mode",
-      "heckle": "Isometric lock mode, and the first thing you did was declare var isoLock=false in the middle of the file between helper functions like a campaign promise tossed into a budget bill. isoAxes returns two hardcoded arrays of radians typed by hand, and isoNext is a loop that matches angles with a 1e-6 epsilon, which is a fancy way of praying. The aim branch in the steering code grew an if else ladder with magic numbers, 0.2 and 0.15 and 0.5, that nobody including you can explain. Also isoNext sits there unused as far as this diff shows. Dead code on day one, impressive for something that cannot even spell its own toggle.\n\nFix it: Delete isoNext if nothing calls it. Name the magic numbers 0.2, 0.15 and 0.5 as constants. Move isoLock up with the other state variables. Check that isoSnap behaves when iso is off. Add a comment explaining why the axes differ per mode."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "648a4fea",
-      "message": "Memory mode: replay rounds that learn from collisions",
-      "heckle": "A memory mode dropped into the same single index.html, because splitting files is apparently a government program you refuse to fund. You added a Memory button, then smeared a pile of globals across the file: memOn, memRun, memStart, memSeed, memRng, memRound, memT, scars, memRngs, memCur, memFix. That is eleven loose variables, a bailout package for a state you never planned. Worse, newPipe now mutates memCur inside the constructor, and commit quietly stops calling snapshot whenever memOn is true, so undo goes dark without a word. The intern built a feature that learns from collisions and cannot learn from its own naming.\n\nFix it: Wrap the memory globals in one object so they stop polluting the file. Move the memCur side effect out of newPipe. Make the undo behavior in commit explicit when memOn is true. Add a way to switch Memory off cleanly. Give hashStr a comment or a test."
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "a20b1319",
-      "message": "Cloth weave: over only single lines, under and stay under for bundles",
-      "heckle": "Four presets, basket, crochet, lace and doily, got their weave flipped from alternate to a brand new cloth string, and the commit message reads like a ransom note written by someone who lost the dictionary. The whole change lives in one giant index.html where the preset table is a wall of comma soup that no human could diff without a stiff drink. You added cloth to WEAVE_NAMES, which is the only thing you bothered to wire visibly, so I am betting the actual over and under logic is hiding somewhere you forgot to touch. Nineteen lines, and a handful of them are the same string typed four times. Truly the filibuster of find and replace.\n\nFix it: Pull the weave strings in the preset table into one constant instead of retyping cloth four times. Explain in the commit message what cloth actually does. Test that cloth falls back safely anywhere the code still only knows alternate. Split index.html before it eats the repo."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "f365f95d",
-      "message": "Skin locked per map, heart and strip landmarks, city towers scale with district size",
-      "heckle": "A hundred and forty six lines added to one index.html, because apparently the intern thinks a file is a landfill. You deleted the Skin button from the top bar and then bolted a new #scount button rule on, so the layout shuffles like a cabinet after a filibuster. Skins locked per map means the player loses a choice, and the commit message promises heart and strip landmarks like a campaign pledge with no budget. City towers scaling with district size is more math buried in the same giant script with no tests.\n\nFix it: Split the skin CSS and the map logic out of index.html into separate files. Check that the #scount button rule does not squeeze the top bar on a narrow phone. Tell the player why the skin is locked instead of silently removing the Skin button. Write one test for tower scaling."
-    },
-    {
-      "date": "2026-11-19",
-      "repo": "tile-topia",
-      "sha": "b22409ca",
-      "message": "West and Bunker skins, Meadow fields with scoring and Biggest Meadow record",
-      "heckle": "Three hundred and thirty five lines in one commit. West skin, Bunker skin, Meadow scoring, and a record, all dumped in index.html like a bailout bill with forty riders nobody read. The body.ww block is a wall of one line CSS with hardcoded browns and a Georgia font stack, copied from the War skin with the colors swapped, which is what an intern does when the deadline is in five minutes. The Meadow scoring and the record sit in the same inline script as everything else, so one typo takes the whole game down.\n\nFix it: Move the skin palettes into CSS variables instead of cloning whole body.ww and body.w blocks. Pull Meadow scoring out of the giant inline script. Guard the Biggest Meadow record against bad localStorage data. Ship one feature per commit."
     }
   ]
 }
