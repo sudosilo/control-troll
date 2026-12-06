@@ -1,490 +1,255 @@
 {
  "jobs": [
   {
-   "repo": "2026-11-25-blue-manualrebuild",
+   "repo": "2026-12-05-blue-patchwatch",
    "releases": [
     {
-     "tag": "v2026.12.01",
-     "target": "8242147160eb7f96a74e48862fa4f3586b2c6269",
-     "name": "Manual Rebuild 2026-12-01",
-     "body": "Fixed a broken line that stopped the whole app from running, and page swipes that start on a figure now turn the page. Figure boxes wait for Keep figure and have corner handles, saved boxes can be moved, resized or deleted, and a figures library lets you rename, edit, open in 3D or delete with undo. Claude can now read the pages, with a reader picker for Sonnet, Haiku, Opus or the built in reader. Press and hold any spot on a page to leave a pinned note that shows in the Index and in search."
+     "tag": "v2026.12.05",
+     "target": "926851940c2be31628f208e7a924a73fcec39dac",
+     "name": "Patchwatch 2026-12-05",
+     "body": "Created Patchwatch, a public security patch log page that keeps a running record of security updates across the account's software, with details kept general on purpose. A patchwatch agent now keeps the log current and watches the domains of the live apps. A hunt job searches public repositories for fixable security problems and asks before forking anything. The log gained entries for reviewed findings, a revoked key, workflow hardening, headers, Android, libraries, Rust and containers."
+    }
+   ],
+   "description": "A public security patch log with an agent that keeps it current",
+   "homepage": "https://2026-12-05-blue-patchwatch.vercel.app",
+   "topics": [
+    "security",
+    "log",
+    "tool",
+    "agent",
+    "vercel"
+   ]
+  },
+  {
+   "repo": "heckle-troll",
+   "releases": [
+    {
+     "tag": "v2026.10.14",
+     "target": "232b54f0f873a50e4f81ee94cb9292b53643006a",
+     "name": "HeckleTroll 2026-10-14",
+     "body": "Created HeckleTroll with a roast tab, a fleet verdict, and a commit heckler backend."
     },
     {
-     "tag": "v2026.12.02",
-     "target": "205fbdac1352875d1d5512918075edcb7299d5af",
-     "name": "Manual Rebuild 2026-12-02",
-     "body": "PDF files can now be added like photos, one page per PDF page with the printed text filled in. The 3D parts studio now looks like the press exploded view, with solid parts, a floor, shadows, name tags and guide lines. Every component inside a drawing becomes its own part and explodes out in layers. Added pulley and roller detection, a Circle tool, drag merge, and Identify with Claude across every figure on a page. Added info buttons with step by step help on every screen, and a Web path button that opens the threading path in Web Path 3D."
+     "tag": "v2026.10.22",
+     "target": "0a62f6bab81d08aaa76c3f790bb094c52d31b288",
+     "name": "HeckleTroll 2026-10-22",
+     "body": "HeckleTroll v2 moved the roasts to the shared server and runs the commit heckler on GitHub Actions, so it no longer needs Railway. The heckler log is updated on every run."
     },
     {
-     "tag": "v2026.12.03",
-     "target": "67ebaa2617caefa6975234855de68c51b8474b3b",
-     "name": "Manual Rebuild 2026-12-03",
-     "body": "Added a rename button on every manual, drag and drop for PDFs and photos, and a universal search across every manual. The app now sits behind a sign in, with request access, admin approvals and change password. Manuals sync both ways through private cloud storage, with parallel uploads, progress and retries. Bulk PDF upload makes one book per PDF. Web path now reads neighboring figures and returns every lane with its place across the machine."
+     "tag": "v2026.10.31",
+     "target": "f5d25a5dbddbc454ec0fa826f17e09495aeed4e9",
+     "name": "HeckleTroll 2026-10-31",
+     "body": "Heckles can now be read aloud."
+    }
+   ],
+   "description": "A roast page that heckles new commits and gives a fleet verdict",
+   "homepage": "https://heckle-troll.vercel.app",
+   "topics": [
+    "humor",
+    "tool",
+    "github-actions",
+    "vercel"
+   ]
+  },
+  {
+   "repo": "sudosilo.github.io",
+   "releases": [
+    {
+     "tag": "v2026.11.27",
+     "target": "6a87a44e5bc22139712472294a492007c05a88d2",
+     "name": "Account Home Page 2026-11-27",
+     "body": "Created the account's GitHub Pages home page. It sends visitors straight to the main site."
+    }
+   ],
+   "description": "The account GitHub Pages home page that redirects to the main site",
+   "homepage": "https://sudosilo.github.io",
+   "topics": [
+    "redirect",
+    "github-pages",
+    "tool"
+   ]
+  },
+  {
+   "repo": "birdix",
+   "releases": [
+    {
+     "tag": "v2026.11.27",
+     "target": "1410abdbc21ca1409dece896b70bc4fad21d3f1f",
+     "name": "BIRDIXEL 2026-11-27",
+     "body": "Moved the creator seal footer onto the bottom of the main menu screen."
     },
     {
-     "tag": "v2026.12.04",
-     "target": "62a92c8bc6c9e3a22cb3ccf8583117e747a27978",
-     "name": "Manual Rebuild 2026-12-04",
-     "body": "Added slide presenting with a narrator that writes scripts with Claude and speaks them aloud with captions, using ElevenLabs voices with a phone voice fallback. Added a circuit board reader, board tracing from the color page, and figure photos with Claude part labels. A new Diagram tab turns block and wiring diagrams into draggable, editable 3D boxes, connectors and cables, with arrows that stay attached. Added a page navigator, a saved place for each manual, Ask the manual with tappable page references, and notes that Claude keeps and uses first. You can pick many parts and merge them in 3D, unmerge them, and snap the 3D view into the book. Removed the footer advertisement."
+     "tag": "v2026.11.27b",
+     "target": "1410abdbc21ca1409dece896b70bc4fad21d3f1f",
+     "name": "BIRDIXEL 2026-11-27",
+     "body": "Enemy birds now fly on diagonals and can no longer stick to walls. Birds never reappear near the player. Added a short safe period after respawn, score popups, a hit flash, steady speed on fast screens, bigger controls and a light theme."
+    }
+   ],
+   "description": "Bird territory game with free paint and stained glass modes",
+   "homepage": "https://birdix.vercel.app",
+   "topics": [
+    "art",
+    "canvas",
+    "game",
+    "vercel"
+   ]
+  },
+  {
+   "repo": "2026-10-30-orange-scores",
+   "releases": [
+    {
+     "tag": "v2026.11.28d",
+     "target": "3150e448e78f2a1a6e6bb6cd5ed50bb7d8d66f39",
+     "name": "Score Hub 2026-11-28",
+     "body": "Registered the trebuchet game boards on the score hub, and the hub now accepts scores from the account's GitHub Pages site."
     },
     {
      "tag": "v2026.12.05",
-     "target": "91b1a5a3d124d20c24666fe384b4de967fc6c030",
-     "name": "Manual Rebuild 2026-12-05",
-     "body": "Added an instructor. A target button starts a drill where Claude reads a random page from any manual, asks a curveball field question, and keeps the answer hidden. Hint points the next step in orange, and Check grades the answer. Each round ends with how you found it, your searches, hints and time, and the fastest route. Points and streaks stay on the phone."
+     "target": "730b54eae0a94193875f5e31408c8622a89cdfe9",
+     "name": "Score Hub 2026-12-05",
+     "body": "Added a visitor counter. One small script for every app reports visits, and the hub keeps the totals."
     }
    ],
-   "description": "Traces manual figures into parts and shows them in an exploded 3D view.",
-   "homepage": "https://2026-11-25-blue-manualrebuild.vercel.app",
+   "description": "Shared score board and live plays feed that the games send their scores to.",
+   "homepage": "https://2026-10-30-orange-scores.vercel.app",
    "topics": [
-    "3d",
-    "svg",
-    "threejs",
-    "tool"
+    "backend",
+    "scores",
+    "tool",
+    "vercel"
    ]
   },
   {
-   "repo": "2026-11-25-blue-cliprig",
+   "repo": "2026-11-24-green-filecensus",
    "releases": [
     {
-     "tag": "v2026.11.30",
-     "target": "f901b26573f9a6ddc8c504f6fcd759d01e5a9ef6",
-     "name": "ClipRig 2026-11-30",
-     "body": "Added an Ad kit tab with store posters, store text and per store clip versions, plus a lighter Showcase look. Clips keep cutting after you leave the app, unfinished recordings are picked up on open, and clips can be 3 or 5 seconds long. Games can be played from a local server on the phone with no internet, and the Library opens as one folder per app. Added a Punchlines screen with shout controls, a searchable game list, a Dark look option, and i buttons with plain answers. Fixed two crashes on open and added a crash screen that shows the error."
+     "tag": "v2026.11.24-2",
+     "target": "2ab9e5129c3439efc31619fbb82c7d8492903d50",
+     "name": "FileCensus 2026-11-24",
+     "body": "The Census action is now a single button in the banner, and the status moved into Statistics. Added a fleet index client, and verified that trash moves and erases work and that flagged files which come back are caught. Removed the status ticker."
+    },
+    {
+     "tag": "v2026.11.26",
+     "target": "87acab179db49e2791fe292a9c176caf878e5705",
+     "name": "FileCensus 2026-11-26",
+     "body": "Added a way to find duplicate files across phones."
     }
    ],
-   "description": "Android app that records your screen, finds highlights, and edits clips.",
+   "description": "An Android app that inventories files, finds duplicates, and visualizes the catalog",
    "homepage": "",
    "topics": [
     "android",
-    "kotlin",
-    "tool",
-    "video"
+    "files",
+    "tool"
    ]
   },
   {
-   "repo": "raineurysm",
+   "repo": "2026-11-24-green-fleetindex",
    "releases": [
     {
-     "tag": "v2026.11.30",
-     "target": "e74124290f12232634287cae7e00f85768b6b560",
-     "name": "Raineurysm 2026-11-30",
-     "body": "Added a store cover, a thumbnail and a version 18 download zip for store listings. Added a build made for CrazyGames."
-    },
-    {
-     "tag": "v2026.12.02",
-     "target": "8eddfa93dba0e41bd99790d19748ddcf7dbb137d",
-     "name": "Raineurysm 2026-12-02",
-     "body": "Added a Windows desktop build for Steam."
+     "tag": "v2026.11.26",
+     "target": "18ea6a344c1a946f47cdc50d26e6e6cb4d6464f5",
+     "name": "Fleet Index 2026-11-26",
+     "body": "Added duplicate finding across phones to the server."
     }
    ],
-   "description": "A rain music toy where falling rain hits vessels that play notes.",
-   "homepage": "https://raineurysm.vercel.app",
+   "description": "A server where FileCensus phones share inventories and find which phone holds a file",
+   "homepage": "",
    "topics": [
-    "music",
-    "toy",
-    "vercel",
-    "visualizer"
+    "android",
+    "backend",
+    "nodejs",
+    "tool"
    ]
   },
   {
-   "repo": "ascend",
-   "releases": [
-    {
-     "tag": "v2026.12.01",
-     "target": "98e70e2630cab688772149dab706586574d1d0e0",
-     "name": "Ascend 2026-12-01",
-     "body": "Added a download build of the current game for the itch page, plus store listing photos sized for screenshots."
-    },
-    {
-     "tag": "v2026.12.02",
-     "target": "2f4505aa9cb367aab1c35cf150903d179ee4cd2e",
-     "name": "Ascend 2026-12-02",
-     "body": "Added a cover image, a Facebook Instant Games build with icon, cover, banner and preview video, and a one download upload kit. Added a Steam desktop build with a Windows build workflow."
-    }
-   ],
-   "description": "Vertical platformer with endless platforms, many modes, and global leaderboards.",
-   "homepage": "https://ascend-pearl-ten.vercel.app",
-   "topics": [
-    "game",
-    "mobile",
-    "platformer",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "mill-ionaire",
-   "releases": [
-    {
-     "tag": "v2026.11.30",
-     "target": "6e6b97eca8846f471dc443dbf24bcab86b71deb1",
-     "name": "Mill-ionaire 2026-11-30",
-     "body": "Added a CrazyGames build that saves through the platform's data module. It drops the creator seal, donate pill and outside links, hides the outside high score board, and lands new players straight on the mill. Added covers and preview videos for the store listing."
-    }
-   ],
-   "description": "A letter shop tycoon built around a simulated knee mill that grows into a factory.",
-   "homepage": "https://mill-ionaire.vercel.app",
-   "topics": [
-    "game",
-    "simulator",
-    "tycoon",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "mobbyhill",
-   "releases": [
-    {
-     "tag": "v2026.11.30",
-     "target": "48108b5a2911f1e384980d54812aca57ca74f735",
-     "name": "MobbyHill 2026-11-30",
-     "body": "Added a CrazyGames build of MobbyHill, with covers and preview videos for the store listing."
-    }
-   ],
-   "description": "A wireframe off road hill climb for the phone with tilt steering and score hub scores.",
-   "homepage": "https://mobbyhill.vercel.app",
-   "topics": [
-    "driving",
-    "game",
-    "mobile",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "starwake-game",
-   "releases": [
-    {
-     "tag": "v2026.12.01",
-     "target": "7c494788652fde4c1f931f5916722ea9ff151182",
-     "name": "Starwake 2026-12-01",
-     "body": "Fixed a blank page caused by the main script not closing before the creator seal."
-    }
-   ],
-   "description": "A star chart strategy game where a grey Bloom spreads across the map.",
-   "homepage": "https://starwake-game.vercel.app",
-   "topics": [
-    "game",
-    "strategy",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-12-03-snug-wars",
-   "releases": [
-    {
-     "tag": "v2026.12.04",
-     "target": "80188470d1187598de67fad93449cb1b1e8baafc",
-     "name": "Snug Wars 2026-12-04",
-     "body": "Created Snug Wars, a top down strategy game. Pick a matchup of astronauts against aliens, wolves against coyotes, or squirrels, then press Start. You spend gold to build structures and train units, and raids arrive in waves."
-    }
-   ],
-   "description": "A top down strategy game with astronauts against aliens, wolves against coyotes, and squirrels.",
-   "homepage": "https://snug-wars.vercel.app",
-   "topics": [
-    "game",
-    "strategy",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-12-04-blue-cydgame",
-   "releases": [
-    {
-     "tag": "v2026.12.04",
-     "target": "212fd7d5b7ba903f4d95d824fb4271ca12d80c07",
-     "name": "CYD Game 2026-12-04",
-     "body": "Created CYD Game, first proof firmware for the ESP32-2432S028R board, often called the Cheap Yellow Display. It detects the screen type on its own, draws with a blue accent, reads the touch panel, beeps, and lights the LED blue. A web flasher page installs it from the browser over USB. Press BOOT after startup to cycle screen profiles if the picture looks wrong."
-    }
-   ],
-   "description": "First proof firmware and web flasher for the ESP32-2432S028R Cheap Yellow Display board.",
-   "homepage": "https://sudosilo.github.io/2026-12-04-blue-cydgame/2026-12-04-blue-cydgame-v1.html",
-   "topics": [
-    "firmware",
-    "esp32",
-    "github-pages"
-   ]
-  },
-  {
-   "repo": "field-twin",
-   "releases": [
-    {
-     "tag": "v2026.12.02",
-     "target": "4e3c86e8d4be05b12ff9840ef6c9427dd8859006",
-     "name": "Field Twin 2026-12-02",
-     "body": "The Field Twin Companion drives a round screen as a gauge beside its main screen, with a heading up compass, speed, a pointer to the next turn and a road roughness arc. It reads the LIS3DH accelerometer board, and its GPS works with the two data wires in either order."
-    },
-    {
-     "tag": "v2026.12.03",
-     "target": "c20cb4224870750ed671cac114c56c6cc0b9c425",
-     "name": "Field Twin 2026-12-03",
-     "body": "The Field Twin Companion shows directions on its round screen now: distance and the next turn across the top, a heading up map with the route in the middle, speed and miles to go below. The small screen and the board light flash a color for a new turn, notices, arrival, going off route and Field Chat. The round screen moved to the left header pins and the accelerometer to GPIO18 and GPIO19."
-    },
-    {
-     "tag": "v2026.12.04",
-     "target": "da6991906e4ea78e55e904fe9b602008aa1a8db7",
-     "name": "Field Twin 2026-12-04",
-     "body": "The Field Twin Companion round screen keeps its middle clear for the map: small compass letters on the rim, a small speed readout and a signal icon in the corners, and no status words. It turns dark after sunset and light after sunrise from the clock and your position, the way a car dashboard does. The phone now sends its compass and clock to the companion."
-    }
-   ],
-   "description": "A field log with a map, receipts, mileage, and an Android app that tracks stops.",
-   "homepage": "https://field-twin-teal.vercel.app",
-   "topics": [
-    "field-service",
-    "map",
-    "tool",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "ordersim",
-   "releases": [
-    {
-     "tag": "v2026.11.29",
-     "target": "8f112c4ffbb0146e2f5aac59dbb7dbc74312b72f",
-     "name": "ORDERSIM 2026-11-29",
-     "body": "Pancakes merged in as its own mode with a card on the scenario list. The hamburger menu resume, restart, and quit buttons drive it, the game pauses while the menu is open, and its best run shows on the card.\n2026-11-29, v2026.11.29. Version four. Welcome to the Madness merged in as its own mode with a card on the scenario list. The hamburger menu resume, restart, and quit buttons drive it while it is open, and its best shift shows on the card. Frontend renamed to ordersim-v4.html with the vercel.json rewrite updated.\n2026-11-08, v2026.11.08. Version three. Tutorial, drive thru, and daily shift scenarios. Paper rolls, allergy confirms, 86 items, voids, order changes, offline screens with reboot, rush and delivery tickets, all day count, recall, pause, hamburger menu with settings, sound, vibration, achievements, career stats, run history, graded shift report. Frontend renamed to ordersim-v3.html with a vercel.json rewrite.\n2026-10-10, v2026.10.10. First release. Version 2 has a light theme, callsigns, local best scores, and an online leaderboard."
-    }
-   ],
-   "description": "Restaurant kitchen rush game with a leaderboard.",
-   "homepage": "https://ordersim.vercel.app",
-   "topics": [
-    "game",
-    "restaurant-tech",
-    "simulator",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "rat",
-   "releases": [
-    {
-     "tag": "v2026.11.29",
-     "target": "db3fd356ca00465078ca6c094139da6387b831a4",
-     "name": "RAT 2026-11-29",
-     "body": "Merged the RAT-30 Visual Deck into the site as deck.html. A DECK button in the player opens the deck with the current track loaded, and the deck has a TRACKS button back to the hub."
-    }
-   ],
-   "description": "Music player with a track hub and a visualizer for each song.",
-   "homepage": "https://rat-site-gilt.vercel.app",
-   "topics": [
-    "music",
-    "vercel",
-    "visualizer"
-   ]
-  },
-  {
-   "repo": "2026-11-28-green-buffet-tycoon",
+   "repo": "hire-portal",
    "releases": [
     {
      "tag": "v2026.11.28",
-     "target": "7e1cf1728250cd7b2f123b2b4e0a71ba6c8a3ac1",
-     "name": "Buffet Tycoon 2026-11-28",
-     "body": "Created Buffet Tycoon and moved it to GitHub Pages. Version 3 added a host stand, bussers, a kitchen based on ORDERSIM, and staff."
-    },
-    {
-     "tag": "v2026.11.29",
-     "target": "9e1e5a8999957001d74060efaec1d77586897c98",
-     "name": "Buffet Tycoon 2026-11-29",
-     "body": "Added a small static server so the game can also run on Railway."
+     "target": "75de0d2b6ae47a9265f51262049f91cff030ba7e",
+     "name": "Hire Portal 2026-11-28",
+     "body": "Added a new generalist posting to the open positions page. The application gained a Your experience step where applicants check what they have hands on experience with, with a button that explains what to share."
     }
    ],
-   "description": "A restaurant game where you run a buffet with a host stand, bussers, and staff.",
-   "homepage": "https://sudosilo.github.io/2026-11-28-green-buffet-tycoon/2026-11-28-green-buffet-v3.html",
+   "description": "A practice job application portal that teaches what to share at each step",
+   "homepage": "https://hire-portal-six.vercel.app",
    "topics": [
-    "game",
-    "restaurant-tech",
-    "github-pages"
-   ]
-  },
-  {
-   "repo": "2026-12-01-orange-adserver",
-   "releases": [
-    {
-     "tag": "v2026.12.01",
-     "target": "716683ec1150af1e225490004308a67d2df7979c",
-     "name": "Ad Server 2026-12-01",
-     "body": "Created the ad server. It serves ads to other sites, counts views and taps, and tests different lines, icons, colors, and buttons to favor the ones people tap most."
-    }
-   ],
-   "description": "A server that serves ads to other sites, counts views and taps, and favors what people tap most.",
-   "homepage": "",
-   "topics": [
-    "backend",
-    "ads",
-    "nodejs"
-   ]
-  },
-  {
-   "repo": "2026-12-01-orange-pressparts",
-   "releases": [
-    {
-     "tag": "v2026.12.01",
-     "target": "f0713633982abd511ec79e57089042163c426632",
-     "name": "Web Press Simulator 2026-12-01",
-     "body": "Created the web press simulator. Added a 67 press hardware exploded view and a hardware log behind a login. Put the press software in, with the hardware view as its Hardware tab. Started over on the simulator, with the exploded view and log as a menu screen."
-    }
-   ],
-   "description": "A web press simulator with a press hardware exploded view and a hardware log behind a login.",
-   "homepage": "https://2026-12-01-orange-pressparts.vercel.app",
-   "topics": [
-    "simulator",
-    "tool",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-12-01-orange-ruststumbler",
-   "releases": [
-    {
-     "tag": "v2026.12.01",
-     "target": "5fbf3a0d73cad010bc70b93216bc023fea5525a8",
-     "name": "Rust Stumbler 2026-12-01",
-     "body": "Created Rust Stumbler, an app that serves up Rust concepts one at a time. Added a concepts list, a history, and a saved list."
-    }
-   ],
-   "description": "An app that serves up Rust concepts one at a time, with a history and a saved list.",
-   "homepage": "https://2026-12-01-orange-ruststumbler.vercel.app",
-   "topics": [
-    "tool",
+    "demo",
     "education",
-    "vercel"
+    "tool"
    ]
   },
   {
-   "repo": "2026-12-01-orange-webpath",
+   "repo": "2026-11-26-orange-centipede",
    "releases": [
     {
-     "tag": "v2026.12.01",
-     "target": "5f589b1b2789b1e0a545a41819d6c24515e2ba46",
-     "name": "Web Path 3D 2026-12-01",
-     "body": "Created Web Path 3D, a 3D app for laying out the path of a web through a press. The app now sits behind a login. Added dome rollers under the web, undo and redo, a machine note, and notes on each part."
-    },
-    {
-     "tag": "v2026.12.02",
-     "target": "51f5a7233fb71e125c7158fad42156ececb13494",
-     "name": "Web Path 3D 2026-12-02",
-     "body": "Added a layouts list and unwind and rewind rolls. Web paths sent from Manual Rebuild now open as their own layout."
-    },
-    {
-     "tag": "v2026.12.03",
-     "target": "5d34258f3ff247d4f58fe5e09dbf89ada7974670",
-     "name": "Web Path 3D 2026-12-03",
-     "body": "Added multiple lanes. Each lane is drawn at its own place across the machine, and you can split a lane off any roller."
+     "tag": "v2026.11.27",
+     "target": "5a9576a61127189f0b19f99464f7deeab4a7b4cd",
+     "name": "Centipede Text Edition 2026-11-27",
+     "body": "Moved how to play into an info button, added a creator seal footer, and fixed the score board wrapping when it is empty."
     }
    ],
-   "description": "A 3D app for laying out the path of a web through a press, behind a login.",
-   "homepage": "https://2026-12-01-orange-webpath.vercel.app",
+   "description": "A centipede arcade shooter drawn entirely in letters",
+   "homepage": "https://2026-11-26-orange-centipede.vercel.app",
    "topics": [
-    "tool",
-    "threejs",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-12-02-purple-scopecontrol",
-   "releases": [
-    {
-     "tag": "v2026.12.02",
-     "target": "a6b6ae43c783b449be140873bb98198e6bbe924b",
-     "name": "Scope Control 2026-12-02",
-     "body": "Created Scope Control, an air traffic control shift game. You set altitude, speed, and heading, send aircraft direct, and clear them to land. You can pause and speed up time, and start a new shift when the old one ends."
-    }
-   ],
-   "description": "An air traffic control shift game where you set altitude, speed, and heading.",
-   "homepage": "https://2026-12-02-purple-scopecontrol.vercel.app",
-   "topics": [
+    "arcade",
     "game",
-    "simulator",
+    "shooter",
     "vercel"
    ]
   },
   {
-   "repo": "2026-12-03-blue-printscout",
+   "repo": "2026-11-27-blue-familytree",
    "releases": [
     {
-     "tag": "v2026.12.03",
-     "target": "3f7066f2d53c781cf5ebc9ac707fabda081c3bf1",
-     "name": "Printscout 2026-12-03",
-     "body": "Created Printscout, a ranking of 3D printed parts selling on Etsy, with a backend and a web page. The page now reads its data from the Railway backend."
+     "tag": "v2026.11.30",
+     "target": "8b4f75da0f91fc9f304f99f2c689e83dd78e4a66",
+     "name": "Family Tree 2026-11-30",
+     "body": "The front page of the site now sends visitors straight to the game."
     }
    ],
-   "description": "A ranking of 3D printed parts selling on Etsy, with a backend and a web page.",
-   "homepage": "https://2026-12-03-blue-printscout.vercel.app",
-   "topics": [
-    "tool",
-    "backend",
-    "vercel",
-    "railway"
-   ]
-  },
-  {
-   "repo": "2026-12-03-green-espilo",
-   "releases": [
-    {
-     "tag": "v2026.12.03",
-     "target": "ed16e6e4de4fd86a755ba46faaef16a0ef0c65e7",
-     "name": "Espilo 2026-12-03",
-     "body": "Created Espilo, firmware for an ESP32-S3 remote power button with a setup page, snapshot, power and reset actions, and wifi updates. Added a login with sessions, power actions, motion sensor support, SD card logging, events, and a wiring page. Version 3 added a local motion watch with polygon outlines, an Ask AI view, and updating from GitHub. Failed builds now publish their compile log."
-    }
-   ],
-   "description": "Firmware for an ESP32-S3 remote power button with a login, motion watch, and SD logging.",
+   "description": "A year by year family and career simulation",
    "homepage": "",
    "topics": [
-    "firmware",
-    "esp32",
-    "tool"
+    "family",
+    "game",
+    "simulator"
+   ]
+  },
+  {
+   "repo": "2026-11-27-orange-parallaxwire",
+   "releases": [
+    {
+     "tag": "v2026.11.28",
+     "target": "5f890ce114f4965a670bd4ae113e4859df3daa55",
+     "name": "Parallax Wire 2026-11-28",
+     "body": "Added a noise floor on heights, an automatic height sign, notes that stay saved, and a higher default work size. Matching now handles phones at different heights and angles, and the automatic object pick is smarter."
+    }
+   ],
+   "description": "Turns multi phone photos and 3D captures into refined images and wireframes",
+   "homepage": "https://2026-11-27-orange-parallaxwire.vercel.app",
+   "topics": [
+    "3d",
+    "photo",
+    "tool",
+    "vercel"
    ]
   },
   {
    "repo": "2026-12-03-green-restarting",
    "releases": [
     {
-     "tag": "v2026.12.03",
-     "target": "14e9e90978e5241ef32a1f8473e3b33432b75aa9",
-     "name": "Restarting 2026-12-03",
-     "body": "Created Restarting, a black screen in the style of a computer restart with a spinning ring and the word Restarting. Tapping anywhere goes fullscreen."
+     "tag": "v2026.12.05",
+     "target": "803250cc7388559f1ba69361abe342180bdd15da",
+     "name": "Restarting 2026-12-05",
+     "body": "Added a hidden music reactive mode. Seven quick taps open a menu where the screen can react to the microphone or a music file. A beat locked music mode followed."
     }
    ],
    "description": "A black screen in the style of a computer restart, with a spinning ring.",
    "homepage": "https://2026-12-03-green-restarting.vercel.app",
    "topics": [
     "tool",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "pajamastan-presentations",
-   "releases": [
-    {
-     "tag": "v2026.12.02",
-     "target": "1aa7cfcd53b558aeca9b33c999206dce91042f89",
-     "name": "Pajamastan Presentations 2026-12-02",
-     "body": "Created Pajamastan Presentations, a slide maker with layouts, titles, text, and pictures. You can reorder, duplicate, and delete slides, open a saved file, and present the deck."
-    }
-   ],
-   "description": "A slide maker with layouts, titles, text, and pictures that can present the deck.",
-   "homepage": "",
-   "topics": [
-    "tool",
-    "slides",
-    "pajamastan"
-   ]
-  },
-  {
-   "repo": "rat30-deck",
-   "releases": [
-    {
-     "tag": "v2026.11.29",
-     "target": "f8720c17719f341abf54341fa93682e89b352425",
-     "name": "RAT-30 Visual Deck 2026-11-29",
-     "body": "Added the RAT-30 deck page, taken from the live site."
-    }
-   ],
-   "description": "A visual deck page for the RAT-30 taken from the live site.",
-   "homepage": "https://rat30-deck.vercel.app",
-   "topics": [
-    "music",
-    "visualizer",
     "vercel"
    ]
   }
