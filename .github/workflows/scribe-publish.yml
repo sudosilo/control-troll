@@ -7,13 +7,16 @@ on:
     branches: [main]
     paths: [scribe/publish.json]
   workflow_dispatch:
-permissions:
-  contents: write
+permissions: {}
 jobs:
   publish:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Publish releases and repo settings
         env:
           GH_TOKEN: ${{ secrets.SCRIBE_TOKEN }}

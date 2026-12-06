@@ -10,11 +10,12 @@ on:
 concurrency:
   group: fixer
   cancel-in-progress: false
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
 jobs:
   run:
+    permissions:
+      contents: write
+      id-token: write
     # Only after a morning check (scheduled or started by hand), not after test edits.
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -22,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: true
           token: ${{ secrets.SCRIBE_TOKEN }}
           fetch-depth: 0
       - name: Sign git in as the account
@@ -45,7 +47,7 @@ jobs:
       - name: Note the start time
         id: now
         run: echo "t=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
         id: claude
         if: steps.once.outputs.skip != 'yes'
         env:

@@ -8,13 +8,16 @@ on:
   push:
     branches: [main]
     paths: [check.js, tests.js, history.js, queue.js, "tests/**", apps.json, .github/workflows/daily-check.yml]
-permissions:
-  contents: write
+permissions: {}
 jobs:
   check:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Skip if this morning already ran
         id: gate
         env:
