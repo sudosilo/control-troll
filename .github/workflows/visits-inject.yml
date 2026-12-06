@@ -1,0 +1,36 @@
+name: visits-inject
+# Adds the visitor counter script to every app repo, 90 repos a day to stay under Vercel's daily deploy cap.
+# Uses the SCRIBE_TOKEN secret for access to every repo. Stops doing anything once every repo is done.
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [visits/inject.py, .github/workflows/visits-inject.yml]
+permissions: {}
+jobs:
+  inject:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the counter is live
+        run: |
+          curl -s -A "Mozilla/5.0 counter-check" "https://2026-10-30-orange-scores.vercel.app/api/hit?site=control-troll.check" ; echo
+          curl -s "https://2026-10-30-orange-scores.vercel.app/api/visits" | head -c 400 ; echo
+      - name: Add the counter to app repos
+        env:
+          GH_TOKEN: ${{ secrets.SCRIBE_TOKEN }}
+        run: python3 visits/inject.py
+      - name: Save progress
+        run: |
+          git config user.name "control-troll-scribe"
+          git config user.email "control-troll-scribe@users.noreply.github.com"
+          git add visits/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "visits inject progress"
+          git pull --rebase origin main
+          git push
