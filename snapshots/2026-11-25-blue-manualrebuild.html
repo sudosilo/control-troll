@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Manual Rebuild</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#f4f5f7;color:#1d2330;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -22,6 +23,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 <h1>Manual Rebuild</h1>
 <input id="e" type="email" placeholder="Email" autocomplete="username" required>
 <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+<div id="ts1" style="min-height:65px"></div>
 <button>Sign in</button>
 <div id="m"></div>
 <button type="button" class="link" id="toReq">Request access</button>
@@ -31,6 +33,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 <input id="rn" type="text" placeholder="Your name" maxlength="100" required>
 <input id="re" type="email" placeholder="Email" required>
 <textarea id="rt" placeholder="What you will use it for" maxlength="500"></textarea>
+<div id="ts2" style="min-height:65px"></div>
 <button>Send request</button>
 <div id="rm"></div>
 <button type="button" class="link" id="toSign">Back to sign in</button>
@@ -98,13 +101,23 @@ fr.srcdoc=await r.text();f.hidden=true;fr.hidden=false;
 }
 const s=await sb.auth.getSession();
 if(s.data.session){try{await gate()}catch(e){f.hidden=false;m.textContent='Sign in again'}}else f.hidden=false;
+/* GREEN PHONE EDIT: Cloudflare human check on sign in and request access. Each check token works once, so it resets after every try. */
+const TS_KEY='0x4AAAAAAGhlmMu8An5cIsRC',TS={};
+function tsMount(id){const go=()=>{if(!window.turnstile)return setTimeout(go,300);if(TS[id]!=null)return;TS[id]=turnstile.render('#'+id,{sitekey:TS_KEY,theme:'light',size:'flexible','error-callback':c=>{const t='Human check error '+c;(id==='ts1'?m:rm).textContent=t;fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tserr',code:String(c).slice(0,20)})}).catch(()=>{});return true}})};go()}
+function tsToken(id){try{return window.turnstile&&TS[id]!=null?turnstile.getResponse(TS[id]):''}catch(e){return''}}
+function tsReset(id){try{if(window.turnstile&&TS[id]!=null)turnstile.reset(TS[id])}catch(e){}}
+if(!f.hidden)tsMount('ts1');new MutationObserver(()=>{if(!f.hidden)tsMount('ts1')}).observe(f,{attributes:true});
 const rf=document.getElementById('rf'),rm=document.getElementById('rm');
-document.getElementById('toReq').onclick=()=>{f.hidden=true;rf.hidden=false;rm.textContent='';};
+document.getElementById('toReq').onclick=()=>{f.hidden=true;rf.hidden=false;rm.textContent='';tsMount('ts2')};
 document.getElementById('toSign').onclick=()=>{rf.hidden=true;f.hidden=false;};
 rf.addEventListener('submit',async ev=>{ev.preventDefault();rm.textContent='Sending';
-try{const r=await fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',name:document.getElementById('rn').value,email:document.getElementById('re').value,note:document.getElementById('rt').value})});
-const d=await r.json().catch(()=>({}));rm.textContent=r.ok?'Request sent. You will get a login once it is approved.':(d.error||'Could not send the request');if(r.ok)rf.reset();}catch(e){rm.textContent='Could not send the request';}});
-f.addEventListener('submit',async ev=>{ev.preventDefault();m.textContent='Signing in';const r=await sb.auth.signInWithPassword({email:document.getElementById('e').value,password:document.getElementById('p').value});if(r.error){m.textContent='Sign in failed';fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'failed',email:document.getElementById('e').value})}).catch(()=>{});return;}try{await gate()}catch(e){m.textContent='Two-factor could not start: '+(e.message||e)}});
+try{const r=await fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',captcha:tsToken('ts2'),name:document.getElementById('rn').value,email:document.getElementById('re').value,note:document.getElementById('rt').value})});
+const d=await r.json().catch(()=>({}));tsReset('ts2');rm.textContent=r.ok?'Request sent. You will get a login once it is approved.':(d.error||'Could not send the request');if(r.ok)rf.reset();}catch(e){rm.textContent='Could not send the request';}});
+f.addEventListener('submit',async ev=>{ev.preventDefault();const cap=tsToken('ts1');if(!cap){m.textContent='Wait for the human check to finish';return}m.textContent='Signing in';
+let d={},r;try{r=await fetch('/api/2026-11-25-blue-manualrebuild-v5-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',captcha:cap,email:document.getElementById('e').value,password:document.getElementById('p').value})});d=await r.json().catch(()=>({}))}catch(e){}
+tsReset('ts1');if(!r||!r.ok||!d.access_token){m.textContent=(d&&d.error)||'Sign in failed';return}
+const s2=await sb.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});if(s2.error){m.textContent='Sign in failed';return}
+try{await gate()}catch(e){m.textContent='Two-factor could not start: '+(e.message||e)}});
 </script>
 </body>
 </html>
