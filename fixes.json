@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-06T03:39:58.753Z",
+  "builtAt": "2026-12-06T21:21:43.630Z",
   "budget": {
     "minutes": 15,
     "note": "Stop when the budget runs out, log what was found, move to the next job."
@@ -269,6 +269,39 @@
       "features": [],
       "knownProblem": null,
       "snapshot": "snapshots/2026-12-01-orange-webpath.html"
+    },
+    {
+      "app": "mary-jane-man",
+      "url": "https://mary-jane-man.vercel.app",
+      "kind": "test-failing",
+      "since": "2026-12-06",
+      "status": 200,
+      "failing": [
+        {
+          "test": "start shows the maze",
+          "error": "locator.click: Timeout 6000ms exceeded.",
+          "testFile": "tests/mary-jane-man.json"
+        },
+        {
+          "test": "info opens and closes",
+          "error": "locator.click: Timeout 6000ms exceeded.",
+          "testFile": "tests/mary-jane-man.json"
+        }
+      ],
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 ()",
+        "console: Failed to load resource: the server responded with a status of 404 ()",
+        "console: Failed to load resource: the server responded with a status of 404 ()",
+        "console: Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "features": [
+        "Maze chase game starts with the start button, with score, lives and level shown.",
+        "Player moves through the maze eating every nug to clear the level.",
+        "Four pipe enemies chase the player, and a golden nug scares them.",
+        "Info screen opens with back, and game over offers try again."
+      ],
+      "knownProblem": null,
+      "snapshot": "snapshots/mary-jane-man.html"
     }
   ]
 }
