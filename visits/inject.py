@@ -4,7 +4,7 @@ import json, os, re, subprocess, tempfile, shutil
 
 TAG = '<script src="https://2026-10-30-orange-scores.vercel.app/visit.js" defer></script>'
 MARK = "orange-scores.vercel.app/visit.js"
-LIMIT = int(os.environ.get("LIMIT", "90"))
+LIMIT = int(os.environ.get("LIMIT", "35"))
 SKIP = {"control-troll", "sudosilo", "2026-10-30-orange-scores"}
 STATE = "visits/state.json"
 
