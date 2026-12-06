@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 43731,
+ "duration_api_ms": 28141,
  "stop_reason": "end_turn",
- "session_id": "7bc48102-9764-4e1e-9231-57490dc2647c",
- "total_cost_usd": 0.22888869999999997,
+ "session_id": "6fca8d21-0286-4e2e-bbf2-c467eb7c90b0",
+ "total_cost_usd": 0.159842,
  "usage": {
-  "input_tokens": 30,
-  "cache_creation_input_tokens": 32172,
-  "cache_read_input_tokens": 516605,
-  "output_tokens": 4835,
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 25064,
+  "cache_read_input_tokens": 245598,
+  "output_tokens": 3486,
   "output_tokens_details": {
-   "thinking_tokens": 1028
+   "thinking_tokens": 770
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 32172,
+   "ephemeral_1h_input_tokens": 25064,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 375,
-    "cache_read_input_tokens": 44667,
-    "cache_creation_input_tokens": 907,
+    "output_tokens": 537,
+    "cache_read_input_tokens": 37780,
+    "cache_creation_input_tokens": 686,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 907
+     "ephemeral_1h_input_tokens": 686
     },
     "type": "message"
    }
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 30,
-   "outputTokens": 4835,
-   "cacheReadInputTokens": 516605,
-   "cacheCreationInputTokens": 32172,
+   "inputTokens": 18,
+   "outputTokens": 3486,
+   "cacheReadInputTokens": 245598,
+   "cacheCreationInputTokens": 25064,
    "webSearchRequests": 0,
-   "costUSD": 0.22875849999999998,
+   "costUSD": 0.1597118,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 1028,
+   "thinkingTokens": 770,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 32172,
+   "cacheCreationEphemeral1hInputTokens": 25064,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,17 +101,17 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 15,
+ "num_turns": 9,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked three jobs: snapshot-engine-pied, j30p4rdy and tower-builder-one. I skipped mission-operator and 2026-11-26-orange-casino, which were logged yesterday with the same errors.\n\n**snapshot-engine-pied.** This host turned out to be the live deploy of the signal-snapshot-backend repo. The signal-snapshot panel uses it as its API address. The root returns 404 because the deployed copy has no home page, but /health returns 200 with status ok. I opened a pull request that points the daily check at /health through apps.json. I did not push to main. The earlier \"repo not found\" logs were wrong, and I corrected the note for this app.\n\n**j30p4rdy.** The test fix in control-troll pull request 1 is still open and unmerged. Main keeps the old failing test until someone merges it. I logged it as needs decision.\n\n**tower-builder-one.** The test fix in control-troll pull request 2 is still open and unmerged. I logged it as needs decision too.\n\nI committed the fix log and the notes to main and pushed.\n\nPull request: github.com/sudosilo/control-troll/pull/7",
- "ttft_ms": 1167,
+ "result": "I worked three apps this run: ghost-kitchen-builder, rtss-sigma and tile-spinner. I opened no new pull requests, because none of them needed one.\n\nThe other ten jobs were skipped. Six were attempted within the last 3 days with the same error: snapshot-engine-pied, mission-operator, 2026-11-26-orange-casino, j30p4rdy, tower-builder-one and the ruststumbler entry. I took the first three eligible jobs in listed order, so campus-ebutuoy, 2026-11-26-orange-bingo, 2026-12-01-orange-pressparts, 2026-12-01-orange-webpath and mary-jane-man were not touched.\n\nGhost-kitchen-builder still serves RDSS V3, and the test still describes the old Build, Demo and Export screens. The developer has to set the new spec. Recent pushes were only footer and counter commits.\n\nRtss-sigma is waiting on an earlier fix. Pull request 3 has the new V3 selectors and is still open and unmerged, so main keeps the failing test. I did not open a duplicate.\n\nTile-spinner is in the same state. Pull request 4 has the new selectors and is still open and unmerged. The elements it relies on are still on the live page.\n\nI logged all three as needs decision in fix-log.json. I also added a note to agents/notes/general.md about the stale pull requests and about footer commits making pushed dates useless. I pushed both to main.\n\nPull requests waiting on a merge: github.com/sudosilo/control-troll/pull/3 and github.com/sudosilo/control-troll/pull/4.",
+ "ttft_ms": 1267,
  "type": "result",
- "duration_ms": 54692,
- "uuid": "ac9cdd1e-763f-4a67-a511-e50729b69c25",
- "ttft_stream_ms": 890,
- "time_to_request_ms": 379,
- "first_content_frame_ms": 891,
+ "duration_ms": 32611,
+ "uuid": "96f6e7f1-0547-48ef-8503-0b5a636141ec",
+ "ttft_stream_ms": 989,
+ "time_to_request_ms": 434,
+ "first_content_frame_ms": 989,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 30,
-   "outputTokens": 4835,
-   "cacheReadInputTokens": 516605,
-   "cacheCreationInputTokens": 32172,
+   "inputTokens": 18,
+   "outputTokens": 3486,
+   "cacheReadInputTokens": 245598,
+   "cacheCreationInputTokens": 25064,
    "webSearchRequests": 0,
-   "costUSD": 0.22875849999999998,
+   "costUSD": 0.1597118,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 1028,
+   "thinkingTokens": 770,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 32172,
+   "cacheCreationEphemeral1hInputTokens": 25064,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-05T21:22:33.343Z"
+ "written_at": "2026-12-06T21:22:43.256Z"
 }
