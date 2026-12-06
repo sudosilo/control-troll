@@ -1,0 +1,31 @@
+name: pages-move
+# One time move: turns on GitHub Pages for five static apps and waits until each Pages copy answers 200.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pages-move.yml]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Turn on Pages and check
+        env:
+          GH_TOKEN: ${{ secrets.SCRIBE_TOKEN }}
+        run: |
+          for r in 2026-11-25-ten-turn-machine 2026-11-27-orange-whatareyou beewars cockpit-racer anthropic-percentage-pop-up-game; do
+            b=$(gh api repos/sudosilo/$r --jq .default_branch)
+            gh api -X POST repos/sudosilo/$r/pages -f "source[branch]=$b" -f "source[path]=/" --jq .html_url || echo "$r pages already on or failed"
+          done
+          for i in $(seq 1 40); do
+            bad=0
+            for r in 2026-11-25-ten-turn-machine 2026-11-27-orange-whatareyou beewars cockpit-racer anthropic-percentage-pop-up-game; do
+              c=$(curl -s -o /dev/null -w '%{http_code}' https://sudosilo.github.io/$r/)
+              echo "$r $c"; [ "$c" = 200 ] || bad=1
+            done
+            [ $bad = 0 ] && echo ALL LIVE && exit 0
+            sleep 30
+          done
+          exit 1
