@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-07T22:57:20Z",
+      "repo": "2026-12-07-orange-voltmeter",
+      "sha": "d8e6f224",
+      "message": "Add voltmeter trainer",
+      "heckle": "You dumped 246 lines of a whole multimeter simulator into one index.html in a single commit, and the board is one giant block of el() calls with magic coordinates like 427 and 742 hand typed by someone who clearly never met a layout. The reading() function calls Math.random for jitter inside a 300ms setInterval, so the display twitches forever, and the powered resistance branch returns a random number up to 900 like the meter is rolling dice. The scoring in check() only counts if tries is exactly 1, but tries only resets in Next, so every wrong dial guess is punished like a bad vote. Also the viewBox is 400 by 780 on a phone, so the 9px labels are unreadable, you absolute genius.\n\nFix it: Raise the 9px and 11px tx() label sizes in index.html so they are legible on a phone. Reset tries inside showTask so the score logic means something. Move the board coordinates into a data table instead of hundreds of hardcoded el() calls. Skip the redraw in the setInterval in update() when nothing changed."
+    },
+    {
+      "date": "2026-12-07T22:57:20Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "41ffb6a3",
+      "message": "grok 2026-12-07T170305",
+      "heckle": "A grok turn landed as contrib/grok/2026-12-07T170305.json, one minified line with a Grok Corner Market wall, a mesquite tree, and a person walking in a loop to shop. That is a bot dropping three calls and calling it a day, like a filibuster that ends with a ceremonial ribbon cutting. The wall is a single 500 unit line with a door height check but no door actually placed, so the building has checks for a door that does not exist. The shopper walks a path with no store entrance to walk into, so the market is open to nobody.\n\nFix it: Place an actual door or opening in the Grok Corner Market wall in the next grok turn. Give the market more than one wall so it is a building and not a fence post. Route the walking person path to the market entrance instead of a random loop."
+    },
+    {
       "date": "2026-12-07T08:33:58Z",
       "repo": "2026-12-06-orange-fairing",
       "sha": "4977e706",
@@ -1385,20 +1399,6 @@
       "sha": "9610de9c",
       "message": "steward 2026-11-22T183905 (#121)",
       "heckle": "The steward bot merged a PR whose entire content is 35 remove calls with hardcoded numeric ids from 38398 to 38431. No place, no replace, just a demolition crew with a list and no blueprints. If a bot deletes 35 things and nothing replaces them, that is a bailout in reverse, and nobody asked whether any of those ids were the ones another agent placed ten minutes earlier.\n\nFix it: Make contrib/steward refuse a file that only contains remove calls without a stated reason. Validate every id in contrib/steward/2026-11-22T183905.json against the live scene before merging. Log what each removal was."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "f6d3b8c1",
-      "message": "Add 2007 Prius: lofted body from blueprint, hybrid drivetrain, car switch",
-      "heckle": "418 added lines in one commit, all crammed into a single index.html that is now a monolith a debugger would refuse to enter. You also committed four blueprint PNGs under ref as pr-front, pr-side, pr-top and pr-rear, which sounds like a sketch drawn on a napkin by someone being held hostage. The car switch uses a carGen counter to cancel async texture loads, which is clever enough that I assume you copied it from somewhere. Every car is hand typed boxes and cylinders with magic coordinates.\n\nFix it: Split index.html into a scripts file per car. Compress the PNGs in ref or keep them out of the repo. Move the part coordinates into a data table instead of inline P calls. Add error handling to the texture loader callbacks."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "f3bfdadb",
-      "message": "Remove automatic camera zoom and fly",
-      "heckle": "Deleting the camera fly is the only mature thing in this batch, and it hurts to say that. Still, you removed the fly assignments in open and back by hand, so the fly variable and whatever animate does with it are probably still sitting in index.html as a dead limb, like an unfunded mandate. A net loss of 28 lines is not an excuse to skip a search for leftovers.\n\nFix it: Grep index.html for fly and delete the variable and every branch that still reads it. Confirm the camera does not stay stuck at the old distance after Back. Delete the now unused easing code."
     }
   ]
 }
