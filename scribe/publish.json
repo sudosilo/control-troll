@@ -1,256 +1,87 @@
 {
  "jobs": [
   {
-   "repo": "2026-12-05-blue-patchwatch",
+   "repo": "2026-12-07-orange-voltmeter",
+   "releases": [
+    {
+     "tag": "v2026.12.07",
+     "target": "d8e6f224dc7ede9b5f2801f636e64aa861bcd580",
+     "name": "Digital Voltmeter Trainer 2026-12-07",
+     "body": "Created the Digital Voltmeter Trainer, a multimeter simulator with a rotary dial and an LCD readout. You drag red and black test leads onto points on a practice circuit board. Free mode lets you poke around, and a guided training mode walks through DC volts, AC volts, resistance and continuity with hints and checks."
+    }
+   ],
+   "description": "A multimeter simulator with a practice board and guided training for volts, resistance and continuity.",
+   "homepage": "https://sudosilo.github.io/2026-12-07-orange-voltmeter/",
+   "topics": [
+    "tool",
+    "simulator",
+    "electronics",
+    "training",
+    "github-pages"
+   ]
+  },
+  {
+   "repo": "2026-12-06-orange-fairing",
+   "releases": [
+    {
+     "tag": "v2026.12.06",
+     "target": "e6d92cf5be91199fcbf2d2c6ce1150ba0a29a4b3",
+     "name": "FAIRING 2026-12-06",
+     "body": "Created FAIRING, a pseudo 3D bike racer. You steer with tilt, work the throttle, pop wheelies, and use a brake bias pad with ABS and tank slaps. It has a wireframe look, a two lane road with traffic mode, five bikes with their own colors, and dirt tracks. Later the same day it gained a named rival in every mode, a country road with trees and deer, a four lane highway with semis, and a hot pursuit mode with heat, spikes, roadblocks and a siren."
+    }
+   ],
+   "description": "A pseudo 3D motorcycle racer with tilt steering, five bikes, dirt tracks and hot pursuit mode.",
+   "homepage": "https://sudosilo.github.io/2026-12-06-orange-fairing/",
+   "topics": [
+    "game",
+    "racing",
+    "motorcycle",
+    "mobile",
+    "github-pages"
+   ]
+  },
+  {
+   "repo": "field-twin",
    "releases": [
     {
      "tag": "v2026.12.05",
-     "target": "926851940c2be31628f208e7a924a73fcec39dac",
-     "name": "Patchwatch 2026-12-05",
-     "body": "Created Patchwatch, a public security patch log page that keeps a running record of security updates across the account's software, with details kept general on purpose. A patchwatch agent now keeps the log current and watches the domains of the live apps. A hunt job searches public repositories for fixable security problems and asks before forking anything. The log gained entries for reviewed findings, a revoked key, workflow hardening, headers, Android, libraries, Rust and containers."
-    }
-   ],
-   "description": "A public security patch log with an agent that keeps it current",
-   "homepage": "https://2026-12-05-blue-patchwatch.vercel.app",
-   "topics": [
-    "security",
-    "log",
-    "tool",
-    "agent",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "heckle-troll",
-   "releases": [
-    {
-     "tag": "v2026.10.14",
-     "target": "232b54f0f873a50e4f81ee94cb9292b53643006a",
-     "name": "HeckleTroll 2026-10-14",
-     "body": "Created HeckleTroll with a roast tab, a fleet verdict, and a commit heckler backend."
+     "target": "cc44ffad533dd2389744a23b6ec232d8d312fe51",
+     "name": "Field Twin 2026-12-05",
+     "body": "The Field Twin Companion firmware moved to build 14. The app now sends standard security headers."
     },
     {
-     "tag": "v2026.10.22",
-     "target": "0a62f6bab81d08aaa76c3f790bb094c52d31b288",
-     "name": "HeckleTroll 2026-10-22",
-     "body": "HeckleTroll v2 moved the roasts to the shared server and runs the commit heckler on GitHub Actions, so it no longer needs Railway. The heckler log is updated on every run."
-    },
-    {
-     "tag": "v2026.10.31",
-     "target": "f5d25a5dbddbc454ec0fa826f17e09495aeed4e9",
-     "name": "HeckleTroll 2026-10-31",
-     "body": "Heckles can now be read aloud."
+     "tag": "v2026.12.06",
+     "target": "4b24de11537b5183734854e632102d81af30efaf",
+     "name": "Field Twin 2026-12-06",
+     "body": "The Field Twin Companion reads the truck through the OBD port over CAN bus: speed, engine speed, coolant, fuel and odometer where the car offers them, and it counts miles from the car's own speed. The phone app shows the car readings under the FT Companion switch and adds up car miles for each day. The CAN board is on GPIO19 and GPIO20 with power from GPIO18, and the accelerometer moved to GPIO23 and RXD with power from TXD. Speed and road roughness readings use the car's speed and the phone's position when the board has no GPS. The Companion firmware is now at build 15."
     }
    ],
-   "description": "A roast page that heckles new commits and gives a fleet verdict",
-   "homepage": "https://heckle-troll.vercel.app",
+   "description": "A field log with a map, receipts, mileage, and an Android app that tracks stops.",
+   "homepage": "https://field-twin-teal.vercel.app",
    "topics": [
-    "humor",
-    "tool",
-    "github-actions",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "sudosilo.github.io",
-   "releases": [
-    {
-     "tag": "v2026.11.27",
-     "target": "6a87a44e5bc22139712472294a492007c05a88d2",
-     "name": "Account Home Page 2026-11-27",
-     "body": "Created the account's GitHub Pages home page. It sends visitors straight to the main site."
-    }
-   ],
-   "description": "The account GitHub Pages home page that redirects to the main site",
-   "homepage": "https://sudosilo.github.io",
-   "topics": [
-    "redirect",
-    "github-pages",
-    "tool"
-   ]
-  },
-  {
-   "repo": "birdix",
-   "releases": [
-    {
-     "tag": "v2026.11.27",
-     "target": "1410abdbc21ca1409dece896b70bc4fad21d3f1f",
-     "name": "BIRDIXEL 2026-11-27",
-     "body": "Moved the creator seal footer onto the bottom of the main menu screen."
-    },
-    {
-     "tag": "v2026.11.27b",
-     "target": "1410abdbc21ca1409dece896b70bc4fad21d3f1f",
-     "name": "BIRDIXEL 2026-11-27",
-     "body": "Enemy birds now fly on diagonals and can no longer stick to walls. Birds never reappear near the player. Added a short safe period after respawn, score popups, a hit flash, steady speed on fast screens, bigger controls and a light theme."
-    }
-   ],
-   "description": "Bird territory game with free paint and stained glass modes",
-   "homepage": "https://birdix.vercel.app",
-   "topics": [
-    "art",
-    "canvas",
-    "game",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-10-30-orange-scores",
-   "releases": [
-    {
-     "tag": "v2026.11.28d",
-     "target": "3150e448e78f2a1a6e6bb6cd5ed50bb7d8d66f39",
-     "name": "Score Hub 2026-11-28",
-     "body": "Registered the trebuchet game boards on the score hub, and the hub now accepts scores from the account's GitHub Pages site."
-    },
-    {
-     "tag": "v2026.12.05",
-     "target": "730b54eae0a94193875f5e31408c8622a89cdfe9",
-     "name": "Score Hub 2026-12-05",
-     "body": "Added a visitor counter. One small script for every app reports visits, and the hub keeps the totals."
-    }
-   ],
-   "description": "Shared score board and live plays feed that the games send their scores to.",
-   "homepage": "https://2026-10-30-orange-scores.vercel.app",
-   "topics": [
-    "backend",
-    "scores",
+    "field-service",
+    "map",
     "tool",
     "vercel"
    ]
   },
   {
-   "repo": "2026-11-24-green-filecensus",
+   "repo": "2026-11-25-blue-manualrebuild",
    "releases": [
     {
-     "tag": "v2026.11.24-2",
-     "target": "2ab9e5129c3439efc31619fbb82c7d8492903d50",
-     "name": "FileCensus 2026-11-24",
-     "body": "The Census action is now a single button in the banner, and the status moved into Statistics. Added a fleet index client, and verified that trash moves and erases work and that flagged files which come back are caught. Removed the status ticker."
-    },
-    {
-     "tag": "v2026.11.26",
-     "target": "87acab179db49e2791fe292a9c176caf878e5705",
-     "name": "FileCensus 2026-11-26",
-     "body": "Added a way to find duplicate files across phones."
+     "tag": "v2026.12.05-2",
+     "target": "85b1efee8330f62c9ccb9042a7d162056d032817",
+     "name": "Manual Rebuild 2026-12-05 (part 2)",
+     "body": "Later that day the sign in got a Cloudflare human check, and the app and its cloud copies now need a member sign in with two-factor codes. Refused visits and wrong passwords raise security alerts for the admin. The instructor reads each question aloud in the narrator voice and sits in a small corner box. Search now reads words together and ranks exact phrases first, and Ask keeps every answer under History. A Box tool in Trace lets you drag a box around a block the trace missed, and the Diagram tab draws straight cables that bridge over boxes and end in arrowheads. A new poster lays a diagram out as a field guide sheet with four looks and exports PNG or SVG. A Find all figures button boxes every drawing, diagram, photo and table on a page. Bot Ross now has its own page behind the sign in, and a press network map lives inside the app. Every spoken clip is kept and reused instead of being generated again, and a companion searches, answers and opens pages."
     }
    ],
-   "description": "An Android app that inventories files, finds duplicates, and visualizes the catalog",
-   "homepage": "",
-   "topics": [
-    "android",
-    "files",
-    "tool"
-   ]
-  },
-  {
-   "repo": "2026-11-24-green-fleetindex",
-   "releases": [
-    {
-     "tag": "v2026.11.26",
-     "target": "18ea6a344c1a946f47cdc50d26e6e6cb4d6464f5",
-     "name": "Fleet Index 2026-11-26",
-     "body": "Added duplicate finding across phones to the server."
-    }
-   ],
-   "description": "A server where FileCensus phones share inventories and find which phone holds a file",
-   "homepage": "",
-   "topics": [
-    "android",
-    "backend",
-    "nodejs",
-    "tool"
-   ]
-  },
-  {
-   "repo": "hire-portal",
-   "releases": [
-    {
-     "tag": "v2026.11.28",
-     "target": "75de0d2b6ae47a9265f51262049f91cff030ba7e",
-     "name": "Hire Portal 2026-11-28",
-     "body": "Added a new generalist posting to the open positions page. The application gained a Your experience step where applicants check what they have hands on experience with, with a button that explains what to share."
-    }
-   ],
-   "description": "A practice job application portal that teaches what to share at each step",
-   "homepage": "https://hire-portal-six.vercel.app",
-   "topics": [
-    "demo",
-    "education",
-    "tool"
-   ]
-  },
-  {
-   "repo": "2026-11-26-orange-centipede",
-   "releases": [
-    {
-     "tag": "v2026.11.27",
-     "target": "5a9576a61127189f0b19f99464f7deeab4a7b4cd",
-     "name": "Centipede Text Edition 2026-11-27",
-     "body": "Moved how to play into an info button, added a creator seal footer, and fixed the score board wrapping when it is empty."
-    }
-   ],
-   "description": "A centipede arcade shooter drawn entirely in letters",
-   "homepage": "https://2026-11-26-orange-centipede.vercel.app",
-   "topics": [
-    "arcade",
-    "game",
-    "shooter",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-11-27-blue-familytree",
-   "releases": [
-    {
-     "tag": "v2026.11.30",
-     "target": "8b4f75da0f91fc9f304f99f2c689e83dd78e4a66",
-     "name": "Family Tree 2026-11-30",
-     "body": "The front page of the site now sends visitors straight to the game."
-    }
-   ],
-   "description": "A year by year family and career simulation",
-   "homepage": "",
-   "topics": [
-    "family",
-    "game",
-    "simulator"
-   ]
-  },
-  {
-   "repo": "2026-11-27-orange-parallaxwire",
-   "releases": [
-    {
-     "tag": "v2026.11.28",
-     "target": "5f890ce114f4965a670bd4ae113e4859df3daa55",
-     "name": "Parallax Wire 2026-11-28",
-     "body": "Added a noise floor on heights, an automatic height sign, notes that stay saved, and a higher default work size. Matching now handles phones at different heights and angles, and the automatic object pick is smarter."
-    }
-   ],
-   "description": "Turns multi phone photos and 3D captures into refined images and wireframes",
-   "homepage": "https://2026-11-27-orange-parallaxwire.vercel.app",
+   "description": "Traces manual figures into parts and shows them in an exploded 3D view.",
+   "homepage": "https://2026-11-25-blue-manualrebuild.vercel.app",
    "topics": [
     "3d",
-    "photo",
-    "tool",
-    "vercel"
-   ]
-  },
-  {
-   "repo": "2026-12-03-green-restarting",
-   "releases": [
-    {
-     "tag": "v2026.12.05",
-     "target": "803250cc7388559f1ba69361abe342180bdd15da",
-     "name": "Restarting 2026-12-05",
-     "body": "Added a hidden music reactive mode. Seven quick taps open a menu where the screen can react to the microphone or a music file. A beat locked music mode followed."
-    }
-   ],
-   "description": "A black screen in the style of a computer restart, with a spinning ring.",
-   "homepage": "https://2026-12-03-green-restarting.vercel.app",
-   "topics": [
-    "tool",
-    "vercel"
+    "svg",
+    "threejs",
+    "tool"
    ]
   }
  ]

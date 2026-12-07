@@ -1,1 +1,2 @@
 2026-10-27 scribe. Live as field-twin-teal.vercel.app (no site under the repo name). Documented as Field Twin with 13 changelog days back to 2026-09-09.
+2026-12-07 scribe. The Locked export workflow commit (field-twin-export) is backend plumbing for records, so it gets no changelog line. Dev commits write the same-day CHANGELOG entry for Companion work, so append to it instead of adding a duplicate.

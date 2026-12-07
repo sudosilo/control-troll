@@ -158,8 +158,8 @@
    "summary": "A field log with a map, receipts, mileage, and an Android app that tracks stops",
    "name": "Field Twin",
    "latest": {
-    "date": "2026-12-04",
-    "text": "The Field Twin Companion round screen keeps its middle clear for the map: small compass letters on the rim, a small speed readout and a signal icon in the corners, and no status words. It turns dark after sunset and light after sunrise from the clock and your position, the way a car dashboard does. The phone now sends its compass and clock to the companion."
+    "date": "2026-12-06",
+    "text": "The Field Twin Companion reads the truck through the OBD port over CAN bus: speed, engine speed, coolant, fuel and odometer where the car offers them, and it counts miles from the car's own speed. The phone app shows the car readings under the FT Companion switch and adds up car miles for each day. The CAN board is on GPIO19 and GPIO20 with power from GPIO18, and the accelerometer moved to GPIO23 and RXD with power from TXD. Speed and road roughness readings use the car's speed and the phone's position when the board has no GPS. The Companion firmware is now at build 15."
    }
   },
   "mohavetech-website": {
@@ -3015,7 +3015,7 @@
    "category": "Tools",
    "latest": {
     "date": "2026-12-05",
-    "text": "Added an instructor. A target button starts a drill where Claude reads a random page from any manual, asks a curveball field question, and keeps the answer hidden. Hint points the next step in orange, and Check grades the answer. Each round ends with how you found it, your searches, hints and time, and the fastest route. Points and streaks stay on the phone."
+    "text": "Added an instructor. A target button starts a drill where Claude reads a random page from any manual, asks a curveball field question, and keeps the answer hidden. Hint points the next step in orange, and Check grades the answer. Each round ends with how you found it, your searches, hints and time, and the fastest route. Points and streaks stay on the phone. Later that day the sign in got a Cloudflare human check, and the app and its cloud copies now need a member sign in with two-factor codes. Refused visits and wrong passwords raise security alerts for the admin. The instructor reads each question aloud in the narrator voice and sits in a small corner box. Search now reads words together and ranks exact phrases first, and Ask keeps every answer under History. A Box tool in Trace lets you drag a box around a block the trace missed, and the Diagram tab draws straight cables that bridge over boxes and end in arrowheads. A new poster lays a diagram out as a field guide sheet with four looks and exports PNG or SVG. A Find all figures button boxes every drawing, diagram, photo and table on a page. Bot Ross now has its own page behind the sign in, and a press network map lives inside the app. Every spoken clip is kept and reused instead of being generated again, and a companion searches, answers and opens pages."
    }
   },
   "2026-11-25-ten-turn-machine": {
@@ -3494,6 +3494,34 @@
    "latest": {
     "date": "2026-12-05",
     "text": "Created Patchwatch, a public security patch log page that keeps a running record of security updates across the account's software, with details kept general on purpose. A patchwatch agent now keeps the log current and watches the domains of the live apps. A hunt job searches public repositories for fixable security problems and asks before forking anything. The log gained entries for reviewed findings, a revoked key, workflow hardening, headers, Android, libraries, Rust and containers."
+   }
+  },
+  "2026-12-07-orange-voltmeter": {
+   "apps": [],
+   "urls": [
+    "https://sudosilo.github.io/2026-12-07-orange-voltmeter/"
+   ],
+   "private": false,
+   "category": "Tools",
+   "summary": "A multimeter simulator with a practice board and guided training",
+   "name": "Digital Voltmeter Trainer",
+   "latest": {
+    "date": "2026-12-07",
+    "text": "Created the Digital Voltmeter Trainer, a multimeter simulator with a rotary dial and an LCD readout. You drag red and black test leads onto points on a practice circuit board. Free mode lets you poke around, and a guided training mode walks through DC volts, AC volts, resistance and continuity with hints and checks."
+   }
+  },
+  "2026-12-06-orange-fairing": {
+   "apps": [],
+   "urls": [
+    "https://sudosilo.github.io/2026-12-06-orange-fairing/"
+   ],
+   "private": false,
+   "category": "Games",
+   "summary": "A pseudo 3D motorcycle racer with tilt steering and hot pursuit mode",
+   "name": "FAIRING",
+   "latest": {
+    "date": "2026-12-06",
+    "text": "Created FAIRING, a pseudo 3D bike racer. You steer with tilt, work the throttle, pop wheelies, and use a brake bias pad with ABS and tank slaps. It has a wireframe look, a two lane road with traffic mode, five bikes with their own colors, and dirt tracks. Later the same day it gained a named rival in every mode, a country road with trees and deer, a four lane highway with semis, and a hot pursuit mode with heat, spikes, roadblocks and a siren."
    }
   }
  }
