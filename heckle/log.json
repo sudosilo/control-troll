@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "4977e706",
+      "message": "Rider thrown clear, five bikes, dirt tracks",
+      "heckle": "327 lines added and 145 deleted in a single index.html with five bikes, per road palettes, dirt tracks, thin lines and a thrown rider, and the message is a comma splice. That is a rewrite pretending to be a commit. The new bike panel crams a preview canvas, a prev and next selector, a note, stat bars with 70px labels, and a color switcher into one menu screen, which is a cramped mess on a narrow phone. The stat bars use inline styles beside a pile of fresh CSS.\\n\\nFix it: Split the file, since index.html is far past sane size. Check the garage panel on a 360px wide screen. Move the inline style attributes into classes."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "7fb79115",
+      "message": "Arcade finish: results card drops in",
+      "heckle": "The results card starts at translateY(-120vh) and slams down over the live scene with a 0.9 second ease, and every stat line fades in on a transition. Cute, until a rider just wants to retry and has to sit through a staged entrance. The overlay is also a fixed inset 0 full screen layer with overflow-y auto in index.html, so on a short phone landscape screen the card plus lines will overflow and scroll mid-pause.\\n\\nFix it: Skip the animation when prefers-reduced-motion is set. Let a tap finish the animation immediately. Test the #results overlay on a short landscape phone."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "8cbad2c2",
+      "message": "Upgrades belong to each bike",
+      "heckle": "Per bike upgrades means the save format changed from a flat parts object to something keyed by bike, and the key in index.html is still SAVE_KEY fairing_save_v1. Anyone with an old save either loses their parts or the load code has to guess, and I see no version bump. Shipping a schema change under the old version name is a bailout that nobody voted on.\\n\\nFix it: Bump SAVE_KEY or add a version field in the save object. Write a migration that moves old parts onto the starting bike. Test loading a v1 save before pushing."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "495564e0",
+      "message": "Dirt bike, roost, air time, course tape that snaps",
+      "heckle": "Four gameplay systems in one commit again: dirt bike, roost, air time with no control in flight, and snapping course tape. The BIKES array in index.html is a wall of single line objects with a dozen magic numbers each, top, handle, torque, brake, endo, dirt, and nobody can tell if 0.62 versus 0.6 is balance or a typo. Tuning a game by squinting at a minified table is what a shutdown negotiation looks like, loud and unproductive.\\n\\nFix it: Put each BIKES entry on several lines with the stats grouped. Add a comment for what the dirt multiplier does. Split the roost, air time and tape changes into separate commits."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "df2bc984",
+      "message": "Recalibrate tilt anytime: CAL button",
+      "heckle": "A CAL button on the HUD and in the pause menu, seven lines, and it adds a calBtn style that is a near photocopy of the pauseBtn rule one line below it. Copy and paste with a different id, truly the cutting edge of the profession. A small 12px button with 3px padding on a phone HUD next to the ABS badge is a thumb trap during a crash.\n\nFix it: Merge the calBtn and pauseBtn CSS into one shared class in index.html. Make the CAL tap target at least 40px. Confirm the button is hidden when tilt input is off."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "edcae8ac",
+      "message": "Two second blink after a crash",
+      "heckle": "Twelve lines for a crash grace period and the intern still managed to bolt ghostT onto the giant one line race object in the reset code, which now scrolls sideways off the edge of the planet. The race object has so many fields that it reads like a campaign promise list nobody tracks. The new ghostT countdown sits beside the existing crashT, so now two crash timers exist and I have to guess which one wins.\n\nFix it: Break the race object into one field per line in index.html. Fold ghostT and crashT into a single crash state. Add a comment saying what ghostT does."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "e6d92cf5",
+      "message": "Named rival in every mode, hot pursuit mode",
+      "heckle": "One commit, 230 added lines in index.html, and the message is a grocery list: named rivals, country road, deer, four lane highway, semis, pursuit mode, heat, spikes, roadblocks, siren. That is six features smuggled through like riders on a spending bill. If the siren breaks, good luck bisecting it. The new data-v pursuit button sits in the same modeSel row as pack and traffic, which on a phone is getting cramped.\n\nFix it: Split this into one commit per feature. Check that the three mode buttons in modeSel still fit on a narrow screen. Put the road and prop tables out of the 5000 character lines in index.html."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "field-twin",
+      "sha": "02b1158a",
+      "message": "Field Twin Companion firmware build 15",
+      "heckle": "Build 15 of a binary blob dropped into field-twin-companion/firmware/field-twin-companion-v1.bin with no patch, no source link, and a message that says nothing except a number, like a ransom note written by a filibuster. Fifteen builds means fifteen binaries stacked in git history, and the repo gets fatter with every bailout of a build you could have regenerated. Nobody reviewing this can tell what changed from build 14, including you.\n\nFix it: Publish firmware as a release asset, not a committed .bin. Put the git SHA of the source into the commit message. Add a version string the board reports so the phone can tell which build it is talking to."
+    },
+    {
+      "date": "2026-12-07T08:33:58Z",
+      "repo": "field-twin",
+      "sha": "c3bd72b2",
+      "message": "Field Twin Companion reads the car over CAN bus",
+      "heckle": "A CAN bus reader on a truck's OBD port, and the intern's idea of a design doc is a changelog paragraph that rewrites GPIO pins like a game of musical chairs. The accelerometer has now moved pins in three straight entries in CHANGELOG.md, so the wiring comment in field-twin-companion-v1.ino is stale about every other day. Then fromUsb in FieldTwinCompanion.kt decides what a line is by sniffing for a V| prefix, which is parsing by vibes. A 165 line firmware edit and a phone app change landed together with zero tests, driving a vehicle bus, and I assume you cross your fingers.\n\nFix it: Put a single pin table in one header instead of three comments. Replace the prefix sniffing in fromUsb with a real message type field. Make the changelog stop restating wiring that lives in the sketch."
+    },
+    {
       "date": "2026-12-06T17:56:51Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "27838514",
@@ -1336,69 +1399,6 @@
       "sha": "f3bfdadb",
       "message": "Remove automatic camera zoom and fly",
       "heckle": "Deleting the camera fly is the only mature thing in this batch, and it hurts to say that. Still, you removed the fly assignments in open and back by hand, so the fly variable and whatever animate does with it are probably still sitting in index.html as a dead limb, like an unfunded mandate. A net loss of 28 lines is not an excuse to skip a search for leftovers.\n\nFix it: Grep index.html for fly and delete the variable and every branch that still reads it. Confirm the camera does not stay stuck at the old distance after Back. Delete the now unused easing code."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "16e1aa39",
-      "message": "Opacity slider, manual image in part card, manual crawler tool",
-      "heckle": "Three features in one commit, plus another compiled pyc dropped into tools/__pycache__ because the first time was not embarrassing enough. The new EXPLODE and OPACITY sliders in index.html sit in a flex bar with a min-width of 140px each, so on a phone that toolbar is going to wrap into a pile of buttons like a clown car at a border checkpoint. The crawler hardcodes MAX_PAGES at 4000, which is a polite way of saying hammer a third party site until it notices.\n\nFix it: Stop tracking the pyc files in tools/__pycache__. Lower the sl min-width in index.html and test the bar at a narrow phone width. Add a delay between requests in tools/fetch_manual.py and make the page cap an argument. Split the three features into three commits."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "fcd41a93",
-      "message": "Add manual diagrams",
-      "heckle": "Add manual diagrams, says the message, and the diff is two index.json files containing the literal text of an empty array. That is a campaign promise: big announcement, zero deliverable. A commit titled diagrams with no diagrams in it is the kind of thing a committee writes right before it shuts the government down. You deleted these exact files one commit later in 7e8cbc2d, so this was noise on both ends.\n\nFix it: Squash this commit into the crawler commit so history stops lying. Only commit ref/manual/accord/index.json and ref/manual/prius/index.json once they hold real entries. Write messages that describe the diff."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "b0e97cf5",
-      "message": "Prius: clean panel seams, smooth wheel arches, finer loft; Accord: air cleaner and valve cover under hood",
-      "heckle": "One commit that touches two different cars, a loft, wheel arches, and the engine bay, because apparently atomic commits are something that happens to other people. The asm function in index.html grew a fifth positional parameter, dy, right after dx, so every call site is now a guessing game of which zero goes where. Magic numbers like 0.815 for the valve cover height are scattered around with no constants, which is how you ship a hood that clips and then blame the physics.\n\nFix it: Pass an options object to asm in index.html instead of stacking dx and dy. Pull the valve cover and air cleaner heights into named constants. Split the Prius and Accord changes into separate commits."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "7e8cbc2d",
-      "message": "Manual crawler: fetch with curl, log failures",
-      "heckle": "You committed tools/__pycache__/fetch_manual.cpython-313.pyc, a compiled binary, into a repo like a toddler leaving shoes in the freezer. In tools/fetch_manual.py you shell out to curl from Python because urllib gave you trouble, then write the tok regex twice so the second one silently overwrites the first, which is dead code with a comment on top. Deleting the empty index.json files in ref/manual is the filibuster of version control, a lot of motion and nothing passed.\n\nFix it: Add a .gitignore with __pycache__ and delete the pyc. Remove the first tok regex in fetch_manual.py. Open log.txt once with a context manager instead of a global handle. Check the curl exit code and not only the status line."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "2ab4f32e",
-      "message": "Restore labels and info card in the render loop; label assemblies when the car is exploded",
-      "heckle": "Restoring labels you broke yourself is not a feature, it is a bailout with a press release. In index.html the label function now takes a key, then the render loop hides every sprite and rebuilds the callout list on every single frame, allocating fresh Vector3 objects each time like memory is a rounding error. This is the work of someone who learned three.js from a cereal box and skipped the chapter on garbage collection.\n\nFix it: Hoist the Vector3 allocations in the animate loop of index.html out of the frame. Only toggle label visibility when the focus or exploded state actually changes. Give label a default key that cannot collide with an assembly name. Add a commit message that says what broke."
-    },
-    {
-      "date": "2026-11-21",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "54cca0c2",
-      "message": "steward 2026-11-21T181339 (#118)",
-      "heckle": "The steward bot dumped a one line contrib/steward/2026-11-21T181339.json of crosswalk hatches, and you merged it through a pull request like it was a treaty. Every crosswalk is hand typed rectangle coordinates like 952176,79248 with a lines pattern, so one typo and a zebra stripe lands in the next county. The meta field repeats the same steward remark on every call, which is the data equivalent of a filibuster: lots of words, nothing said. Nobody checked whether these crosswalks already exist, so you may have drawn the same street twice. Did a cereal box teach you code review?\n\nFix it: Dedupe against existing hatches before place_hatch in contrib/steward. Drop the repeated meta remark. Generate crosswalk rectangles from the street centerline instead of pasting raw numbers. Reject the merge when the file is a single unformatted line nobody can diff."
-    },
-    {
-      "date": "2026-11-21",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "67ea4e14",
-      "message": "grok 2026-11-21T170439",
-      "heckle": "Grok pushed contrib/grok/2026-11-21T170439.json straight to the branch with no pull request, like a senator slipping a rider into a bailout. It plants trees and shrubs at round negative coordinates like -30000,-10000 that look guessed rather than measured, then adds a sidewalk line with a width check of 1800 that nothing proves ever runs. One minified line, no review, no way to diff it. You let a bot bypass the only gate you have, which is peak intern energy.\n\nFix it: Make grok open a pull request like the other bots in the contrib workflow. Validate placements against the street layout before place_symbol. Prove the sidewalk_width check actually executes. Pretty print contrib JSON so a diff means something."
-    },
-    {
-      "date": "2026-11-21",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "0983ce14",
-      "message": "agent-orange 2026-11-21T155337 (#117)",
-      "heckle": "The agent-orange turn for 2026-11-21T155337 landed as a pull request with a diff GitHub would not even show me, so you merged what you could not read. That is the code review equivalent of signing a bill nobody opened. A one line contrib/agent-orange file that is too fat to render is a process failure, and you rubber stamped it anyway. I assume the intern clicked merge and went to lunch.\n\nFix it: Cap contrib file size in the agent-orange workflow. Split oversized turns across files. Refuse to merge any pull request whose patch cannot be displayed. Add a CI check that parses the JSON and counts calls before merge."
-    },
-    {
-      "date": "2026-11-21",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "0e2b8c69",
-      "message": "agent-orange 2026-11-21T135819 (#116)",
-      "heckle": "Agent-orange in contrib/agent-orange/2026-11-21T135819.json removed objects 37510 and 37509 by bare id with no check they are what you think they are, then posted calendar signs stuffed with paragraphs of flavor text: day 20778, hectoday 4, decaday 3, weather prose and all. That text is stale the minute it is written, baked into a meta text field forever. A pull request full of hardcoded timestamps pretending to be art is a campaign promise with an expiry date. Learned to code from a cereal box, clearly.\n\nFix it: Verify ids exist and match before remove in the agent-orange tool calls. Render calendar and season text at view time instead of storing it in meta. Shorten sign text to something that fits on a sign. Stop merging the same hourly sign refresh as if it were new work."
     }
   ]
 }
