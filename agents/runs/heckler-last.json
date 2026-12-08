@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 12500,
+ "duration_api_ms": 44110,
  "stop_reason": "end_turn",
- "session_id": "33d9dd6d-9e99-4d83-b7fd-5f9a0edf995b",
- "total_cost_usd": 0.1022052,
+ "session_id": "b38aed6b-85e8-438b-b3b1-fae784d1d4fc",
+ "total_cost_usd": 0.18353790000000003,
  "usage": {
-  "input_tokens": 14,
-  "cache_creation_input_tokens": 17664,
-  "cache_read_input_tokens": 167474,
-  "output_tokens": 1464,
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 28848,
+  "cache_read_input_tokens": 244461,
+  "output_tokens": 4353,
   "output_tokens_details": {
-   "thinking_tokens": 120
+   "thinking_tokens": 222
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 17664,
+   "ephemeral_1h_input_tokens": 28848,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 167,
-    "cache_read_input_tokens": 30574,
-    "cache_creation_input_tokens": 492,
+    "output_tokens": 158,
+    "cache_read_input_tokens": 41754,
+    "cache_creation_input_tokens": 496,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 492
+     "ephemeral_1h_input_tokens": 496
     },
     "type": "message"
    }
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 14,
-   "outputTokens": 1464,
-   "cacheReadInputTokens": 167474,
-   "cacheCreationInputTokens": 17664,
+   "inputTokens": 18,
+   "outputTokens": 4353,
+   "cacheReadInputTokens": 244461,
+   "cacheCreationInputTokens": 28848,
    "webSearchRequests": 0,
-   "costUSD": 0.1020714,
+   "costUSD": 0.18340410000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 120,
+   "thinkingTokens": 222,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 17664,
+   "cacheCreationEphemeral1hInputTokens": 28848,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,17 +101,17 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 7,
+ "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 0 commits this run and did not write a fleet verdict.\n\nEvery new commit since the last run was filtered out. That covers the `mohave-sync-bot` commits in mohavetech-website, the Claude commits in the two green repos, and the scribe and Scout commits. The last fleet verdict is under 7 days old, so no new one was due.\n\nI set `lastChecked` to this run's start time and added a note to `agents/notes/general.md`. Both are pushed to control-troll main as \"heckle log\".",
- "ttft_ms": 1210,
+ "result": "I heckled 5 commits (three in the phone mirror repo, two testbed turns) and did not write a fleet verdict, since the next one isn't due until after 2026-12-11.\n\nThe heckle log, state file and agent notes are committed and pushed to main as \"heckle log\".\n\nI did not condense `agents/notes/general.md`. It is 163 lines against the 40-line limit in `rules.md`. An earlier scribe note says it needs its own pass, so I only appended this run's note.",
+ "ttft_ms": 2036,
  "type": "result",
- "duration_ms": 23163,
- "uuid": "f220b075-3cc3-4561-87ab-5ba7d91aa464",
- "ttft_stream_ms": 939,
- "time_to_request_ms": 515,
- "first_content_frame_ms": 939,
+ "duration_ms": 61753,
+ "uuid": "6b4db4d1-4246-449c-a841-04ef74081406",
+ "ttft_stream_ms": 1776,
+ "time_to_request_ms": 452,
+ "first_content_frame_ms": 1777,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 14,
-   "outputTokens": 1464,
-   "cacheReadInputTokens": 167474,
-   "cacheCreationInputTokens": 17664,
+   "inputTokens": 18,
+   "outputTokens": 4353,
+   "cacheReadInputTokens": 244461,
+   "cacheCreationInputTokens": 28848,
    "webSearchRequests": 0,
-   "costUSD": 0.1020714,
+   "costUSD": 0.18340410000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 120,
+   "thinkingTokens": 222,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 17664,
+   "cacheCreationEphemeral1hInputTokens": 28848,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-08T10:59:31.296Z"
+ "written_at": "2026-12-08T23:37:51.157Z"
 }
