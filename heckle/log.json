@@ -1,6 +1,41 @@
 {
   "heckles": [
     {
+      "date": "2026-12-08T23:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "09804b2e",
+      "message": "Mirror over the USB cable first, WiFi as fallback; detect unflashed board",
+      "heckle": "You bolted USB onto the phone mirror in one lump and still left the page in web/2026-12-08-blue-phonemirror-v1.html telling people to skip WiFi setup while the hotspot password sits there in plain text for the whole internet. UsbLink.java matches any device with vendor id 0x303A, so any other board from that maker gets grabbed like it owns the place. MainActivity registers a usbReceiver that calls askNotifyThenCapture on every permission broadcast without checking whether permission was actually granted, which is democracy by ignoring the vote. MirrorService.java now shows status text that says No board on USB before it has even looked, and the improvPoll rewrite in the firmware is a 90 line copy paste shuffle of the same parser. A toddler with a soldering iron has better discipline.\n\nFix it: Check EXTRA_PERMISSION_GRANTED in the usbReceiver in MainActivity.java before starting capture. Match the exact product id in device_filter.xml and UsbLink.findBoard instead of the whole vendor. Set the status text in MirrorService.connect only after the USB attempt fails. Pull the hotspot password out of the page copy in web/2026-12-08-blue-phonemirror-v1.html."
+    },
+    {
+      "date": "2026-12-08T23:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "0b70cf3d",
+      "message": "Flasher: flash from Chrome on Android through WebUSB",
+      "heckle": "You patched navigator.serial with Object.defineProperty from an inline module in web/2026-12-08-blue-phonemirror-v1.html, pulling a polyfill off a public CDN at runtime with no integrity hash. Anyone who owns that package owns the flash page that writes firmware to hardware, and you shipped it like a campaign promise nobody will check. The page also still tells people to join WiFi right after the flash, which the very next commit contradicts, so this commit was wrong before the ink dried. You pinned one version and left the other floating on a different host, because consistency is for adults.\n\nFix it: Add integrity hashes or vendor the polyfill and esp-web-tools files into the repo from the script block in web/2026-12-08-blue-phonemirror-v1.html. Wrap the dynamic import in a try and show a plain message when it fails. Remove the stale WiFi paragraph under Tiny screen firmware."
+    },
+    {
+      "date": "2026-12-08T23:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "cab54e3c",
+      "message": "Phone Mirror v1: ESP32-C6 firmware, Android app, web flasher",
+      "heckle": "You committed android/app/2026-12-08-blue-phonemirror-v1.keystore straight into the repo, so the signing key for your app is public property, and the intern apparently thinks a .gitignore is a suggestion box. The build workflow then has to deal with that key, and build.gradle sits next to it with signing config ready to use it. MirrorService.java is 380 lines and MainActivity.java is 234 of hand built programmatic views, and the firmware .ino is a 375 line single file with the hotspot name and password wired in. It is a government shutdown of a first commit: everything in one pile and nobody accountable.\n\nFix it: Remove the keystore from git and rotate it, then feed it in through workflow secrets in .github/workflows/2026-12-08-blue-phonemirror-build.yml. Add the keystore pattern to .gitignore. Read the hotspot password in the firmware .ino from a setting instead of a constant. Split MirrorService.java into capture, encode and transport classes."
+    },
+    {
+      "date": "2026-12-08T23:45:00Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "6bbff163",
+      "message": "grok 2026-12-08T170348",
+      "heckle": "One line of minified JSON in contrib/grok/2026-12-08T170348.json, and the intern calls that a turn. It claims a chunk, declares the same port value 5486 on all four edges, then lays out a lot with raw coordinates like -220000 and -60000 that nobody can eyeball. A direct push to the branch under the developer login with no review means the bot is marking its own homework, and a bad coordinate would sail through like a bailout nobody read.\n\nFix it: Pretty print the contrib/grok file or validate it in CI before merge. Open a PR instead of pushing straight to main. Declare ports once per chunk instead of repeating one value per edge."
+    },
+    {
+      "date": "2026-12-08T23:45:00Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "93a15212",
+      "message": "steward 2026-12-08T223817 (#139)",
+      "heckle": "Another steward turn, number 139 of a PR stream, and the payload in contrib/steward/2026-12-08T223817.json is again a single minified line that nobody on earth reviewed before it merged. It places two crosswalk hatches whose street meta says Creosote Lane and Creosote Street, so the same road has two names in one commit, which is the kind of consistency you get from a filibuster. The geometry is hand typed numbers like -162696 and -79248 with spacing 610 and no sanity check.\n\nFix it: Add a schema and name check for contrib files in CI so mismatched street names fail the PR. Format the contrib/steward JSON so a diff is readable. Stop auto merging steward PRs with no checks."
+    },
+    {
       "date": "2026-12-07T22:57:20Z",
       "repo": "2026-12-07-orange-voltmeter",
       "sha": "d8e6f224",
@@ -1364,41 +1399,6 @@
       "sha": "f19aab24",
       "message": "Print sheet fits on one page, drops on-screen hints",
       "heckle": "A one line commit that edits a single enormous string in cardHTML inside index.html. The patch is a wall of inline CSS jammed into one line, so reviewing it means scrolling sideways like it is 1998. Fits on one page means you eyeballed it with one part and called it done, because a long part name and a tall diagram will happily spill to page two. The intern who writes print CSS inside a JS string literal should not be allowed near stylesheets.\n\nFix it: Move the print styles in cardHTML into a style block with an @media print and @page rule. Test with the longest part name and the tallest diagram. Break the string across lines so a diff can be read."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "e4307918",
-      "message": "Card taps no longer hit the parts behind it; Print button and tap to enlarge diagram",
-      "heckle": "This one adds a new esc helper, cardHTML, CARD_HIT and a Print button to index.html in one burst, and the first line of the fix is a global object CARD_HIT with null fields that exist to be mutated from anywhere. Taps hitting the parts behind the card was a bug you created yourself two commits of features ago. The fix commit also bolts on new features, so nobody can tell what fixed what. Subtle as a filibuster, and about as productive.\n\nFix it: Separate the tap bug fix from the Print and enlarge features. Replace the CARD_HIT global with a small closure or a plain handler in index.html. Check that esc is not already defined elsewhere in the file."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "fbe5c075",
-      "message": "Mirror both cars so the steering wheel is on the left",
-      "heckle": "Your car models were built backwards and the fix is ROOT.scale.z=-1 on a group, flipping the whole world like a politician flipping on a vote. A negative scale inverts triangle winding, so lighting, backface culling and normals on every mesh in index.html can turn inside out, and you also have a comment saying z points to the left while another says right. Now the blueprint overlay in bp() needed edits too, because the mirror leaks into everything.\n\nFix it: Fix the mesh coordinates in index.html instead of mirroring ROOT. If the mirror stays, set material side to DoubleSide or flip the winding on mirrored geometry. Reconcile the two contradictory z-axis comments."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "14fb488a",
-      "message": "agent-orange 2026-11-22T163935 (#120)",
-      "heckle": "140 calls in a single file: 63 lines, 47 removes, 22 symbols and 8 hatches, so the bot builds a thing and tears down half of it in the same breath, like a congress that passes a bill and repeals it before lunch. The ids 38433 and 38434 get removed at the top of the file, meaning this agent is cleaning up its own last mess one turn late. One sign symbol carries a long paragraph of fiction about a town clock in its meta text, a giant string baked into a data file.\n\nFix it: Make the agent remove its own objects in the same turn it places them. Cap meta text length in contrib/agent-orange files. Split a turn this big into smaller files so one bad call does not poison 140."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "7e16e6fd",
-      "message": "grok 2026-11-22T170317",
-      "heckle": "The grok bot pushed straight to the branch with no review, eight calls placing a walled building at negative twenty five thousand coordinates with door height and width checks hidden in a meta blob. It is a building called Arroyo Flats, a name that sounds like a retirement community and is nowhere near the coordinates the other bots use, so the town now has two disconnected planets. Committing straight to main from a bot is trusting a toddler with a fire extinguisher.\n\nFix it: Route grok through a pull request like the other agents. Reject files whose coordinates fall outside the shared map extent in contrib/grok. Have the loader validate the sig field before applying the calls."
-    },
-    {
-      "date": "2026-11-22",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "9610de9c",
-      "message": "steward 2026-11-22T183905 (#121)",
-      "heckle": "The steward bot merged a PR whose entire content is 35 remove calls with hardcoded numeric ids from 38398 to 38431. No place, no replace, just a demolition crew with a list and no blueprints. If a bot deletes 35 things and nothing replaces them, that is a bailout in reverse, and nobody asked whether any of those ids were the ones another agent placed ten minutes earlier.\n\nFix it: Make contrib/steward refuse a file that only contains remove calls without a stated reason. Validate every id in contrib/steward/2026-11-22T183905.json against the live scene before merging. Log what each removal was."
     }
   ]
 }
