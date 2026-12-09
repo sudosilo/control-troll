@@ -1,84 +1,80 @@
 {
  "jobs": [
   {
-   "repo": "2026-12-07-blue-bayduel",
+   "repo": "2026-12-09-blue-fartman",
    "releases": [
     {
-     "tag": "v2026.12.07",
-     "target": "ee138dbb439d6268db597b0f914ec62bf63b6899",
-     "name": "Bay Duel 2026-12-07",
-     "body": "Created Bay Duel, a one on one duel where you load your ship's bays and aim at a rival. Rivals copy what they remember of your play, and a ladder of rivals leads to unlockable artifacts."
-    },
-    {
-     "tag": "v2026.12.08",
-     "target": "b91a4b795afa25c64b6c78ce601742d2ab8c169a",
-     "name": "Bay Duel 2026-12-08",
-     "body": "The app moved to GitHub Pages. Ships now have naval hulls, the turret bays are smaller, and the background is a sea."
+     "tag": "v2026.12.09",
+     "target": "b4052c9cd564972a48997830f8aa0a65241472c4",
+     "name": "Fart Man 2026-12-09",
+     "body": "Created Fart Man, an arcade game for the browser. Added multiplayer rooms for up to four players and a room server address. Added a joystick, player names, and global high scores."
     }
    ],
-   "description": "A phone friendly duel game where you load ship bays and fight rivals that copy your play.",
-   "homepage": "https://sudosilo.github.io/2026-12-07-blue-bayduel/",
+   "description": "A browser arcade game with joystick play, four player rooms, and global high scores.",
+   "homepage": "https://sudosilo.github.io/2026-12-09-blue-fartman",
    "topics": [
     "game",
-    "pages",
-    "browser-game"
+    "multiplayer",
+    "arcade",
+    "github-pages",
+    "railway"
    ]
   },
   {
-   "repo": "2026-12-05-blue-patchwatch",
+   "repo": "2026-12-09-orange-parvis",
    "releases": [
     {
-     "tag": "v2026.12.08",
-     "target": "a574ac354bbe11c8a06b05e67ae05238ebc2fb35",
-     "name": "Patchwatch 2026-12-08",
-     "body": "The public log now lists only fixes that were pushed and recorded, each confirmed by Aikido closing an issue in the same repo or domain afterward. Issues that closed on their own, such as after an unrelated commit, no longer show up as security updates. The old log was cleared and rebuilt under this rule."
+     "tag": "v2026.12.09",
+     "target": "1bd406517b448846f7dc6e2eaeeb02489006a756",
+     "name": "Parvis 2026-12-09",
+     "body": "Created Parvis, a day tracker with predictions, a day clock, a coverage grid, Tarvis check-ins, and email sign in. Its tables now use a pv_ prefix so they can share the Field Twin storage project, and that project is the default address."
     }
    ],
-   "description": "A public security patch log with an agent that keeps it current",
-   "homepage": "https://2026-12-05-blue-patchwatch.vercel.app",
+   "description": "A personal day tracker with predictions, a day clock, and an hourly coverage grid.",
+   "homepage": "https://2026-12-09-orange-parvis.vercel.app",
    "topics": [
-    "agent",
-    "log",
-    "security",
     "tool",
+    "tracker",
+    "supabase",
     "vercel"
    ]
   },
   {
-   "repo": "2026-11-24-green-filecensus",
+   "repo": "2026-12-08-blue-homeroom",
    "releases": [
     {
-     "tag": "v2026.12.07",
-     "target": "28af8a4c0cfe1d883a8d5e25e301754690f20fda",
-     "name": "FileCensus 2026-12-07",
-     "body": "Added a Control tab. A Claude session posts a checkpoint when it reaches a step only a person may do, the phone buzzes, the card shows the steps and a screenshot, a button opens that machine's screen in a VNC viewer, and Done or Can't do it sends the answer back. Each phone now tells the fleet server its Tailscale name, VNC port and Termux SSH details."
+     "tag": "v2026.12.08",
+     "target": "e1d9364180741f10d59083376c2ff0508af4970d",
+     "name": "Homeroom 2026-12-08",
+     "body": "Created Homeroom with room box and camera firmware settings, a Home Assistant counter for devices online, and a camera recording setup."
     }
    ],
-   "description": "An Android app that inventories files, finds duplicates, and visualizes the catalog",
+   "description": "Home automation settings for room boxes, cameras, and a Home Assistant device counter.",
    "homepage": "",
    "topics": [
-    "android",
-    "files",
-    "tool"
+    "tool",
+    "esp32",
+    "home-assistant",
+    "smart-home"
    ]
   },
   {
-   "repo": "2026-11-24-green-fleetindex",
+   "repo": "2026-12-08-blue-phonemirror",
    "releases": [
     {
-     "tag": "v2026.12.07",
-     "target": "63caab3439564c357d26c3a66d42707a7ecc9b4c",
-     "name": "Fleet Index 2026-12-07",
-     "body": "Added the control loop. Machines register how to reach them, Claude sessions post checkpoints for steps only a person may do and wait on the answer, and a manifest lists every machine with plain instructions for any Claude session."
+     "tag": "v2026.12.08",
+     "target": "cec2786518277603ae8f3725c40b822733faa6c4",
+     "name": "Phone Mirror 2026-12-08",
+     "body": "Created Phone Mirror with ESP32 board firmware, an Android app, and a web flasher. Mirroring now runs over the USB cable first with WiFi as the fallback, and an unflashed board is detected. The app flashes the board itself, sets up its WiFi over the cable, and finds it on home WiFi. A screens menu adds board ids, a wall mode with synced flips, and a same picture on every board mode. Landscape follows the phone."
     }
    ],
-   "description": "A server where FileCensus phones share inventories and find which phone holds a file",
+   "description": "Mirror an Android phone screen to ESP32 display boards over USB or WiFi.",
    "homepage": "",
    "topics": [
     "android",
-    "backend",
-    "nodejs",
-    "tool"
+    "esp32",
+    "tool",
+    "firmware"
    ]
   }
  ]
