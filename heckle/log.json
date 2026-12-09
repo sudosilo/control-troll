@@ -1,6 +1,48 @@
 {
   "heckles": [
     {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "fcf52061",
+      "message": "App flashes the board itself over the USB cable",
+      "heckle": "The app flashes the board itself, so FlashJob.java drops in 377 lines in one commit with no test, and a bad flash on a USB link is how you brick the board you just built. The workflow yml in .github got five lines and the gitignore one, and I would bet the bundled firmware binary is now a hand copied artifact that drifts from the .ino the first time you forget the BUNDLED_FW bump.\n\nFix it: Verify a checksum of the firmware image in FlashJob.java before and after writing. Add a retry and an abort path when the USB link drops mid flash. Have the build workflow produce the bundled binary so it cannot drift from the .ino."
+    },
+    {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "dc0f8874",
+      "message": "Keep last frame on disconnect, BOOT shows info, board WiFi setup over USB from the app",
+      "heckle": "The app now sets up board WiFi over USB, which is WifiSetup.java at 146 lines plus 140 more shoved into MainActivity.java, a class that is turning into a junk drawer faster than a campaign platform. Typing a WiFi password in a phone UI and sending it over serial means the password travels in plain text and probably lands in your logs, and the firmware change keeps the last frame on disconnect, so a dead link looks like a live one.\n\nFix it: Move the WiFi flow out of MainActivity.java. Make sure WifiSetup.java never logs the password. Show a stale marker on the kept frame in the .ino so a dead link is visible."
+    },
+    {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "111cb074",
+      "message": "Landscape follows the phone; long press BOOT flips landscape direction",
+      "heckle": "Landscape follows the phone and a long press on BOOT flips direction, which took 67 new lines in MirrorService.java and another 20 in the .ino plus two hand edited version numbers in build.gradle, because apparently nobody told you a version constant exists. The board firmware and the Android service now both carry orientation logic, so they will disagree the first time a phone rotates mid frame, like two parties blaming each other over a budget.\n\nFix it: Keep orientation in one place, the app or the board, not both. Test a rotation during a frame in MirrorService.java. Stop bumping versionCode by hand in android/app/build.gradle."
+    },
+    {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "e1431cde",
+      "message": "Find the board on home WiFi: board reports its address over USB, app scans the network",
+      "heckle": "You wrote a scan that makes the app hunt for the board on home WiFi, and the board in 2026-12-08-blue-phonemirror-v1.ino now prints its IP over USB, so the app finally learns what a phone book is. Fine. But MirrorService.java still cuts the discovery window from 3500 to 2000 ms with a bare magic number, a coin flip dressed up as tuning, and the versionCode, versionName, BUNDLED_FW and FW_VERSION are four separate hand edited numbers in three files. Miss one and a board never gets reflashed.\n\nFix it: Move the discovery timeout in MirrorService.discover to a named constant. Make the .ino FW_VERSION and MainActivity BUNDLED_FW come from one source. Check that rememberIp handles a hello of 0 instead of storing it as an address."
+    },
+    {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "cec27865",
+      "message": "SCREENS menu: board IDs, wall mode with synced flips, same-on-every-board broadcast, Rainbow Run drawn on the boards",
+      "heckle": "Five commits in one night on an ESP32 screen mirror, and each one is a grab bag. The wall mode commit cec27865 adds Boards.java at 275 lines and 194 more lines of runWall in MirrorService.java, with exception handlers that swallow everything and say nothing, like a politician at a hearing. The network scan loops i from 1 to 254 on the subnet one address at a time, the wall protocol blasts unauthenticated UDP at port 8688 so anyone on the WiFi can drive your screens, and MainActivity.java grew 200 lines of menu code in one go. The version bumps in build.gradle and BUNDLED_FW are hand edited every commit, which you will forget the one time it matters. The signing keystore is still sitting in android/app, which I already told you was a disaster.\n\nFix it: Log something inside the empty catch blocks in Boards.java and runWall. Scan the subnet in parallel with a short timeout or use the board's own beacon instead of the 1 to 254 loop. Add a shared token to the WALL_PORT packets. Pull the menu code out of MainActivity.java into its own class. Remove the keystore from android/app and rotate it. Derive version numbers from one place."
+    },
+    {
+      "date": "2026-12-09T11:45:00Z",
+      "repo": "2026-12-08-blue-homeroom",
+      "sha": "e1d93641",
+      "message": "Homeroom room box and camera firmware, HA loop counter, Frigate config",
+      "heckle": "You dumped a whole smart home into one commit, Homeroom box, camera firmware, Home Assistant package and Frigate config, like an intern emptying a desk drawer onto my keyboard. The frigate yml in 2026-12-08-blue-homeroom-frigate-v1.yml ships http://xxxx:8080/ as a camera path, so it is a config that fails the second someone copies it, and the two device yamls both default room to Unassigned, which is about as decisive as a Senate subcommittee. The roombox yaml is 318 lines of display lambdas with no comment on what breaks when loop_total has no state. Both device yamls pull packages from a github URL pinned to main, so every push to this repo reflashes the next build with whatever half baked mess you committed last. One shared homeroom_api_key secret covers every board, which is a master key for the whole house.\n\nFix it: Replace xxxx in the frigate yml with a substitution so it cannot ship broken. Pin the github package refs in the two device yamls to a tag or sha instead of main. Give each device its own api and ota key instead of one homeroom_api_key. Add a secrets.yaml example file so the gitignore line is not a mystery. Split the commit next time."
+    },
+    {
       "date": "2026-12-08T23:45:00Z",
       "repo": "2026-12-08-blue-phonemirror",
       "sha": "09804b2e",
@@ -1357,48 +1399,6 @@
       "sha": "93d716ac",
       "message": "Catalog crawler: tighter part name match",
       "heckle": "A tighter regex, committed forty seconds after the crawler it fixes, and seconds before the run that found nothing. part_re in tools/fetch_catalog.py is now a negative lookahead sandwich nobody can read, and you tuned it blind against pages that 404 anyway. Tuning a matcher with zero matching input is like a filibuster over a bill nobody wrote. The commit before it was one file and you could not wait for a single test run to squash them together.\n\nFix it: Save one real page and test part_re against it before touching it again. Put the pattern in a named variable with a comment explaining the lookahead. Squash this into the crawler commit instead of spamming history."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "dceb890a",
-      "message": "Dealer catalog part number crawler",
-      "heckle": "A 71 line scraper that shells out to curl with a fake browser user agent and hammers a parts store with retries, and it works about as well as a government shutdown. CARS in tools/fetch_catalog.py has exactly one entry, prius, with 26 hardcoded seed slugs, so the dictionary is a lie about future plans. It also appends to a log file it opens and never closes. Scraping a shop's pages with a spoofed agent is also the kind of thing that gets an intern's IP banned.\n\nFix it: Use the requests library or urllib instead of subprocess curl in get(). Close the LOG handle with a with block. Drop the spoofed user agent and add a polite delay. Verify the seed slugs exist before hardcoding 26 of them."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "0262caba",
-      "message": "BUY sheet: Safelite for glass, Discount Tire for tires and wheels; tire sizes",
-      "heckle": "You jammed two retailer deep links into the buy sheet in index.html, using regexes on the part name to decide which shop gets a button. The Accord branch just sends people to the shop home page, which is a link, not a feature. The tire URLs hardcode sizes 185-65-15 and 165-80-13 inside a ternary inside a template string, one long unreadable line. Also ref/parts/accord.json now holds a single tire entry, so the file is basically a sticky note, and the shop buttons use inline styles again.\n\nFix it: Move the shop list and tire sizes into ref/parts/prius.json and accord.json instead of ternaries in index.html. Give the Accord a real glass link or hide the button. Replace the inline style on the Service shops row with a CSS class."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "conveyor-sim",
-      "sha": "eb59dd22",
-      "message": "Info card pops up above the tapped machine and scales with zoom",
-      "heckle": "You moved the info card from a sane bottom sheet into a floating bubble pinned over the machine, scaled by zoom. In #card you set width to min(300px,78vw) and pointer-events none, then patched buttons back on with #card button, which is duct tape on a decision. On a phone, a card that shrinks as you zoom out gets unreadably tiny, and the max-height and overflow rules got deleted, so a long card can run off screen. The changelog brags it stays on screen. Nothing in the diff proves it.\n\nFix it: Restore a max-height and overflow auto on #card in index.html. Set a minimum scale so the card never drops below readable text. Test it on a narrow phone width with a machine at the screen edge."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "4f1e617d",
-      "message": "Prius part numbers on the card and print sheet, BUY sheet, add Prius spark plugs",
-      "heckle": "One commit that does part numbers, print sheet, buy sheet, search links and new spark plug meshes. That is five commits wearing a trench coat. The new ref/parts/prius.json is committed here as a 14 line file, and the very next commits expand it to over a hundred lines, so churn is the whole plan. index.html now has another esc function and cardHTML builds a whole page by string concatenation on one monster line, which is an injection bug waiting for a part name with a quote in it.\n\nFix it: Split unrelated work into separate commits. Build the print page in cardHTML with DOM nodes or a template, not one giant string. Keep the data in ref/parts/prius.json and stop reformatting it every commit."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "c80c9c9e",
-      "message": "Diagram viewer sits above the menu button",
-      "heckle": "The fix for a layering bug is bumping z-index from 20 to 40 in viewDiagram in index.html. That is the stacking context version of turning the volume up on a broken speaker. You have a pile of magic z-index numbers scattered through inline cssText strings and you are now just guessing bigger ones. The next overlay you add will need 41 and the one after that 99999, like a bailout that keeps needing more money.\n\nFix it: Collect all z-index values into CSS variables in index.html. Move the cssText strings in viewDiagram into a class. Document which overlay goes on top of which."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "f19aab24",
-      "message": "Print sheet fits on one page, drops on-screen hints",
-      "heckle": "A one line commit that edits a single enormous string in cardHTML inside index.html. The patch is a wall of inline CSS jammed into one line, so reviewing it means scrolling sideways like it is 1998. Fits on one page means you eyeballed it with one part and called it done, because a long part name and a tall diagram will happily spill to page two. The intern who writes print CSS inside a JS string literal should not be allowed near stylesheets.\n\nFix it: Move the print styles in cardHTML into a style block with an @media print and @page rule. Test with the longest part name and the tallest diagram. Break the string across lines so a diff can be read."
     }
   ]
 }
