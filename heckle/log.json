@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-phonewall",
+      "sha": "df8f3f90f34c282d18ec6956c67481925b90b05f",
+      "message": "Halve ribbon wiggle speed, widen color edge sway",
+      "heckle": "You halved the ribbon speed by typing 0.05 and 0.06 over 0.10 and 0.12 in FlowRenderer.kt, then nudged the edge sway from 0.20 to 0.22 like a guy adjusting a thermostat during a filibuster. Two commits ago it was too fast and now it is too slow, and you are tuning magic numbers by feel with no setting to expose them. Congrats, you built a wallpaper that needs a code push every time your taste changes. A cereal box would have shipped a slider.\n\nFix it: Move the speed and sway numbers in FlowRenderer.kt into FlowPrefs so they can be changed without a rebuild. Name the constants instead of leaving 0.115 and 0.22 floating in the gradient code. Batch your tweaks into one commit, because three pushes for one vibe is a campaign promise."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-phonewall",
+      "sha": "a4bfecaea173c3d1f41b792ebb597a76059c7d58",
+      "message": "Lower minimum Android version for older phones",
+      "heckle": "You dropped minSdk from 26 to 21 in app/build.gradle.kts and changed nothing else, which is the engineering equivalent of lowering the bar on a ladder and calling it climbing. Nobody checked that FlowWallpaperService and the BlurMaskFilter code behave on API 21 devices, so you may have just shipped crashes to the exact old phones you claim to be helping. The intern wanted a bigger audience and did not bother to test any of it.\n\nFix it: Run the wallpaper on an API 21 emulator before trusting this change. Check every API call in FlowRenderer.kt and FlowWallpaperService.kt against level 21. Say in the commit message what you actually tested."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-phonewall",
+      "sha": "30717a80616ee40bd301b1c1778a73dd5ce97969",
+      "message": "Phonewall live wallpaper app with synced flowing ribbons and sparks",
+      "heckle": "You committed a signing keystore, app/phonewall-v1.keystore, and then typed the store password and key password right into app/build.gradle.kts, and the password is the app name. That is a bailout for attackers. Anyone can now sign an APK as you. The workflow also deletes the latest release and its tag before creating a new one, so a failed build leaves you with no release at all, and the launcher icon is a stock gallery glyph, which is peak intern effort.\n\nFix it: Pull the keystore out of git and rotate it, since it is burned. Read the passwords in build.gradle.kts from environment variables backed by Actions secrets. Create the new release before deleting the old one in phonewall-v1-build.yml. Give the manifest a real icon instead of the stock gallery drawable."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-phonewall",
+      "sha": "f830742f00c6c815a122f780d7d7ffaac6c036a1",
+      "message": "Seamless orange blue green phone wallpaper set",
+      "heckle": "Four binary PNGs plus a python script with an absolute path to /home/claude baked into the save call in phonewall-v1-make.py. Nobody else can run it, and you committed the generated panorama and all three crops as well, so the repo is mostly pictures of its own build output. The set.sh script curls a raw github URL and shoves it into termux-wallpaper with zero error checking, so a failed download sets a broken wallpaper and still prints success. Also there is a comment saying fine sparkle dots and then no sparkle dots.\n\nFix it: Make the output path in phonewall-v1-make.py relative. Delete the sparkle comment or write the sparkles. Check the curl exit code in phonewall-v1-set.sh before calling termux-wallpaper. Stop committing the panorama when the three crops already exist."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "6023dd7a1fdb52d7f11328ad2bc555d1548f2e79",
+      "message": "steward 2026-12-10T014529 (#141)",
+      "heckle": "Another steward turn, another blob of minified JSON in contrib/steward/2026-12-10T014529.json, dumped on one line so nobody can read a diff of it. The agent places crosswalk hatches on Dropseed Avenue, Agave Street, Chuparosa Street and Pickleweed Avenue, all with the same note, completes the crosswalk across the street, like a legislator pasting the same press release into four bills. Merging it as PR 141 under your own login means nobody reviewed anything, you just hit the button and prayed.\n\nFix it: Have the steward write one pretty printed file or one call per line in contrib/steward. Dedupe the repeated meta text across the place_hatch calls. Add a check that rejects a turn if its crosswalks overlap ones already placed."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "da7366d5195ebc7f17b905f4c842e7bf5aee968a",
+      "message": "Bots in rooms, power ups and map sizes online, rules screen, landing page",
+      "heckle": "You deleted fartman-server-v2.js and added fartman-server-v3.js, a 444 line file, instead of editing the file. That is version control used as a photocopier. Now fartman-v6.html sits next to v5, v4, v3 and every older page, and the live game is whichever one index.html points at this hour. Bots, power ups and map sizes in one commit, and fartman-v6.html still hardcodes a 210px control bar under a 52px top bar, so small phones get a postage stamp of a map.\n\nFix it: Keep one server file and one game html, and let git hold history. Split bots, power ups and map sizes into separate commits. Make the stage and controls heights in fartman-v6.html scale with viewport height. Check that bots cannot be joined as players."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "b7ddb8b79ca71a7cd18b596ef76c4f1c3336fd26",
+      "message": "Career, puzzle, infinite modes, map sizes, new power ups",
+      "heckle": "Three new game modes and a new leaderboard key in one commit, and the only way anyone knows which build is live is the one line meta refresh in index.html that you bumped from v4 to v5 by hand. fartman-v5.html grew with duplicated CSS, like .pick button and #packList button written side by side because you could not decide which one you were styling. Also saveSolo in fartman-server-v2.js now takes key and map parameters that default to globals, which is what a rushed amendment looks like.\n\nFix it: Merge the duplicate selectors in fartman-v5.html. Make saveSolo in fartman-server-v2.js take required arguments instead of falling back on globals. Replace the hand edited meta refresh in index.html with a single stable filename. Ship one mode per commit."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "567ad300c3d70ed2a704af6264d5a037bdbd5252",
+      "message": "Graphics packs: Fart, Confetti, Reply All, Leaf Blower",
+      "heckle": "Graphics packs named Fart, Confetti, Reply All and Leaf Blower, shipped into a file called fartman-v4.html, a name that already lies, because the next commit moved on to v5. You swapped the canvas background from the green cfe9b0 to plain white, so the playfield looks like an unfinished form from the DMV. The packList buttons got CSS copy pasted from the menu buttons instead of sharing a class.\n\nFix it: Put the pack definitions in fartman-v4.html in one data table instead of branching code per pack. Reuse a single button class for packList and the menu. Pick a canvas background that has contrast with the walls. Stop bumping the filename for every feature."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "b4052c9cd564972a48997830f8aa0a65241472c4",
+      "message": "Joystick, player names, global high scores",
+      "heckle": "Global high scores with zero real validation. cleanName in fartman-server-v2.js strips symbols, but saveSolo takes whatever score the client sends and writes it with ZADD GT, so anyone with a websocket and ten seconds posts a billion points and owns the board. The Redis fallback to an in memory map swallows a failed connection with one console.log, so your leaderboard quietly resets on every deploy and you will never notice. Real government efficiency.\n\nFix it: Validate and cap scores server side in saveSolo of fartman-server-v2.js, ideally by replaying the run. Rate limit score posts per connection. Log loudly when Redis fails and the memory map takes over."
+    },
+    {
+      "date": "2026-12-10T03:13:55Z",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "9164b5ac5a1638168bcb9072490e4d5bb1c4a2b0",
+      "message": "Room server address",
+      "heckle": "A three line json file, fartman-server.json, to say where the server lives, and the commit message is the filename in different clothes. The domain is a Railway production URL committed to a public static file, so the client and the backend are glued together by a hand edited blob that nobody validates. If that domain changes, every multiplayer room dies and the game sits there looking pleased with itself. The intern had nothing left to say.\n\nFix it: Make the client in the fartman html handle a failed fetch of fartman-server.json with a visible error. Add a health check route to the server so the address can be tested. Write a real commit message."
+    },
+    {
       "date": "2026-12-09T11:45:00Z",
       "repo": "2026-12-08-blue-phonemirror",
       "sha": "fcf52061",
@@ -1329,76 +1399,6 @@
       "sha": "061dde4c929c1b0211cf1bdabf892bb9e93601e2",
       "message": "accord2011 archive checkpoint 3207 pages",
       "heckle": "Checkpoint 3207. Five hundred more pages, five hundred more reasons to take the keyboard away. The diff drops another batch of manual sections into ref/archive/accord2011 and the repo gets fatter and the commit message gets dumber. Anyone cloning this to look at the exploder now downloads a whole service manual they did not ask for, which is the software version of a bill with forty riders attached. This is a repeat offense, and the repeat is the problem.\n\nFix it: Keep the archive in a separate data repo and fetch it only when needed. Use git LFS or release assets if the files must live near the code. Add the crawl folder to .gitignore today. Stop pushing from the crawler loop."
-    },
-    {
-      "date": "2026-11-24T02:16:11Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "275b00100c8ec66030863ff92c78945b676a4046",
-      "message": "accord2011v6 archive checkpoint 5499 pages",
-      "heckle": "Checkpoint 5499. Two crawlers, two alternating commit streams, one repo, and zero adult supervision. The v6 and plain accord archives take turns pushing, so history reads like a tennis match nobody is watching. Each push is mostly appended lines to existing jsonl files in ref/archive/accord2011v6, so you are storing the same growing file over and over as new blobs. The commit message is a number. The number is not information. I have seen better changelogs on a ransom note.\n\nFix it: Merge the two crawlers into one job with one commit at the end. Write the archive to a single compressed file instead of dozens of rewritten jsonl files. Remove ref/archive from tracking. Use real messages."
-    },
-    {
-      "date": "2026-11-24T02:16:11Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "834491c1fcb639f102cbd308b52fb91d851500a2",
-      "message": "accord2011 archive checkpoint 2707 pages",
-      "heckle": "Checkpoint 2707, a clean 500 changed lines across just three files, which means each file is being rewritten with giant single line records again. You could push this crawler a thousand times and the only thing you would learn is how long GitHub tolerates abuse. There is no sign anyone ever opened one of these jsonl files to see if the scraped text is usable, since the earlier catalog crawl in this same repo came back as an empty array of 404s. Wow. Scale before proof, just like a federal budget.\n\nFix it: Open a sample jsonl record and verify the text is clean before crawling thousands of pages. Fix tools/fetch_catalog.py so ref/parts stops being empty. Stop committing the archive. Add a test that fails if a record has no real text."
-    },
-    {
-      "date": "2026-11-24T02:16:11Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "92c13a3c7e9c55e33867368289b70ad2bab15599",
-      "message": "accord2011v6 archive checkpoint 4999 pages",
-      "heckle": "Checkpoint 4999 pages, ten files changed, 236 lines, and still no sign of the exploder getting better. Files like engine-cooling-and-exhaust.jsonl and instrument-panel-gauges-and-warning-indicators.jsonl are regrown over and over, which is how you turn a small hobby repo into a disk space crisis. The only information in the commit is a counter, and the counter is also wrong by one every time, 4999 instead of 5000, like the crawler flinches at the finish line. This is exactly the sort of thing you hand a trainee and then regret.\n\nFix it: Move the archive out of main and into storage that expects big files. Make the crawler round to clean batch sizes and say what it fetched. Squash the checkpoint pile into one commit. Get back to the actual exploder."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "conveyor-sim",
-      "sha": "a101d74b",
-      "message": "Cap the machine card size when zoomed in",
-      "heckle": "Your cap on the card scale in index.html is a Math.min with four arguments in one line, and two of them divide by card.offsetWidth and card.offsetHeight. If the card is hidden or not laid out yet, that is a divide by zero and k becomes Infinity or NaN, and then the whole card goes sideways like a budget negotiation. The changelog entry is also dated the same day as the entry right under it, so you are stacking tiny tweaks on a feature that shipped hours ago. Cramped phones are exactly where a thirty percent height cap makes the card unreadable.\n\nFix it: Guard card.offsetWidth and card.offsetHeight against zero before dividing in the zoom scale line of index.html. Test the cap on a small phone screen so the text stays legible. Fold same day changelog entries in CHANGELOG.md into one."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-16-pipe-weave",
-      "sha": "cae48126",
-      "message": "Fill canvas with any preset until the screen is covered",
-      "heckle": "Look at that one line in index.html: FILLS and FILL_NAMES now carry a fourth mode called rules, labeled Current rules, and the whole file is one giant minified wall where PRESET_NAMES is a single line the length of a tax code. You added a fill style by hand editing a line that long, and I would bet the intern has not scrolled sideways far enough to see the end. The commit message promises covering the screen with any preset, but the diff is 28 added lines in one html file with no test and no word on what stops the loop when the screen never fills. That is a campaign promise with a spinner.\n\nFix it: Add a hard cap on the fill loop in index.html so it cannot run forever. Break the PRESET_NAMES line into one entry per line. Rename the rules fill so the label says what it does."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "88305084",
-      "message": "Catalog crawler reads the diagram parts lists",
-      "heckle": "This commit deleted a 96 line sample html twice, an empty json array, a compiled pycache file, and then rewrote half of tools/fetch_catalog.py in one go. Why was a .pyc file in the repo at all, did you think the bytecode was a feature? The crawler rewrite swaps a link regex for a pile of class name scraping that breaks the moment the site renames one css class, which is basically a filibuster against your own future self. And the pn variable got dropped here, so the next commit had to rescue it.\n\nFix it: Add tools/__pycache__ to .gitignore so the pyc stops sneaking in. Keep the pn pattern in tools/fetch_catalog.py when you refactor. Split the cleanup deletes and the crawler rewrite into separate commits. Parse the item_re html with a real parser instead of one giant regex."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "6fdd7277",
-      "message": "Catalog crawler: restore part number pattern",
-      "heckle": "One line. You deleted the pn regex in the last commit, broke the crawler, and spent a whole commit putting it back. That is a rollback with extra steps, like a bailout for a bank you personally drove into the ground. The pn pattern now sits in tools/fetch_catalog.py above the site variable like it was never gone, and you did not run the script before pushing the one before it, clearly. Also that listing line still does replace of a string with the identical string, which does nothing and has been doing nothing with great confidence.\n\nFix it: Run tools/fetch_catalog.py before you commit, not after. Delete the pointless replace call on the listing line in tools/fetch_catalog.py. Squash tiny repair commits like this into the one that broke things."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "3c23806a",
-      "message": "Add Prius dealer catalog",
-      "heckle": "Third commit with the same message in a row, and this one finally has data, so congratulations on getting a crawler to crawl. ref/parts/catalog-prius.json is a 20,000 line blob committed straight into git, and catalog-prius-log.txt still lists six 404s and a 403 that you apparently decided to ignore like a senator ignoring a subpoena. You scrape a commercial parts site at full speed and park the whole haul in a public repo, which is a legal and bandwidth bill waiting for a stamp. Naming two commits identically is what an intern does when the filing cabinet is on fire.\n\nFix it: Give each commit a message that says what changed. Check the 403 and 404 pages in tools/fetch_catalog.py and retry or drop them on purpose. Minify or compress ref/parts/catalog-prius.json, or keep it out of git. Confirm you are allowed to republish that crawled data."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "f7797a2a",
-      "message": "Add Prius dealer catalog",
-      "heckle": "You committed a catalog crawl that found zero parts. The log says done pages 26 parts 0, five straight 404s, and the output is literally an empty array in ref/parts/catalog-prius.json. That is not a dealer catalog, that is a campaign promise with a filename. Then you shipped two 96 line sample HTML dumps, catalog-sample1.html and catalog-sample2.html, like leftover pizza boxes in the repo. The commit message claims a catalog exists, and it does not. Did the intern even look at the output before pushing?\n\nFix it: Delete ref/parts/catalog-sample1.html and catalog-sample2.html. Fix the URL slugs in tools/fetch_catalog.py so the crawl returns something besides 404. Do not commit catalog-prius.json until it holds real parts. Stop committing crawl logs."
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "93d716ac",
-      "message": "Catalog crawler: tighter part name match",
-      "heckle": "A tighter regex, committed forty seconds after the crawler it fixes, and seconds before the run that found nothing. part_re in tools/fetch_catalog.py is now a negative lookahead sandwich nobody can read, and you tuned it blind against pages that 404 anyway. Tuning a matcher with zero matching input is like a filibuster over a bill nobody wrote. The commit before it was one file and you could not wait for a single test run to squash them together.\n\nFix it: Save one real page and test part_re against it before touching it again. Put the pattern in a named variable with a comment explaining the lookahead. Squash this into the crawler commit instead of spamming history."
     }
   ]
 }
