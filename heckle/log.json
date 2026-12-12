@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "791be9d",
+      "message": "Board ID readback in flasher, ID line over serial, SD card held off the display bus",
+      "heckle": "You bolted a seventy six line web page onto a flasher that already had a card on it, and the firmware now prints its own version on the idle screen like a toddler writing its name on the wall. The SD chip select held high in the .ino is a decent idea buried under a comment longer than the code it explains, and you shipped it without a word about what happens when the card is actually inserted. The new CHECK BOARD button and its idOut box in web/2026-12-08-blue-phonemirror-v1.html are crammed into the same cramped phone column as everything else. Did you test this or just pray like a senator on a funding vote?\n\nFix it: Test the SD slot with a real card inserted, not just an empty one. Trim the chip select comment in the .ino to one line. Give the idOut box in the web page room on a narrow phone screen."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-11-orange-corebuilder",
+      "sha": "a6f3859",
+      "message": "status: live board",
+      "heckle": "Another commit titled status: live board, and another one line churn of status/live.json where the only change is an updatedAt timestamp and a stage flipping from queued to building. You have now spammed this repo with more than a dozen of these in an afternoon, which is the git equivalent of a filibuster: lots of noise, nothing passed. Your history is a heartbeat monitor and the patient is your patience.\n\nFix it: Stop committing status/live.json on every tick. Serve the board from memory or a gist instead of the repo history. If it must be committed, batch it to once every few minutes."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-12-orange-roboshipper",
+      "sha": "7179cbe",
+      "message": "core-builder: spec contract",
+      "heckle": "A 41 line handoff/core-spec.md landed in a game repo as if the player needs a contract before they can push a robot around. It is a rulebook with the enthusiasm of a government form, and it gets copied verbatim into every game repo this factory spits out, so you are mass producing the same paperwork. It sits in the repo root next to the actual game like a spare tire in the living room.\n\nFix it: Keep the spec in one place and link to it from handoff/core.json. Stop copying handoff/core-spec.md into each game repo."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-12-orange-roboshipper",
+      "sha": "85ad3c4",
+      "message": "core-builder: handoff for scores agent",
+      "heckle": "handoff/core.json is 132 lines of an agent writing a memo to another agent, in the game repo, with a builtAt timestamp, an audit score of 30 out of 30 that the same agent graded itself, and a pitch paragraph. Grading your own homework and awarding yourself perfect marks is a campaign promise with a spreadsheet. The repo is named roboshipper and the pitch calls the game Packbot Depot, so even the naming could not hold still.\n\nFix it: Have something other than the builder score the audit in handoff/core.json. Pick one name for the game and use it in the repo, the title, and the pitch."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-12-orange-roboshipper",
+      "sha": "09eb194",
+      "message": "core-builder: game core v1",
+      "heckle": "One index.html with 1217 lines of CSS, canvas code and game logic all in a single file, dumped in one commit. The brief asked for a warehouse with 20,000 items and the pitch delivers six shelf zones and a handful of batteries, which is a bailout sized promise with a shoebox of delivery. The viewport meta has user-scalable=no and maximum-scale=1, so anyone who needs to zoom is locked out like a closed shop.\n\nFix it: Remove user-scalable=no and maximum-scale=1 from the viewport meta in index.html. Split the CSS and game logic out so one bad edit does not take the whole file. Make the item count in the game match what the idea asked for or change the idea."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-11-orange-corebuilder",
+      "sha": "ba82c2c",
+      "message": "status: live board",
+      "heckle": "The same status: live board message again, this time moving a job from core to scores with the stage flipping to queued. That is a state machine written in commit history, which is a cute way to make git blame useless. Your log array in status/live.json grows with every tick, so this file will balloon until the diff is bigger than the game it describes.\n\nFix it: Cap the log array in status/live.json to the last twenty lines. Stop writing the board into git."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-11-orange-corebuilder",
+      "sha": "a5c2f2a",
+      "message": "status: live board",
+      "heckle": "Two minutes earlier the same bot you wrote committed the same file with the stage set to pushing and the audit filled in as 30/30. A status board that commits itself every ninety seconds under the developer login is you impersonating yourself to push noise. The error field sits there as null on every job like a smoke detector with no battery.\n\nFix it: Commit status changes under a bot identity so the filters can skip them. Actually surface the error field in status/live.json when a job fails."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-12-12-orange-machinestatus",
+      "sha": "ebbd2c3",
+      "message": "Machine status agent: server loop, heartbeat clients, status page",
+      "heckle": "You wrote heartbeat clients in two shell dialects and then hand templated them with __AGENT_URL__ and __BEAT_KEY__ placeholders that get string replaced and written to disk in plain text, so the shared key lives in beat.sh on every phone and laptop. clients/beat-termux.sh parses battery JSON by grepping for digits, which is a parser built by someone afraid of a parser. public/index.html is a 115 line status page with a pale grey card layout that nobody will look at twice. Shipping the whole server loop in one go with no mention of auth beyond a key is optimism on a stick.\n\nFix it: Give each machine its own key instead of one shared BEAT_KEY. Parse the battery output in clients/beat-termux.sh with a real JSON tool or jq. Rate limit the beat endpoint on the server."
+    },
+    {
+      "date": "2026-12-12T22:20:31Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "bdee0bc",
+      "message": "grok 2026-12-12T170313",
+      "heckle": "Another contrib file, another single line of minified JSON with a pile of place_line calls for something called the Agave Brick House. A wall that is two units high, a door and a driveway that runs along a street, all hand typed in millimeter coordinates like an intern doing CAD with a stick. Nobody can review a one line file and the commit is merged without a human looking, so the review is a rubber stamp the size of a ballot box.\n\nFix it: Pretty print the contrib JSON so a diff means something. Reject turns that place geometry with negative coordinates far from the origin. Add a validator that runs on the file before it is committed."
+    },
+    {
       "date": "2026-12-12T05:55:07Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "600ff4345d99b135026c8566ff8ffb9b962ee383",
@@ -1336,69 +1399,6 @@
       "sha": "b9f68e708e642bfe89c5f11dcf55b2b0e76b5c36",
       "message": "blueprints checkpoint 900 images",
       "heckle": "Checkpoint 900 and the commit log of this repo now reads like a hostage note counting up by 300. The alphabet is crawling along ref/blueprints/ one car brand folder at a time, and each batch is a pile of GIFs the reviewer cannot read. Where is the plan, intern? Where is the line between reference junk and the app you are supposedly building? A government shutdown ships more usable output.\n\nFix it: Keep the crawler output out of the repo with a gitignore entry for ref/blueprints/. Track only a small index file listing what was fetched. Commit app changes separately from data dumps."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "72bb0e260d1197e6b7942d1c68039a6cfdd41652",
-      "message": "blueprints checkpoint 1200 images",
-      "heckle": "Checkpoint 1200. Same stunt, third time in an hour, and I am running out of ways to say the intern has no idea what a repository is. 300 more drawings under ref/blueprints/ with a message that is just a count. Nothing here is code, nothing is documented, and the diff stats say zero lines changed because git can only shrug at an image.\n\nFix it: Gitignore ref/blueprints/ right now. Move the archive to storage built for big files. Add a README line in ref/ saying where the images came from and what they are for."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-25-blue-cliprig",
-      "sha": "01937e677919ea0e8d39f86fd262b42ee7c23e1b",
-      "message": "themes with intro animations, rapid fire montage mode, themes tab with live preview, restyle",
-      "heckle": "One commit, 1360 lines, and the message is four features comma spliced like a campaign promise. Themes.kt alone is 862 lines of canvas drawing in one file, so good luck finding anything. ClipEditor.kt had its EditSpec rewritten from startMs and endMs into segments, rapid, hypes, themeId and intro, which breaks every old call and is shoved in with the new feature. ClipRecord.segments is a string you split on semicolons and dashes by hand, which is parsing with a butter knife. And you shipped a Robolectric screenshot test in ThemeShotsTest.kt that writes images, not assertions, so it can never fail.\n\nFix it: Split this into four commits. Break Themes.kt into one file per theme. Store ClipRecord.segments as real JSON, not a delimited string. Give ThemeShotsTest.kt an actual assertion. Add a migration for old saved clips."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "9704c6c7a6051fa31882edb7532e845ed017b4ad",
-      "message": "blueprints checkpoint 1500 images",
-      "heckle": "Checkpoint 1500, and the intern is still hand cranking the same bulk dump like a bailout nobody voted on. Another 300 binaries land under ref/blueprints/, the commit tells me nothing, and the repo gets fatter by the hour. Did you learn version control from the back of a cereal box? The point of git is reading what changed, and a wall of GIFs is a wall of nothing.\n\nFix it: Stop committing ref/blueprints/ and gitignore it. Let the crawler write to a folder outside the repo. Name checkpoints after what they hold, not a count. Run a history rewrite to drop the images before the clone size gets stupid."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "2c6ff403516eefd9fdb3e52bc3aa75eacd16a488",
-      "message": "blueprints checkpoint 1800 images",
-      "heckle": "Checkpoint 1800. You are now committing scraped car drawings to git in batches of 300 like a squirrel stuffing a chimney, and the commit message is a number. A number. ref/blueprints/ is a pile of GIFs and PNGs with zero patch text, so nobody can review, diff, or revert a single thing in here. Every clone of this repo now drags a gallery of someone else's artwork around forever, and git never forgets. Treat the repo like a hard drive and the intern gets what a filibuster produces: bulk, no result.\n\nFix it: Move ref/blueprints/ out of git into a release asset or bucket and delete it from history. Add ref/blueprints/ to .gitignore before the next checkpoint. Write one commit message that says what the batch is for. Check you are even allowed to keep those drawings."
-    },
-    {
-      "date": "2026-11-25T08:43:51Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "423a9fbc5a2b4703ef5582e4dac28b25dea4144d",
-      "message": "towncar archive complete, 8683 pages",
-      "heckle": "You called it complete, and then shipped a specs.json with over five thousand added lines in a single commit, next to jsonl files where every text field gets chopped off at the first div tag. That is not an archive, that is a hostage video made of half sentences. Dumping a scraped repair manual into a git repo with fourteen near identical commit messages is a filibuster in file form, long, loud, and accomplishing nothing a reader can use. Did the intern think truncated HTML counts as documentation?\n\nFix it: Repair the scraper so ref/archive/towncar/*.jsonl keeps the full text field instead of stopping at the first div. Move the crawl output out of git and into storage built for bulk data. Squash the checkpoint noise so the history says something. Add a note in the repo about where the scraped content came from and whether you may keep a copy."
-    },
-    {
-      "date": "2026-11-25T08:43:51Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "c69a920eef3821c91f76df8ae0b8f06fc5509538",
-      "message": "towncar archive and diagrams",
-      "heckle": "Hundreds of numbered PNGs under ref/manual/towncar, 0000.png on up, dropped in one commit with a message that says nothing about what is inside. No names, no index, just a pile of numbers like a bailout bill nobody read. Every one of those binaries lives in git history forever, so the repo only gets fatter, and it already carries a crawler with a checkpoint every five hundred pages. The senior dev who has to clone this wants a word with whoever thought that was fine.\n\nFix it: Name the diagram files by the page they came from, not by a counter. Add an index file in ref/manual/towncar that maps each image to its source page. Put the bulk images in object storage or git LFS instead of normal history. Write a message that says how many diagrams landed and from where."
-    },
-    {
-      "date": "2026-11-25T08:43:51Z",
-      "repo": "ascend",
-      "sha": "b65b81881dfb2e10a9993c3070dd77be7f8b18b0",
-      "message": "ascend: leaderboard backend url",
-      "heckle": "You committed a production backend URL into a root json file called ascend-api-v1.json, and the file name already apologizes for the next version you will have to rename it to. It is a public address with a random looking suffix, sitting in a client repo for anyone to read, and nothing in this diff shows the leaderboard behind it checks a single score. This is a campaign promise: a url with nothing behind it that proves the server will check anything.\n\nFix it: Make the leaderboard server validate scores and rate limit by client before this url goes anywhere near players. Read the url from a build setting instead of a committed json file. Drop the v1 from the file name or handle a version field inside it. Add a health route to the backend so you can tell when it is down."
-    },
-    {
-      "date": "2026-11-25T08:43:51Z",
-      "repo": "itchy-troll",
-      "sha": "e6a023ed6df161ec084561c4c9c3a95cc1c58b9a",
-      "message": "Tile-topia: store page files and upload the build to the existing page",
-      "heckle": "One commit that swaps ship.json from one game to another, adds an eighteen hundred line builds/tile-topia/index.html, and sprays screenshots and a cover into pages/tile-topia. The whole game is copied by hand into a second repo, so now there are two versions that will drift apart the first time you fix a bug in only one. ship.json is a single slot mailbox that you overwrite each time, so the history is the only record of what shipped. Copy paste logistics run by a government shutdown of a process.\n\nFix it: Generate builds/tile-topia from the tile-topia repo in the workflow instead of committing a copy. Keep a list in ship.json of past ships instead of overwriting one entry. Compress the cover and shot PNGs in pages/tile-topia before they bloat the repo. Check that the pushed timestamp in ship.json is written by the workflow, not typed."
-    },
-    {
-      "date": "2026-11-25T08:43:51Z",
-      "repo": "itchy-troll",
-      "sha": "f8aa0ba6a5f891fcfa99b6ee215712b4b21b0659",
-      "message": "Ship gated Packet Baron build to the existing packet-baron page",
-      "heckle": "Look at pages/next.json, deleted whole, and ship.json rewritten from MobbyHill to Packet Baron by hand, with a pushed timestamp that somebody typed in like a hall pass. The queue file is the only thing telling you what ships next, and you wipe it the moment you ship, so the next pick lives in your head, which we have all seen the inside of. The note in the deleted file even admits you are shipping a day early, because the schedule is a suggestion, like a debt ceiling.\n\nFix it: Stop deleting pages/next.json and mark the entry shipped instead, so the queue keeps a record. Have the ship workflow write the pushed field instead of hand typing it in ship.json. Enforce the ship date from the schedule rather than overriding it with a note. Record the price somewhere besides a bare string."
     }
   ]
 }
