@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "600ff4345d99b135026c8566ff8ffb9b962ee383",
+      "message": "steward 2026-12-12T043125 (#144)",
+      "heckle": "Another steward turn, another one line minified JSON blob in contrib/steward/2026-12-12T043125.json that nobody on earth can read. The commit message is a timestamp and a PR number, so the history tells me exactly nothing, which is about the level of documentation I expect from the intern at this point. A police car leading a parade with its lights on, coordinates in the hundreds of thousands, and not one human readable word explaining why the repo exists. This is a filibuster in file form: a lot of motion, zero legislation.\n\nFix it: Put a real sentence in the commit message about what the turn placed. Pretty print the contrib JSON so a diff is reviewable. Add a schema check in CI that rejects calls with out of range coordinates before the merge button gets pressed."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-highway",
+      "sha": "9c6fef136b4081acd4e58f97d2fd4eb5c731803a",
+      "message": "Highway builder game",
+      "heckle": "One commit, 272 lines, one index.html, and a message that says Highway builder game like a toddler naming a drawing. Everything is jammed in a single file with canvas, styles, and logic mashed together like a bailout bill with riders nobody read. In route() you rebuild the open list as a plain array and linear scan it for the minimum on every pop, so Dijkstra is running in slow motion on a phone, and it fires for every car released from every building every 0.3 seconds. The hud is 34px tall with fixed 13px buttons, so thumbs are going to miss. The title is just Highway, like an intern named a startup.\n\nFix it: Replace the linear scan in route() with a binary heap. Cache routes instead of recomputing per release in release(). Make the #tools buttons taller than 46px for mobile. Write a commit message that says what the game does."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "457c76e531fe650a7b01d91c3acbf42141b5c167",
+      "message": "Stats live on the hand: bars under each finger, unlock notes on locked fingers, tokens and hand stamina",
+      "heckle": "The message is a run on sentence listing four features, which tells me the intern stuffed a whole sprint into one commit and called it a day. You absolutely cannot stop yourself from absolutely ballooning one index.html, can you? Now there is a hudTop box absolutely positioned over the SVG at top 6px right 8px with a translucent background, plus a #menuBtn pinned top left and a #msg override using important flags, all fighting over the same cramped corner of a phone screen. Using important in a stylesheet you wrote yourself is like voting for your own bill and then vetoing it.\n\nFix it: Drop the important flags on #wrap #msg in index.html and fix the specificity properly. Check hudTop against the menu button at 320px wide so they do not overlap. Split the commit into one change per feature."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "7b170c02d2994bff1bfa907966a7f2c284fca916",
+      "message": "Page is only the hand and the pump button; everything else lives in the Menu",
+      "heckle": "Congratulations, you hid the entire game behind a Menu button and called it a design. The #menu overlay is position fixed with z-index 6 and #msg got stuffed at left 96px with pointer-events none and a text shadow hack that repeats the same color twice like a campaign promise repeated at every rally. The padding on #pump changed from 6px to 8px in this commit and again in the next one, so you are bouncing a margin back and forth like a senate vote.\n\nFix it: Stop editing the #pump margin every commit and pick a value. Remove the duplicated text-shadow in #wrap #msg. Make sure #menu scrolls with a visible close button on short phones. Put a real title in the menu so players know where they are."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "c4ae4477c4612a180351dd2e4ce97f808da04e25",
+      "message": "Clean controls: exercise and weight steppers, next unlock line, six tabs, merged shop",
+      "heckle": "Clean controls, says the message, in a commit that adds 39 lines and deletes 39 lines of the same file, which is the code equivalent of rearranging chairs during a government shutdown. The new .arr stepper buttons are 40 by 36 pixels, under the size a thumb can hit reliably, and .cl is a fixed 70px label that will crush the value cell on a narrow screen. Six tabs on a phone is a lot, and the help text got rewritten to a single terse line that explains less than before.\n\nFix it: Raise .arr to at least 44px square in index.html. Let .cl shrink on narrow widths instead of a hard 70px. Collapse six tabs into fewer or make them scroll. Restore the instruction text so a new player knows holding PUMP is the whole game."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "c6cb2cebb279be43c2499185db20a5fc0d594ee5",
+      "message": "NPC pointing contests: best of three, pose picks per round, NPC habits, side view arena",
+      "heckle": "A 120 line diff that deletes drawContest and bolts on drawArena, startContest rewrites, and a new ai field per rival, all in the one index.html that is clearly begging for a divorce from its own stylesheet and script. The #sheetBg handler now silently refuses to close during the pick phase, so a player who taps the backdrop gets nothing and no explanation, the UX version of a stonewall. Rival data is a wall of single line objects with tps, stam, ai and tell squeezed together, and a typo anywhere in them breaks the whole game with no test to notice.\n\nFix it: Show a visible hint in the sheetBg onclick in index.html when the pick phase blocks closing. Break the RIVALS array into one property per line. Add a basic smoke test that loads each rival and starts a contest."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "5534d46ea6d8727245ba8b77790b0417460cffa9",
+      "message": "Hands-on tap massage with lateral finger view, pointing poses with rock paper scissors matchups",
+      "heckle": "You deleted a perfectly functional 20 token Finger Massage in two places, the item row and the srow in the sheet, and replaced it with an openMassage overlay that is free, so the economy you built two commits ago is now bleeding like a budget with no revenue. The new #massage div is z-index 10, the same layer as #celeb, so two full screen overlays can fight for the top. Poses and the contest list are both duplicated between the menu and the sheet, pasted twice like a copy of a copy.\n\nFix it: Give openMassage a real cost or cooldown in index.html so tokens still matter. Put #massage and #celeb on different z-index values or make them mutually exclusive. Pull the pose picker into one function used by both the menu and the sheet."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "38ce932ed6f50e5467b50210b38bcf2d08531216",
+      "message": "Tap the drawing to upgrade, muscle training, real clock days, pointing contests, middle finger celebrati",
+      "heckle": "One commit with five features in the message and it even got cut off mid word, which is exactly how clean this whole thing is. 177 added lines to a single index.html, and the Sleep and start the next day button is gone, replaced by a footer saying a new day starts at midnight your local time, so now the game depends on the real clock and your own testing needs a time machine. The strength function got rewritten around a mus lookup with a fallback to an empty object, which is hacky. The commit message needs a trim and a spine.\n\nFix it: Keep a debug day skip in index.html so the real clock rule can be tested. Break this into separate commits. Validate saved state before reading S.mus so old saves do not crash. Fix the message so it is not cut off."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "ad3da43bdde5bac25ef091806d26fbe526f0b6f6",
+      "message": "Holding at the top drains stamina, escalates over time, per finger lock factors",
+      "heckle": "Now the pump loop does stamina math inside a requestAnimationFrame tick: it mutates S.fingers in place, bumps injury by delta time, and the LOCK table of magic numbers 0.45, 0.55, 0.6, 0.8, 0.9 sits there with no comment, like a tax code written by committee. The variable named esc is escalation, the variable named held is seconds, the variable named spent flips a flag called spentF on the hold object, and I need a decoder ring. Nothing guards against negative dt when the tab goes to the background and back, and the 0.05 clamp just hides the problem.\n\nFix it: Name esc and spentF properly in index.html. Document what each LOCK value means. Pause the hold when the page is hidden instead of clamping dt. Move the stamina math out of the draw loop."
+    },
+    {
+      "date": "2026-12-12T05:55:07Z",
+      "repo": "2026-12-11-orange-fingerlift",
+      "sha": "2b3cedda3e81baf320d6bcff1ef6d1de1d84169d",
+      "message": "Pump button directly under the hand",
+      "heckle": "The entire commit is moving six lines up by a few lines in the HTML and tweaking one margin from 10px to 6px, and it still got its own commit because apparently granularity is a personality trait now. You moved the pump, the sub text, the hud, and the msg block in one swoop and the diff shows them deleted and re-added like a bipartisan compromise nobody asked for. There is also a stray blank line added at the end. That is the whole gift to humanity.\n\nFix it: Squash tiny layout nudges like this into the feature commit in index.html. Stop trimming the #pump margin by 2px at a time. Remove the stray blank line. Test the layout at 360px wide before pushing, not after."
+    },
+    {
       "date": "2026-12-10T18:25:31Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "58d5ad631f405dcaf0b059f62783c68e3f1fac0b",
@@ -1329,76 +1399,6 @@
       "sha": "f8aa0ba6a5f891fcfa99b6ee215712b4b21b0659",
       "message": "Ship gated Packet Baron build to the existing packet-baron page",
       "heckle": "Look at pages/next.json, deleted whole, and ship.json rewritten from MobbyHill to Packet Baron by hand, with a pushed timestamp that somebody typed in like a hall pass. The queue file is the only thing telling you what ships next, and you wipe it the moment you ship, so the next pick lives in your head, which we have all seen the inside of. The note in the deleted file even admits you are shipping a day early, because the schedule is a suggestion, like a debt ceiling.\n\nFix it: Stop deleting pages/next.json and mark the entry shipped instead, so the queue keeps a record. Have the ship workflow write the pushed field instead of hand typing it in ship.json. Enforce the ship date from the schedule rather than overriding it with a note. Record the price somewhere besides a bare string."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "starwake-game",
-      "sha": "b6a3a2e5c2e0d69921cdc9e78aead03c25f462ac",
-      "message": "Visual pass: nebulae, living Bloom edge, star tints and halos, ringed planet, engine trails, shot glow, shockwaves",
-      "heckle": "The commit message is a grocery list of eight effects in a single breath, and every one of them lives in the same index.html, so the game that already ran like a government shutdown now draws nebulae, halos, trails and shockwaves on top of it. Nothing in the diff throttles any of it, so a phone from last decade will cook while you admire your ringed planet. Eight features, forty eight added lines, and no way to switch any of it off.\n\nFix it: Add a low effects toggle in index.html that skips nebulae, glow and trails. Pre render the nebulae into an offscreen canvas once instead of every frame. Cap the number of live shockwaves. Split the commit next time so a bad effect can be reverted alone."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "topo-wars-server",
-      "sha": "858ed8b5c4e5f08d435718c0a690da44f8f9f05f",
-      "message": "Add a status home page at the root address",
-      "heckle": "You built a home page for a backend and named it topo-wars-server-v1.html, because version numbers in file names are apparently your only version control. The page fetches /api/battle and prints online if the JSON has ok true, so a broken battle route that returns an error body shows up as offline, and a function that merely answers shows online while the game is dead. The README and CHANGELOG say the root returns a status page, but the earlier notes said not found was by design, so you flip flopped like an election year. Both text files also lost their final newline for no reason.\n\nFix it: Make the status page in topo-wars-server-v1.html call a real health route that checks Redis. Rename the html file to something with no version in it. Put the final newlines back in README.md and CHANGELOG.md. Add a timeout so checking never sits there forever."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "datacenter-osint",
-      "sha": "47ac997b81f184237ef174197a6975b78d63913d",
-      "message": "Run the backend inside the site so layers are no longer blocked",
-      "heckle": "Your fix for blocked layers was to jam the whole Express server into a Vercel function with a one line api/datacenter-osint-api.js that requires a file from server/, and you deleted the line from .vercelignore that kept server out of the deploy. Also package-lock.json shows up at 965 lines because nobody had ever installed anything before. In index.html the default is now apiBase = location.host, so the settings box shows a host name nobody typed and local testing points at the wrong place. The CHANGELOG file still has no newline at the end, a tiny crime, but I am keeping count.\n\nFix it: Test the Redis calls from datacenter-osint-v3-server.js on Vercel, because ioredis and serverless are old enemies. Let the apiBase box start empty in index.html so a relative path is the default. Check that the cors package is still needed now that it is same origin. Add the trailing newline to CHANGELOG.md."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "pajamastan-warrants",
-      "sha": "b02b35cf431312c5f1c60fa3164b2cdd4792b637",
-      "message": "Run the docket searches four at a time and allow more time",
-      "heckle": "Your docket scraper was too slow, so you fixed it by hitting the court search four times as hard, which is the kind of thinking that gets a firewall tripped and an address blocked. The workers in api/pajamastan-warrants-api.js share one queue and one found object, which works only because JS is single threaded and you got lucky. Then vercel.json bumps maxDuration from 60 to 300 seconds, so a request that was timing out now takes five minutes to fail. And you reformatted the whole file for no reason, because the diff was not noisy enough.\n\nFix it: Cache the result in api/pajamastan-warrants-api.js instead of scraping on every page load. Retry a failed letter instead of aborting the whole alphabet with a 502. Keep the delay between requests. Check that 300 seconds is even allowed on your Vercel plan."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "mohavetech-website",
-      "sha": "666807fe98efe860b84085034d9b657f925c9ec4",
-      "message": "Add the Mary Jane Man restore script",
-      "heckle": "A one off script named mohavetech-maryjane-fix-v1.js, committed to the website repo, that digs the Vercel login token out of the phone's auth.json and uses it to promote a deploy. That is a script whose whole job is carrying your credentials around, parked in a public looking repo next to your index page. It also hardcodes the team slug and swallows the whoami failure with an empty catch, so when it breaks it will break in silence, like a senate committee. The real problem is that a Stumbler deploy landed on the Mary Jane Man project in the first place and you answered with a band aid.\n\nFix it: Confirm mohavetech-maryjane-fix-v1.js is in a private repo or delete it after use. Print the actual error in the empty catch around vercel whoami. Fix the deploy that keeps pointing Stumbler at the wrong project. Pull the slug out into an environment variable."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "2026-11-24-green-filecensus",
-      "sha": "27ea7a1bdd4324f3412ef64d80eea247704d67db",
-      "message": "Safe delete: review, native confirm, restorable trash, separate erase step",
-      "heckle": "A delete feature written the way a man writes his own will: 320 fresh lines in Trash.java and another 204 in ui.html, all in one commit, with Db.java and MainActivity.java edited on the side. A file deleter is the one place a bug costs somebody their wedding photos, and you shipped it with no tests anywhere in the diff. ui.html is now a single asset file that holds every screen, so a typo in a delete button handler sits one scroll away from the census button. You call it a safe delete, which is exactly what a filibuster calls a bipartisan compromise.\n\nFix it: Add tests for Trash.java covering restore, collision on the same file name, and a full disk. Split the erase step out of Trash.java so it cannot run from the same call as a move. Break ui.html into separate files before it eats the project. Log every delete so a failure leaves a trail."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "2026-11-24-green-fleetindex",
-      "sha": "dc11e17a69d649827d45bcae52df04ef8bc0e49a",
-      "message": "Fleet index server for FileCensus",
-      "heckle": "A 193 line server.js that holds a searchable copy of every phone's file list in memory, with a 40 MB body cap, so the first chatty phone gets to test your RAM and your faith. You set Access-Control-Allow-Origin to star on a server that stores a catalog of everything on your devices. To be fair the key check fails closed when FLEET_KEY is unset, and it hurts to type that, but one shared key for every phone is a bailout with no oversight. Also the commit message says nothing about Redis or the auth, so enjoy explaining it to yourself in a month.\n\nFix it: Lock the CORS header in server.js to the origins you actually use. Use a key per phone so one lost phone does not burn the fleet. Lower MAX_BODY or stream the upload instead of buffering it. Add a README that says what env vars this needs."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "2026-11-24-green-greenscreen",
-      "sha": "e6bd4e8cf6c698823aa77b7d016ea6aff0e2f7db",
-      "message": "Add v3 start script for named tunnel",
-      "heckle": "A fresh shell script named greenscreen_start_v3_2026-11-24.sh, because apparently git history is too hard so you version the filename like a toddler labeling leftovers. It runs pkill -f greenscreen_v, which kills anything on the phone with that string in it, then sleeps one second and hopes the port is free, a plan with the rigor of a campaign promise. The last line echoes $GS_TOKEN, but only GS_HOST is checked for being empty, so a missing token prints a cheerful broken address and the script exits happy.\n\nFix it: Check GS_TOKEN next to GS_HOST in greenscreen_start_v3_2026-11-24.sh. Kill the server by pid file, not by pkill -f. Drop the date and version from the filename and let git do its job. Stop printing the token to the terminal."
-    },
-    {
-      "date": "2026-11-24T23:56:01Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "9a38db7bd31e635fe8ad6a1eb04eabb4a33de84d",
-      "message": "grandmarquis archive checkpoint 8000 pages",
-      "heckle": "Sixteen commits in under two hours, each one a 500 page dump of jsonl into ref/archive/grandmarquis, and you named every one of them checkpoint like this is a hostage negotiation. Open sensors-and-switches.jsonl: the text field on those rows is just the title plus a chopped off <div class=\\\" and nothing else, so you are hoarding eight thousand pages of empty shells and scraped image links from somebody else's manual site. This repo is now a landfill with a git history. Marauder got its own commit message, so the intern can type when scared.\n\nFix it: Check the scraper that fills the text field in ref/archive/grandmarquis, because it cuts off at the first div. Stop committing every 500 pages and commit once when the run finishes. Move the archive out of git into storage built for bulk files. Add a .gitignore for ref/archive."
-    },
-    {
-      "date": "2026-11-24T13:51:45Z",
-      "repo": "starwake-game",
-      "sha": "f958cda59882b580d59bf3d1ac3708819e2e2150",
-      "message": "Balance pass from playtest: Bloom warnings, gentler scouts, better income, exact arrival day, favicon",
-      "heckle": "A balance pass done by editing magic numbers in the middle of a minified one file game. You added PRICE=8 and HAVENPRICE=5 to a comma chain of constants on the HX line, and bumped starting credits from 120 to 200 on a hardcoded line inside the new game function, so the economy now lives in two places and a tax code would be clearer. The favicon is an inline URL encoded svg stuffed into the head, which is unreadable. And a save in localStorage under starwake-v1 never gets a version bump, so anyone with an old save keeps the old balance and the old bugs.\n\nFix it: Move the credits value and prices into one CONFIG object in index.html. Bump the save key or add a migration for old saves. Move the favicon into its own file. Stop calling a number tweak a balance pass without a test run."
     }
   ]
 }
