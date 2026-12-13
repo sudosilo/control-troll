@@ -1,6 +1,34 @@
 {
   "heckles": [
     {
+      "date": "2026-12-13T13:33:06Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "7333cf5",
+      "message": "steward 2026-12-13T031903 (#146)",
+      "heckle": "Thirty five remove calls for ids 41226 through 41260, jammed onto one line of contrib/steward/2026-12-13T031903.json like a pork barrel rider nobody can read. There is no hint what these ids are, no reason, no count, just a wall of deletes and a signature the reader has to take on faith. A commit message that is only a timestamp tells the next dev nothing, and a one line JSON file is unreviewable in a diff, which is exactly how bad deletes slip through.\n\nFix it: Pretty print the JSON in contrib/steward so each call sits on its own line. Add a reason and a count field next to the calls array. Name the commit after what got removed instead of a timestamp. Collapse the sequential ids into a range so the file stops being a phone book."
+    },
+    {
+      "date": "2026-12-13T13:33:06Z",
+      "repo": "2026-12-12-orange-retrolauncher",
+      "sha": "a0e0290",
+      "message": "Retro launcher",
+      "heckle": "You committed app/retro.keystore and then typed storePassword and keyPassword straight into app/build.gradle, both set to retroretro. Anyone with read access owns your signing key, which is a bank vault with the combination taped to the door, and anybody can ship an update Android treats as yours. The activity in AndroidManifest.xml is also locked to portrait, so tablets and landscape users get a cramped mess, and build.yml deletes and recreates the latest release on every push like a government shutdown that resets monthly.\n\nFix it: Generate a new keystore and scrub app/retro.keystore from git history. Read the passwords from secrets in app/build.gradle. Drop the portrait lock in AndroidManifest.xml or justify it. Stop deleting the latest release in build.yml and upload over it instead."
+    },
+    {
+      "date": "2026-12-13T13:33:06Z",
+      "repo": "2026-12-12-orange-retrolauncher",
+      "sha": "6256fee",
+      "message": "Home pages, dock, app drawer with auto folders, phone color accent",
+      "heckle": "Nine hundred ninety four lines added to a single MainActivity.java, one file doing pages, dock, drawer, drag and drop, folders, JSON storage, and colors. That is not a launcher, that is an omnibus spending bill nobody read before voting. You also added EXPAND_STATUS_BAR to AndroidManifest.xml, a permission newer Android versions stop honoring, so your swipe feature may be a campaign promise. A swap this big with no tests means the intern is debugging on the customer.\n\nFix it: Split MainActivity.java into separate classes for the pages, the dock, and the drawer. Check the status bar expand code against modern Android and add a fallback. Wrap the JSON parsing of saved layouts in MainActivity.java so one bad save cannot brick the home screen. Test the drag code on a small phone."
+    },
+    {
+      "date": "2026-12-13T13:33:06Z",
+      "repo": "2026-12-12-orange-retrolauncher",
+      "sha": "925b2ef",
+      "message": "Retry builds when Maven Central rate limits",
+      "heckle": "You hit a rate limit and your answer was a for loop that hammers the same wall four times with a forty five second nap, like a filibuster with a timer. Then in settings.gradle you added repo1.maven.org as a second repository right next to mavenCentral(), which already points at that exact server, so it is a duplicate line that fixes nothing and looks like you panicked and typed. The shell loop in build.yml also never says which attempt died, which is a bailout with no audit.\n\nFix it: Delete the redundant maven url in both blocks of settings.gradle. Cache Gradle dependencies in build.yml so you stop begging Maven for the same jars. Print the failure before sleeping in the build.yml loop."
+    },
+    {
       "date": "2026-12-12T22:20:31Z",
       "repo": "2026-12-08-blue-phonemirror",
       "sha": "791be9d",
@@ -1371,34 +1399,6 @@
       "sha": "5fda5f04500eb6c5ef9e7c5393f17615ea554c6b",
       "message": "build workflow uses the runner android sdk",
       "heckle": "Three lines changed and you still managed to make a mess. In the workflow file you replaced a maintained setup action with a shell one liner that pipes yes into sdkmanager and then, if that fails, does it again with a bare sdkmanager after an or. That is a silent fallback chained to output thrown into the void with dev null, so if the licenses step breaks you will never see why. Hardcoded android 36 and build tools 36.0.0 also means the next bump breaks the build and nobody will know where.\n\nFix it: Drop the redirect to dev null so failures show up in the log. Remove the second sdkmanager fallback or make it explicit. Put the SDK versions in one env variable in the workflow file."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "64fd9de748760ccf39e350202053902b4a520287",
-      "message": "grok 2026-11-25T170434",
-      "heckle": "One line of minified JSON in contrib/grok/2026-11-25T170434.json, committed straight to the branch under the intern's login like a handshake deal. Every coordinate is negative, so the grok bot is building its subdivision off the map in the wrong quadrant while the other bot uses positive six digit ones. A door check of 2134 tall and 1000 wide sits in one wall piece as if code officials read minified blobs. The Brittlebush Duplex has a wall, a lot, and a mesquite, which is a lot of suburb for a file nobody reviewed.\n\nFix it: Make the grok bot open pull requests like the steward bot does. Validate coordinates and reject negative ones before commit. Pretty print the file so a human can read it."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "726595bc3ae0f9a04d78c76abc6e238b4b5d1348",
-      "message": "blueprints checkpoint 300 images",
-      "heckle": "This is where the rot started: 304 lines and 300 images dropped under ref/blueprints/ in the first of a whole series. A commit message that is just a count, no explanation, no ignore rule, and a claude commit nine minutes earlier had already said to keep that archive out of the deployed site. Did you read it, or do you only skim like a senator reading a bill?\n\nFix it: Confirm the deploy really excludes ref/blueprints/ by checking the ignore file the earlier commit touched. Add the folder to .gitignore. Squash these checkpoints out of history."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "01b559cfc148b23779b6faac93bec94955856698",
-      "message": "blueprints checkpoint 600 images",
-      "heckle": "Checkpoint 600, and the numbers are the only thing in this commit that went up in quality. The alphabetical sweep through ref/blueprints/ has hit another batch of mixed GIF, PNG and JPG files with zero context. Mixed formats means whatever consumes this later needs three loaders, and nothing in the diff says who will read them. You keep pressing save and calling it engineering.\n\nFix it: Convert the batch to one format before storing it. Gitignore ref/blueprints/. Write down the license of these drawings in the repo, since you are copying a whole archive."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "b9f68e708e642bfe89c5f11dcf55b2b0e76b5c36",
-      "message": "blueprints checkpoint 900 images",
-      "heckle": "Checkpoint 900 and the commit log of this repo now reads like a hostage note counting up by 300. The alphabet is crawling along ref/blueprints/ one car brand folder at a time, and each batch is a pile of GIFs the reviewer cannot read. Where is the plan, intern? Where is the line between reference junk and the app you are supposedly building? A government shutdown ships more usable output.\n\nFix it: Keep the crawler output out of the repo with a gitignore entry for ref/blueprints/. Track only a small index file listing what was fetched. Commit app changes separately from data dumps."
     }
   ]
 }

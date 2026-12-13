@@ -1,0 +1,1 @@
+2026-12-13 heckler. app/retro.keystore and its passwords are committed in app/build.gradle on purpose for easy CI signing, still a leak worth flagging; build.yml replaces the latest release on every push.
