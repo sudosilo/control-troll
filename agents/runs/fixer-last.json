@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 22599,
+ "duration_api_ms": 24696,
  "stop_reason": "end_turn",
- "session_id": "965fcbed-7502-40ba-977e-469507cce304",
- "total_cost_usd": 0.11477730000000001,
+ "session_id": "adb8ad27-f933-4ff6-b29a-0ccff3459978",
+ "total_cost_usd": 0.14352050000000002,
  "usage": {
   "input_tokens": 18,
-  "cache_creation_input_tokens": 15909,
-  "cache_read_input_tokens": 214646,
-  "output_tokens": 2951,
+  "cache_creation_input_tokens": 23423,
+  "cache_read_input_tokens": 232318,
+  "output_tokens": 2643,
   "output_tokens_details": {
-   "thinking_tokens": 360
+   "thinking_tokens": 375
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 15909,
+   "ephemeral_1h_input_tokens": 23423,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 362,
-    "cache_read_input_tokens": 30486,
-    "cache_creation_input_tokens": 712,
+    "output_tokens": 428,
+    "cache_read_input_tokens": 36166,
+    "cache_creation_input_tokens": 659,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 712
+     "ephemeral_1h_input_tokens": 659
     },
     "type": "message"
    }
@@ -56,16 +56,16 @@
   },
   "claude-sonnet-5-5": {
    "inputTokens": 18,
-   "outputTokens": 2951,
-   "cacheReadInputTokens": 214646,
-   "cacheCreationInputTokens": 15909,
+   "outputTokens": 2643,
+   "cacheReadInputTokens": 232318,
+   "cacheCreationInputTokens": 23423,
    "webSearchRequests": 0,
-   "costUSD": 0.1146466,
+   "costUSD": 0.1433898,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 360,
+   "thinkingTokens": 375,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 15909,
+   "cacheCreationEphemeral1hInputTokens": 23423,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -104,14 +104,14 @@
  "num_turns": 9,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked three apps this run: snapshot-engine-pied, mission-operator and 2026-11-26-orange-casino. I changed no code and opened no new pull requests, because nothing had changed since the last attempts.\n\n- **snapshot-engine-pied:** The host now returns 200 at /health. The pull request that adds that health URL to apps.json is still open, so the root check keeps failing. It is control-troll pull 7: github.com/sudosilo/control-troll/pull/7.\n- **mission-operator:** It is still 503 on an archived repo, and mission-operator-next replaced it. The developer needs to remove the link and the spec.\n- **2026-11-26-orange-casino:** The root URL still returns 404. The fix that adds index.html is still open and unmerged: github.com/sudosilo/2026-11-26-orange-casino/pull/1.\n\nThe other ten jobs were attempted within the last 3 days or are waiting on open pull requests. I skipped them. I logged all three jobs as needs decision in fix-log.json and added one line to the shared notes. Both changes are pushed to main.",
- "ttft_ms": 1671,
+ "result": "I worked three of the 13 jobs: j30p4rdy, tower-builder-one and rtss-sigma. Each one failed a test while the live app returned 200. I found nothing new to code.\n\nEach already has a Control Troll test fix waiting as an open pull request. They are pull requests 1, 2 and 3, and none is merged. Until they merge, main keeps the old tests and the apps keep failing.\n\nI skipped the other 10 jobs.\n- **Skipped for a recent attempt:** ghost-kitchen-builder was logged exactly 3 days ago, so it was still inside the window.\n- **Other jobs, not worked:** The 3-job limit meant I did not work the other nine, including snapshot-engine-pied, mission-operator and 2026-11-26-orange-casino. Each already has an open pull request or a decision waiting on the developer.\n\nI added three entries to fix-log.json and one line to agents/notes/general.md, committed as \"fix log\" and pushed to main.\n\nPull requests: github.com/sudosilo/control-troll/pull/1, github.com/sudosilo/control-troll/pull/2, github.com/sudosilo/control-troll/pull/3",
+ "ttft_ms": 1662,
  "type": "result",
- "duration_ms": 26947,
- "uuid": "3f761f53-b5f9-4b86-a230-7796aae44c51",
- "ttft_stream_ms": 1288,
- "time_to_request_ms": 475,
- "first_content_frame_ms": 1288,
+ "duration_ms": 29400,
+ "uuid": "b461f7d8-0c18-4ea5-ba1f-5306826a8309",
+ "ttft_stream_ms": 1308,
+ "time_to_request_ms": 404,
+ "first_content_frame_ms": 1308,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -133,20 +133,20 @@
   },
   "claude-sonnet-5-5": {
    "inputTokens": 18,
-   "outputTokens": 2951,
-   "cacheReadInputTokens": 214646,
-   "cacheCreationInputTokens": 15909,
+   "outputTokens": 2643,
+   "cacheReadInputTokens": 232318,
+   "cacheCreationInputTokens": 23423,
    "webSearchRequests": 0,
-   "costUSD": 0.1146466,
+   "costUSD": 0.1433898,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 360,
+   "thinkingTokens": 375,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 15909,
+   "cacheCreationEphemeral1hInputTokens": 23423,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-12T06:38:24.650Z"
+ "written_at": "2026-12-13T05:18:06.106Z"
 }
