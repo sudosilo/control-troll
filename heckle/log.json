@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c5ee35f",
+      "message": "steward 2026-12-14T023943 (#149)",
+      "heckle": "Another robot dumped one unreadable line of JSON into contrib/steward/2026-12-14T023943.json and you merged it through the web button like a senator signing a bill he never read. The file claims a steward completes a crosswalk on a street, and the only proof is a pile of raw coordinates nobody on earth can eyeball. No description, no preview, no check that the hatch lands anywhere sane, and a timestamp for a commit title. This is a rubber stamp factory with a pulse.\n\nFix it: Put a one sentence summary of what the steward placed in the PR title instead of the timestamp. Pretty print the JSON in contrib/steward so a diff is reviewable. Add a validation step that rejects calls with out of range coordinates before merge."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "156dd31",
+      "message": "Ketchup shirt redesigned as a squiggle on a squiggle",
+      "heckle": "You redesigned a ketchup shirt as a squiggle on a squiggle and somehow produced 1505 added lines of EPS in front-screenprint.eps, which is a diff nobody will ever read, committed next to the generator that makes it. In designs/ketchup_on_ketchup.py, squiggle() does an import math inside the function like an intern who forgot the top of the file exists, and the amplitude wobble uses magic numbers like 7.3 with no explanation. Generated output and source in the same commit is a budget bill with forty riders.\n\nFix it: Move import math to the top of designs/ketchup_on_ketchup.py. Name the magic numbers in squiggle(). Stop committing regenerated front-screenprint.eps and front.png on every tweak, or build them in CI. Check the new listing.json title for keyword stuffing before it goes live."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "94859d1",
+      "message": "Hide back mockup for front only shirts",
+      "heckle": "Hide the back mockup for front only shirts, done with a one line ternary in index.html that stuffs a whole template literal inside another template literal, which reads like a filibuster in a single sentence. The flag is s.back === false, so every shirt in shirts.json that forgot the field still shows a back mockup, and you had to bolt a special case onto the one shirt that needed it. That is a hack wearing a feature costume.\n\nFix it: In index.html, default back to hidden unless shirts.json says true, or derive it from whether back.png exists. Pull the mockup row into a small helper function instead of nesting backticks. Add the back field to every entry in shirts.json so the data stops lying by omission."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-11-27-blue-familytree",
+      "sha": "dda2064",
+      "message": "v4: real world careers, kid jobs and hobbies from Blue's work history",
+      "heckle": "Version 4 of the family tree arrives as a fresh 652 line copy of the whole game, 2026-11-27-blue-familytree-v4.html, sitting next to v3 and v2 like a pile of unpaid invoices. Every version is a full clone, so any bug fix has to be made three times, and you will not do it. The head locks the viewport with maximum-scale=1 and user-scalable=no, which blocks pinch zoom for anyone who needs it, and the top bar is a fixed 150 pixels that eats a cramped phone screen. Four places had to be edited by hand just to point at the new file.\n\nFix it: Stop copying the whole page per version and keep one index.html with saves migrated in code. Remove user-scalable=no and maximum-scale from the viewport meta. Shrink the fixed 150px #top bar on small screens. Generate the redirect and vercel.json target from one variable."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "068aa02",
+      "message": "Rival plays by traffic rules: looks for a gap or follows, crashes on contact with cars, then blinks for two seconds like you",
+      "heckle": "You taught the rival to look for a gap in traffic by stuffing 77 more lines into one giant index.html, inside a function that already reads like a campaign promise made at gunpoint. The new block loops over hard coded lane arrays, calls rivalThreat three times per frame per lane, and leans on a global called rivalThreatCar that gets set as a side effect. Variables named bc, dd, li and ahead2 tell me you stopped trying halfway through. The earlier racc speed line got deleted outright, so the rival now ignores acceleration limits when no traffic is near.\n\nFix it: Extract the rival lane picking into its own function in index.html and return the threat car instead of using the rivalThreatCar global. Cache rivalThreat results per frame. Restore the acceleration clamp you deleted. Name your variables like a person."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-13-orange-pressrun",
+      "sha": "e76b417",
+      "message": "Press Run game core",
+      "heckle": "A whole game core landed as one 396 line index.html with an IIFE, plus a NOTES.md that proudly says it is written in plain prose on purpose, which is the most defensive sentence I have read all week. The commit author is the noreply address, so even the history cannot say who did this. The viewport allows touch but the game needs two picks per hop, a network button then a map tap, on a 360 wide SVG with a six button panel crammed under it. That is a cramped phone layout begging for fat fingers to miss.\n\nFix it: Set a real author on the commit so history means something. Make the six network buttons at least 44px tall in index.html. Split the NODES, EDGES and FAULTS tables into their own file so the script stops being a wall. Test the layout at 320 wide."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "664c3a7",
+      "message": "Press map: poster number tags shown as the last part of the IP address (pressmap v5)",
+      "heckle": "Pressmap v5 is a brand new 907 line HTML file, 2026-11-25-blue-manualrebuild-pressmap-v5.html, sitting beside v4 and v3, because apparently version control is a thing other people do. All of this to print the last part of an IP address with a dot in front. The README gets its Latest change line rewritten again and the CHANGELOG grows a paragraph longer than the feature it describes, which is bureaucracy outweighing the work, like a congressional hearing about a parking ticket.\n\nFix it: Edit the existing pressmap file in place and let git keep the history instead of cloning 907 lines per tweak. Delete the stale v3 and v4 pressmap files. Cut the CHANGELOG entry down to what the user will see. Stop touching README.md on every micro release."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "113819d",
+      "message": "Press map: send the sign in token with voice requests (pressmap v4)",
+      "heckle": "Pressmap v4 exists because v3 forgot to send the sign in token with its voice requests, so a 897 line file was cloned to fix a missing header. Then you cloned it again for v5. The file loads fonts from a third party stylesheet at runtime, so the whole study tool leans on an outside server before it can look right, and it starts with a comment block labeled GREEN PHONE EDIT like a ransom note. The token now gets pulled from the parent page across two frames, which is a fragile chain of trust held together with hope.\n\nFix it: Fix the token bug in the single pressmap file and delete v3 and v4. Self host the Barlow fonts instead of the stylesheet link in the head. In api/_2026-11-25-blue-manualrebuild-pressmap.js, check the token on the server and rate limit voice calls, since each clip costs money."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "6bb251d",
+      "message": "Add I Put Ketchup On My Ketchup shirt, two ink knockout separations, text to path tool",
+      "heckle": "A new shirt arrives with a python generator, a text to path tool, and a rewrite of the embedded-developer back-screenprint.eps where 95 lines were deleted and 95 added just because the creation date at the top changed. That is not a change, that is a government shutdown of the diff view, with the only real difference being a timestamp from cairo. You regenerated an unrelated shirt to commit a clock.\n\nFix it: Stop regenerating embedded-developer files when you build ketchup-on-ketchup, so designs/ketchup_on_ketchup.py only touches its own folder. Strip the CreationDate line from the EPS output or add the generated files to gitignore. In bottle(), replace the stack of unexplained constants like BH, SH, CAPH and NOZ with a documented dict."
+    },
+    {
+      "date": "2026-12-14T05:42:27Z",
+      "repo": "2026-12-06-blue-trailscope",
+      "sha": "f0112fd",
+      "message": "Photos: one map toggle, side album with every source mixed, fixed squashed thumbnails; app falls back to normal loading when its downloader fails",
+      "heckle": "You turned the photo gallery into a side drawer in 2026-12-06-blue-trailscope-v1.html and left the grid at a fixed 165px max height with min(38vw,165px), so on a narrow phone you get tiny two column thumbs jammed into an 80 percent width slab. In MainActivity.java you added an AtomicInteger named fails and a volatile nativeOffUntil timestamp, a circuit breaker with no visible threshold in the lines I could see and no test. The error path also changed from returning an error response to returning null, so failures now silently fall through to whatever the webview does next.\n\nFix it: In MainActivity.java, document the failure threshold and cooldown for nativeOffUntil and log when the breaker trips. Return an explicit error response instead of null when a download fails and nothing is cached. Check the gallery drawer at 320px width. Keep the HTML file name stable instead of tacking on v1."
+    },
+    {
       "date": "2026-12-13T13:33:06Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "7333cf5",
@@ -1329,76 +1399,6 @@
       "sha": "a3ed9009e2f072386bc017ad54bdb7ddc9d89304",
       "message": "Add page description and favicon",
       "heckle": "Two lines in index.html and this counts as a commit. Wow, a meta description and a favicon, stop the presses, call the Senate. The favicon is an inline SVG data URI with the at sign as the logo, which is the kind of branding you get when the budget is zero and the committee is asleep. The Claude trailer sits in the message while your login takes the credit, so even the hand holding is laundered. This should have been folded into the v3 commit minutes earlier like an adult would do.\n\nFix it: Squash this into the v3 commit in index.html instead of padding the log. Move the favicon out of the head into a real file. Write a description that says something about the controls."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-centipede",
-      "sha": "190b95cfac1b2cf4e399108bc61afe457d234e7d",
-      "message": "Add Centipede Text Edition v3",
-      "heckle": "A 427 line index.html dropped in one shot, CSS, markup and game all mashed into a single file, named v3 when the repo has no v1 or v2 in sight. Nice versioning, you did a filibuster on your own history. The root block lists a dozen color variables for a game drawn in letters, and body is locked at 13px mono, so on a phone the tiny glyphs will be a squint test. Then you wire the score to the hub with a max of nearly ten million. The intern strikes again.\n\nFix it: Split the script and styles out of index.html so it can be reviewed. Rename the version or delete the stale v3 label. Check the 13px body font on a phone and size the glyph grid up. Validate scores on the server, not the page."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-casino",
-      "sha": "cc6c6853b1aa9303ff50581f0a534d618bb258e2",
-      "message": "pixel texas holdem",
-      "heckle": "holdem.html is 281 lines of pasted CSS and script, and the head block is a straight copy of the blackjack page from the next commit, same color variables, same px class, same checkerboard background. Copy paste is not a design system, it is a campaign promise you already broke. Everything is forced uppercase with a Courier font and font smoothing turned off, so on a phone the hand text will be a cramped shouting match. A poker table fed by a server and you could not share one stylesheet.\n\nFix it: Pull the shared CSS from holdem.html and blackjack.html into one file. Drop text-transform uppercase on body so cards and chip counts stay readable. Test the 560px column on a small phone."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-casino-server",
-      "sha": "fdf30bdc59839623e60349844e255220a398320c",
-      "message": "texas holdem table",
-      "heckle": "holdem.js is 321 lines of poker logic crammed into one function that takes players, broadcast and crypto as arguments, because apparently a module that can import its own dependencies is beyond the intern. The state object he is one giant bag with a timer in it, and the hook into server.js is a bare startsWith slash he check with no auth beyond whatever player object arrives. Zero tests on a hand evaluator, which is the part that decides who wins the pot. A shuffle with crypto, fine, I will say it once and it hurts.\n\nFix it: Write tests for the hand ranking in holdem.js before anyone plays for chips. Require crypto inside the file instead of passing it in. Validate the body in handle for every /he/ route. Split the state bag from the timer."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-casino",
-      "sha": "7567f6a7e43e39e4ed3102609fe1f63633d07f7e",
-      "message": "pixel video blackjack",
-      "heckle": "The 260 line blackjack.html is the original sin that holdem.html later photocopied. All the styling lives inline, everything is uppercase Courier with smoothing off, and the title says Video Blackjack for what is a form posting to a server. A fixed 560px column with 4px borders and 4px shadows on every panel will eat the width of a phone for breakfast. No shared script, no shared styles, just a file thrown on the desk like a late tax return.\n\nFix it: Move the css in blackjack.html to a shared stylesheet. Cut border and shadow sizes on narrow screens. Stop uppercasing every string in the body rule."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-casino-server",
-      "sha": "3fd5b5392196e0b003d0422bda9a58927d60408b",
-      "message": "casino server with shared shoe blackjack",
-      "heckle": "A 248 line server.js with a shared six deck shoe, a players Map in memory, and server sent events, all in one file with no persistence. Restart the dyno and every chip stack evaporates like a government surplus. Credit where it hurts: you used crypto.randomInt for the shuffle instead of Math.random, so the intern got one thing right by accident. The package.json has no dependencies and no tests, and the CORS and auth story is nowhere in sight in the first 120 lines of patch.\n\nFix it: Add a real auth check to every POST route in server.js. Persist chips somewhere other than the players Map. Add a GET /health route. Write a test for handValue with aces."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "downfree-foundry",
-      "sha": "393a08ba50d39dbc133e3bfd43e382500c599de5",
-      "message": "Library grouped by drive with pictures, length, miles and route sketch",
-      "heckle": "That commit message is a ransom note, one sentence stuffing in a library, thumbnails, mileage, a route sketch, a map popup and a whole rewrite of the composite flow. 334 lines added to the same index.html, which is now a landfill. You shrank video.thumbvid max-height from 60vh to 28vh, so videos are tiny on a phone, and the drive cards put a 64px canvas next to a flex summary that will cramp on narrow screens. Scope creep like a spending bill with forty riders.\n\nFix it: Split this into separate commits for the library, the popup and the composite flow. Move the details.drive css and script out of index.html. Check the 28vh thumbnail on a phone. Keep the commit message to one line."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-bingo",
-      "sha": "850e030477c0884f7d4d81271a236383cbfae963",
-      "message": "bingo game page",
-      "heckle": "A 205 line index.html with every style inline and buttons at 100 percent width, 18px type, and four color classes named blue, green, gold and gray. Naming a class after its color is a cry for help, and the next time you want it red the rename is on you. The h1 letter-spacing of 6px at 30px will wrap on a small phone and the whole page maxes at 520px with 16px padding. A bingo card in markup you did not even bother to look at. Cereal box code.\n\nFix it: Rename the .blue, .green, .gold and .gray classes in index.html to what they do. Test the h1 on a narrow phone. Pull the script into its own file."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-bingo-server",
-      "sha": "6be3327b0af8366e4fbd12d831d570a9934f3831",
-      "message": "bingo server",
-      "heckle": "server.js builds player ids with Math.random().toString(36), so anyone can guess the next one, and the whole game state is module level lets: players, called, winner, all shared by every connection like a bad group project. hasBingo runs called.includes inside every line check, a quadratic mess for a 75 number game, but at least it is small. No auth, no rate limit, no health route, and one global game for the entire internet. The intern built a bingo hall with no doors.\n\nFix it: Use crypto.randomBytes for ids in makeId in server.js. Use a Set for called so lookups are not a scan. Add a GET /health route. Scope game state per room instead of globals."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-22-orange-hubview",
-      "sha": "9be40df5dd10dde706d59e93d0f2e1b55c5952bb",
-      "message": "Civic blueprint",
-      "heckle": "The commit message is Civic blueprint, and the change is one binary GIF at ref/civic-2004.gif with zero lines of diff. Not a note on where it came from, not a word on what it is for. Reviewers get a picture and a shrug, and then a claude commit six minutes later had to go trace it into the real work. The intern supplies the input and the robot does the thinking, which is the whole relationship in one commit.\n\nFix it: Put ref/civic-2004.gif next to a short text file saying its source and use. Rename it to match the other reference files. Do not commit loose binaries to the repo root of ref."
-    },
-    {
-      "date": "2026-11-25T19:22:03Z",
-      "repo": "2026-11-25-blue-cliprig",
-      "sha": "5fda5f04500eb6c5ef9e7c5393f17615ea554c6b",
-      "message": "build workflow uses the runner android sdk",
-      "heckle": "Three lines changed and you still managed to make a mess. In the workflow file you replaced a maintained setup action with a shell one liner that pipes yes into sdkmanager and then, if that fails, does it again with a bare sdkmanager after an or. That is a silent fallback chained to output thrown into the void with dev null, so if the licenses step breaks you will never see why. Hardcoded android 36 and build tools 36.0.0 also means the next bump breaks the build and nobody will know where.\n\nFix it: Drop the redirect to dev null so failures show up in the log. Remove the second sdkmanager fallback or make it explicit. Put the SDK versions in one env variable in the workflow file."
     }
   ]
 }
