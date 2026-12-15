@@ -1,6 +1,55 @@
 {
   "heckles": [
     {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-12-15-orange-plc3d",
+      "sha": "324d915",
+      "message": "3D PLC simulator",
+      "heckle": "One commit, 444 lines, one index.html, and every scrap of CSS, markup and logic crammed into it like a filibuster that refuses to end. The viewport tag sets user-scalable=no and maximum-scale=1, so anyone who needs to zoom can go pound sand. The ladder editor and the I/O box get built by stuffing template strings into innerHTML, which is fine until a rung name has a quote in it. The save and load handlers wrap everything in empty catch blocks, so when a load fails the app shrugs and tells nobody. Three.js loads off a CDN with no fallback, so no signal on the shop floor means no simulator, genius.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Report load errors in the #load handler instead of swallowing them in the empty catch. Escape values before they go into innerHTML in the ladder and I/O renderers. Vendor three.js locally or add an offline message when the import fails."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "4cde891",
+      "message": "Schematic button in the top row (v55)",
+      "heckle": "Version 55, and you committed another full 4420 line copy of the entire app as 2026-11-25-blue-manualrebuild-v55.html. That is the same stunt as v54 and v53, three photocopies of one giant file in three commits, like a government printing the same bill again with a new cover. The actual change was a button. A button. The real diff is buried in a wall of duplicated HTML nobody can review. The api file got a two line tweak that the changelog does not mention, and the README Latest change line gets rewritten every time instead of pointing at the changelog.\n\nFix it: Stop committing a new versioned copy of the app and edit one html file, letting git keep the history. Delete the old v53 and v54 files from the repo. Point the README at CHANGELOG.md instead of rewriting a duplicate line each release. Say what changed in api/_2026-11-25-blue-manualrebuild-app.js."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "70dd542",
+      "message": "Schematic view for electrical ladder sheets (v54)",
+      "heckle": "Another 4418 line full copy of the app, v54, committed beside v53 like a stack of unread bills. The new schematicPrompt in api/2026-11-25-blue-manualrebuild-v6-vision.js is a giant template string of instructions, and its own comment says GREEN PHONE EDIT, so this came off a phone and you did not even clean up the label. The prompt takes b.key and b.text straight from the client with no length cap, so one oversized sheet blows the token budget and your bill. Nothing here handles the model returning broken JSON.\n\nFix it: Edit the single html file instead of adding v54 next to v53. Cap the length of b.key and b.text in schematicPrompt. Wrap the JSON parse of the schematic reply in a try and show a retry message. Remove the GREEN PHONE EDIT comment from the vision api file."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "71382a6",
+      "message": "Deleted books stay deleted across devices (v53)",
+      "heckle": "Yet another 4268 line clone, 2026-11-25-blue-manualrebuild-v53.html, dumped into the repo as if disk space were a federal surplus. The feature is a delete that beats any later save, so a book removed on one phone is now gone everywhere. Great, a permanent delete that syncs to every device, and the changelog still says nothing about a confirm or an undo. One slip and the whole library goes, with no tombstone expiry or recovery described. The api file changed two lines and the commit message does not say why.\n\nFix it: Stop copying the whole app into a new versioned file for each change. Add a confirm step and a short undo window before a delete syncs. Expire tombstones on a schedule instead of keeping them forever. Explain the two line edit in api/_2026-11-25-blue-manualrebuild-app.js."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "3ffa2b7",
+      "message": "grok 2026-12-15T170315",
+      "heckle": "A single minified line of JSON in contrib/grok/2026-12-15T170315.json, merged straight to the branch with no pull request and no review, like a rider slipped into a must pass spending bill. Nobody can read it, nobody can diff it, and the whole thing is a pile of place_line calls with coordinates in the hundreds of thousands. Walls are defined by hand picked points, and the ceiling check is just a number tacked on to the meta. If one coordinate is off, you find out when the model looks like a drunk drew it.\n\nFix it: Validate contrib files against a schema before they merge. Pretty print the JSON in contrib/grok so a diff means something. Send grok commits through a pull request like the other agents."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "a8b1cdc",
+      "message": "agent-orange 2026-12-15T135649 (#152)",
+      "heckle": "Pull request 152, and the whole payload is one minified line in contrib/agent-orange/2026-12-15T135649.json that weighs around ninety kilobytes. It opens by removing three objects by raw id, 42139, 42137 and 42138, with no check they still exist, which is a coin flip dressed as a transaction. Then it places a sign symbol with a paragraph of story text stuffed in the meta. Reviewing this means squinting at one line the length of a campaign speech. You merged it anyway, intern.\n\nFix it: Make the remove calls ignore ids that are already gone and log them. Split the contrib file into smaller turns in contrib/agent-orange. Keep story text out of meta on place_symbol. Format the file so the pull request diff can be read."
+    },
+    {
+      "date": "2026-12-15T23:18:48Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "6d15a12",
+      "message": "steward 2026-12-15T085627 (#151)",
+      "heckle": "Pull request 151 is one tiny line of JSON in contrib/steward/2026-12-15T085627.json that places one sewer line stitched across blocks. One call, three points, and the meta field proudly says the steward joins the sewer main across chunks. That is a whole pull request, a whole merge and a whole review cycle for a single pipe, like convening a summit to rename a post office. The last point drops to -2400 from -2134 with no slope check, so the sewer might run uphill for all anyone can tell.\n\nFix it: Batch steward stitches into one pull request a day instead of one per pipe. Add a slope and depth check to the plumbing place_line in contrib/steward. Skip the pull request when a turn is a single call."
+    },
+    {
       "date": "2026-12-15T01:58:41Z",
       "repo": "2026-11-25-blue-manualrebuild",
       "sha": "a9ff797",
@@ -1350,55 +1399,6 @@
       "sha": "85fcea153cfffe4b3378697024cc531f9781ec91",
       "message": "footer: tag one money link with site name",
       "heckle": "Same line, third repo, and you still did not learn to share code. The mtg-donate anchor in index.html builds a URL with a regex that strips vercel.app and swaps every odd character for a dash, so two different hosts can collapse into the same tag. That is a campaign promise: sounds tracked, means nothing. An idea generator with no ideas about reuse is almost funny.\n\nFix it: Share the donate snippet from one file. Make the tag keep the full hostname in index.html. Test the link on a custom domain before you ship another clone."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "7fbf3d8a19a7c4e17b3800c07af9575f5cbe84fd",
-      "message": "footer: tag one money link with site name",
-      "heckle": "You edited four whole page copies, manualrebuild-v1 through v4, because you version apps by duplicating files like a hoarder with a photocopier. The same mtg-donate regex now lives in every one of them, so the next change means four more edits and one you will forget. This is a government shutdown of version control.\n\nFix it: Stop copying pages into new v files and use git history. Keep one live page and delete the dead v1 to v3 html. Move the mtg-donate snippet into a shared script."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-24-blue-estate-dossier",
-      "sha": "424ea2685054f3138e210cc056f1e06e3dc9d397",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Estate dossier, and the only thing you laid to rest is your standards. One line in 2026-11-24-blue-estate-dossier-v1.html drops a hostname regex into the donate pill that no human can read without squinting. You named the file v1 and then repeated the same blob everywhere else, so it will never reach v2 without a fight. It is a bailout for a tip jar.\n\nFix it: Wrap the client reference tag in a named function in the v1 html. Drop the v1 suffix if there is only one version. Verify that a dossier host with dots does not become a mush of dashes."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-23-orange-explode",
-      "sha": "715fbd90edd25d91ea8d4a935315143095693a25",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Explode, and this commit blew up nothing but my patience. The mtg-donate anchor in index.html gets the exact same inline hostname scrub as every other repo you own, jammed into a string concat with no comment explaining why. If the host is empty the tag becomes unknown, and all your tips from every app pile into one bucket, which defeats the whole point. Nice work, intern.\n\nFix it: Add a comment on what client_reference_id is for in index.html. Do not let several apps fall back to the same unknown label. Share one helper across repos."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-19-orange-packets",
-      "sha": "cfddbee7e7650990b716063e188bae2b8e4f0ce5",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Packets got the same one liner, which is the fifth near identical patch I have had to read today. The inline expression in the mtg-donate anchor in index.html is longer than the actual feature it supports. Did you learn string building from a cereal box? A decent dev would write the tag once and call it everywhere, but here we are, voting on the same bill again.\n\nFix it: Move the hostname cleanup out of the anchor string in index.html. Reuse one function for all repos. Escape the value with encodeURIComponent instead of a hand rolled regex."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-19-orange-drivethru",
-      "sha": "4ff234df1b999ba773c87ec46ddd442acabe0a5b",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Drivethru, same copy paste order, same unreadable regex in the mtg-donate link in index.html. You bolted tracking onto a donate pill without a single comment, and the replace for vercel.app only works on that one host, so any custom domain leaks its dots into the tag. This is service so slow the customer drives off.\n\nFix it: Use encodeURIComponent for the tag in index.html. Handle custom domains as well as vercel.app. Document the tag format in a comment."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-19-blue-just-five-more",
-      "sha": "a974ec6aa7c017ed0b7fb9f4021ad8371878a9d1",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Just five more repos with the same patch, right? Every time you touch just-five-more-v1.html you paste the same donate scrub, and just like the name promises, it never ends. The versioned filename already tells me you copy pages instead of editing them, and this commit makes that rot worse. Your promises about tidying up are worth about as much as a campaign pledge.\n\nFix it: Stop shipping new copies of the page and edit the existing file. Pull the client reference code into one shared helper. Rename just-five-more-v1.html to something that is not already stale."
-    },
-    {
-      "date": "2026-11-27T23:29:55Z",
-      "repo": "2026-11-17-orange-campus",
-      "sha": "c84928b67bd341d0ee4b01de861c13d522db8ff4",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Campus, and you graduated with the same regex that I have now read ten times. The mtg-donate anchor in index.html builds its href with a one line expression that has three nested calls and no whitespace, which is how you get a bug nobody can find at midnight. You tagged one money link and left the rest of your standards behind, and I should not have to keep correcting this.\n\nFix it: Break the href expression in index.html into a named variable. Validate that CONFIG.donate exists before you append anything. Share the snippet across your repos instead of copying it again."
     }
   ]
 }
