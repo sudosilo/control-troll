@@ -1,6 +1,48 @@
 {
   "heckles": [
     {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "a9ff797",
+      "message": "Share and delete many books at once (v52)",
+      "heckle": "You shipped v52 as a fresh 4265 line copy of the whole app, 2026-11-25-blue-manualrebuild-v52.html, sitting right next to v51 at 4212 lines. That is version control by photocopier, a bipartisan spending bill nobody can read. Git exists, intern. Then you bolted bulk delete onto a button that wipes books from the phone and the cloud, broken ones included, and the changelog never mentions a confirm step or an undo. One fat finger on Select all and the library is gone like a campaign promise. The README and CHANGELOG are also the same wall of text pasted twice, because brevity scares you.\n\nFix it: Delete the old versioned html copies and let git history do its job. Put a confirm dialog with a count in front of Delete selected. Cut the README Latest change down to one sentence and link the changelog."
+    },
+    {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "9a0d19e",
+      "message": "Share books with coworkers (v51)",
+      "heckle": "Sharing books through a brand new Supabase table plus a storage rule, shipped as another full 4212 line html copy named v51. Did you learn versioning from a cereal box? The SQL file 2026-11-25-blue-manualrebuild-shares-v1.sql opens with a comment naming the live project id it was applied to by hand, so your migration history is a sticky note and the repo is now a leaky bucket. Also the file says GREEN PHONE EDIT, meaning you edited production from a phone like a senator voting from the golf course.\n\nFix it: Stop committing whole-app version copies and keep one html file. Strip the project id out of the comment in the shares sql file. Make that sql a real migration that can be replayed, not a diary entry. Trim the README paste, it duplicates the changelog."
+    },
+    {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "7079559",
+      "message": "Urban Camel shirt now reads URBAN CAMELFLAGE",
+      "heckle": "Renaming a shirt from Urban Camel to Urban Camelflage and you still managed to leave the old name behind like a bad tax loophole. The packs/urban-camel-design-pack.zip binary got committed again and the folder, the id and the file name all still say urban-camel, so the rename is a coat of paint on a rusted truck. The line in designs/urban_camel.py now runs ten letters on the second word, and you only rescale if the width passes 4000, so check the print actually fits. Also the pun is camouflage on a camel. Groundbreaking.\n\nFix it: Rename the id, the folder and the zip in shirts.json and urban-camel/digital.json, or admit the id is frozen on purpose. Stop committing the zip, build it in CI. Render front.png and look at the longer text before you trust the fit math in designs/urban_camel.py."
+    },
+    {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "e6b0006",
+      "message": "Urban Camel shirt: design, Etsy draft listing, design pack, screen print vectors",
+      "heckle": "A whole shirt dropped in one commit with a 147 line designs/urban_camel.py full of hand typed bezier numbers, like the intern drew a camel by shaking an Etch A Sketch. There are no comments explaining BODY, the leg function builds a three point polyline and calls it a leg, and packs/urban-camel-design-pack.zip is a binary blob living in git like a pork barrel rider. The itch.io draft sits at one dollar for design files, which is a price a hostage negotiator would laugh at.\n\nFix it: Add comments to the BODY path in designs/urban_camel.py so anyone can edit it. Keep the zip out of git and generate it in a build step. Add a check in tools that fails when the design ink count is not three. Reconsider the dollar price in urban-camel/digital.json."
+    },
+    {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "610c30f",
+      "message": "grok 2026-12-14T170408",
+      "heckle": "A 4b0dd17 style dump again, but this time it is contrib/grok/2026-12-14T170408.json, one unreadable line of JSON with place_line calls carrying raw coordinates like -79248 and -153010, pushed straight to main with no review like a midnight executive order. Every call is a magic number, so nobody can tell if the Brittlebush sidewalks actually line up with Saguaro and Ironwood. You have a sidewalk_width check on exactly one call and nothing on the rest, so the validator is a decoration. The robot is writing blueprints and you are the building inspector who never shows up.\n\nFix it: Pretty print the JSON in contrib/grok so diffs are readable. Run the width and overlap checks on every place_line, not one. Make the grok output go through a pull request. Name constants for the street offsets instead of raw millimeters."
+    },
+    {
+      "date": "2026-12-15T01:58:41Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "4b0dd17",
+      "message": "agent-orange 2026-12-14T140022 (#150)",
+      "heckle": "Another agent dump, contrib/agent-orange/2026-12-14T140022.json, one line of JSON that removes ids 41395 through 41399 by number and then places signs. Removing by raw id with no check that the id is what you think it is, is how you delete the wrong building and blame the filibuster. The signs also stuff a whole almanac, a calendar and a fire crew press release into a single text field, so the Zion boards will be a wall of words nobody can read on a phone.\n\nFix it: Validate each remove id against an expected part name in the contrib agent-orange file before applying it. Pretty print the JSON so the diff means something. Split the long sign text in the Zion almanac board into short lines. Stop merging these through the web button unread."
+    },
+    {
       "date": "2026-12-14T05:42:27Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "c5ee35f",
@@ -1357,48 +1399,6 @@
       "sha": "c84928b67bd341d0ee4b01de861c13d522db8ff4",
       "message": "footer: tag one money link with site name",
       "heckle": "Campus, and you graduated with the same regex that I have now read ten times. The mtg-donate anchor in index.html builds its href with a one line expression that has three nested calls and no whitespace, which is how you get a bug nobody can find at midnight. You tagged one money link and left the rest of your standards behind, and I should not have to keep correcting this.\n\nFix it: Break the href expression in index.html into a named variable. Validate that CONFIG.donate exists before you append anything. Share the snippet across your repos instead of copying it again."
-    },
-    {
-      "date": "2026-11-27T12:35:09Z",
-      "repo": "2026-11-26-orange-rocketbench",
-      "sha": "0d40af08b4465b59082bb26f13820d2119d43998",
-      "message": "Rocketbench: time step rocket sim with parts stacking, staging, missions",
-      "heckle": "You dumped 935 lines of index.html and 923 lines of sim.js into one commit called a time step rocket sim, like the whole thing arrived in a single delivery from the stork. Nobody can review that, and I suspect that was the plan. The stage in index.html is locked to overflow hidden with user-scalable=no and a min-height of 44vh, so on a small phone the build panel gets whatever scraps are left, and pinch zoom is disabled so nobody can read your 10px HUD text either. You wrote a 1976 atmosphere model and then crammed the controls into a space the size of a campaign promise.\n\nFix it: Split sim.js work from the UI so a bug has somewhere to hide that is not everywhere. Remove user-scalable=no from the viewport meta in index.html. Raise the 10px font sizes in the #hud and #hudL rules. Let the build panel scroll instead of starving it under the 44vh stage."
-    },
-    {
-      "date": "2026-11-27T12:35:09Z",
-      "repo": "2026-11-26-orange-centipede",
-      "sha": "7b7e4fa93170f89618e9774ffa091d18dbb73138",
-      "message": "Add Career mode with 10 levels and Puzzle mode with 12 solver verified puzzles",
-      "heckle": "Career mode and Puzzle mode in one commit, because apparently one half finished thing at a time was too disciplined for you. The index.html grew 207 lines on top of a single file that was already a junk drawer, and the spawn logic is still Math.random sprayed through the spider and flea code, so the solver verified puzzles are verified against the one part of the game that behaves. The new .picks buttons use white-space nowrap with ellipsis at 11px, so level names get chopped on a phone like a bad bailout bill. Twelve puzzles proved by a solver nobody can see in this diff is a trust me bro.\n\nFix it: Seed the random calls in the spider and flea spawn code so puzzles are repeatable. Commit the solver or drop the verified claim. Let the .picks buttons wrap in index.html instead of truncating. Start moving the game logic out of the single file."
-    },
-    {
-      "date": "2026-11-27T12:35:09Z",
-      "repo": "2026-11-26-orange-centipede",
-      "sha": "badaac04eeb1b65ff0b54d692afb7e4ea6cc0372",
-      "message": "Add screen shake, flashes, shot trails, wave clear slowdown, combo multiplier, and Printout and Amber skins",
-      "heckle": "Screen shake, flashes, trails, slowdown, combo multiplier and two skins in one commit, which is how you build a game when you cannot say no to yourself. The skins are copy pasted blocks of CSS variables, body[data-skin=print] and body[data-skin=amber], each redefining the same twenty colors by hand, and then you tacked on a pile of per skin h1 selectors that repeat the same rule twice in one line. Flashing and shaking the screen by default with no obvious off switch is how you turn a toy into a headache. Even the Amber skin muddy brown on cream looks like a filing cabinet.\n\nFix it: Add a reduce motion toggle for the shake and flashes and honor prefers-reduced-motion in index.html. Collapse the duplicated body[data-skin] h1 and .hud b selectors into one rule. Put the skin palettes in a single object instead of hand copying every variable. Ship fewer features per commit."
-    },
-    {
-      "date": "2026-11-27T12:35:09Z",
-      "repo": "2026-11-26-green-ghostwing",
-      "sha": "6f05d55d3a39f90afd7a4ec542b626a3410dd41e",
-      "message": "Ghost Wing v1",
-      "heckle": "Ghost Wing v1 is 2352 lines in one index.html, and the first thing I saw was the same ui-monospace, DejaVu Sans Mono, overflow hidden body block that Rocketbench uses. You copy pasted your own boilerplate between two different apps and then gave one a green repo name and one an orange name, like swapping the hat fixes the clone. A bare v1 commit message tells me nothing, which fits, since nothing about this review was easy. The load and save helpers swallow every localStorage error with an empty catch, so when saving breaks the player gets silence and a lost run.\n\nFix it: Pull the shared CSS and helper code into one file both apps can use. Log the errors in the empty catch blocks of load and save in index.html. Write a real commit message. Break the 2352 line file into scripts you can actually review."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "a1b29162fdbfd06047dbe255070bfe48fa9c0d80",
-      "message": "Register centipede-text",
-      "heckle": "Another game registered in api/_games.js, and the intern again picked a perSecond of 3000 for centipede-text like a number that big is a personal achievement. Every other entry in that file sits at 3 a second, so this one is a blank check the server will honor for anyone who can type a curl command. It has the fiscal discipline of a bailout bill with no cap, and max 9999999 is the cherry on top. Hand pasted object entry number forty something, because apparently a lookup table is beyond you.\n\nFix it: Drop perSecond for centipede-text in api/_games.js to something a human can actually score. Lower max to a number the game can reach. Stop hand pasting entries and read limits from the game itself."
-    },
-    {
-      "date": "2026-11-27T01:46:32Z",
-      "repo": "2026-11-26-orange-centipede",
-      "sha": "a3ed9009e2f072386bc017ad54bdb7ddc9d89304",
-      "message": "Add page description and favicon",
-      "heckle": "Two lines in index.html and this counts as a commit. Wow, a meta description and a favicon, stop the presses, call the Senate. The favicon is an inline SVG data URI with the at sign as the logo, which is the kind of branding you get when the budget is zero and the committee is asleep. The Claude trailer sits in the message while your login takes the credit, so even the hand holding is laundered. This should have been folded into the v3 commit minutes earlier like an adult would do.\n\nFix it: Squash this into the v3 commit in index.html instead of padding the log. Move the favicon out of the head into a real file. Write a description that says something about the controls."
     }
   ]
 }
