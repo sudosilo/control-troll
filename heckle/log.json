@@ -2,6 +2,41 @@
   "heckles": [
     {
       "date": "2026-12-17",
+      "repo": "2026-12-16-blue-aislekitchen",
+      "sha": "4176277b",
+      "message": "Storage bar, unit labels, version badge",
+      "heckle": "Another 712 line copy of the whole game dropped in as aislekitchen-v3.html, because apparently the intern thinks version control is a hobby for other people. You now have v1, v2 and v3 sitting in one repo like a legislature that cannot pass a bill but keeps adding committees. Every old copy now bounces to v3 through a redirect script. The body is locked with user-scalable=no and maximum-scale=1, so anyone with bad eyes is stuck, and the storage bar plus the tool row plus the info line eat about 190 pixels of a phone screen before the game gets any. The button text is 9 pixel Comic Sans. Bold choice, cowboy.\n\nFix it: Delete aislekitchen-v1.html and aislekitchen-v2.html and let git history keep them. Make one index.html that is the game instead of a refresh page pointing at it. Remove user-scalable=no and maximum-scale=1 from the viewport meta. Bump the 9px and 10px font sizes in .tb and .sb to something a thumb and an eye can use. Collapse the tools row and stbar row into one."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-12-16-blue-aislekitchen",
+      "sha": "69caa934",
+      "message": "Old version forwards to newest",
+      "heckle": "Two tiny edits and the intern still managed to make a mess. A location.replace script got stuck in aislekitchen-v1.html and index.html got a pointless ?v=2 query string, like a cache buster is going to fix a design problem. This is a redirect chain held together with regex, and the stay escape hatch only exists because the intern knew the chain was a hostage situation. And it was already obsolete in the very next commit, so this was a bailout for a bill nobody read.\n\nFix it: Stop adding redirect scripts to old copies and delete the old copies in aislekitchen-v1.html. Drop the ?v=2 from the meta refresh in index.html. Pick one entry file and keep it."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-12-16-blue-aislekitchen",
+      "sha": "f91223c7",
+      "message": "Storage sheets for cooler, fridge, dry and front bins",
+      "heckle": "Seven hundred lines pasted into a brand new aislekitchen-v2.html when the job was adding a sheet to the v1 file. The intern copies the whole app every time they sneeze. The CSS is the same minified brick of one line rules as v1, the font is Comic Sans first, and the viewport still says user-scalable=no, so the pinch zoom is welded shut. The CHANGELOG entry is one giant paragraph that reads like a campaign promise, long on features and short on proof any of it works. Nobody can diff v1 against v2 without a pager and a stiff drink.\n\nFix it: Edit the existing game file instead of cloning it into aislekitchen-v2.html. Split the inline CSS and script out of the html so changes make readable diffs. Break the CHANGELOG paragraph into short lines. Allow zoom in the viewport meta."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-12-16-blue-aislekitchen",
+      "sha": "a3af71bc",
+      "message": "The Everything Counter v1",
+      "heckle": "Six hundred lines of one html file, a CHANGELOG paragraph that never ends, and a game name that promises everything and delivers a Comic Sans restaurant. The head loads a visit.js from the vercel.app host of an unrelated repo called 2026-10-30-orange-scores, so this game phones home to a different project like a senator taking a call from a donor. The intern pinned user-scalable=no, set the body to touch-action:none, and gave the stats block a hardcoded 150px width, so any phone narrower than the intern's ego will cram the title and score together. index.html is a bare meta refresh with no fallback beyond a naked link.\n\nFix it: Host visit.js inside this repo or drop it from index.html. Replace the fixed width on #stats and #title with flexible sizing. Remove touch-action:none from the body and let the page scroll where it needs to. Give index.html real content instead of a refresh stub."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-12-16-blue-voicelineage",
+      "sha": "388a3bfd",
+      "message": "Voice Lineage v1",
+      "heckle": "One commit, one 193 line voicelineage-v1.html named v1 before there was ever a v2, which tells me the intern already plans to copy paste this thing into a landfill. Everything lives in a single html file with the CSS crammed in the head, a hand rolled hamburger made of three span tags with no aria label, and font sizes down at 11.5px and 12px for the chip subtext. The .era.dim rule drops whole sections to 25 percent opacity, which is great if you enjoy squinting at a dead filibuster. And .nojekyll is committed empty with no readme, so the next person has no clue what this is for.\n\nFix it: Add a button element with an aria-label to the #burger in voicelineage-v1.html. Raise the .chip small and .reachlbl font sizes to at least 13px. Lift .era.dim opacity from .25 to something readable. Rename the file to index.html so the Pages link is not a version number. Add a short README."
+    },
+    {
+      "date": "2026-12-17",
       "repo": "2026-12-16-orange-hmisim",
       "sha": "4a97b733",
       "message": "HMI simulator",
@@ -1364,41 +1399,6 @@
       "sha": "28dcf7996904c7115e2174c08acb782ac06400eb",
       "message": "Known satellite orbits shared with Rocketbench",
       "heckle": "Seventy four lines of index.html, a changelog entry and a README rewrite, and the changelog line is the same sentence pasted twice like a politician repeating a talking point. It also claims live orbits, Match the ISS and Hubble Shell missions, and a space weather badge, none of which this commit is about, so the message reads like a campaign promise nobody audited. The o_iss mission check calls knownSat('ISS') and quietly returns false when the fetch fails, so the intern's flagship mission is dead whenever the network sneezes, and the line is one unbroken blob you cannot review.\n\nFix it: Split the o_iss and Hubble mission lines in index.html so a human can read them. Make the check function in index.html tell the player when knownSat has no data instead of silently failing. Write a commit message that matches what the diff does. Stop pasting the same sentence into CHANGELOG.md and README.md by hand."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "pajamastan-space-administration",
-      "sha": "2c5bbc1af724d681262e7069e5321ba4189aef30",
-      "message": "Known satellite orbits shared with Rocketbench",
-      "heckle": "One line. One. You added Access-Control-Allow-Origin star to the proxy in api/pajamastan-space-administration-v1-tle.js, and the commit message brags about shared satellite orbits like a bailout was a triumph. The wildcard means any site on earth can leech your CelesTrak proxy and burn your function quota, and the message says nothing about that. You also did this one commit after the page change instead of together with it, so the history looks like a filibuster of tiny steps. Did you learn version control from a cereal box?\n\nFix it: Restrict the CORS origin in api/pajamastan-space-administration-v1-tle.js to the Rocketbench domain instead of star. Write a message that says CORS header added. Squash tiny follow up commits into the change that needs them."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "2026-11-26-orange-rocketbench",
-      "sha": "6230edfc2c89c44a5bc06db588ddab7872a3a9b6",
-      "message": "Link Rocketbench and Pajamastan Space Administration, launch space weather badge",
-      "heckle": "You bolted a badge onto the HUD in index.html with a nine and a half pixel font, a two pixel padding, and a fixed pointer-events auto link wedged into a heads up display that already caps its width at 46vw. On a phone that is a cramped postage stamp nobody can tap without hitting the neighboring view buttons. The hard coded blue 1e6fd9 ignores the theme variables used everywhere else, like a senator ignoring the budget. And the GO or HOLD badge depends on a live fetch you did not visibly guard in this diff.\n\nFix it: Raise the #psalink font size and tap target in index.html to at least 12px and 32px tall. Replace the hard coded blue with a theme variable. Show a neutral state in the badge when the space weather fetch fails. Test the HUD at a narrow phone width."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "pajamastan-space-administration",
-      "sha": "d4b01d619818d749f3e185cfdd1f41b83e9815af",
-      "message": "Link Rocketbench and Pajamastan Space Administration, launch space weather badge",
-      "heckle": "Five lines pasted into pajamastan-space-administration-v4.html, and the intern still did it with inline style attributes, a hard coded production URL, and an emoji bullet, like decorating a government shutdown with balloons. The details element is set to open, so every visitor gets an ad for your other toy shoved above the About section whether they asked or not. The page already keeps a whole stylesheet and you ignored it for style equals color var blue font weight 700 text decoration none.\n\nFix it: Move the inline style on the Rocketbench link in pajamastan-space-administration-v4.html into a class in the stylesheet. Drop the open attribute on the new details block so it stays collapsed. Keep the URL in one config constant instead of a pasted string."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "sudosilo.github.io",
-      "sha": "6a87a44e5bc22139712472294a492007c05a88d2",
-      "message": "Redirect to the new domain",
-      "heckle": "A fourteen line redirect page that does the same redirect three times: a meta refresh, a canonical link, and a location.replace script. That is a redundant bureaucracy, a committee of three to do the job of one. The body is hard coded white while the title is just the domain name, so anyone with scripts blocked stares at a blank sans serif sentence with no context. Also the commit message is three words, which is about the effort a filibuster gets.\n\nFix it: Keep the meta refresh in index.html and delete the location.replace script, since one redirect is enough. Give the page a real title and a visible message. Add a 404.html so old deep links also land on the new domain."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "2026-11-27-purple-sodashelf",
-      "sha": "b9e6979f38e892b03d734a76755a32ba069a31e0",
-      "message": "First build: kiosk, one shelf, twenty sodas, customers, cash",
-      "heckle": "A seven hundred line index.html dumped in one commit titled First build, as if the intern believes version control is a trash can. Styles, game logic, and markup all live in one file with no tests and no history, so any bug is a needle in a haystack the size of a federal budget. The color-scheme is pinned to light, so anyone on a dark phone gets a glaring white kiosk at night. And the commit before it is a literally empty README, which tells me the plan was vibes.\n\nFix it: Split the style and script blocks of index.html into separate files so diffs mean something. Respect prefers-color-scheme or at least dim the paper color. Commit in small steps, not one lump. Add a real line to README.md."
     }
   ]
 }
