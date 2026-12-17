@@ -1,6 +1,13 @@
 {
   "heckles": [
     {
+      "date": "2026-12-17",
+      "repo": "2026-12-16-orange-hmisim",
+      "sha": "4a97b733",
+      "message": "HMI simulator",
+      "heckle": "Four hundred seventy four lines in one index.html, and the intern called it HMI simulator like that explains anything. The CSS is crammed into minified one line rules that read like a ransom note, the whole script is one dense wall, and every screen is built by stuffing template strings into innerHTML in buildFace, buildFaults and the alarm list, which is a security review waiting to happen the second any tag name comes from outside. The user-scalable=no viewport blocks pinch zoom, a nice gift to anyone with bad eyes, and a 46px E-STOP crammed into the header next to a clock and a mode pill is how you build a cramped phone layout that fails when it matters. The commit message has no detail at all, which is as informative as a campaign promise. There is also no sign of a README or any note on what the sim is meant to prove.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport meta in index.html. Build the alarm, tag and face lists with textContent or DOM nodes instead of innerHTML. Split the script and styles into separate files. Give the E-STOP its own row with a bigger tap target. Write a real commit message and a README."
+    },
+    {
       "date": "2026-12-16",
       "repo": "2026-12-13-orange-shirts",
       "sha": "5109b904",
@@ -1392,13 +1399,6 @@
       "sha": "b9e6979f38e892b03d734a76755a32ba069a31e0",
       "message": "First build: kiosk, one shelf, twenty sodas, customers, cash",
       "heckle": "A seven hundred line index.html dumped in one commit titled First build, as if the intern believes version control is a trash can. Styles, game logic, and markup all live in one file with no tests and no history, so any bug is a needle in a haystack the size of a federal budget. The color-scheme is pinned to light, so anyone on a dark phone gets a glaring white kiosk at night. And the commit before it is a literally empty README, which tells me the plan was vibes.\n\nFix it: Split the style and script blocks of index.html into separate files so diffs mean something. Respect prefers-color-scheme or at least dim the paper color. Commit in small steps, not one lump. Add a real line to README.md."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "2026-11-27-purple-sodashelf",
-      "sha": "f3cba068bcede44e79f081a74f4d29e5743e4650",
-      "message": "Initial commit",
-      "heckle": "An initial commit that adds a README with zero lines in it. Zero. That is a campaign promise with no platform, a ribbon cutting for an empty lot. It is a file that exists only so the repo is not embarrassing, and it is still embarrassing. The message says Initial commit like the intern has never typed anything else, and the repo name wears a date and a color prefix as if naming it were the actual work.\n\nFix it: Write at least one sentence in README.md saying what Soda Shelf is and how to play. List the controls and the goal. Add the live link once the deploy works."
     }
   ]
 }
