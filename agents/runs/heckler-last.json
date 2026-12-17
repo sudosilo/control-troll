@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 31296,
+ "duration_api_ms": 45880,
  "stop_reason": "end_turn",
- "session_id": "5e75bb8a-9f59-477c-ba5a-6b2ea7945571",
- "total_cost_usd": 0.1598715,
+ "session_id": "ebae978a-307d-46d0-8310-b9ef1ee10395",
+ "total_cost_usd": 0.1780644,
  "usage": {
   "input_tokens": 20,
-  "cache_creation_input_tokens": 25457,
-  "cache_read_input_tokens": 281687,
-  "output_tokens": 2961,
+  "cache_creation_input_tokens": 26650,
+  "cache_read_input_tokens": 269841,
+  "output_tokens": 4419,
   "output_tokens_details": {
-   "thinking_tokens": 180
+   "thinking_tokens": 247
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 25457,
+   "ephemeral_1h_input_tokens": 26650,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 177,
-    "cache_read_input_tokens": 38177,
-    "cache_creation_input_tokens": 682,
+    "output_tokens": 53,
+    "cache_read_input_tokens": 39584,
+    "cache_creation_input_tokens": 468,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 682
+     "ephemeral_1h_input_tokens": 468
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-haiku-5-5": {
-   "inputTokens": 1208,
-   "outputTokens": 208,
-   "cacheReadInputTokens": 0,
-   "cacheCreationInputTokens": 0,
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 4419,
+   "cacheReadInputTokens": 269841,
+   "cacheCreationInputTokens": 26650,
    "webSearchRequests": 0,
-   "costUSD": 0.0002248,
+   "costUSD": 0.17781409999999997,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 189,
+   "thinkingTokens": 247,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 0,
-   "canonicalModel": "claude-haiku-5-5",
+   "cacheCreationEphemeral1hInputTokens": 26650,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   },
-  "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 2961,
-   "cacheReadInputTokens": 281687,
-   "cacheCreationInputTokens": 25457,
+  "claude-haiku-5-5": {
+   "inputTokens": 1208,
+   "outputTokens": 259,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.15964669999999997,
+   "costUSD": 0.0002503,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 180,
+   "thinkingTokens": 240,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 25457,
-   "canonicalModel": "claude-sonnet-5-5",
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -104,49 +104,49 @@
  "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 1 commit (the HMI simulator commit in 2026-12-16-orange-hmisim) and wrote no fleet verdict, because the last one is under 7 days old.\n\nI skipped the five mohavetech-website sync commits because their author name contains \"bot\". The heckle-troll commit was marked [no heckle].\n\nMy first comment ran 207 words, over the 180 limit. I edited it down to 152 on GitHub and in `heckle/log.json`. The heckle log, state and agent notes are pushed to control-troll main.",
- "ttft_ms": 1533,
+ "result": "I heckled 5 commits (four in aislekitchen, one in voicelineage) and did not write a fleet verdict, because the last one was only 5 days old.",
+ "ttft_ms": 1559,
  "type": "result",
- "duration_ms": 41178,
- "uuid": "40b171c5-eb0e-4773-a2f5-9901699ee718",
- "ttft_stream_ms": 1160,
- "time_to_request_ms": 459,
- "first_content_frame_ms": 1160,
+ "duration_ms": 60261,
+ "uuid": "866784e7-3f53-46aa-b404-4dbf72187bc5",
+ "ttft_stream_ms": 1154,
+ "time_to_request_ms": 420,
+ "first_content_frame_ms": 1154,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 4419,
+   "cacheReadInputTokens": 269841,
+   "cacheCreationInputTokens": 26650,
+   "webSearchRequests": 0,
+   "costUSD": 0.17781409999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 247,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 26650,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 208,
+   "outputTokens": 259,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002248,
+   "costUSD": 0.0002503,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 189,
+   "thinkingTokens": 240,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
-  },
-  "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 2961,
-   "cacheReadInputTokens": 281687,
-   "cacheCreationInputTokens": 25457,
-   "webSearchRequests": 0,
-   "costUSD": 0.15964669999999997,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 180,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 25457,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
   }
  },
- "written_at": "2026-12-17T01:48:51.890Z"
+ "written_at": "2026-12-17T09:59:58.970Z"
 }
