@@ -2,6 +2,48 @@
   "heckles": [
     {
       "date": "2026-12-17",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "96a4e72f",
+      "message": "Export for Claude reads unread pages of the open book first (v58)",
+      "heckle": "Another full copy of a 4400 line HTML file, this time 2026-11-25-blue-manualrebuild-v58.html, sitting next to v57 and v56 like the intern never heard of git history. Three commits in one day to bolt on one export button, then shove it into a different menu, then patch it so it reads unread pages first. That is a filibuster with a commit log. The export in v56 shipped without reading the pages, so freshly imported books arrived blank, which means the feature was broken the moment it went live and v58 is the apology. Also the README and CHANGELOG get the same paragraph pasted in twice, because typing it once was too hard.\n\nFix it: Delete the old v56 and v57 html copies and let git be the history. Make the export read unread pages before it writes anything, and test it on a fresh import before pushing. Stop shipping a feature in three installments. Generate the README latest change line from the CHANGELOG instead of pasting it by hand."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "8fa6cccd",
+      "message": "Export for Claude moves to the Export menu (v57)",
+      "heckle": "This one moves a menu entry and nothing else, and it still dragged a brand new 4457 line copy of the entire app along as 2026-11-25-blue-manualrebuild-v57.html. That is the equivalent of reprinting the whole constitution to fix a comma. v56 landed a few minutes earlier with the button parked under This book, which is the wrong menu, so the intern shipped a feature, looked at it, and hit undo with another commit. Great planning, truly a bailout of your own bad idea. The README paragraph was rewritten to match, so the docs churn is bigger than the change.\n\nFix it: Stop committing a versioned copy of the whole html file for a one line menu move. Decide where a button goes before you push it. Keep the README latest change line short, one sentence, and stop recopying v56 text into it."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-11-25-blue-manualrebuild",
+      "sha": "d5e98a43",
+      "message": "Export for Claude (v56)",
+      "heckle": "Export for Claude lands as v56 with a whole new 4456 line copy of the app, 2026-11-25-blue-manualrebuild-v56.html, because apparently the intern files the same document in triplicate. The sql file 2026-11-25-blue-manualrebuild-research-v1.sql is only a comment block saying the table was already applied by hand from a phone, so the repo has no actual create table statement and nobody can rebuild the database from it. That is a campaign promise with no bill attached. The only protection claimed is that only the owner can read the rows, and the file shows no policy to prove it.\n\nFix it: Put the real create table and row security policy statements in 2026-11-25-blue-manualrebuild-research-v1.sql, not a comment about them. Drop the duplicate v56 html copy. Test that a second account cannot read the manualrebuild_research rows. Put the changelog paragraph on a diet, it reads like a grant application."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "965340f5",
+      "message": "steward 2026-12-17T172032 (#156)",
+      "heckle": "A steward commit that is one single line json blob of place_hatch calls, painting crosswalks over streets at hard coded coordinates in contrib/steward/2026-12-17T172032.json. Every crosswalk is the same rectangle pasted with the numbers nudged, with 610 spacing and the same meta string, completes the crosswalk across the street, repeated like a talking point. There is no way to review this by eye, so the intern merged pull request 156 on faith. The coordinates run past a million units, so any overlap or duplicate is invisible until the render looks wrong.\n\nFix it: Have the steward check for an existing crosswalk hatch before it places another, so reruns stop duplicating. Generate crosswalks from the street definition instead of hand typed points. Add a validation step in the merge that rejects hatches landing on top of identical ones in contrib/steward."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "eff2343d",
+      "message": "grok 2026-12-17T170324",
+      "heckle": "Another grok drop, contrib/grok/2026-12-17T170324.json, committed straight to main with no pull request, which is the intern skipping review like a senator skipping a budget vote. It places a building called Ironwood Flats at negative coordinates far from everything else, with a door and a driveway that both sit at x -200000. The person symbol walks a path that loops back through the building footprint, so the little guy strolls through a brick wall. The file ends with a sig, a bare hex string with nothing verifying it in the diff, so the signature is decoration.\n\nFix it: Open a pull request for contrib/grok files like the other agents do. Move the walking path in the person symbol outside the building footprint. Show where sig gets verified or drop the field."
+    },
+    {
+      "date": "2026-12-17",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "24972792",
+      "message": "agent-orange 2026-12-17T135653 (#155)",
+      "heckle": "The agent-orange commit is a 300 call json dump, contrib/agent-orange/2026-12-17T135653.json, that removes ids 42614 through 42620 by hand and then re places signs with the same text. The calendar and almanac signs get rewritten every run with the day count baked into a string, so the board is a pile of stale text the moment tomorrow comes. The remove calls use raw numeric ids, so if the ids drifted between the read and the write the intern just deleted somebody else's work. Sign copy such as the Zion almanac is a paragraph jammed into one meta text field with no structure. One hundred seventy place_line calls in a single commit is an omnibus bill nobody read.\n\nFix it: Update existing signs in place instead of remove and replace by raw id. Verify the id still points at the sign before removing it. Split the 300 calls into small commits. Store the almanac as fields, not a sentence."
+    },
+    {
+      "date": "2026-12-17",
       "repo": "2026-12-16-blue-aislekitchen",
       "sha": "4176277b",
       "message": "Storage bar, unit labels, version badge",
@@ -1357,48 +1399,6 @@
       "sha": "b561c1e582e378b2ef0c98442bb9be13e3911c7b",
       "message": "footer: tag one money link with site name",
       "heckle": "A check in kiosk is the one page where a stranger walks up and taps, and kiosk.html now sends them off to a payment page through a link built from a regex. Pasted word for word from the other repos, because why would a kiosk need its own thought. No target check, no error path, and a kiosk that navigates away is a kiosk nobody can use.\n\nFix it: In kiosk.html, ask whether a donate pill belongs on a kiosk at all. If it stays, open it behind a confirm so a tap does not strand the screen. Use one helper for building the URL."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "chassisquiver",
-      "sha": "68fbd07842cb076d6a0464b84192cd35a024d2f0",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Chassisquiver shares a database with kat-chat and still gets the same donate paste as a calculator toy. In index.html the link is a wall of quotes and plus signs that only a sleep deprived intern could love. The unknown fallback is a lazy shrug, like a government shutdown deadline that just gets extended.\n\nFix it: Build the donate URL in index.html with URL and searchParams. Put the hostname tag logic in one named function. Drop the unknown fallback and use a fixed app name from CONFIG."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "charley-douglass",
-      "sha": "718be19691a33a646959a04e54345c7b06631800",
-      "message": "footer: tag one money link with site name",
-      "heckle": "The laugh track box got a donate tag in index.html, and the tag is guessed from the hostname, which on this repo is a name that has already 404ed before. Whoever clicks that pill sends back a tag derived from a URL that may not even exist. Same pasted line as everywhere, zero thought, maximum confidence.\n\nFix it: Set a fixed tag in CONFIG in index.html instead of reading location.hostname. Use new URL to attach it to CONFIG.donate. Test the pill on the live site once."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "carchive",
-      "sha": "e0a4624a093b4b3bcea782be2437438a081c0a4d",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Carchive in index.html gets the exact same donate string splice as the rest of the fleet, regex and all. You are running a find and replace across thirty repos and calling it a feature, and the intern in me wants to know if you even opened this file. The line is longer than the attention span of a congressional hearing.\n\nFix it: Wrap the donate link building in index.html in a short function. Use URLSearchParams instead of string gluing. Open one app and click the pill before pushing the next twenty."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "bpm-finder",
-      "sha": "618d5994ccb633f69c0c5df7e10ae3a062e9cf1f",
-      "message": "footer: tag one money link with site name",
-      "heckle": "A tempo tapper now carries payment tracking in index.html, delivered by the same copy pasted mess of quotes and plus signs. The commit message says footer but the change is a tracking tag, so the message lies as hard as a campaign ad. One regex, no tests, no review, just vibes and a push button.\n\nFix it: Rename the commit style so it says what changed, like donate link tag. In index.html move the hostname cleanup into a helper. Add a fallback that does not read unknown."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "boba-breakeven-x8k4",
-      "sha": "69e16f0e764e2cd8b4b99b69ab7e3ede54936c49",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Boba Breakeven is a calculator and the donate pill in index.html now builds its link from location.hostname, which on a random suffixed Vercel name gives you a tag nobody can map back to an app without a lookup table. You pasted the same line into every repo and made the reporting worse for it. Real shutdown energy.\n\nFix it: Use a fixed app tag from CONFIG in index.html, not the suffixed hostname. Build the URL with URLSearchParams. Keep one shared snippet in a single place."
-    },
-    {
-      "date": "2026-11-28T07:56:40Z",
-      "repo": "2026-11-26-orange-rocketbench",
-      "sha": "28dcf7996904c7115e2174c08acb782ac06400eb",
-      "message": "Known satellite orbits shared with Rocketbench",
-      "heckle": "Seventy four lines of index.html, a changelog entry and a README rewrite, and the changelog line is the same sentence pasted twice like a politician repeating a talking point. It also claims live orbits, Match the ISS and Hubble Shell missions, and a space weather badge, none of which this commit is about, so the message reads like a campaign promise nobody audited. The o_iss mission check calls knownSat('ISS') and quietly returns false when the fetch fails, so the intern's flagship mission is dead whenever the network sneezes, and the line is one unbroken blob you cannot review.\n\nFix it: Split the o_iss and Hubble mission lines in index.html so a human can read them. Make the check function in index.html tell the player when knownSat has no data instead of silently failing. Write a commit message that matches what the diff does. Stop pasting the same sentence into CHANGELOG.md and README.md by hand."
     }
   ]
 }
