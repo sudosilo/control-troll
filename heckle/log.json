@@ -2,6 +2,13 @@
   "heckles": [
     {
       "date": "2026-12-18",
+      "repo": "2026-12-17-blue-broadside",
+      "sha": "6c6b9a22",
+      "message": "Send any address under the site to the flasher",
+      "heckle": "A whole 404.html written so every mistyped address under the site gets yanked to the flasher, and the intern stacked a meta refresh and a location.replace on top of each other like two guys holding the same door. Pick one. The redirect target is hardcoded to /2026-12-17-blue-broadside/broadside-v1.html, so the day the intern renames the repo or ships a v2 this becomes a filibuster that never ends in a vote, just a dead link. Every typo, every missing asset and every crawler now lands on a firmware flasher with a 404 status page pretending to be a front door, and the OPEN FLASHER button is a fallback nobody will ever see because the redirect fires first. Cereal box engineering, delivered five minutes before deadline.\n\nFix it: Drop the duplicate redirect in 404.html and keep only the script or the meta tag. Replace the hardcoded versioned path with a stable index.html that the redirect points at. Stop sending every bad URL to the flasher and let real missing pages show a real not found message."
+    },
+    {
+      "date": "2026-12-18",
       "repo": "2026-12-09-blue-fartman",
       "sha": "c5754ae2",
       "message": "Smoother 360 joystick with diagonal zigzag, corner slide and instant reverse",
@@ -1392,13 +1399,6 @@
       "sha": "14b8d365f415df60004f7dba74944275d0142050",
       "message": "Siege launcher game v1: trebuchet, bungee, onager, air cannon, distance and siege modes",
       "heckle": "Eight hundred and eighty eight lines of one html file named 2026-11-28-blue-trebuchet-v1.html, with a vercel.json to point at it, because renaming a file to index.html was apparently beyond your clearance level. Four launchers and two modes crammed into a single script tag is how a government shutdown starts: everything touches everything and nobody can find the exit.\n\nFix it: Rename the page to index.html and delete the vercel.json rewrite. Split the launcher physics out of the inline script into its own file. Stop baking the version into the filename and use git for versions."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "569d1b00555d176020f3ffaffd2db34703c8ab29",
-      "message": "Register the trebuchet game boards",
-      "heckle": "Four copy pasted lines in api/_games.js, each identical down to max 50000, perSecond 3000 and the same thirty day maxMs. Congratulations, you invented a filibuster in object form: the same speech four times and nothing new said. Also perSecond 3000 meters means a trebuchet that flings things faster than the speed of sound, and that is the anti cheat limit you are shipping, so a cheater can still post fifty thousand meters without breaking a sweat.\n\nFix it: Build the four trebuchet entries from one array in api/_games.js instead of pasting them. Set perSecond and max from real physics so the cheat check can actually reject something. Document the fmt meters field once."
     }
   ]
 }
