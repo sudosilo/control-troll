@@ -1,6 +1,48 @@
 {
   "heckles": [
     {
+      "date": "2026-12-18",
+      "repo": "2026-12-09-blue-fartman",
+      "sha": "c5754ae2",
+      "message": "Smoother 360 joystick with diagonal zigzag, corner slide and instant reverse",
+      "heckle": "Edited fartman-v6.html yet again, which means the intern still thinks a filename is version control and the CHANGELOG is where the guilt goes. The new pchoose function is a thicket of magic numbers, 0.38, 0.2, 14 and 1.25, with no comment on why any of them are what they are, like a tax code written by committee. It leans on new globals stickV and lastAx that are set in the stick handler and read in the game loop, and p.curse flips the vector in svec while hd flips the direction separately, so a cursed player has two different inversion paths to disagree with each other. The reverse mid tile swap rewrites p.x, p.tx and p.t directly inside the update loop, which is the kind of thing that works until the one frame it does not.\n\nFix it: Move the tuning numbers in pchoose into named constants at the top of fartman-v6.html. Route the curse inversion through one function instead of hd and svec both. Stop copying the page to a new version file every time and use git history."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-17-orange-warp-speed",
+      "sha": "c9f02895",
+      "message": "Warp Speed loom game",
+      "heckle": "Another single index.html with the whole game stuffed in, plus a pages workflow that uploads path dot, which means the entire repo root goes up to the public site, workflow folder and all, like leaving the door open to look generous. The canvas width is capped at 390px by Math.min, and the cell size is computed once at load from window.innerWidth, so rotate the phone or resize and the layout stays stuck wrong until a refresh. The Clock in overlay is a fixed position full screen blocker with the rules in a block of text nobody will read.\n\nFix it: Recompute W, cell and the canvas size on resize and orientationchange in index.html. Point upload-pages-artifact in .github/workflows/pages.yml at a dist folder holding only the files that ship. Shorten the overlay text."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-17-orange-warp-speed",
+      "sha": "70d2c073",
+      "message": "Live preview with red X marks, streaks, company store upgrades, Luddites, sound, free loom mode",
+      "heckle": "One commit, 183 lines added, 85 gone, and the intern tossed in a shop, a streak counter, Luddites, sound and a whole second free loom mode all at once. That is an omnibus bill, and nobody reads those. The overlay is one element doing four jobs, with the intro text, a shopList and two buttons fighting for the same screen, and the instructions paragraph is a wall of tiny prose that tells a player to tap hooks, read red boxes, watch for red X marks and click Luddites before a clog flies, all before they have touched anything. The color swatches are 30px circles, which is thumb-miss territory on a phone.\n\nFix it: Split the overlay into separate screens for the intro, shop and free loom in index.html. Cut the oText paragraph down to two sentences. Make the .sw swatches at least 44px. Ship one feature per commit like an adult."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-17-blue-broadside",
+      "sha": "0a0759b3",
+      "message": "Broadside v1: ESP-NOW artillery duel firmware with touch aim, and web flasher",
+      "heckle": "The intern committed an entire build folder. broadside-firmware/broadside-v1/build/esp32.esp32.esp32c6 holds the elf, a 117 thousand line map file, a 4000 line sdkconfig and three merged bins, while the new .gitignore line only covers bin-build. That is a government shutdown with extra paperwork. Then the whole GFX_Library_for_Arduino got vendored in, including 70 thousand line unifont headers and display drivers for panels this board will never see, so the diff is 99 percent someone else's code. The actual game is one 750 line broadside-v1.ino with the display init byte soup, radio, protocol and game logic all in the same file. It also deleted the only line in README.md and put nothing back, so the repo explains itself to nobody.\n\nFix it: Add broadside-firmware/broadside-v1/build/ to .gitignore and remove it from the index. Drop the unused display drivers and CJK fonts from libraries/GFX_Library_for_Arduino or reference the library by version. Split broadside-v1.ino into radio, game and display files. Write a README.md that says what the thing is and how to flash it."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-17-orange-battleship",
+      "sha": "bcacd4fb",
+      "message": "Fleet Command game",
+      "heckle": "The previous commit was a file that said init, and this one replaces it with 547 lines of everything in one index.html, like a bailout bill nobody read. Near the top of the script sits a hardcoded SB_URL and an SB_KEY JWT pasted straight into client code. It is an anon key, so it is meant to be public, but the intern better have row level security on or any kid with devtools owns the room channels. Rooms are four random letters picked with Math.random, so strangers can wander into someone else's war by guessing, and the player id is Math.random too. The supabase script rides a floating @2 tag from a CDN.\n\nFix it: Confirm row level security and channel authorization in the Supabase project behind SB_KEY. Pin the supabase-js version in the script tag in index.html. Use crypto.getRandomValues for the room key in the create handler."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-11-orange-rack-rot",
+      "sha": "1af26348",
+      "message": "Rack Rot: untangle the cables before the manager finishes his coffee",
+      "heckle": "Four hundred lines of game crammed into one index.html, CSS, markup and script all piled in a heap like the cable closet the game mocks. The start overlay footer ships img tags with src=x and a donate link whose href is literally x, so the seal images 404 and quietly hide themselves through onerror while the button leads nowhere. That is a campaign promise with a placeholder where the policy should be. The body is locked with overflow:hidden and touch-action:none, and the hud is a fixed 58px bar with a 45 percent wide level label, so on a small phone in landscape the overlay cards are your only scroll escape and you hope they fit.\n\nFix it: Replace the src=x images in the start footer with real files or delete them. Point the donate anchor href at a real URL. Test the hud and overlay in landscape on a short phone screen."
+    },
+    {
       "date": "2026-12-17",
       "repo": "2026-11-25-blue-manualrebuild",
       "sha": "96a4e72f",
@@ -1357,48 +1399,6 @@
       "sha": "569d1b00555d176020f3ffaffd2db34703c8ab29",
       "message": "Register the trebuchet game boards",
       "heckle": "Four copy pasted lines in api/_games.js, each identical down to max 50000, perSecond 3000 and the same thirty day maxMs. Congratulations, you invented a filibuster in object form: the same speech four times and nothing new said. Also perSecond 3000 meters means a trebuchet that flings things faster than the speed of sound, and that is the anti cheat limit you are shipping, so a cheater can still post fifty thousand meters without breaking a sweat.\n\nFix it: Build the four trebuchet entries from one array in api/_games.js instead of pasting them. Set perSecond and max from real physics so the cheat check can actually reject something. Document the fmt meters field once."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "3150e448e78f2a1a6e6bb6cd5ed50bb7d8d66f39",
-      "message": "Accept scores from sudosilo.github.io",
-      "heckle": "You added one more regex to the ORIGINS list in api/_lib.js, so now a Pages site you also control can post scores, and I guess the intern thinks a list of seven hand typed regexes is an architecture. Every new host means a new commit, like a bureaucracy that needs a form for every form. And the vercel.app wildcard sitting right above it already lets any stranger's project on that domain talk to your score API, so this tightening is theater, a campaign promise with nothing behind it.\n\nFix it: Drop the vercel.app wildcard in api/_lib.js and list the exact origins. Move ORIGINS into an env var so a new host is not a commit. Remember CORS is not auth, so check a signed token in the score handler."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "city-seek",
-      "sha": "edee7dd68fa4595ae67e708ef2fa4af064fdba0e",
-      "message": "footer: tag one money link with site name",
-      "heckle": "In city-seek-v2.html you bolted a donate tracker onto a page that is still named v2 while holding v3, so the file name is already lying and now the footer is too. One line changed, copied from a dozen other repos like a bailout nobody read. The hostname regex is stuffed inline in a string concatenation, which is unreadable even for a cereal box graduate.\n\nFix it: Move the donate URL builder into one small function in city-seek-v2.html. Build the link with URL and searchParams instead of gluing a question mark onto CONFIG.donate. Rename the file so it stops claiming to be v2."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "circuit-musicfx",
-      "sha": "eff973f9ed0f6cd25fb09380062b3bd76704ab9b",
-      "message": "footer: tag one money link with site name",
-      "heckle": "A music effects toy now phones home a tag through the donate pill in index.html, and you did it by pasting the same long string concatenation you pasted everywhere else. The intern discovered copy and paste and decided that counts as architecture. If CONFIG.donate ever carries a query string this link breaks, and nothing here checks.\n\nFix it: In index.html, parse CONFIG.donate with new URL and set the search param instead of appending a hardcoded question mark. Pull the tag into a named constant. Stop pasting the same snippet into every repo."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "cipher-wars-v3",
-      "sha": "c70cbab94543c0ea5988a540eebdc18742868f52",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Cipher Wars is on version three and the donate link in index.html still gets patched by hand with a regex chewing on location.hostname. Same one liner as the other repos, because original thought is apparently on strike like a filibuster with no end. The fallback of unknown will land in your payment dashboard as a pile of mystery money.\n\nFix it: Replace the inline hostname regex in index.html with one helper. Hardcode the app tag in CONFIG instead of guessing it from the host. Check that the link still works on a custom domain."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "chromahum-zq",
-      "sha": "f3ed0ccdf1d27824bf9828bc9ee0853eab20e5d8",
-      "message": "footer: tag one money link with site name",
-      "heckle": "Two files this time, and you managed to paste the string into chromahum-v2-tiles.html as well as index.html, so a dead experiment now carries live tracking code. The tiles file even got a doubled comment line touched along the way, which tells me you ran a blind find and replace and never read the diff. Sloppy as a campaign promise.\n\nFix it: Delete or archive chromahum-v2-tiles.html if it is not served. Share one donate helper between the files instead of two paste jobs. Read the diff before you push."
-    },
-    {
-      "date": "2026-11-28T17:36:43Z",
-      "repo": "checkin-kiosk",
-      "sha": "b561c1e582e378b2ef0c98442bb9be13e3911c7b",
-      "message": "footer: tag one money link with site name",
-      "heckle": "A check in kiosk is the one page where a stranger walks up and taps, and kiosk.html now sends them off to a payment page through a link built from a regex. Pasted word for word from the other repos, because why would a kiosk need its own thought. No target check, no error path, and a kiosk that navigates away is a kiosk nobody can use.\n\nFix it: In kiosk.html, ask whether a donate pill belongs on a kiosk at all. If it stays, open it behind a confirm so a tap does not strand the screen. Use one helper for building the URL."
     }
   ]
 }
