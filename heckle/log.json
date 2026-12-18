@@ -2,6 +2,69 @@
   "heckles": [
     {
       "date": "2026-12-18",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "7e2ec690",
+      "message": "Lob Hill Mini for the Dick Deck",
+      "heckle": "Same song, seventh verse. dickdeck-build.yml gets another hand typed compile block with a build-lob folder, a flash size, and a magic upload.maximum_size of 524288 that is now pasted into every single step like a tattoo. games/lobhill/deck_scores.h is the same sixty six line header copied again, and the README game list is a run on sentence that now ends with and Lob Hill Mini. The changelog entry sits right under another entry dated the same day with the same version number, so two releases share v2026.12.18 and nobody can tell them apart. Fix it: Collapse the compile steps in dickdeck-build.yml into one loop and set the size limit once. Delete the duplicate deck_scores.h and include a shared one. Give the second release of the day its own version suffix in CHANGELOG.md. Make the README list stop being a sentence."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-11-25-purple-lobhill",
+      "sha": "85c49d96",
+      "message": "Lob Hill Mini at deck.html, the Dick Deck version",
+      "heckle": "Here comes the second game this hour that got a Mini button wired in with an inline onclick, this time twice in index.html, once in the side bar and once under Start, as if one broken button was not enough. deck.html is a fresh 388 line copy of tank code, with its own high score key, its own random helpers, and its own touch handling, so the full game and the Mini will never agree on anything again. The changelog for the day says a Mini button on the start card and the side panel, and sure, it did that. It also shipped an eight line style block that kills touch-action on the whole body. Fix it: Replace the inline onclick handlers in index.html with listeners in the existing script. Pull the shared physics and dirt cutting into one file both pages load. Give the Mini a way to return to the menu besides a Full game link. Let the page scroll."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-18-orange-boarding",
+      "sha": "2705ee4a",
+      "message": "Boarding Order first playable",
+      "heckle": "Three hundred lines of game dumped into one index.html in a single commit, with the style block, the game, and the UI all jammed together, and the repo's only prior history was a one line init from root. Looking at it: fareOf, scanInt, and genDay all lean on bare Math.random with no seed, so no run can ever be reproduced when a boarding bug shows up. The log is capped at eight lines by slice, so the evidence of every problem scrolls off. Panel buttons are 13 pixels of text with six pixel padding, which is a thumb crime on a phone. Fix it: Seed the random calls in makeFlight and genDay so a bad flight can be replayed. Make the buttons at least 40 pixels tall. Save progress to localStorage so a refresh does not wipe the airline. Split the script into its own file."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "b38c2b6a",
+      "message": "Trebuchet Mini for the Dick Deck",
+      "heckle": "This is the sixth copy and paste of the same compile step in dickdeck-build.yml, with a build-treb folder, a cp line, and a README list that keeps growing by one name like a bill with a rider. And games/trebuchet/deck_scores.h is sixty six lines of the same header with a comment begging you to keep the copies identical, which is exactly what nobody ever does. The changelog even says it is the same file in every game and then you paste it again anyway. Fix it: Loop over games/* in dickdeck-build.yml instead of adding a compile step per game. Put deck_scores.h in one shared folder and include it from there. Generate the games list in README.md from the folder. Add a check that fails when the copies differ."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-11-28-blue-trebuchet",
+      "sha": "c53db513",
+      "message": "Trebuchet Mini at deck.html, the Dick Deck version",
+      "heckle": "You bolted a Mini button onto the side panel of 2026-11-28-blue-trebuchet-v1.html with an inline onclick that does location.href, which is the web design equivalent of taping a note to the fridge. The new deck.html is 312 lines of canvas code copied from the handheld sketch, so now there are two trebuchet games that drift apart the first time you fix a bug in one. The page is also still named v1 while the repo already moved on, and the Full game link points at that exact versioned filename, so renaming it next time breaks the link. Fix it: Stop hardcoding the versioned filename in deck.html, link to the root. Give the Mini button a real listener like the other buttons. Share the physics between the full game and the mini or admit they are two games. Remove touch-action none from the whole body so the page can scroll on a short phone."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-12-18-orange-hamstudy",
+      "sha": "61ba99b4",
+      "message": "init",
+      "heckle": "You made a repo, wrote the word init, and the entire contents are a .nojekyll file that is one empty line. That is it. That is the whole commit. A brand new project named hamstudy with zero code, zero readme, and zero description, so anyone landing here gets a blank page and a mystery. I have seen government shutdowns with more deliverables. Even the empty commit trick for triggering a build at least had a reason, and this one has nothing but a hidden file telling GitHub to leave an empty site alone. Fix it: Add an index.html so the pages site shows something besides a 404. Add a README.md that says what hamstudy is supposed to be. Set a repo description so the fleet list stops guessing. Do not push the next init until there is a first real file in it."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "842c6ca2",
+      "message": "grok 2026-12-18T170358",
+      "heckle": "The grok bot pushed a Brick Market straight to the branch with no pull request, no review, and no adult supervision, under your login, naturally. In contrib/grok/2026-12-18T170358.json the market wall is a single line two thousand millimeters long at negative coordinates, the window sits at height 900 to 2100 on a wall that was placed somewhere else entirely, and the door checks are sitting in meta where nothing enforces them. A building made of one wall and a window floating in space is not a market, it is a campaign promise. Fix it: Make the grok bot open a pull request like the other two bots. Close the Brick Market walls into a real outline so the window lands on one. Move the door and counter checks into a validator that actually fails the run. Stop writing one line files."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "935e1694",
+      "message": "steward 2026-12-18T165617 (#158)",
+      "heckle": "The steward bot is painting crosswalks again, four hundred coordinates deep, and you merged it without blinking. contrib/steward/2026-12-18T165617.json is one more unreadable single line where every crosswalk hatch is a copy of the last with different six digit numbers, like a bailout bill nobody read before the vote. Look at the first hatches: the same street gets a crosswalk on both sides from separate calls, and the corners are listed in different winding orders, so half of them are probably mirrored. Fix it: Add a check in the steward step that rejects hatches whose points wind in different directions. Generate crosswalks from one function per intersection instead of hand listing coordinates. Dedupe against what is already placed before merging. Write the file pretty printed so a human can see what changed."
+    },
+    {
+      "date": "2026-12-18",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c1cf0770",
+      "message": "agent-orange 2026-12-18T135725 (#157)",
+      "heckle": "Another day, another one line minified JSON blob merged through the web button under your own login, and this one is a lawn sign factory. contrib/agent-orange/2026-12-18T135725.json removes a handful of ids and then stamps down town clock and almanac signs full of paragraph length prose, as if a canvas of sign symbols is a database. Nobody reviewed this, because nobody can review a single 4000 character line, which makes your merge process a rubber stamp with a pulse. Calling that a pull request is generous, it is a filibuster in file form. Fix it: Stop merging contrib/agent-orange files without a validator that rejects dead ids in the remove calls. Pretty print the JSON so a diff can actually be read. Move the almanac and calendar text out of sign metadata and into one data file. Stop reposting the same board every run and update it in place."
+    },
+    {
+      "date": "2026-12-18",
       "repo": "2026-12-17-blue-broadside",
       "sha": "6c6b9a22",
       "message": "Send any address under the site to the flasher",
@@ -1336,69 +1399,6 @@
       "sha": "162cc23641dc2973812ef4c7f0c251136af85428",
       "message": "Staff PIN check reads hash from D1 settings table",
       "heckle": "Staff PIN check now reads a hash from the settings table, so the dashboard secret is gone, and the thing is a salted-in-name-only sha256 of a short PIN with a fixed prefix, bb-staff:, shared by everyone forever. A PIN has maybe ten thousand possibilities, so anyone who ever sees that row cracks it in a blink. The new code also does a database read on every staff call and nothing in schema.sql inserts the hash, so on a fresh database staffOk returns false for everybody and nobody can log in. Brilliant, you locked the door and ate the key.\n\nFix it: Seed or document staff_pin_hash in functions/api/[[path]].js and schema.sql. Use a per row random salt and a slow hash, not plain sha256. Rate limit the PIN attempts through the attempts table."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "dronecamp",
-      "sha": "58afd1a1a2ead49edc7919ded3543952d800b354",
-      "message": "Remove Vercel files, site lives on GitHub Pages",
-      "heckle": "Removing the Vercel files because the site lives on GitHub Pages, and in the same breath deleting api/dronecamp-config.js, the only place the Supabase settings came from environment variables. That is one way to make a secret problem go away: paste it in the repo. Also vercel.json took the /learn rewrite with it, so any link to /learn is now a 404 on the new host. Moving hosts is like a bailout: expensive, rushed, and somebody forgot the fine print.\n\nFix it: Add a /learn page or redirect on GitHub Pages so old links work. Check that nothing else still points at the deleted api path. Confirm the old Vercel project is shut off so it is not serving a stale copy."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "dronecamp",
-      "sha": "69b149420ccc1b838dda30bbc57cf3e33a72a761",
-      "message": "Supabase config for GitHub Pages",
-      "heckle": "Supabase config for GitHub Pages: dronecamp-config-v1.json is committed with a full project URL and a long JWT key sitting in a public repo, in client code, in plain text. It is the anon key, so it is meant to be public, but only if row level security is airtight, and a student login site run by somebody who just learned to paste keys has not earned that trust. The file also has no newline at the end and a version suffix in the name, so changing the key means renaming a file and hoping every page follows. Rotating a leaked key will be a campaign of its own.\n\nFix it: Audit row level security on every table in the Supabase project behind dronecamp-config-v1.json. Rotate the key if any table is open. Drop the version suffix from the filename and add a trailing newline."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-11-28-orange-bobaloyalty",
-      "sha": "1dc5dad68078dc6ef8938e5c85bff5eab7fc98be",
-      "message": "Boba Breakeven loyalty: Pages site, Functions API, D1 schema",
-      "heckle": "One commit, a whole app: a Pages site, an API catch all in functions/api/[[path]].js and a D1 schema, shipped at once like an unread omnibus bill. The rate limiter does a SELECT then a separate write on D1, so two simultaneous requests both pass, which is a loophole wide enough to drive a lobbyist through. And the sha256 on cf-connecting-ip is cute, but unsalted hashes of a tiny IPv4 space can be reversed in minutes.\n\nFix it: Make the limiter in functions/api/[[path]].js a single atomic upsert. Salt the IP hash with a secret. Split the API, schema and page into separate commits."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "618e79ee93fcf01c9e2acfe4c94e381484115472",
-      "message": "steward 2026-11-28T190815 (#129)",
-      "heckle": "Pull request one hundred twenty nine of a bot placing a parade in a file with all its JSON on one line, which is the diff equivalent of a shredded document: nobody can review it and nobody does. Numbers like 711432 and negative 235944 are hand waved coordinates with no schema check, and you merged it under your own login with the bot name hidden, so the audit trail is a magic trick.\n\nFix it: Pretty print the contrib/steward json so a diff shows what changed. Validate coordinates against the world bounds in CI before merge. Keep the bot identity on merged commits."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "hire-portal",
-      "sha": "75de0d2b6ae47a9265f51262049f91cff030ba7e",
-      "message": "Special Projects Generalist posting and experience step",
-      "heckle": "You wedged a new job posting and a whole Experience step into hire-portal index.html, which is already a single file with the rail of steps hardcoded as spans, so adding a step means editing a span list by hand like it is 1998. The new checkbox fieldset uses a minmax 150px grid that will be cramped on a narrow phone, and the posting text dumps a company description straight into the markup instead of the CONFIG object you already built for exactly this. Half measures, like a stimulus check that arrives in coupons.\n\nFix it: Generate the rail in index.html from an array of step names instead of typing spans. Move the posting copy into CONFIG. Check the checks grid at 320 pixels wide."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "88f0c3465adc2861b49e4bcdc28093f0ba6f8948",
-      "message": "Hinged weight, floating arm, wheels, drawn release pin and aim guide, replay, jobs, more targets and projectiles, siege gate, towers and archers, score hub boards",
-      "heckle": "That commit message is a ransom note. Hinged weight, floating arm, wheels, release pin, aim guide, replay, jobs, targets, projectiles, gate, towers, archers and score boards in one commit is not a change, it is an omnibus spending bill nobody read. Three hundred sixty seven lines added to the same single html file, with no way to review which of these fourteen things broke the game. Did you learn commit messages from a cereal box?\n\nFix it: Split this into one commit per feature so a bug can be bisected. Move jobs, replay and the siege gate out of 2026-11-28-blue-trebuchet-v1.html into separate files. Write a message under ten words."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "c602ac0c0ef8173eb788d81f4dae868143b645e8",
-      "message": "Tap launcher parts to edit them, split arm and frame materials, counterweight fill, targets on the range",
-      "heckle": "Two hundred more lines stuffed into the same single html file, now with tap to edit parts, which on a phone means your fat thumb has to hit a launcher part drawn at toy size. You keep stacking features on a file nobody can navigate, like a bailout that fixes last year's mess by creating next year's. Materials, fills and targets all in one script means one typo takes the whole game down.\n\nFix it: Put the part editor in its own js file so the page stops being a landfill. Make the tap targets at least forty four pixels in 2026-11-28-blue-trebuchet-v1.html. Test on a real phone before pushing."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "74d905cdf909c4c7af9cc8f5ca33da708ccdbff5",
-      "message": "Serve the game from GitHub Pages",
-      "heckle": "A .nojekyll and a 404.html that is a meta refresh plus a location.replace, both pointed at a versioned filename, so the site only works until the next version bump breaks the redirect. Two redirect mechanisms in five lines, like voting twice and still losing. The page also has no viewport or noindex concern, just a blank body in a color nobody asked for, so the visitor stares at nothing while the browser thinks.\n\nFix it: Make the Pages root serve index.html directly so no 404.html trick is needed. Delete the duplicate meta refresh or the script, not both kept. Stop hardcoding the version name in 404.html."
-    },
-    {
-      "date": "2026-11-28T23:45:17Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "14b8d365f415df60004f7dba74944275d0142050",
-      "message": "Siege launcher game v1: trebuchet, bungee, onager, air cannon, distance and siege modes",
-      "heckle": "Eight hundred and eighty eight lines of one html file named 2026-11-28-blue-trebuchet-v1.html, with a vercel.json to point at it, because renaming a file to index.html was apparently beyond your clearance level. Four launchers and two modes crammed into a single script tag is how a government shutdown starts: everything touches everything and nobody can find the exit.\n\nFix it: Rename the page to index.html and delete the vercel.json rewrite. Split the launcher physics out of the inline script into its own file. Stop baking the version into the filename and use git for versions."
     }
   ]
 }
