@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-orange-hamstudy",
+      "sha": "de67b881",
+      "message": "PFCC ham license study desk",
+      "heckle": "A license study desk and the intern shoved fourteen figure PNGs and one 163 line index.html into a single commit, like dumping a whole filing cabinet on my desk at 4:59. The commit message is a mystery title with no hint what the thing does, and an exam prep tool with zero visible tests is a bold bet on the intern getting every answer right. Those figures are named e5-1 and t-2, which tells me nothing about what question they belong to, so good luck maintaining that when you forget in a week. I have seen cleaner work come out of a congressional markup session.\n\nFix it: Rename the files in figures/ so a human can tell which question each one belongs to. Put the figure paths and question data in a separate file instead of cramming everything into index.html. Write a real commit message that says what the page does."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-orange-lifecells",
+      "sha": "2f7ea609",
+      "message": "Life Cells first draft",
+      "heckle": "Life Cells first draft, and the intern really did put 376 lines of HTML, CSS, and script into one index.html and call it a day. The viewport meta has maximum-scale=1 and user-scalable=no, so anyone who needs to zoom is locked out like a bill stuck in committee. Body is overflow:hidden with a stage fixed at 40 percent height and a 220px minimum, so on a short phone the tabs and buy buttons get crushed into the bottom like a clown car. The tab colors in the tabs rule also mean the grave tab is gray on cream, which is about as readable as a budget amendment.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport tag in index.html. Let the page scroll or shrink the #stage min-height so short phones do not crush the #tabs and #bar. Split the script and style into their own files before this thing hits a second draft."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "0bc081eb",
+      "message": "Blue Belt Micro for the Dick Deck",
+      "heckle": "Another game, another hand typed compile block pasted into dickdeck-build.yml like the intern is allergic to loops. Compile Blue Belt Micro repeats the same arduino-cli line with the same magic upload.maximum_size of 524288, and then the copy step gets one more cp line to match. That workflow is turning into a legislative omnibus where every rider is the same rider. The CHANGELOG entry is one long run on paragraph jammed above the 1943 entry with the identical v2026.12.18 tag, so now three entries claim the same version and nobody can tell them apart. The README game list also got longer instead of smarter.\n\nFix it: Replace the repeated compile steps in .github/workflows/dickdeck-build.yml with a matrix or a loop over the games folders. Move the 524288 limit into one variable. Give each CHANGELOG.md entry its own version suffix. Turn the README game list into something a person can scan."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-orange-boarding",
+      "sha": "a0f02af8",
+      "message": "Line up before door opens, walk into cabin through the door, stop and go movement",
+      "heckle": "The commit message is a run on sentence with three unrelated changes, which is how you know the intern was typing with one thumb. In index.html the AC table gets lead times bumped from 22 to 26, 36 to 40, and 45 to 55 with no comment saying why those numbers, so they are just vibes with decimals. The old slotXY gets replaced by lineXY, and then there are new globals QS and QPER sitting at the top level like they pay rent. adv() flips p.blk and p.rx on the passenger object from inside a movement helper, so state is mutated from everywhere and nobody can reason about it. It is a filibuster in code form.\n\nFix it: Split this into separate commits, one per behavior change. Put a comment on the lead numbers in the AC table in index.html. Stop mutating p.blk and p.rx inside adv() and return the new state instead. Group QS and QPER with the lobby geometry code."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "6fcc874a",
+      "message": "Big scrolling levels, hold to jump higher, climbable wall jumps",
+      "heckle": "Big scrolling levels, and the intern decided the way to ship one is a LEVELS entry whose map is a single line of string literals, one per row, 72 characters wide in a file already named bluebelt-v1.html. That is not a level, that is a ransom note. The how to play paragraph in the details block now opens with two new sentences stacked on top of the old ones, so the instructions read like a bailout bill with riders no one reviewed. Three features in one commit is also three chances to break something with no tests in sight.\n\nFix it: Move the LEVELS data out of bluebelt-v1.html into a levels file or at least format each map one row per line. Rewrite the how to play paragraph so wall climbing and variable jump are in their own short sentences. Split jump, wall climb, and level changes into separate commits."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "c70df8e0",
+      "message": "Slide between arrow pads without lifting finger",
+      "heckle": "The bindPad function in bluebelt-v1.html got rewritten so a finger can slide from one arrow pad to the other, and the whole diff is a mix of a CSS tweak and a pointer logic rewrite smashed into 21 added lines. The only reason touch-action:none on .pad needed adding is that the first draft was broken on phones, which means the intern shipped it without trying it. The pads are 92px circles with the left and right ones packed 104px apart, so a sliding thumb will cross the gap and feel like a government shutdown for exactly one frame.\n\nFix it: Test the pad slide on a real phone before pushing, not after. Add a small hit zone padding between #bl and #br in bluebelt-v1.html so the thumb does not drop input crossing the gap. Clear keys.l and keys.r on pointercancel so a stuck direction cannot happen."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "eab43162",
+      "message": "Root redirect to game",
+      "heckle": "One whole commit to add a root index.html that is a single line with a meta refresh and a script doing location.replace to bluebelt-v1.html, plus an empty .nojekyll. It is the code equivalent of a campaign promise: two redirects for the same job, and neither one knows about the other. The meta refresh and the script both fire, so a browser that runs both gets a double navigation like a bill sent to two committees. And the game itself lives in a file named v1, so the next version will force yet another redirect and the intern gets to repeat this embarrassment.\n\nFix it: Pick one redirect in index.html, either the meta tag or the script, and delete the other. Rename bluebelt-v1.html to index.html so the redirect is not needed at all. Drop .nojekyll unless GitHub Pages is actually in use here."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "ce5a6c5d",
+      "message": "Blue Belt v1",
+      "heckle": "Blue Belt v1 is 266 lines in one HTML file with the CSS, the markup, and the whole game jammed together, and the filename has a v1 in it like the intern is already planning to abandon it. The menu is a 78vw drawer with details blocks for settings, and the hud is pinned at top right with the menu button pinned at top left, so on a narrow phone those two will fight over the same strip while the game canvas sits underneath fixed to the full screen. The touch pads are fixed at the bottom with a 130px control strip that covers the lower part of the level, so the player can lose the character behind their own thumbs.\n\nFix it: Split the style and script out of bluebelt-v1.html into separate files. Drop v1 from the filename and use git for versions. Keep the lower 130px of the canvas free of level geometry or draw the world above the #ctrl strip."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-18-green-human-beatbox",
+      "sha": "e119a598",
+      "message": "start",
+      "heckle": "The commit message is the single word start, which is the least informative thing a human has ever typed into a commit box. The entire diff is a .nojekyll file containing one blank line. That is not a start, that is the intern clearing their throat in a meeting and calling it a presentation. A beatbox app with an empty repo and a file whose only job is to tell a static host not to do something is a perfect summary of a campaign promise: lots of noise, zero content, and a request for credit anyway.\n\nFix it: Put a real README.md in the root saying what the beatbox app is. Delete the .nojekyll file unless a Pages site is actually going to be served. Write commit messages that say what changed, not the mood of the intern."
+    },
+    {
       "date": "2026-12-18",
       "repo": "2026-12-17-orange-dickdeck",
       "sha": "7e2ec690",
@@ -1336,69 +1399,6 @@
       "sha": "319bec30e656b2f960445244b8efc649d06de370",
       "message": "footer: tag one money link with site name",
       "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "fatty-fart-pedal",
-      "sha": "798fc6c81e0a485c83204fb45b85d3884b97d4ec",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "c96fa8a94589663d32180f72dc6ac634dca01e22",
-      "message": "Far field targets out to the end of the range, barns, longer distance markers",
-      "heckle": "Far field targets, barns, longer markers, and the whole change is cramming magic numbers into the range loop like 7000, 3500, 2600 and 900 with no names and no explanation. The marker label cutoff in the draw loop uses the same zoomK ternary pasted a second time, so the next time you change one and forget the other, labels vanish while the lines stay. Copy paste is not a design pattern, intern. Drawing every ten meters out to 7000 builds a path of 700 segments every single frame on a phone, and you did not even think about it.\n\nFix it: Pull the zoomK ternary in 2026-11-28-blue-trebuchet-v1.html into one named const. Name the range limits instead of scattering literals. Cache the center line Path2D so it is not rebuilt each frame."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "491626190f6a0f6b5b08729aae1a7b666eb3cb09",
-      "message": "Maps, weather and clouds, night, rival crews with visible builds, mannequin army and pile, moving pickup, landing knockdowns, sight view",
-      "heckle": "Another version of the trebuchet game, another 427 lines shoved into a single html file that is already a wall of one liner minified-looking JS. Maps, weather, night, rivals, a mannequin army and a moving pickup in one commit, like a campaign platform with forty promises and zero budget. The v4 header comment got updated, which is the only adult behavior here. Two new toolbar buttons, Sight and Rival, got stuffed into the same already cramped top bar, so phone screens will wrap or overflow, and nobody tested that. Is this a game or a hostage situation for the file size?\n\nFix it: Split 2026-11-28-blue-trebuchet-v1.html into separate script and style files so a human can review it. Check the Sight and Rival buttons on a narrow phone width. Stop shipping seven maps in one commit and commit each separately."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-blue-supplydrop",
-      "sha": "ba17d8bb0cc49b347237d8d94ed4611e6cb119de",
-      "message": "Five planes, climb and dive, low medium and high altitude runs with height bonus, ten zone big run",
-      "heckle": "Five planes, climb and dive, altitude runs and a ten zone big run, all in one commit, in a single html file that was supposedly v1 an hour ago. Version two already smells like a filibuster: lots of talking, nothing structural. The new altBox is absolutely positioned at left 8px with a fixed 86px bottom offset, parked right next to the left steer button, so thumbs on a small phone will hit the wrong control and your landscape layout is a coin flip. Climb and dive on top of steering and a drop button means three thumbs needed, and you have two like everybody else.\n\nFix it: Test #altBox against #bL on a 360px wide screen in 2026-11-28-blue-supplydrop-v1.html. Move altitude controls to the right side or a slider. Split the plane definitions out of the main script."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-blue-supplydrop",
-      "sha": "a3b17c44f05f38f031b88e6beec629b0967851b1",
-      "message": "Supply drop game v1: four engine freighter, free fall crates, drop zones, day and night, wind, four maps",
-      "heckle": "Supply Drop v1 is a 416 line html file that is the same wireframe renderer boilerplate from the other MobbyHill style games, with the plane swapped for a freighter. The renderer got cloned again instead of becoming one shared file, which is the software version of a bailout: everyone pays for the same mistake twice. You also shipped both a 404.html redirect and a vercel.json rewrite for the same job, so the hosting plan is apparently two plans stapled together, plus an empty .nojekyll. Pick a host, intern. The guide says crates are indestructible, which is more than I can say for this repo structure.\n\nFix it: Extract the shared wireframe renderer into one common file. Delete either 404.html or vercel.json in 2026-11-28-blue-supplydrop. Remove the empty .nojekyll if you are staying on Vercel."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-27-orange-parallaxwire",
-      "sha": "5f890ce114f4965a670bd4ae113e4859df3daa55",
-      "message": "Multi-scale matching for phones at different heights and angles, smarter automatic object pick",
-      "heckle": "Multi scale matching for phones, and the best part is the index.html now builds three full descriptor passes at 1, 0.7 and 0.5 scale with 700 corners each, so you tripled the matching workload on the main thread of a phone browser. The UI will freeze like a government shutdown and the status line will not even repaint. shrinkG also blurs twice before shrinking, then blurs again, so the same pixels get washed three times. Build number in the header is bumped by hand, which means it will be wrong the first time you forget. Everything is still one giant index.html.\n\nFix it: Move multiDesc and featMatches in index.html into a Web Worker so the page does not freeze. Drop the redundant blurG calls in the scale loop. Generate the build number instead of typing it."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-27-orange-parallaxwire",
-      "sha": "dafa450d782c2385b889a0f5f5f5592d8d3f16ee",
-      "message": "Noise floor on heights, auto height sign, persistent notes, higher default work size",
-      "heckle": "Noise floor, auto height sign, persistent notes, bigger default work size. The default work size jumped from 320 to 480 and the slider max to 640 on a tool that processes depth maps in the browser on phones, so the default now makes the slowest device suffer. Bilateral smoothing runs in a loop on that bigger buffer, so you made it worse twice. The new notes div under the status line is an empty hint element with no cap on how much text lands in it, so it will push the stages off the screen. Bold choice, like a budget with no numbers.\n\nFix it: Put the work size default in index.html back to 320 or detect the device. Cap the height of the #notes div and let it scroll. Say what persistent notes actually persist to."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-orange-bobaloyalty",
-      "sha": "fcd06d2b0e78ae8c1aba7d9d48ef1c5213d9cd87",
-      "message": "Deploy frontend to GitHub Pages via Actions, API as Cloudflare Worker",
-      "heckle": "Deploying the frontend to GitHub Pages and the API as a Worker, and you hardcoded the allowed origin list in api.js to a github.io host plus localhost ports, while the deploy workflow rewrites public/config.js by grepping the wrangler log for a workers.dev URL. Parsing a CLI log with grep to find your own backend address is the kind of thing a cereal box intern comes up with. If wrangler changes its output you quietly deploy a site pointed at nothing. The step is skipped entirely when the token secret is missing, so a green run can ship a dead site.\n\nFix it: Set the Worker URL as a known value in public/config.js instead of grepping deploy.log in .github/workflows/deploy.yml. Fail the workflow when the token is missing. Make ALLOWED_ORIGINS in worker/src/api.js come from an environment variable."
-    },
-    {
-      "date": "2026-11-29T07:36:43Z",
-      "repo": "2026-11-28-orange-bobaloyalty",
-      "sha": "162cc23641dc2973812ef4c7f0c251136af85428",
-      "message": "Staff PIN check reads hash from D1 settings table",
-      "heckle": "Staff PIN check now reads a hash from the settings table, so the dashboard secret is gone, and the thing is a salted-in-name-only sha256 of a short PIN with a fixed prefix, bb-staff:, shared by everyone forever. A PIN has maybe ten thousand possibilities, so anyone who ever sees that row cracks it in a blink. The new code also does a database read on every staff call and nothing in schema.sql inserts the hash, so on a fresh database staffOk returns false for everybody and nobody can log in. Brilliant, you locked the door and ate the key.\n\nFix it: Seed or document staff_pin_hash in functions/api/[[path]].js and schema.sql. Use a per row random salt and a slow hash, not plain sha256. Rate limit the PIN attempts through the attempts table."
     }
   ]
 }
