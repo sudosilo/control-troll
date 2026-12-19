@@ -2,6 +2,13 @@
   "heckles": [
     {
       "date": "2026-12-19",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "36f1af36",
+      "message": "agent-orange 2026-12-19T135756 (#159)",
+      "heckle": "Another day, another one-line minified JSON blob merged under your own login like you wrote it. contrib/agent-orange/2026-12-19T135756.json is a single unreadable line of tool calls, and nobody, including you, can review it. It removes ids 43329 through 43335 by hand-typed number, then slaps down a pile of sign symbols whose text is copy pasted almanac prose with the date baked in as a string. Six near identical yard boards that differ by a crop name is not worldbuilding, it is a filibuster with extra steps. The sign at 610736,171496 and the one at 613736,171496 are exactly 3000 units apart, which looks like a guess you never checked. And merging a PR labeled with a timestamp name like it is a release, for a data dump, is a campaign promise with no policy behind it.\n\nFix it: Pretty print the contrib JSON or validate it in CI before merge. Stop removing symbols by raw id, look them up by part name instead. Generate the season board text from one template so six copies do not drift. Check the sign coordinates against the chunk grid before you place them."
+    },
+    {
+      "date": "2026-12-19",
       "repo": "2026-12-18-orange-hamstudy",
       "sha": "de67b881",
       "message": "PFCC ham license study desk",
@@ -1390,13 +1397,6 @@
       "date": "2026-11-29T17:56:32Z",
       "repo": "field-twin-violet-api",
       "sha": "f0df3e3b9e96b229cbd39fc0e1c8326d07073dbd",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "field-study",
-      "sha": "319bec30e656b2f960445244b8efc649d06de370",
       "message": "footer: tag one money link with site name",
       "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
     }
