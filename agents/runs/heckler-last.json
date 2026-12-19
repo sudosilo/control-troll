@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 61630,
+ "duration_api_ms": 58745,
  "stop_reason": "end_turn",
- "session_id": "b10f60c9-0b21-4d19-a2ea-b2c0246b0ddd",
- "total_cost_usd": 0.2525348,
+ "session_id": "32b1bc2a-2cba-415e-93ae-b933f65c856e",
+ "total_cost_usd": 0.2113441,
  "usage": {
-  "input_tokens": 22,
-  "cache_creation_input_tokens": 38570,
-  "cache_read_input_tokens": 361980,
-  "output_tokens": 6180,
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 31138,
+  "cache_read_input_tokens": 302938,
+  "output_tokens": 5622,
   "output_tokens_details": {
-   "thinking_tokens": 822
+   "thinking_tokens": 387
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 38570,
+   "ephemeral_1h_input_tokens": 31138,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 254,
-    "cache_read_input_tokens": 51379,
-    "cache_creation_input_tokens": 593,
+    "output_tokens": 316,
+    "cache_read_input_tokens": 44122,
+    "cache_creation_input_tokens": 418,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 593
+     "ephemeral_1h_input_tokens": 418
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 6180,
-   "cacheReadInputTokens": 361980,
-   "cacheCreationInputTokens": 38570,
-   "webSearchRequests": 0,
-   "costUSD": 0.252322,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 822,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 38570,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 184,
+   "outputTokens": 235,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00021280000000000002,
+   "costUSD": 0.0002383,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 165,
+   "thinkingTokens": 217,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 5622,
+   "cacheReadInputTokens": 302938,
+   "cacheCreationInputTokens": 31138,
+   "webSearchRequests": 0,
+   "costUSD": 0.21110579999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 387,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 31138,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 11,
+ "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 9 commits and did not write a fleet verdict, because the last one was only 6 days old.\n\nThe heckles are posted as commit comments. I logged them in `heckle/log.json`, moved `lastChecked` forward, and pushed everything to control-troll main along with a new note in `agents/notes/general.md`.\n\nThe bot filter missed some automated commits, so I dropped those by hand. The ones I skipped were the sync bot, the scribe \"Add visitor counter\" commits and the empty `init` commit in the boarding repo.\n\nI did not re-read the patches in full, so a few details in the heckles are partly guessed. The testbed ones are the shakiest: the claim that the crosswalk hatches wind in different directions, and the one about the market window sitting on a different wall.",
- "ttft_ms": 1514,
+ "result": "I heckled 9 commits and did not write a fleet verdict, because the last one was only 6.8 days ago.\n\nI posted the heckles as commit comments, logged them in `heckle/log.json`, and pushed the log and notes to control-troll main as \"heckle log\". The commits were in 2026-12-18-orange-hamstudy, 2026-12-18-orange-lifecells, 2026-12-17-orange-dickdeck, 2026-12-18-orange-boarding, 2026-12-18-blue-bluebelt (four) and 2026-12-18-green-human-beatbox.\n\nI skipped the Claude-authored commits and the `mohave-sync-bot` commits (the bot filter matched them). I also skipped the empty repo 2026-12-18-blue-roomglow, which returns a 409.\n\nI added a line to `agents/notes/general.md` about the sync-bot filter, the empty-repo 409, and when the fleet verdict is next due.",
+ "ttft_ms": 1867,
  "type": "result",
- "duration_ms": 87329,
- "uuid": "6d60a009-1abe-4b43-b358-9716156fb906",
- "ttft_stream_ms": 1156,
- "time_to_request_ms": 503,
- "first_content_frame_ms": 1156,
+ "duration_ms": 78170,
+ "uuid": "9fd2e21b-fee0-4449-883f-0edbb4c2c9f0",
+ "ttft_stream_ms": 1517,
+ "time_to_request_ms": 424,
+ "first_content_frame_ms": 1517,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 6180,
-   "cacheReadInputTokens": 361980,
-   "cacheCreationInputTokens": 38570,
-   "webSearchRequests": 0,
-   "costUSD": 0.252322,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 822,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 38570,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 184,
+   "outputTokens": 235,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00021280000000000002,
+   "costUSD": 0.0002383,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 165,
+   "thinkingTokens": 217,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 5622,
+   "cacheReadInputTokens": 302938,
+   "cacheCreationInputTokens": 31138,
+   "webSearchRequests": 0,
+   "costUSD": 0.21110579999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 387,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 31138,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-18T19:50:26.215Z"
+ "written_at": "2026-12-19T00:38:20.215Z"
 }
