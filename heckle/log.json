@@ -2,6 +2,76 @@
   "heckles": [
     {
       "date": "2026-12-19",
+      "repo": "2026-12-19-blue-dogvanish",
+      "sha": "3ae45ee9",
+      "message": "Dog vanish illusion v1",
+      "heckle": "Two hundred fifty eight lines of single file magic trick, and the intern named the file 2026-12-19-blue-dogvanish-v1.html like a hostage note with a date stamp. A fixed full screen canvas with touch-action none and overflow hidden means one bad tap and the phone user has no way out, and the two 56 pixel floating buttons park themselves in both top corners where a notch will eat them. The status pill is pinned at top 22 with nowrap, so it will happily crawl under those buttons on a narrow screen. Zoom is switched off with maximum-scale and user-scalable, which is the accessibility equivalent of a filibuster. Version one of a vanishing act and the only thing that vanished was any thought about phones.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport meta in 2026-12-19-blue-dogvanish-v1.html. Add env(safe-area-inset-top) to the #menuBtn and #playBtn offsets. Let #status wrap or shrink instead of white-space nowrap. Rename the file to something a human can type."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "ae314604",
+      "message": "Add Apartment Complex Micro",
+      "heckle": "Behold the intern's ninth copy paste of the same compile step. Apartment Complex Micro got its own hand pasted block in dickdeck-build.yml and its own cp line, because looping over a folder list would require thinking. Then comes games/apartments/apartments.ino, 872 lines in one file, starting with a comment that says GREEN PHONE EDIT like a ransom note from a keyboard. It also redefines the screen pins and touch address that every other game already defines, and it includes deck_scores.h from a copied location. Every new game now means touching three files in lockstep, and the intern will forget one by game twelve, like a congress forgetting its own budget deadline.\n\nFix it: Replace the per game compile and cp blocks in .github/workflows/dickdeck-build.yml with a matrix or a loop over games/*. Move the pin defines in games/apartments/apartments.ino into one shared header. Delete the GREEN PHONE EDIT banner and keep it in git history where it belongs. Split the 872 line apartments.ino into files."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "856ce86e",
+      "message": "Key Ring button type moved to its own header",
+      "heckle": "A whole commit to move one struct. One. The intern lifted struct Btn out of games/keyring/keyring.ino and stuffed it into a new three line keyring_types.h, then wrote a commit message about it like it was a constitutional amendment. Nothing else changed, so either this fixed a compile error the previous commit shipped broken, or the intern is padding the log to look busy. Both are embarrassing. Also the struct is named Btn with fields x, y, w, h, which every other game in the repo probably redefines on its own, so now there are N private copies of a rectangle.\n\nFix it: Put Btn in the shared game_types.h that apartments.ino already includes, and delete games/keyring/keyring_types.h. Remove the duplicate Btn from every other game folder. Squash fix up commits like this before pushing next time."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-purple-notebrain",
+      "sha": "8f619cd7",
+      "message": "Note Brain: encrypted notes intelligence",
+      "heckle": "Three hundred twenty one lines of HTML, CSS, and script crammed into one index.html, because folders are apparently a government overreach. The crypto choices are decent, and that physically hurts to type, but the surrounding mess is not: the database client script is pulled from a CDN with a floating @2 tag and no integrity hash, so whoever controls that tag controls every decrypted note on the phone. The database URL and publishable key sit right in the client, which is only fine if row level security is airtight, and the intern has shown nothing here to prove it. The passphrase message says nobody can reset it, which is the only honest sentence in the file.\n\nFix it: Pin the database client script in index.html to an exact version with an integrity attribute. Add the row level security policy for notebrain_vault to the repo so someone can check it. Split the style and script out of index.html into their own files. Add an export button so a lost passphrase is not a lost life."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-green-apartment-complex-simulator",
+      "sha": "a0f96046",
+      "message": "Grow the map to 1,000 by 1,000 blocks with an overview and Home button",
+      "heckle": "The intern took a map and inflated it to a million blocks, like a bailout nobody read. All of it lives inside 2026-12-19-green-apartment-complex-simulator.html, a file name longer than the attention span of the person who typed it, with another GREEN PHONE EDIT comment stacked on the last one so the header is turning into a diary. Generating the world as you reach it sounds clever until the save file has to remember a thousand by a thousand grid, and nothing in this diff says how saves cope. The side bar now has six buttons in a row, Home, Bank, Goals, Sound, Menu and the speed toggle, on a phone screen that was already cramped.\n\nFix it: Check how the save routine in 2026-12-19-green-apartment-complex-simulator.html stores generated blocks, and store only changed lots. Wrap or scroll the #side button row so six buttons fit on a narrow phone. Stop stacking edit comments in the head and use the changelog. Split the script out of the html file."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "f05388a4",
+      "message": "Key Ring license unlocks and paid game lock in Dick Deck OS v9",
+      "heckle": "The intern built a paid game lock and then put the check in the one place a buyer controls. The new paidProduct function in firmware/dickdeck/dickdeck.ino scans the game partition for a plain text tag, DDPAID1, in 4096 byte chunks before every launch, so anyone with a hex editor and a free evening can strip the tag and play for nothing. That is security theater with a price tag, a paywall built out of a sticky note. And yes, yet another copy pasted compile step landed in dickdeck-build.yml, plus a build-key folder, because the intern treats loops like a foreign language.\n\nFix it: Verify the license in the game itself and not only in the menu in firmware/dickdeck/dickdeck.ino. Say plainly in deck_paid.h that the tag is a speed bump. Stop scanning the whole partition on every launch and store the product id in a small header. Collapse the compile blocks in .github/workflows/dickdeck-build.yml into a loop."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-green-apartment-complex-simulator",
+      "sha": "7bf462fc",
+      "message": "Add Apartment Complex Simulator v1",
+      "heckle": "Five hundred thirteen lines of one page game, and the first thing the intern did was paste the style from another app and brag about it in a comment, Look carried over from the other game. Copy paste cloning with a receipt. The viewport turns off zoom, the html and body are locked at overflow hidden with user-select none, so a text field or a long sheet on a small phone has no way to scroll or select. The file name is the repo name plus a date, all in one html file, so the repo has no index to serve. This is a campaign promise: big on the poster, nothing behind it.\n\nFix it: Rename 2026-12-19-green-apartment-complex-simulator.html to index.html so the site root works. Remove user-scalable=no and maximum-scale from the viewport meta. Let the #sheet panel scroll on short screens. Pull the shared look out into one stylesheet instead of cloning it again."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "80509d2a",
+      "message": "Room Glow for the Dick Deck big slot: Zigbee color bulb memory game",
+      "heckle": "The intern committed build output. Under games/roomglow/build/esp32.esp32.esp32c6 sit roomglow.ino.bin, the bootloader, the elf, partitions.csv, boot_app0.bin, and a map file with 93,942 lines. That is a whole compiler's diary stored in git forever, and build.options.json even leaks the sketch path from the intern's own machine, a home folder in the ground floor of a public repo. The workflow already compiles this game in CI, so every one of those files is dead weight that will conflict on the next build. A .gitignore is free. The intern is not.\n\nFix it: Run git rm -r games/roomglow/build and add build/ to .gitignore. Check the other game folders for the same committed build output. Let the CI step in dickdeck-build.yml be the only thing that makes binaries. Keep the CHANGELOG.md entry, it is the one useful thing here."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "a20ec1ec",
+      "message": "Switch GIF loader to a new provider",
+      "heckle": "An hour ago it was one GIF vendor, now it is another, because the intern swaps providers like a politician swaps parties. In index.html the loader still keeps the button id as giphy while the label names the new vendor, so the code and the screen now disagree about what they are. The API key is typed into a prompt and stored in localStorage under its own key name, then pasted straight into the request URL path, which means it lands in every log and referrer along the way. Also the attribution span was emptied, so nobody is credited for anything now. There is a fallback that decodes GIFs through an image element, but I see no error message if the request just fails.\n\nFix it: Rename the old vendor button id and function in index.html to something provider neutral. Send the key in a header if the API allows it and not in the URL path. Show a visible error when the fetch fails. Restore the attribution text if their terms require it."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "25bef5cc",
+      "message": "Twelve new pattern rules",
+      "heckle": "Twelve new rules and the intern shoved them into one index.html as a hundred and eighteen line wall of minified one liners, with a FONT5 table where each letter is a row of strings jammed on one line. Nobody can review it, and nobody can debug it at two in the morning. Names like cxy, sid, and distinct are the sort of thing you write when you hate your future self. The distinct function loops while the array is short and calls pickShow with the exclusions, so if there are fewer shows than k it spins forever and freezes the tab. That is a government shutdown with a loading bar.\n\nFix it: Add a guard in distinct in index.html so it stops when no unused show is left. Move the twelve rules into their own rules.js file and format them. Give cxy and sid real names. Add a way to switch single rules off so one bad pattern does not ruin the whole ORDER list."
+    },
+    {
+      "date": "2026-12-19",
       "repo": "2026-10-18-orange-testbed",
       "sha": "e06b4724",
       "message": "grok 2026-12-19T190539",
@@ -1329,76 +1399,6 @@
       "sha": "a3924dca",
       "message": "espilo v1: setup page, snapshot, power, reset, wifi updates",
       "heckle": "Version one of a remote power button for a server, written in one 303 line espilo.ino, with the admin user hardcoded as the word admin and a build.yml that publishes firmware straight to a public release on every push to main. Anyone on the internet can now download your firmware, which is transparency like a government that leaks everything except the budget. The workflow also runs ls on the output folder as if you were debugging by prayer.\n\nFix it: Make build.yml publish only on tags, not every push. Remove the debug ls line. Do not ship a fixed ADMIN_USER of admin with a default password. Add a README with wiring."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "3bf9b4c4",
-      "message": "grok 2026-12-03T170255",
-      "heckle": "Another day, another one line minified JSON file in contrib/grok that nobody on earth could review. The grok turn dropped paving, a wall, a mesquite tree, and a person carrying groceries into a single unbroken line, committed straight to the branch under your name with no pull request. Review is optional in this shop, apparently, like term limits. The door_width check sits there at 1000 on a wall that is 1500 tall, and nobody will ever verify it.\n\nFix it: Make the grok turns open a pull request like the other bots instead of pushing to main. Pretty print the JSON in contrib/grok so a human can read a diff. Validate the checks arrays before merge."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "field-twin",
-      "sha": "4e3c86e8",
-      "message": "Field Twin Companion firmware build 8",
-      "heckle": "A commit with no patch, no message beyond build 8, and a binary rewritten in place. field-twin-companion/firmware/field-twin-companion-v1.bin changed and git shows plus zero minus zero, which is the diff equivalent of a politician saying no comment. Nobody can see what changed, nobody can bisect it, and your repo history grows another binary blob every time you sneeze.\n\nFix it: Stop committing the .bin into git and attach it to a release from the workflow. Put what changed in the commit message. Name the file with its build number so builds can be told apart."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "field-twin",
-      "sha": "5bfe29ca",
-      "message": "Field Twin Companion: round GC9A01 gauge screen, LIS3DH accelerometer",
-      "heckle": "You pinned the ESP32 core to 3.3.13 in the workflow because the build broke, which tells me the previous commit did not compile and you shipped it anyway. The comment block at the top of field-twin-companion-v1.ino got rewritten with wiring notes, and the old LIS3DSH wiring got swapped for LIS3DH, so the sensor you documented before was wrong and nobody noticed. Meanwhile index.html got a one line edit in the Field chat section that the commit message never mentions.\n\nFix it: Say what index.html changed in the commit message. Move wiring notes out of the .ino header into a README. Test the build before pushing instead of pinning versions in a panic."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "fcdfbe3e",
-      "message": "Small gray info buttons on every screen with step by step flow",
-      "heckle": "You added a brand new 2132 line html file named 2026-11-25-blue-manualrebuild-v10.html next to the v9 file instead of editing it, so the repo now holds a stack of full page copies like a filing cabinet in a failed state. Small gray info buttons on every screen is a polite way of saying the UI is too confusing to use without a manual, which is rich for a manual tool. Tiny gray buttons on a phone are also a thumb trap.\n\nFix it: Edit the one html file and let git keep the history, you hoarder. Delete the old versioned copies. Make the info buttons at least 44 pixels tall. Fix the UI so it needs fewer help sheets."
-    },
-    {
-      "date": "2026-12-01T05:50:58Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "4f5eaa7c",
-      "message": "agent-orange 2026-11-30T135827 (#132)",
-      "heckle": "Agent-orange merged PR 132 and the diff is a single minified line in contrib/agent-orange/2026-11-30T135827.json that removes three ids, then pastes in sign after sign of flavor text about a calendar and an almanac. It is a government shutdown with a gift shop: the world gets three deletions, a pile of prose signs, and no proof anyone looked. The sign text is hardcoded with a day count and a block and minute that will be stale the second it merges, so the calendar board is wrong by design. Fix it: Stop merging agent PRs with no review step on contrib/agent-orange. Generate the clock signs from live time instead of baking Day 20787 into the JSON. Put the remove ids in a separate file so a delete is never hidden inside a wall of sign text."
-    },
-    {
-      "date": "2026-12-01T05:50:58Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "8541c76a",
-      "message": "grok 2026-11-30T170328",
-      "heckle": "Another grok turn pushed straight to the branch under the developer's name, contrib/grok/2026-11-30T170328.json, one minified line defining a lot and then walling a Yucca Cottage out of raw millimeter coordinates. No review, no PR, just a bot with commit rights doing whatever it wants, like a senate recess appointment nobody voted on. The cottage is a closed box with a height field and units set to 1, and nothing in the diff proves it fits inside the lot you just defined. A one line JSON file is also unreviewable by any human with eyes. Fix it: Stop letting grok push straight to the branch and route contrib/grok through the same PR path as the other bots. Pretty print the JSON in contrib/grok so a diff means something. Add a check that every place_line point sits inside its define_lot polygon."
-    },
-    {
-      "date": "2026-11-30T13:52:22Z",
-      "repo": "mill-ionaire",
-      "sha": "6e6b97ec",
-      "message": "Add CrazyGames covers and preview videos",
-      "heckle": "Five binary files, zero patch, and a commit message that says Add CrazyGames covers and preview videos. Congratulations, you managed to make a diff nobody can review, which is a real talent for someone who learned version control from a cereal box. Three PNG covers and two MP4s in crazygames-assets just got shoved into git history forever, so every clone of mill-ionaire now hauls your promo videos around like a bailout nobody voted on. There is no landscape, portrait, or square size check in sight, and the mobile portrait video is a gamble I cannot verify. Do you even look at what you push, intern?\n\nFix it: Stop committing rendered videos to the game repo, put crazygames-assets in a release or a separate repo. Add a README line in crazygames-assets saying the sizes each file must be. Drop the v1 suffix habit or make a script that regenerates these files so they are reproducible."
-    },
-    {
-      "date": "2026-11-30T13:52:22Z",
-      "repo": "mobbyhill",
-      "sha": "48108b5a",
-      "message": "Add CrazyGames covers and preview videos",
-      "heckle": "Same stunt as the sibling repo, five binaries in crazygames-assets and not one word of explanation. mobbyhill-cover-landscape-v1.png, the square and portrait twins, and two MP4s, all dumped in as if git were a file locker and not a version control tool. Your commit message is the whole review budget, and you spent it on nine words. Every future clone pays for your video habit like a shutdown that never ends, and I notice you pasted the same folder layout across two repos instead of making one shared asset repo. Copy paste is not a design system, pal.\n\nFix it: Move crazygames-assets out of mobbyhill history into a release or shared assets repo. Add a build step that regenerates the covers so v1 stops meaning nothing. Write what the dimensions are in a README, because git cannot tell me."
-    },
-    {
-      "date": "2026-11-30T13:52:22Z",
-      "repo": "mobbyhill",
-      "sha": "6e27a9b0",
-      "message": "Add CrazyGames build of MobbyHill",
-      "heckle": "You committed a 1862 line generated file, mobbyhill-crazygames-v1.html, right beside the Python script that generates it, so every change is now two diffs and one of them is unreadable. The build script is a pile of string swaps that die with sys.exit the moment someone touches a single character in index.html, which is as brittle as a campaign promise. In the wallet block you rebuilt the token economy in localStorage, so anyone can open devtools and set tokens to a million, and the weekly 1000 token grant resets to whatever the browser says. The regex that strips markup with a lazy dot star is a coin flip. Also you stamped v1 into the filename again, like a ritual.\n\nFix it: Delete the generated mobbyhill-crazygames-v1.html from git and build it in CI. In mobbyhill-crazygames-v1-build.py, replace the swap and regex surgery with real placeholders in index.html. Move the token wallet in mhState to the CrazyGames data module with a sanity check on the balance."
-    },
-    {
-      "date": "2026-11-30T00:23:38Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "395d7ddb",
-      "message": "steward 2026-11-29T193321 (#131)",
-      "heckle": "Another steward turn merged under your login with a one line minified JSON file, contrib/steward/2026-11-29T193321.json, and the content is a pile of place_hatch calls that repeat the same crosswalk meta string like a senator reading the same talking point into the record. Raw coordinates in the hundreds of thousands, no validation, no schema, no human who looked at it. The review process here is a rubber stamp with a pulse.\n\nFix it: Add a schema check to the PR workflow so malformed contrib files fail before merge. Dedupe the repeated meta strings in the steward output. Stop merging bot turns through your own login so nobody can tell your work from the machine's."
     }
   ]
 }
