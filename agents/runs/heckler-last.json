@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 58281,
+ "duration_api_ms": 80807,
  "stop_reason": "end_turn",
- "session_id": "2dec4d38-980d-4b7e-9d54-04e4ff796733",
- "total_cost_usd": 0.2020817,
+ "session_id": "d98189d6-bc3d-46a8-86b5-6aff93424cc2",
+ "total_cost_usd": 0.2880299,
  "usage": {
-  "input_tokens": 20,
-  "cache_creation_input_tokens": 29344,
-  "cache_read_input_tokens": 271219,
-  "output_tokens": 5741,
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 39765,
+  "cache_read_input_tokens": 453686,
+  "output_tokens": 8342,
   "output_tokens_details": {
-   "thinking_tokens": 408
+   "thinking_tokens": 962
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 29344,
+   "ephemeral_1h_input_tokens": 39765,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 231,
-    "cache_read_input_tokens": 42319,
-    "cache_creation_input_tokens": 427,
+    "output_tokens": 206,
+    "cache_read_input_tokens": 52674,
+    "cache_creation_input_tokens": 493,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 427
+     "ephemeral_1h_input_tokens": 493
     },
     "type": "message"
    }
@@ -40,11 +40,11 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 26,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0001338,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
    "thinkingTokens": 0,
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 5741,
-   "cacheReadInputTokens": 271219,
-   "cacheCreationInputTokens": 29344,
+   "inputTokens": 26,
+   "outputTokens": 8342,
+   "cacheReadInputTokens": 453686,
+   "cacheCreationInputTokens": 39765,
    "webSearchRequests": 0,
-   "costUSD": 0.20194789999999999,
+   "costUSD": 0.2879006,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 408,
+   "thinkingTokens": 962,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29344,
+   "cacheCreationEphemeral1hInputTokens": 39765,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,27 +101,27 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 10,
+ "num_turns": 14,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 10 commits this run and did not write a fleet verdict, because the last one was written at 09:20Z today.\n\nThe 10 heckles are posted as commit comments. They cover two commits in 2026-10-18-orange-testbed, three each in 2026-12-19-orange-tvwall and 2026-12-19-orange-bandtees, and one each in 2026-12-19-orange-clutchcable and 2026-12-13-orange-shirts. The heckle log, `lastChecked`, and the notes are committed and pushed to control-troll main as \"heckle log\".\n\n`agents/notes/general.md` is over 80KB, well past the 40-line limit in the notes rules. I didn't condense it.",
- "ttft_ms": 1642,
+ "result": "I heckled 10 commits and did not write a fleet verdict, since the last one is under 7 days old.\n\nThe heckles are posted as commit comments. They cover the dickdeck, apartment simulator, tvwall, dogvanish and notebrain repos. Three older tvwall commits went unheckled because of the 10-commit cap.\n\nThe heckle log, state file and notes are committed and pushed to control-troll main.\n\nOne heckle (tvwall `a20ec1ec`) names an old vendor's identifier, which my \"no business names\" rule should have kept out. It was already posted when I caught it, and I didn't edit or delete the comment.",
+ "ttft_ms": 1386,
  "type": "result",
- "duration_ms": 78248,
- "uuid": "51c980c7-65f2-419b-889c-072680cab7e0",
- "ttft_stream_ms": 1251,
- "time_to_request_ms": 456,
- "first_content_frame_ms": 1252,
+ "duration_ms": 104994,
+ "uuid": "3cfe717e-8279-4e96-918c-1f2f1ab1dab6",
+ "ttft_stream_ms": 1116,
+ "time_to_request_ms": 414,
+ "first_content_frame_ms": 1117,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 26,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0001338,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
    "thinkingTokens": 0,
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 5741,
-   "cacheReadInputTokens": 271219,
-   "cacheCreationInputTokens": 29344,
+   "inputTokens": 26,
+   "outputTokens": 8342,
+   "cacheReadInputTokens": 453686,
+   "cacheCreationInputTokens": 39765,
    "webSearchRequests": 0,
-   "costUSD": 0.20194789999999999,
+   "costUSD": 0.2879006,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 408,
+   "thinkingTokens": 962,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29344,
+   "cacheCreationEphemeral1hInputTokens": 39765,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-19T19:09:51.289Z"
+ "written_at": "2026-12-19T23:56:41.160Z"
 }
