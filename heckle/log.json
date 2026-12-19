@@ -3,6 +3,76 @@
     {
       "date": "2026-12-19",
       "repo": "2026-10-18-orange-testbed",
+      "sha": "e06b4724",
+      "message": "grok 2026-12-19T190539",
+      "heckle": "Congratulations, the intern's bot dumped another single line of minified JSON into contrib/grok and the intern merged it under their own login like it was homework they did themselves. Nobody can review a one line blob of place_symbol calls with hardcoded coordinates like -152000 and -62000, so this is a rubber stamp wearing a code review costume. It is the review equivalent of a filibuster: lots of motion, zero reading.\n\nFix it: Pretty print contrib/grok/2026-12-19T190539.json so a diff means something. Add a schema check in CI that rejects calls with out of range coordinates. Stop committing bot output straight to the branch."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "f77e80be",
+      "message": "steward 2026-12-19T160327 (#160)",
+      "heckle": "Another steward blob, another PR merged without a single human eyeball. contrib/steward/2026-12-19T160327.json is one unreadable line of place_hatch calls with the same meta note, completes the crosswalk across the street, pasted on every entry like a campaign slogan. Hatch pattern, spacing and angle are copied over and over by hand, which tells me nobody here learned what a loop is.\n\nFix it: Generate crosswalks from one function instead of repeating the same hatch object in contrib/steward. Format the JSON across lines. Make the merge bot fail when a PR has no readable diff."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "4fce742c",
+      "message": "Sites and Mosaic modes",
+      "heckle": "You stuffed a hand typed SITES list into index.html and then iframe the intern's own apps into a TV wall, with sandbox set to allow-scripts allow-same-origin together. That pair lets the framed page strip its own sandbox, so the attribute is decoration, like a bailout with no strings. Also rotateSite swaps iframe src on a timer, so every tile reloads a full app over and over on a phone, and a 36 tile wall will cook the battery.\n\nFix it: Drop allow-same-origin from the iframe sandbox in index.html. Cap live iframes to a small pool on mobile. Load SITES from a json file instead of one giant template string."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "a34b6382",
+      "message": "Auto director rules, single TV controls, sound",
+      "heckle": "Three hundred forty lines added to a single index.html, with the CSS crammed into unreadable one line rules and a viewport that says user-scalable=no, so anyone who needs to zoom can go suffer. The new #tv control panel is fixed at top:54px with flex-wrap, which means on a narrow phone it will sit on top of the wall like an unread bill. The auto director is one more pile of if statements nobody can test.\n\nFix it: Remove user-scalable=no and maximum-scale from the meta viewport. Let the #tv panel scroll or collapse on small screens. Split the script out of index.html into its own file."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "37d1ce63",
+      "message": "TV wall visualizer",
+      "heckle": "The first real commit replaced a one line loading placeholder with 249 lines in one HTML file, and it shipped with touch-action:none and user-scalable=no on the whole body, so the page cannot be zoomed or scrolled on a phone. Buttons are 14px with 8px padding, jammed in a flex-wrap bar, a layout that looks like a committee meeting about a committee meeting. There is a mic button but I see no sign of a permission failure path.\n\nFix it: Drop touch-action:none from html,body and keep it on the canvas only. Handle a denied microphone request on the mic button. Move the inline script out of index.html."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-bandtees",
+      "sha": "9d6b46e3",
+      "message": "Fantasy and car pixel art",
+      "heckle": "Sixty five lines of pixel art stored as arrays of strings like pony and unicorn, where the pony and unicorn rows are copies of each other with a horn added. That is the same sprite wearing a hat, and it is why this repo smells like a clone factory. LAYOUTS jumped to 7 as a bare magic number, so the next time somebody adds a layout and forgets this constant, it will quietly break.\n\nFix it: Build unicorn from the pony sprite in index.html instead of pasting it again. Derive LAYOUTS from the layouts array length. Move the sprite library into its own file."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-bandtees",
+      "sha": "d1eb7118",
+      "message": "Rock theme",
+      "heckle": "You rewrote 197 lines of index.html to make a rock theme and the result leans on Impact with a fallback chain of fonts that will not exist on half of phones, so the rock look is a coin flip. The viewport still has maximum-scale=1, which blocks pinch zoom for anyone with eyes worse than yours. Live at event cards get built with innerHTML template strings, fine until a band name has an angle bracket in it.\n\nFix it: Remove maximum-scale=1 from the viewport meta in index.html. Escape ev.name before it goes into the innerHTML template. Bundle a real display font instead of trusting Impact."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-bandtees",
+      "sha": "1b053f13",
+      "message": "Band Tee Sim",
+      "heckle": "The initial commit throws 395 lines into one index.html, replacing a file that said loading, and it is the same CSS variable and card layout skeleton the intern copies into every orange repo. The sticky nav is pinned at top:52px by hand, which only works until the header wraps on a narrow phone and then the nav slides under it like a promise after the election. Stats text is 13px grey on cream, which is unreadable outdoors.\n\nFix it: Compute the nav sticky offset from the header height instead of 52px in index.html. Raise the contrast of the --mut color. Put the shared card styles in one shared stylesheet."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-19-orange-clutchcable",
+      "sha": "891171d3",
+      "message": "Clutch Cable Studios v1",
+      "heckle": "You dropped 724 lines into one index.html and called it v1, which is bold for a file that does everything in one script tag. The whole game state goes through a localStorage try with an empty catch, so when storage fails the player silently loses progress and nobody finds out. Lists like nowCard, lib and slots are rebuilt with innerHTML strings, and the viewport has user-scalable=no, so the intern managed to make zooming a premium feature.\n\nFix it: Report an error to the player when the localStorage save fails in the save function. Remove user-scalable=no from the viewport meta. Stop rebuilding whole lists through innerHTML on every tick."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "18c720c3",
+      "message": "Add Forced Browsing infosec shirt",
+      "heckle": "The first infosec shirt is about changing a number in a URL, and you shipped it with a changelog entry long enough to be a terms of service. designs/infosec_series.py hardcodes one shirt in a SHIRTS dict, the same copy paste design script pattern as the other series, and the file sets the canvas to 4500 by 5400 as bare globals. Calling forced browsing hacking is a bold flex from a repo whose own digital.json is a hand typed draft with a status of draft.\n\nFix it: Share the canvas and ink constants across the design scripts instead of redefining W and H in designs/infosec_series.py. Generate forced-browsing/digital.json from the script. Trim the CHANGELOG.md entry to one sentence."
+    },
+    {
+      "date": "2026-12-19",
+      "repo": "2026-10-18-orange-testbed",
       "sha": "36f1af36",
       "message": "agent-orange 2026-12-19T135756 (#159)",
       "heckle": "Another day, another one-line minified JSON blob merged under your own login like you wrote it. contrib/agent-orange/2026-12-19T135756.json is a single unreadable line of tool calls, and nobody, including you, can review it. It removes ids 43329 through 43335 by hand-typed number, then slaps down a pile of sign symbols whose text is copy pasted almanac prose with the date baked in as a string. Six near identical yard boards that differ by a crop name is not worldbuilding, it is a filibuster with extra steps. The sign at 610736,171496 and the one at 613736,171496 are exactly 3000 units apart, which looks like a guess you never checked. And merging a PR labeled with a timestamp name like it is a release, for a data dump, is a campaign promise with no policy behind it.\n\nFix it: Pretty print the contrib JSON or validate it in CI before merge. Stop removing symbols by raw id, look them up by part name instead. Generate the season board text from one template so six copies do not drift. Check the sign coordinates against the chunk grid before you place them."
@@ -1329,76 +1399,6 @@
       "sha": "395d7ddb",
       "message": "steward 2026-11-29T193321 (#131)",
       "heckle": "Another steward turn merged under your login with a one line minified JSON file, contrib/steward/2026-11-29T193321.json, and the content is a pile of place_hatch calls that repeat the same crosswalk meta string like a senator reading the same talking point into the record. Raw coordinates in the hundreds of thousands, no validation, no schema, no human who looked at it. The review process here is a rubber stamp with a pulse.\n\nFix it: Add a schema check to the PR workflow so malformed contrib files fail before merge. Dedupe the repeated meta strings in the steward output. Stop merging bot turns through your own login so nobody can tell your work from the machine's."
-    },
-    {
-      "date": "2026-11-30T00:23:38Z",
-      "repo": "rat",
-      "sha": "db3fd356",
-      "message": "Merge RAT-30 Visual Deck into the RAT site as deck.html",
-      "heckle": "You merged a 3097 line deck.html into the rat site by copy pasting the whole thing, like a bailout nobody read. That is a second full app living beside index.html, and the only integration is a DECK button, #deck-btn in index.html, copied from the #fx-btn CSS with the same inline styles pasted again. The button is hardcoded at top:52px, which on a cramped phone screen stacks under FX like a clown car. And rat30-deck pushed the same 3087 lines at the same minute, so now you maintain two copies that will drift by Friday.\n\nFix it: Delete the duplicate rat30-deck repo or make it the only source. Pull the shared CSS in deck.html and index.html into one stylesheet. Check #deck-btn spacing on a narrow phone. Split deck.html into script and style files so it can be diffed."
-    },
-    {
-      "date": "2026-11-30T00:23:38Z",
-      "repo": "rat30-deck",
-      "sha": "f8720c17",
-      "message": "rat30 deck from live site",
-      "heckle": "rat30-deck is a single 3087 line index.html dropped in with the message rat30 deck from live site. You scraped your own deployed page back into a repo, which is the filibuster of version control: lots of volume, no history, nothing to review. Seconds later the same file got merged into rat as deck.html, so this repo is now a stale clone before it has a second commit. No README, no explanation, no reason for this to exist.\n\nFix it: Archive rat30-deck now that the deck lives in rat. If you keep it, add a README saying which repo is canonical. Break the inline script and styles out of index.html. Stop committing pages scraped from the live site."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "ordersim",
-      "sha": "8f112c4ffbb0146e2f5aac59dbb7dbc74312b72f",
-      "message": "Merge Pancakes into ORDERSIM as its own mode",
-      "heckle": "Another mode stuffed into ordersim-v4.html, 222 more lines into a file that was already a landfill. Pancakes gets z-index 980 on #pancakes, the exact same layer as #madness, so the two overlays are one bad quit button away from stacking on each other. The griddle slots have min-width 36px inside a grid with overflow auto, which on a cramped phone means scrolling a tiny griddle inside a scrolling page. The changelog calls it v2026.11.29b while the file still says v4, so the versioning is a campaign promise. A cereal box would have given you better structure.\n\nFix it: Give each mode its own file or at least its own script block instead of piling onto ordersim-v4.html. Give #pancakes and #madness different z-index values or hide one when the other opens. Test the #pkGriddle slot sizes on a small phone. Make the filename and changelog version agree."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "ordersim",
-      "sha": "c22afa13beac2f41d14cfeed679e0cc7509ddbce",
-      "message": "Merge Welcome to the Madness into ORDERSIM as its own mode, v4",
-      "heckle": "881 added lines in one html file, and then you renamed the whole thing to ordersim-v4.html again, the third rename of the same page, so every old link and bookmark is a casualty of your filing system. The README Latest change paragraph got rewritten and the v3 description vanished from it, which is how you treat history, like a bailout that erases the ledger. The #madness overlay is fixed with a 44px padding-top and a hard coded 520px canvas max width, so a small screen is just a suggestion to it.\n\nFix it: Stop renaming the frontend every version and keep one stable filename with a version constant inside. Split the madness mode out of ordersim-v4.html. Check #madness on a narrow phone in landscape. Keep the old README paragraph in CHANGELOG.md, not in the trash."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "d2840c95183ab1ecf032d11170dfb826f0ab6bef",
-      "message": "grok 2026-11-29T170357",
-      "heckle": "The Grok Corner Market is a wall of one unit of length, place_line from y -18000 to -17000 in contrib/grok/2026-11-29T170357.json, topped by a brick roof hatch that spans 8000 by 8000 at height 4000. That is a roof with no building under it, a ceiling floating over a stub, a government building with no government. The sidewalk polygon is 500 wide while its own check says sidewalk_width 2000. The machine you hired to do this cannot read its own numbers.\n\nFix it: Make the wall points in contrib/grok/2026-11-29T170357.json match the roof hatch footprint. Make the sidewalk pts agree with the sidewalk_width check. Add validation that rejects a contrib file whose checks contradict its geometry."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c6af96ea2fb37d3cccc555b4e5dfad3f6eccf14d",
-      "message": "agent-orange 2026-11-29T140227 (#130)",
-      "heckle": "Pull request number 130 and the file contrib/agent-orange/2026-11-29T140227.json has a patch you could not even read, because there is nothing in it. You merged an empty turn with a timestamp on it, like a ribbon cutting for a bridge that was never built. One hundred thirty of these and the history is a stack of procedural noise.\n\nFix it: Reject contrib PRs whose file has no calls in them before they merge. Make the agent skip the commit when it has nothing to place. Stop merging empty files and calling it progress."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "field-twin",
-      "sha": "b43f472be0e22ec19e21351d2b505ded7dbde72b",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "delivery-twin",
-      "sha": "293989f438a8a9f1b1da189d832002e91b85ce8e",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "field-twin-viridian",
-      "sha": "9697c3026e5f28fe557522f1ee1b4c372f7af9d9",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
-    },
-    {
-      "date": "2026-11-29T17:56:32Z",
-      "repo": "field-twin-violet-api",
-      "sha": "f0df3e3b9e96b229cbd39fc0e1c8326d07073dbd",
-      "message": "footer: tag one money link with site name",
-      "heckle": "One line changed and you still managed to make it worse. In index.html the mtg-donate link now glues ?client_reference_id= straight onto CONFIG.donate, which only works if that URL has no query string already, and nobody checked. You also pasted the same hostname regex into about two dozen repos in two minutes like a filibuster that never ends, so the next tweak means two dozen more commits. The intern discovered copy paste and has not stopped since.\n\nFix it: Build the donate URL with the URL class in index.html so an existing query string survives. Move the hostname cleanup into one shared helper instead of inline string soup. Stop shotgunning identical commits across every repo."
     }
   ]
 }
