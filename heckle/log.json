@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-catmosaic",
+      "sha": "1bfe68af",
+      "message": "Cat mosaic first build",
+      "heckle": "Three hundred nineteen lines in one index.html and the intern shipped a first build with maximum-scale=1 in the viewport tag, so nobody on a phone can pinch zoom the thing. The #bar controls wrap under the canvas, which means on a small screen the Pause button lands below the fold like it is hiding from you. The frame loop in requestAnimationFrame calls getImageData on every pass, a readback that stalls the GPU, and the file loader never checks that the video decoded before it starts sampling videoWidth, so a bad file gives you a blank mosaic and zero explanation. Impressive, in the way a filibuster is impressive.\n\nFix it: Drop maximum-scale=1 from the viewport meta in index.html. Add an error handler on the video element in the file loader so a bad file shows a message. Throttle the getImageData sampling in frame() to the grid rate instead of every paint. Put the control bar above the canvas or pin it so Pause never scrolls away."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "149d39fa",
+      "message": "Forced Browsing: add IDOR with Insecure Direct Object Reference at the bottom",
+      "heckle": "Four commits in a row to change the same paragraph of shirt text, and each one regenerated front.png, the EPS, the PDF, the SVG and the zip pack. That is a bloated repo history bought one typo at a time, like a bailout that keeps needing another bailout. This one bolts IDOR onto the bottom of the design, shoves the whole group up by 701 units in front.svg, and the EPS diff is a thousand lines of cairo noise nobody will ever review. Sure, the text is in five JSON files too, copy pasted by hand like it is 1998.\n\nFix it: Make designs/infosec_series.py the single source and generate the description in listing.json, digital.json and shirts.json from it. Stop committing rebuilt EPS and PDF binaries until the wording is final. Squash these wording tweaks before pushing instead of leaving four commits for one sentence. Add a check that the 4500 by 5400 art still fits after the new IDOR block."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "4b04e47d",
+      "message": "Forced Browsing: add CWE-425 to heading",
+      "heckle": "Adding a seven character tag, CWE-425, to one heading line, and the intern rebuilt the entire art set plus the download pack for it. The changelog entry is longer than the code change. Every generated file holds the same sentence, so one string edit fanned out into eight files, a perfect little government program where the paperwork outweighs the work. The EPS even changed its own CreationDate, so the diff is half timestamp.\n\nFix it: Edit the fact lines in designs/infosec_series.py once and derive the JSON text from them. Add generated EPS and PDF files to a build step so their dates stop polluting diffs. Fold this commit into the commit before it."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "5147def1",
+      "message": "Forced Browsing: CWE definition only, bottom line removed",
+      "heckle": "Third rewrite of the same shirt text in a few hours. The first idea was a witty question about an open door, then a definition, now a pasted definition that runs five lines of tiny all caps text. Nobody is going to read FORCED BROWSING: THE WEB APPLICATION DOES NOT ADEQUATELY ENFORCE APPROPRIATE AUTHORIZATION ON ALL RESTRICTED URLS from across a room, so the intern turned a shirt into a compliance form. The ask=None switch also leaves dead branches in build() that nobody cleaned up.\n\nFix it: Cut the fact block in designs/infosec_series.py to one short line a human can read from six feet. Delete the now unused ask handling in build(). Decide on the wording before regenerating forced-browsing/front.png again."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "420bb489",
+      "message": "Forced Browsing: put the definition on the shirt",
+      "heckle": "This is the commit where the intern swapped a joke for a lecture. The old line, changing the end of a URL is called forced browsing, was at least wrong in a funny way, and the replacement is a stiff glossary entry. The front.svg shifted its translate from 1189 to a different offset, the EPS BoundingBox grew from 1233 to 663, and nobody checked that the print area still fits a real shirt. All that for a design pack that costs one dollar.\n\nFix it: Check the BoundingBox change in forced-browsing/front-screenprint.eps against the print guide size. Keep the red question line in designs/infosec_series.py, because it was the only part with any personality. Stop shipping a changelog line per wording experiment."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "5447d06b",
+      "message": "Clips mode with game parade",
+      "heckle": "Forty eight lines added to a single index.html that already reads like a ransom note, minified one liners stacked in the SHOWS array with no spacing. The intern added a Clips button to a toolbar that already holds Sound, Mic, Photos, GIPHY, KLIPY, Fewer, More, Hide, Full, Sphere, Filter, Audio, Pause and Rec, which on a phone is a wrapping wall of buttons covering the picture. S is now a let and CLIPS is a mutable array patched in after the fact, plus a directed() helper bolted on beside it, the codebase equivalent of a campaign promise.\n\nFix it: Group the toolbar buttons into a menu in index.html so the bottom bar stops eating the screen on phones. Split the script out of index.html into real files. Initialize CLIPS and S in one place instead of patching them after SHOWS is built."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "9e1539bb",
+      "message": "Fire rules and bitfield filter",
+      "heckle": "The fire effect is a classic doom style buffer, and the intern copied it in with FIREPAL and fireStep crammed on single lines. Then bigfire in the SHOWS list calls it, while the FIREPAL block was just added above fuzzBg, so the order only works because everything is a hoisted const read late. Another Filter button joins the pile on the toolbar and nothing says what a bitfield filter does to someone staring at it. Fragile and cluttered, a debt ceiling debate with canvas.\n\nFix it: Name what the fx button does with a label in index.html instead of Filter. Move FIREPAL, fireBuf and fireStep next to the other effect helpers and out of the middle of the clock code. Format the one line functions so a diff can be read."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "27062d2a",
+      "message": "Sphere view toggle",
+      "heckle": "Sphere view swaps the global ctx for a 1600 by 512 texture canvas, then every drawing function quietly writes into whichever canvas is live. The intern turned const ctx into let ctx plus window.ctxMain, so any code holding the old reference draws to the wrong place. Resize now has a branch that sets W to TW and H to TH, so on the sphere the layout ignores the real screen, and the renderer.setSize call only runs if renderer exists. Global mutable state, the filibuster of rendering.\n\nFix it: Pass the target context into draw functions in index.html instead of swapping a global ctx. Guard the sphere resize path so a missing renderer or camera cannot throw. Clean up the three.js scene and texture when sphereOn goes false. Test resize while the sphere is on."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "bc3e53bb",
+      "message": "Paint mode",
+      "heckle": "Paint mode adds a palette strip pinned at top 54px, a magic number copied from the #tv panel, so the two panels sit on top of each other if both open. The canvas rule was changed from canvas to #c because the new swatch canvases inherited fixed positioning, which is the sort of bug you earn by styling a bare tag. Swatches are 56 by 42 pixels, small fingertip targets, and the strip scrolls sideways with no hint that it does.\n\nFix it: Stack the #pal and #tv panels with shared layout in index.html instead of two hardcoded top values. Make the #pal canvas swatches at least 44 pixels tall. Add a scroll fade or arrow so people see the palette scrolls."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-19-orange-tvwall",
+      "sha": "feb5399b",
+      "message": "GIPHY and KLIPY loaders, world clocks, flyby",
+      "heckle": "The KLIPY loader asks for an API key through a browser prompt() and then stores it in localStorage under klipyKey, so a secret lives in client storage and every script on the page can read it. The first commit labeled the GIPHY button KLIPY, which was a copy paste slip fixed here by adding a second button. Also the headline ticker still says LOCAL MAN BUILDS WALL OF TVS, which at least is honest about the quality. One file, 95 lines added, no tests, no error text if the fetch fails.\n\nFix it: Move the KLIPY and GIPHY key handling out of index.html into a small server proxy so keys never reach the browser. Replace prompt() with a proper settings field. Show an error message when klipyLoad or the GIPHY fetch fails. Add the Powered by GIPHY attribution only when GIPHY clips are showing."
+    },
+    {
       "date": "2026-12-19",
       "repo": "2026-12-19-blue-dogvanish",
       "sha": "3ae45ee9",
@@ -1329,76 +1399,6 @@
       "sha": "4f998f62f3",
       "message": "Field Twin Companion firmware build 11",
       "heckle": "Build 11, same story. A binary at field-twin-companion/firmware/field-twin-companion-v1.bin changed and the message is two words and a number. A senior dev would ask what you shipped. You would not be able to answer, because the blob does not say.\n\nFix it: Release the firmware as an asset and stop tracking the .bin. Write real messages. Tag the version that matches FTC_VERSION."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "1a0a8023e2",
-      "message": "Field Twin Companion: small speed tag, status words instead of dots, lighter street map, bigger command queue",
-      "heckle": "drawStatusWords in field-twin-companion-v1.ino is a pile of string lengths multiplied by 6 to center text, with the connection test (bleLinked || usbLinked()) pasted in twice in one function. Then you deleted a line from drawSpeedAt elsewhere in the same commit with no word about it. Four unrelated changes in one commit is how you hide a regression, and I assume that is the plan.\n\nFix it: Compute the phone state once in drawStatusWords and reuse it. Measure text with the display library instead of the times six guess. Split this commit into one change per commit. Say what the bigger command queue number is and why."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "13439081fe",
-      "message": "Field Twin Companion firmware build 10",
-      "heckle": "Build 10 and your history is a landfill of compiled blobs. The only file touched is field-twin-companion/firmware/field-twin-companion-v1.bin and I cannot read a byte of it. Treating a repo like a USB stick is not version control.\n\nFix it: Stop tracking the firmware .bin in git. Publish builds as releases with notes. Put what changed in the commit message."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "67cd960e51",
-      "message": "Field Twin Companion: phone compass sets north on the round screen when parked or without GPS",
-      "heckle": "The compass block in index.html around line 7473 does a pile of sin and cos on alpha, beta and gamma with variables named E, N and U, then falls back to 360 minus alpha when the phone lies flat. It has no comment on which phone it was tested on and no permission request for deviceorientation, which iOS blocks until a user gesture. The abs flag is a global in disguise and the whole thing is an IIFE nobody can test. Sure, ship it.\n\nFix it: Ask for the orientation permission in the click handler in index.html. Pull the heading math into one named function so it can be tested. Check the tilt thresholds on more than one phone before calling it done."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "5e4efb363a",
-      "message": "Field Twin Companion installer: flash from a phone over WebUSB",
-      "heckle": "You added a whole second install path to field-twin-companion-v1-flash.html with a fixed height 66px status box and a progress bar, plus copy pasted button CSS that duplicates the esp-web-install-button styling line for line as .btn. Also the page pulls esp-web-tools from unpkg at a pinned version, so the installer dies whenever that CDN has a bad day. Flashing hardware from a script tag you do not host is brave and dumb in equal parts.\n\nFix it: Reuse one button class in field-twin-companion-v1-flash.html instead of cloning the CSS. Vendor the esp-web-tools file into the repo. Let the status box grow instead of clipping at 66px."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-espilo",
-      "sha": "74b3a5ef",
-      "message": "spILO v2: declare Step and helpers before use",
-      "heckle": "Congratulations, intern, you discovered that C wants things declared before they are used. Only took you a failed build and a commit, like a filibuster that ends with the bill being the same bill. You moved struct Step to the top of espilo.ino and bolted on forward declarations for dur and startSequence, which is exactly what a prototype header is for. Also this is a one file sketch holding the entire firmware, which is a bailout waiting to happen.\n\nFix it: Run the compile locally before pushing, you animal. Split espilo.ino into real files so declarations live in a header. Stop making the build server your only compiler."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-espilo",
-      "sha": "fbf63df2",
-      "message": "spILO v2: replace mbedtls header with built-in SHA-256",
-      "heckle": "Your password hashing code failed to compile, so your solution was to hand write SHA-256 in espilo.ino like a campaign promise nobody audited. The SHA_K table and shaBlock are copied constants with zero tests, on a device that holds a remote power button for a real server. The mbedtls header was already shipped with the ESP32 core, so the fix was fixing the include, not reinventing cryptography with the confidence of a man who read half a manual.\n\nFix it: Delete the homemade sha256 in espilo.ino and use the core's mbedtls properly. Check the real include path instead of guessing. If you keep it, test it against known SHA-256 vectors before anything trusts it."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-espilo",
-      "sha": "0f699f6a",
-      "message": "build: publish the compile log when a build fails",
-      "heckle": "So the build broke enough times that you built a whole step to publish failure logs as public prerelease tags. Brilliant. Every busted compile now gets its own release page like a participation trophy. In build.yml the new failure step uploads build.log under failed-N tags, which will clutter the releases list until you drown in your own incompetence. The real problem is you keep pushing code you never compiled.\n\nFix it: Upload build.log as a workflow artifact in build.yml instead of a release. Delete the failed-N tags that pile up. Compile before you push, like an adult."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-espilo",
-      "sha": "0269232f",
-      "message": "spILO v2: login, sessions, power actions, LIS3DH, SD logging",
-      "heckle": "Seven hundred lines added to one espilo.ino in a single commit, with login, sessions, power control, a sensor, SD logging, and a wiring page all jammed together like an omnibus spending bill nobody read. The admin username is a hardcoded ADMIN_USER constant, sessions are four slots in RAM, and the page is a pile of HTML strings inside C. It is a remote power button on a real machine, and you shipped it with the care of a man defusing a bomb with oven mitts.\n\nFix it: Split espilo.ino into separate files for auth, sensors, and pages. Make the default admin password get forced to change on first login. Serve the page from flash, not string soup. Run the thing over HTTPS or keep it off the open network."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-restarting",
-      "sha": "14e9e909",
-      "message": "Restarting screen",
-      "heckle": "A fake Windows restart screen. This is what you do with your day. index.html is a black page with a spinning circle and the word Restarting, plus a wake lock and fullscreen tap handler, so it can sit on a screen and trick people into thinking a computer is rebooting. The CSS font stack names a pile of Windows fonts you cannot count on, and the whole thing is one inline blob with zero explanation. Mildly impressive that it is only 53 lines, and I hate saying that.\n\nFix it: Add a README saying what this is for. Drop the unused font names in the .txt rule. Handle the Escape key so fullscreen exit does not strand the cursor hidden."
-    },
-    {
-      "date": "2026-12-04T04:27:26Z",
-      "repo": "2026-12-03-green-espilo",
-      "sha": "a3924dca",
-      "message": "espilo v1: setup page, snapshot, power, reset, wifi updates",
-      "heckle": "Version one of a remote power button for a server, written in one 303 line espilo.ino, with the admin user hardcoded as the word admin and a build.yml that publishes firmware straight to a public release on every push to main. Anyone on the internet can now download your firmware, which is transparency like a government that leaks everything except the budget. The workflow also runs ls on the output folder as if you were debugging by prayer.\n\nFix it: Make build.yml publish only on tags, not every push. Remove the debug ls line. Do not ship a fixed ADMIN_USER of admin with a default password. Add a README with wiring."
     }
   ]
 }
