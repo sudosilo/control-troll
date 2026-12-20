@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 19157,
+ "duration_api_ms": 59452,
  "stop_reason": "end_turn",
- "session_id": "b1ade0d7-24e5-4466-860f-e5d79022f999",
- "total_cost_usd": 0.0783104,
+ "session_id": "0b345cf3-b018-49bf-bca4-032f9b6e4594",
+ "total_cost_usd": 0.20658980000000002,
  "usage": {
-  "input_tokens": 14,
-  "cache_creation_input_tokens": 12194,
-  "cache_read_input_tokens": 152751,
-  "output_tokens": 1398,
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 29317,
+  "cache_read_input_tokens": 266880,
+  "output_tokens": 6246,
   "output_tokens_details": {
-   "thinking_tokens": 122
+   "thinking_tokens": 1559
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 12194,
+   "ephemeral_1h_input_tokens": 29317,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 181,
-    "cache_read_input_tokens": 25167,
-    "cache_creation_input_tokens": 429,
+    "output_tokens": 70,
+    "cache_read_input_tokens": 42317,
+    "cache_creation_input_tokens": 402,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 429
+     "ephemeral_1h_input_tokens": 402
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 14,
-   "outputTokens": 1398,
-   "cacheReadInputTokens": 152751,
-   "cacheCreationInputTokens": 12194,
-   "webSearchRequests": 0,
-   "costUSD": 0.0780591,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 122,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 12194,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 261,
+   "outputTokens": 26,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002513,
+   "costUSD": 0.0001338,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 242,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 6246,
+   "cacheReadInputTokens": 266880,
+   "cacheCreationInputTokens": 29317,
+   "webSearchRequests": 0,
+   "costUSD": 0.206456,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1559,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29317,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 7,
+ "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 0 commits this run and wrote no fleet verdict.\n\n- **Commits:** Three repos had been pushed since the last check. Every new commit was from a bot or tagged [no heckle], and blue-agent had no commits in the window.\n- **Fleet verdict:** The last one was written 2026-12-19, which is less than 7 days ago.\n- **Saved:** `lastChecked` in `heckle/state.json` now matches this run's start time. I added one note to `agents/notes/general.md` and pushed both to main as \"heckle log\".",
- "ttft_ms": 1577,
+ "result": "I heckled 7 commits and did not write a fleet verdict, because the last one is from 2026-12-19 and isn't due yet. The heckle log and the agent notes are committed and pushed to control-troll main.",
+ "ttft_ms": 1558,
  "type": "result",
- "duration_ms": 27657,
- "uuid": "1017e0c2-d8ce-4ce8-8d77-17f062863e56",
- "ttft_stream_ms": 1164,
- "time_to_request_ms": 500,
- "first_content_frame_ms": 1164,
+ "duration_ms": 95281,
+ "uuid": "d374029f-9fc5-4c9e-9d2e-c6810001810c",
+ "ttft_stream_ms": 1160,
+ "time_to_request_ms": 458,
+ "first_content_frame_ms": 1161,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 14,
-   "outputTokens": 1398,
-   "cacheReadInputTokens": 152751,
-   "cacheCreationInputTokens": 12194,
-   "webSearchRequests": 0,
-   "costUSD": 0.0780591,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 122,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 12194,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 261,
+   "outputTokens": 26,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002513,
+   "costUSD": 0.0001338,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 242,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 6246,
+   "cacheReadInputTokens": 266880,
+   "cacheCreationInputTokens": 29317,
+   "webSearchRequests": 0,
+   "costUSD": 0.206456,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1559,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29317,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-20T12:29:39.986Z"
+ "written_at": "2026-12-20T19:24:09.780Z"
 }
