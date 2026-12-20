@@ -1,0 +1,34 @@
+name: footer-sweep
+# Footer agent: puts the one shared footer on every app repo and flags improvised footers, flags or symbols.
+# Uses the SCRIBE_TOKEN secret for access to every repo. Report lands in footer/report.json.
+on:
+  schedule:
+    - cron: "47 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [footer/sweep.py, .github/workflows/footer-sweep.yml]
+permissions: {}
+jobs:
+  sweep:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the shared footer is live
+        run: curl -sf -o /dev/null "https://2026-10-30-orange-scores.vercel.app/mtg-footer-v1.js"
+      - name: Sweep app repos
+        env:
+          GH_TOKEN: ${{ secrets.SCRIBE_TOKEN }}
+        run: python3 footer/sweep.py
+      - name: Save progress
+        run: |
+          git config user.name "control-troll-footer"
+          git config user.email "control-troll-footer@users.noreply.github.com"
+          git add footer/state.json footer/report.json
+          git diff --cached --quiet && exit 0
+          git commit -m "footer sweep progress"
+          git pull --rebase origin main
+          git push
