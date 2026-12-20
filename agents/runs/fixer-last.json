@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 26079,
+ "duration_api_ms": 22511,
  "stop_reason": "end_turn",
- "session_id": "e38ac247-b150-42dd-a271-55365f99828c",
- "total_cost_usd": 0.1451846,
+ "session_id": "17bd1e86-8f50-4ef3-8d54-55cd3d0ac5ee",
+ "total_cost_usd": 0.1239913,
  "usage": {
-  "input_tokens": 16,
-  "cache_creation_input_tokens": 24372,
-  "cache_read_input_tokens": 222414,
-  "output_tokens": 2515,
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 20527,
+  "cache_read_input_tokens": 164851,
+  "output_tokens": 2524,
   "output_tokens_details": {
-   "thinking_tokens": 516
+   "thinking_tokens": 415
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 24372,
+   "ephemeral_1h_input_tokens": 20527,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 512,
-    "cache_read_input_tokens": 37233,
-    "cache_creation_input_tokens": 541,
+    "output_tokens": 372,
+    "cache_read_input_tokens": 33029,
+    "cache_creation_input_tokens": 900,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 541
+     "ephemeral_1h_input_tokens": 900
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 16,
-   "outputTokens": 2515,
-   "cacheReadInputTokens": 222414,
-   "cacheCreationInputTokens": 24372,
-   "webSearchRequests": 0,
-   "costUSD": 0.1449114,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 516,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 24372,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 305,
+   "outputTokens": 19,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002732,
+   "costUSD": 0.00013020000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 286,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2524,
+   "cacheReadInputTokens": 164851,
+   "cacheCreationInputTokens": 20527,
+   "webSearchRequests": 0,
+   "costUSD": 0.1238611,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 415,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20527,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 8,
+ "num_turns": 7,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked one job this run: mary-jane-man. It still serves the Vercel Stumbler page, and no sudosilo repo matches the name. There is nothing to fix in code, so I logged it as needs decision. The developer has to redeploy the maze game or remove the link and spec.\n\nI skipped the other 12 jobs because each has an open pull request or a log entry from the last 3 days. The open control-troll pull requests are 1 through 9, and I checked that 3, 4 and 5 are still open. I added no log entries for those. The 3-day skips are snapshot-engine-pied, mission-operator, 2026-11-26-orange-casino, j30p4rdy, tower-builder-one and ghost-kitchen-builder.\n\ngithub.com/sudosilo/control-troll/pull/1\ngithub.com/sudosilo/control-troll/pull/2\ngithub.com/sudosilo/control-troll/pull/3\ngithub.com/sudosilo/control-troll/pull/4\ngithub.com/sudosilo/control-troll/pull/5\ngithub.com/sudosilo/control-troll/pull/6\ngithub.com/sudosilo/control-troll/pull/7\ngithub.com/sudosilo/control-troll/pull/8\ngithub.com/sudosilo/control-troll/pull/9\ngithub.com/sudosilo/2026-11-26-orange-casino/pull/1\n\nI committed fix-log.json and a new line in agents/notes/general.md to control-troll main as \"fix log\". general.md is far over the 40-line limit in rules.md, and I did not condense it this run.",
- "ttft_ms": 1544,
+ "result": "Three apps were eligible this run, and none needed new code. I confirmed each with curl and `gh pr view`, logged all three in `fix-log.json`, and pushed to main as \"fix log\". The other ten jobs were skipped, either because they were logged within 3 days or, for rtss-sigma, because the three-job limit was reached.\n\nsnapshot-engine-pied is a backend that still returns 404 at its root and 200 at /health. The pull request that adds the health url to apps.json is still open: github.com/sudosilo/control-troll/pull/7.\n\nmission-operator still returns 503 because its deploy is paused. Its repo was replaced by mission-operator-next. The developer needs to remove the old link and spec. I changed no code.\n\n2026-11-26-orange-casino still returns 404 at its root. The pull request that adds index.html is still open: github.com/sudosilo/2026-11-26-orange-casino/pull/1.\n\nAll three are logged as needs decision. I also added one line to `agents/notes/general.md`. It says that when every job is either recently logged or waiting on an unmerged PR, a run only needs to confirm and log.",
+ "ttft_ms": 1475,
  "type": "result",
- "duration_ms": 28757,
- "uuid": "38ae5bbc-02b4-4d4e-abdb-ed0c1270fd09",
- "ttft_stream_ms": 1129,
- "time_to_request_ms": 402,
- "first_content_frame_ms": 1129,
+ "duration_ms": 25796,
+ "uuid": "97d85189-1dc9-4961-af83-0d657d9a53a4",
+ "ttft_stream_ms": 1096,
+ "time_to_request_ms": 494,
+ "first_content_frame_ms": 1096,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 16,
-   "outputTokens": 2515,
-   "cacheReadInputTokens": 222414,
-   "cacheCreationInputTokens": 24372,
-   "webSearchRequests": 0,
-   "costUSD": 0.1449114,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 516,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 24372,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 305,
+   "outputTokens": 19,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002732,
+   "costUSD": 0.00013020000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 286,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 2524,
+   "cacheReadInputTokens": 164851,
+   "cacheCreationInputTokens": 20527,
+   "webSearchRequests": 0,
+   "costUSD": 0.1238611,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 415,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20527,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-19T17:43:53.001Z"
+ "written_at": "2026-12-20T17:51:40.596Z"
 }
