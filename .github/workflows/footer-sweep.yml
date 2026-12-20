@@ -13,6 +13,7 @@ jobs:
   sweep:
     permissions:
       contents: write
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -32,3 +33,9 @@ jobs:
           git commit -m "footer sweep progress"
           git pull --rebase origin main
           git push
+      - name: Post the daily report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Footer agent daily report in:title" --json number -q '.[0].number')
+          if [ -z "$n" ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "Footer agent daily report" --body-file footer/today.md; else gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body-file footer/today.md; fi

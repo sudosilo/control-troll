@@ -83,6 +83,25 @@ for r in todo:
     if status != "push failed": state["seen"][name] = r["pushedAt"] if not edited else "updated by footer agent"
     shutil.rmtree(d, True)
 
+# Daily report, posted as a comment on the footer agent issue by the workflow.
+import datetime, urllib.request
+left = len([r for r in repos if state["seen"].get(r["name"]) != r["pushedAt"] and state["seen"].get(r["name"]) != "updated by footer agent"])
+review = sorted(k for k, v in report.items() if v.get("status") == "review")
+done_today = [r["name"] for r in todo if report.get(r["name"], {}).get("updated")][:LIMIT]
+try:
+    om = json.load(urllib.request.urlopen("https://2026-10-30-orange-scores.vercel.app/api/hit?onemoney=1", timeout=20))
+    taps, paid, cents = sum(om["taps"].values()), sum(om["paid"].values()), sum(om["cents"].values())
+    money = f"One money so far: {taps} taps, {paid} paid, ${cents/100:.2f}. By site: https://2026-10-30-orange-scores.vercel.app/onemoney-v1.html"
+except Exception:
+    money = "One money count was not reachable this run."
+lines = [f"Footer agent report for {datetime.date.today().isoformat()}", "",
+         ("Put the shared footer on: " + ", ".join(done_today)) if done_today else "No repos needed the footer today.",
+         f"Repos still waiting their turn: {left}.",
+         ("Needs a look, own footer or flag beside or instead of the shared one: " + ", ".join(review)) if review else "Nothing needs a look.",
+         money]
+open("footer/today.md", "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))
+
 json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
 json.dump(report, open(REPORT, "w"), indent=1, sort_keys=True)
 print("changed", changed, "this run;", sum(1 for v in report.values() if v.get("status") == "review"), "repos need review")
