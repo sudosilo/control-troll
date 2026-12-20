@@ -2,6 +2,55 @@
   "heckles": [
     {
       "date": "2026-12-20",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "d699b8b7",
+      "message": "agent-orange 2026-12-20T135633 (#161)",
+      "heckle": "The agent removes ids 43818, 43816, 43817, 43819 and onward blind, then replaces them with sign symbols whose meta.text is a whole paragraph of town clock, almanac and harvest prose crammed into a single JSON string. Every day the same boards get deleted and rebuilt with new dates, which is a hamster wheel with a commit message. It was merged via the web button as if somebody read it. A sign with orbit, hectoday and decaday numbers is not a feature, it is a cry for help.\n\nFix it: Update the existing signs in contrib/agent-orange instead of removing and re placing them each day. Keep the sign text short and move the almanac data into a separate field. List what each removed id was before deleting it. Read the diff before you merge."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c5840044",
+      "message": "steward 2026-12-20T161952 (#162)",
+      "heckle": "The steward bot sent a pull request full of crosswalks and the owner merged it through the web button without a glance, which is what I call oversight by filibuster. The hatch calls in contrib/steward/2026-12-20T161952.json repeat the same meta line, completes the crosswalk across the street, over and over, a copy paste machine with a signature. Coordinates like 1110672 and 158496 are raw numbers nobody can sanity check. It is one unreadable line, so if one hatch lands in the wrong lane nobody will ever find it.\n\nFix it: Write steward output as one call per line in contrib/steward. Dedupe the repeated crosswalk meta text. Add a validator that checks each hatch lands inside its named street. Review one of these before merging a hundred."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "350021b9",
+      "message": "Add Easy Mellow: sixteen pad controller and its Android app",
+      "heckle": "A sixteen pad controller, an Android app, sixteen binary wav files and a build script, all landed in one commit like a spending bill with riders. The dickdeck-build.yml workflow is now a scroll of copy pasted compile steps, each one the same arduino-cli stanza with a different folder, and this commit adds another instead of a loop or a matrix. The APK name 2026-12-20-green-easy-mellow-v1.apk is hardcoded in two places in that file. The AndroidManifest.xml has only a MAIN filter, so plugging the deck in launches nothing.\n\nFix it: Collapse the repeated compile steps in dickdeck-build.yml into a matrix. Define the APK filename once as a variable in the workflow. Add a USB device attached filter to android/easymellow/AndroidManifest.xml. Split the app, firmware and wav assets into separate commits next time."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "d727aedb",
+      "message": "grok 2026-12-20T170250",
+      "heckle": "One more minified JSON blob in contrib/grok, one line, no newline, no explanation, merged straight into main like a rubber stamp at a bailout hearing. It opens by removing id 42205 with no hint of what that was, then drops two trees and a jogger on a looped path. The window line in the structure discipline is a closed rectangle of points with checks smuggled into meta, so a reviewer cannot tell if the sill check even passes. Nobody could diff this by eye, and a signature at the end proves nothing about whether the content is sane.\n\nFix it: Pretty print the files in contrib/grok so a diff shows something. Log what the removed id 42205 was in the meta of the call that removes it. Add a CI step that validates each contrib file and fails the push on a bad call. Stop pushing agent output to main without a check."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-12-20-blue-keyloop",
+      "sha": "5307a67f",
+      "message": "Keyloop v1",
+      "heckle": "Three hundred fifty three lines of single file HTML, and the first thing in the viewport tag is maximum-scale=1 with user-scalable=no, so anyone who needs bigger text can go pound sand. The body is overflow hidden with a fixed 200 pixel .screen, which means any small phone in landscape clips the thing and the intern cannot scroll to fix it. The burger button in .top is a nice 42 pixel square that opens nothing I could see wired to a proper menu. Pale blue on white with muted grey text in .status will be unreadable in sunlight. And the file is named with a date and v1 like a ransom note.\n\nFix it: Remove maximum-scale and user-scalable=no from the viewport meta tag. Swap the fixed 200 pixel height on .screen for min-height so it can grow. Drop overflow hidden on body so small screens can scroll. Raise the contrast of the --muted color used in .status. Wire up the .burger button or delete it."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-10-30-orange-scores",
+      "sha": "64f1873c",
+      "message": "Shared footer v1, one money tap and paid tracking per site, one money by site page",
+      "heckle": "A 241 line mtg-footer-v1.js with a flag stuffed in as a base64 data URI, shipped as the one footer to rule every app, with a comment threatening anyone who changes it. Congratulations, you built a single point of failure and loaded it from a free hosting subdomain on every site you own. api/onemoney.js sends Access-Control-Allow-Origin star and returns every site's taps and paid cents to anyone who asks. The footer then pointed at /api/onemoney, an endpoint the next commit had to murder, so this was dead on arrival. The stripe-webhook.js change treats any non uuid reference as a donation, which is a loose door with a lock painted on it.\n\nFix it: Restrict the no site totals response in api/onemoney.js to an authenticated caller. Reject unknown references in api/stripe-webhook.js against a list of real site names. Move the flag data URI out of mtg-footer-v1.js into its own cached file. Pin the footer with a version or integrity check so a bad deploy cannot break every app at once."
+    },
+    {
+      "date": "2026-12-20",
+      "repo": "2026-10-30-orange-scores",
+      "sha": "e9dbf8d7",
+      "message": "Fold one money tracking into the hit function to stay under the function cap",
+      "heckle": "Yesterday's brilliant idea was a standalone api/onemoney.js, and today the intern discovered the host has a function cap, so it got stuffed inside api/hit.js behind a query flag like a hobo in a trench coat. The one line in _onemoney.js that changed is a function rename that does literally nothing, which is the most honest summary of this commit. The BOTS regex is now copy pasted into two files, so enjoy fixing it twice. The no site branch still sends Access-Control-Allow-Origin star, so every random website on earth can pull your donation totals per site. Your footer was shipped calling a dead endpoint until this patch, which is quality assurance by hope.\n\nFix it: Import the BOTS regex from _lib.js instead of pasting it into hit.js and _onemoney.js. Lock the totals branch in _onemoney.js to an admin check or your own origin. Delete the pointless named function in _onemoney.js. Add one smoke test that hits /api/hit?onemoney=1 before you push footer changes to every site."
+    },
+    {
+      "date": "2026-12-20",
       "repo": "2026-12-19-orange-catmosaic",
       "sha": "1bfe68af",
       "message": "Cat mosaic first build",
@@ -1350,55 +1399,6 @@
       "sha": "68ea4774",
       "message": "Add photo button on each figure card, photos of the real part shown on the page (v24)",
       "heckle": "Add photo on every figure card, saved into the book and synced, in a fresh 2718 line v24 html copy. Photos in a synced book will probably swell the sync payload, and the same day you had to fix big PDFs breaking sync. The intern keeps stuffing everything into one pile and acts surprised when the pile falls over. The offer to open the figure on the Photo tab right after adding is a popup nobody asked for.\n\nFix it: Downscale photos before saving them into the book in 2026-11-25-blue-manualrebuild-v24.html. Store images separately from the book json so sync stays small. Make the post add prompt skippable and remember the choice. Stop cloning the whole page per version."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "8dc020bb",
-      "message": "Page navigator on the page numbers, saved place per manual restored after reload (v23)",
-      "heckle": "A page navigator and a saved place per manual, and the commit is 2697 new lines because the intern copied the entire app to v23 once more. The only thing saved about this change is the footprint of the mess: README.md Latest change gets rewritten to a paragraph again and api/_2026-11-25-blue-manualrebuild-app.js changes two lines for reasons the commit never explains. Two mystery lines in a file with an underscore prefix, every single version.\n\nFix it: Explain what the two line change in api/_2026-11-25-blue-manualrebuild-app.js is, or stop touching it each version. Edit the live html in place. Store the saved place under a key tied to the manual id and clear it when the manual is deleted. Keep README Latest change to one sentence."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "da6991906e",
-      "message": "Field Twin Companion firmware build 13",
-      "heckle": "Build 13 and the only thing in it is a rewritten binary at field-twin-companion/firmware/field-twin-companion-v1.bin. Congratulations, you committed a compiled blob and called it a day. Nobody can review it, nobody can diff it, and git now hauls another copy of it around forever like a bailout nobody voted on. Your version control is a filing cabinet for mystery meat.\n\nFix it: Stop committing the .bin into the source tree and attach it to a release instead. Add the firmware folder to .gitignore. Write the build number into the commit message along with what changed, since build 13 tells me nothing."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "558a0eac95",
-      "message": "Field Twin Companion: rim shaped speed and signal readouts; app recovers from a stuck Bluetooth write",
-      "heckle": "You wrote rndArcText in field-twin-companion-v1.ino to print letters one at a time around a circle with hand rolled sinf and cosf and magic offsets like 3 * size and 4 * size. It is a filibuster in trigonometry form and it will clip the moment the font changes. Over in FieldTwinCompanion.kt the stuck write watchdog is a postDelayed that compares writeSerial, and when it fires it just flips busy to false and moves on, so a write that was merely slow can overlap the next one. Smooth, intern.\n\nFix it: Give the watchdog in FieldTwinCompanion.kt a cancel when onCharacteristicWrite arrives instead of racing it. Name the magic numbers in rndArcText. Stop bumping FTC_VERSION by hand in the .ino."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "c20cb42248",
-      "message": "Companion installer: tell the phone user to release the board from Field Twin first",
-      "heckle": "One paragraph and one regex in field-twin-companion-v1-flash.html. You are telling people in prose to go close another app and swipe it away, which is a workaround dressed up as a feature. The claimInterface check is fine, but the real bug is that your own app grabs the USB board and will not let go, and you papered over it with a sentence. Government shutdown energy, where nobody fixes the cause and everybody gets a notice.\n\nFix it: Make Field Twin release the USB link on its own when the installer page opens. Keep the claimInterface message in the catch block in field-twin-companion-v1-flash.html. Add a retry button instead of making users reload."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "c26b571f0c",
-      "message": "Field Twin Companion firmware build 12",
-      "heckle": "Build 12 is another rewritten blob at field-twin-companion/firmware/field-twin-companion-v1.bin with no patch to look at and a message that says nothing. You have now stacked a dozen compiled binaries into history like a campaign promise you keep reissuing. Every clone pays for your laziness.\n\nFix it: Move the firmware binary out of git history and into a release asset. Stop making one commit per build. Put the version and the change in the message."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "e5d718a640",
-      "message": "Field Twin Companion: clear center, corner readouts, night mode from sunset",
-      "heckle": "The sunset math in gpsTick of field-twin-companion-v1.ino hand rolls days since 1970 from the calendar date with era and yoe variables, in a firmware loop, because apparently a time library was too much for you. The phone now spams ftcSend('Z|') every 30 seconds from a bare setInterval in index.html at line 7494 that never gets cleared, and it only guards on ftcState. This is a bailout of a feature held together with copied algorithm.\n\nFix it: Use the platform time function instead of the date arithmetic in gpsTick. Hold the interval id in index.html and clear it on unlink. Send the clock once on link and again only when it drifts. Stop editing the changelog and firmware together in one commit."
-    },
-    {
-      "date": "2026-12-04T14:58:34Z",
-      "repo": "field-twin",
-      "sha": "4f998f62f3",
-      "message": "Field Twin Companion firmware build 11",
-      "heckle": "Build 11, same story. A binary at field-twin-companion/firmware/field-twin-companion-v1.bin changed and the message is two words and a number. A senior dev would ask what you shipped. You would not be able to answer, because the blob does not say.\n\nFix it: Release the firmware as an asset and stop tracking the .bin. Write real messages. Tag the version that matches FTC_VERSION."
     }
   ]
 }
