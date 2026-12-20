@@ -15,6 +15,22 @@ SEAL_LOOSE = re.compile(r"MOHAVE TECHNOLOGY GROUP // CREATOR SEAL")
 FOREIGN = re.compile(r"<footer\b|[\U0001F1E6-\U0001F1FF]{2}|\U0001F3F4|\u262D|\u5350|\u534D|class=[\"'][^\"']*flag", re.I)
 SKIP_DIRS = {"node_modules", ".git", "snapshots", "dist", "build", "vendor", "tests", "test"}
 
+FULLSCREEN = re.compile(r"(?:html|body)[^{}]*\{[^}]*overflow\s*:\s*hidden", re.I)
+MENU = re.compile(r'<(div|aside|nav)\b[^>]*\bid=["\'](sideMenu|menu|drawer|sidebar|sideNav|navMenu)["\'][^>]*>', re.I)
+
+def seal_spot(n):
+    # Full screen apps never scroll, so a footer added to the page lands under the app. Put it at the bottom of the side menu.
+    if "mtgSealContainer" in n or not FULLSCREEN.search(n): return n, None
+    m = MENU.search(n)
+    if not m: return n, "full screen app with no side menu for the footer"
+    tag, depth = m.group(1).lower(), 0
+    for t in re.finditer(r"<" + tag + r"\b|</" + tag + r">", n[m.start():], re.I):
+        depth += -1 if t.group().startswith("</") else 1
+        if depth == 0:
+            c = m.start() + t.start()
+            return n[:c] + '  <div id="mtgSealContainer"></div>\n' + n[c:], None
+    return n, "side menu found but not closed"
+
 def run(*a, cwd=None):
     r = subprocess.run(a, cwd=cwd, capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr).strip()
@@ -69,6 +85,9 @@ for r in todo:
             if re.search(r'http-equiv=["\']Content-Security-Policy', n, re.I): notes.append(f + ": page blocks outside scripts")
             elif re.search(r"</body>", n, re.I): n = re.sub(r"</body>", TAG + "\n</body>", n, count=1, flags=re.I)
             else: n = n + "\n" + TAG + "\n"
+        if MARK in n:
+            n, why = seal_spot(n)
+            if why: notes.append(f + ": " + why)
         rest = n.replace(TAG, "")
         if FOREIGN.search(rest) and MARK in n: notes.append(f + ": has its own footer, flag or symbol beside the shared footer")
         elif FOREIGN.search(rest): notes.append(f + ": has a footer, flag or symbol that is not the shared footer")
