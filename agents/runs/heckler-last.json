@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 80807,
+ "duration_api_ms": 61560,
  "stop_reason": "end_turn",
- "session_id": "d98189d6-bc3d-46a8-86b5-6aff93424cc2",
- "total_cost_usd": 0.2880299,
+ "session_id": "baf89c01-1f60-405e-abb3-c27ddb3df954",
+ "total_cost_usd": 0.240187,
  "usage": {
-  "input_tokens": 26,
-  "cache_creation_input_tokens": 39765,
-  "cache_read_input_tokens": 453686,
-  "output_tokens": 8342,
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 36217,
+  "cache_read_input_tokens": 304207,
+  "output_tokens": 6462,
   "output_tokens_details": {
-   "thinking_tokens": 962
+   "thinking_tokens": 537
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 39765,
+   "ephemeral_1h_input_tokens": 36217,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 206,
-    "cache_read_input_tokens": 52674,
-    "cache_creation_input_tokens": 493,
+    "output_tokens": 80,
+    "cache_read_input_tokens": 49173,
+    "cache_creation_input_tokens": 446,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 493
+     "ephemeral_1h_input_tokens": 446
     },
     "type": "message"
    }
@@ -40,14 +40,14 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 17,
+   "outputTokens": 227,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0001293,
+   "costUSD": 0.0002343,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 0,
+   "thinkingTokens": 209,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 26,
-   "outputTokens": 8342,
-   "cacheReadInputTokens": 453686,
-   "cacheCreationInputTokens": 39765,
+   "inputTokens": 22,
+   "outputTokens": 6462,
+   "cacheReadInputTokens": 304207,
+   "cacheCreationInputTokens": 36217,
    "webSearchRequests": 0,
-   "costUSD": 0.2879006,
+   "costUSD": 0.23995270000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 962,
+   "thinkingTokens": 537,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 39765,
+   "cacheCreationEphemeral1hInputTokens": 36217,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,30 +101,30 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 14,
+ "num_turns": 12,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 10 commits and did not write a fleet verdict, since the last one is under 7 days old.\n\nThe heckles are posted as commit comments. They cover the dickdeck, apartment simulator, tvwall, dogvanish and notebrain repos. Three older tvwall commits went unheckled because of the 10-commit cap.\n\nThe heckle log, state file and notes are committed and pushed to control-troll main.\n\nOne heckle (tvwall `a20ec1ec`) names an old vendor's identifier, which my \"no business names\" rule should have kept out. It was already posted when I caught it, and I didn't edit or delete the comment.",
- "ttft_ms": 1386,
+ "result": "I heckled 10 commits (1 in catmosaic, 4 in shirts, 5 in tvwall) and did not write a fleet verdict, because the last one is under 7 days old. The log, state and notes are pushed to control-troll main.",
+ "ttft_ms": 1430,
  "type": "result",
- "duration_ms": 104994,
- "uuid": "3cfe717e-8279-4e96-918c-1f2f1ab1dab6",
- "ttft_stream_ms": 1116,
- "time_to_request_ms": 414,
- "first_content_frame_ms": 1117,
+ "duration_ms": 84242,
+ "uuid": "a21943b0-5081-4207-95ac-b5f1785c8ff8",
+ "ttft_stream_ms": 1050,
+ "time_to_request_ms": 422,
+ "first_content_frame_ms": 1050,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 17,
+   "outputTokens": 227,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0001293,
+   "costUSD": 0.0002343,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 0,
+   "thinkingTokens": 209,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 26,
-   "outputTokens": 8342,
-   "cacheReadInputTokens": 453686,
-   "cacheCreationInputTokens": 39765,
+   "inputTokens": 22,
+   "outputTokens": 6462,
+   "cacheReadInputTokens": 304207,
+   "cacheCreationInputTokens": 36217,
    "webSearchRequests": 0,
-   "costUSD": 0.2879006,
+   "costUSD": 0.23995270000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 962,
+   "thinkingTokens": 537,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 39765,
+   "cacheCreationEphemeral1hInputTokens": 36217,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-19T23:56:41.160Z"
+ "written_at": "2026-12-20T05:13:15.344Z"
 }
