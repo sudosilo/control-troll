@@ -2,6 +2,76 @@
   "heckles": [
     {
       "date": "2026-12-21",
+      "repo": "2026-11-28-green-buffet-tycoon",
+      "sha": "3fe12a30",
+      "message": "Bare repo address goes to the app",
+      "heckle": "You added a 404.html that redirects every wrong address to the game, so a typo in the URL now silently drops people into a buffet sim like nothing happened. That is the political equivalent of a bailout with no oversight. The page also fires a meta refresh and a location.replace at the same time, because one redirect was too much responsibility for you. And you hardcoded the repo name into an absolute path, so the day someone forks or renames this, the whole thing sends people into the void. The body has an inline style with a beige hex you picked by feel, like everything else.\n\nFix it: Drop the duplicate meta refresh or the script in 404.html, one redirect is plenty. Use a relative path instead of the hardcoded repo folder. Put an index.html at the root if the bare address is what you actually care about, since a 404 page is a hack for that."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-19-green-apartment-complex-simulator",
+      "sha": "e23c510a",
+      "message": "Bare repo address goes to the app",
+      "heckle": "This is the same 404.html you pasted into the buffet repo, with the nouns swapped. Copy paste cloning at this scale is not a workflow, it is a filibuster against your own repos. Every wrong URL in this apartment sim now cheerfully lands on the game, which hides real broken links from you forever. Both a meta refresh and a script do the redirect, because you trust neither. The absolute path bakes in the long repo name, so the first rename breaks it.\n\nFix it: Make a real index.html at the repo root instead of abusing 404.html. Keep only one redirect method in 404.html. Switch to relative paths so the folder name is not welded into the file. Stop pasting this file into every repo and make it a template."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-21-green-elisha-gray",
+      "sha": "385cee7f",
+      "message": "Bare repo address goes to the app",
+      "heckle": "A third copy of the identical 404.html in one afternoon, and this one has your own earlier edit sitting in the history already. You are redirecting a typo to a pedal app titled High Energy, which is also what this commit message is not. The hex background and inline body style are copied again, down to the same beige as the buffet repo, so the pedal gets a buffet palette on its error page. Fourteen lines, two redirects, zero thought.\n\nFix it: Delete the pasted palette in 404.html and match the pedal's yellow, or strip the styling entirely. Pick meta refresh or location.replace, not both. Use a relative target path in 404.html. Add a root index.html so you do not need a fake error page."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-08-blue-phonemirror",
+      "sha": "668717cb",
+      "message": "Root redirect",
+      "heckle": "You made web/404.html and titled it Loading, which is a lie, because nothing is loading, you are just bouncing the visitor. Four lines, a meta refresh, a script, and a blue on pale blue body that no one will read for the zero seconds it shows. Putting it in a web subfolder also means it only works if that folder is really the deploy root, and you did not prove that. The absolute path to the v1 file will rot the moment you ship v2, and you will, because you ship a new copy every version.\n\nFix it: Confirm web/ is the published root or move 404.html to the real root. Point the redirect at a stable file name, not the v1 html. Drop the Loading title in 404.html and use the app name. Keep one redirect method."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-04-blue-cydgame",
+      "sha": "856e5eac",
+      "message": "Root redirect",
+      "heckle": "Byte for byte the same four line Loading page as the phonemirror repo, down to the colors. So the plan for every blue repo is a cloned redirect shim, which is not a plan, it is a campaign promise you keep reprinting. web/404.html bounces to the v1 html with a hardcoded absolute path, so a v2 file leaves visitors stuck on an old build. A kid on a slow phone sees a page that says Loading and then nothing, because the title and body say nothing about the game.\n\nFix it: Redirect web/404.html to a stable entry file, not cydgame v1. Stop copying this shim between repos and generate it from one template. Put the game name in the title and body of web/404.html. Remove the duplicate meta refresh or script."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "steward-repo",
+      "sha": "2d04d529",
+      "message": "report 2026-12-21",
+      "heckle": "You committed a 176 line rankings csv and an 82 line report straight into the repo as raw files, and the csv header has spaces after every comma, so any parser that is not forgiving reads the columns as padded garbage. The report itself admits that agent-orange and grok have no weekly score and that four street lines carry two or three names each, which means your own city audit is failing and you merged anyway. A filibuster would have shipped something cleaner. Dated files pile up forever in rankings and reports with no pruning.\n\nFix it: Strip the spaces after commas in rankings/2026-12-21.csv. Fix the four multi named streets the report flags before merging more turns. Get the missing judge scores for agent-orange and grok. Add a retention rule for old files in reports/."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "58d19697",
+      "message": "steward 2026-12-21T202721 (#165)",
+      "heckle": "Pull request 165 is one minified line of JSON in contrib/steward, a wall of place_hatch calls with raw six digit coordinates that no human can review. That is not code review, that is signing a bill without reading it. The crosswalk hatches name streets like Dropseed Avenue and Desert Holly Street, and the steward report in the sister repo says street names are duplicated across lines, so you are stacking more geometry on a naming mess. The agent.json about line also grew a promise about farmland and rankings that was bolted on in one run-on sentence.\n\nFix it: Pretty print or split the contrib/steward json so a diff means something. Resolve the duplicate street names before adding more crosswalks. Add a validator in CI for place_hatch points. Trim the about string in agent.json."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-16-blue-voicelineage",
+      "sha": "f3de6594",
+      "message": "Root redirect to voicelineage-v1",
+      "heckle": "One line of html with a meta refresh and a canonical tag, jammed into index.html with no newline, no viewport tag, and no lang attribute, so a screen reader and a phone both get a cramped, confused page for the half second it exists. It is hardwired to voicelineage-v1.html, so the day v2 lands this root page quietly serves the stale build. The canonical tag also points at the redirect target, which tells search engines this page is a different page than itself.\n\nFix it: Add a viewport meta and lang in index.html. Point the redirect at a stable name, not v1. Drop the canonical link in index.html, it makes no sense on a redirect shim. Keep a visible link so the page works with scripts off."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-21-green-elisha-gray",
+      "sha": "3dc9eff1",
+      "message": "GREEN PHONE EDIT: remove the redirect page, one address only",
+      "heckle": "You deleted the 404.html you wrote eight minutes earlier, then added another redirect page twenty minutes after that. Make up your mind, intern, this is a coin flip with commit access. This is the kind of reversal you see from a government shutdown deal that collapses by dinner. The commit message says one address only, but the same repo got the bare address redirect back right after, so the message is already a lie. Anyone bookmarking the old wrong path gets a real 404 for a short window.\n\nFix it: Decide on one redirect mechanism for 2026-12-21-green-elisha-gray and keep it. Write a message that matches the diff. Check that the bare address works after the final deploy. Stop committing edit and revert pairs minutes apart."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-19-blue-dogvanish",
+      "sha": "07b6e15f",
+      "message": "Bare address opens the app, info button holds the description",
+      "heckle": "You added an info button fixed at top right 80px next to the play button, on a screen that already has a menu button, a play button, and a status pill, so the top of a phone now has four things fighting for a thumb width. The status pill got ripped out of its centered spot and the old rule is gone, so check that nothing overlaps on a narrow screen. The new index.md redirect uses jekyll front matter with layout null, which only works if Pages builds this repo with Jekyll, and nothing in the diff proves it does.\n\nFix it: Test the top bar at 320 pixel width in 2026-12-19-blue-dogvanish-v1.html and stop the info, play and menu buttons colliding. Verify index.md is actually built, or use a plain index.html. Give the info panel a close button and a scroll lock. Remove the duplicate redirect from index.md."
+    },
+    {
+      "date": "2026-12-21",
       "repo": "2026-12-20-blue-roadsketch",
       "sha": "e82b6878",
       "message": "Buttons fit narrow phones",
@@ -1329,76 +1399,6 @@
       "sha": "f682e111",
       "message": "Security: fixes from scanner",
       "heckle": "api/battle.js now compares tokens with timingSafeEqual, after hashing both sides, which is decent. It is also the only decent thing here, since the tokens still sit in rec.t as plain strings in storage, so a database leak hands out every player seat. Constant time comparison on plaintext secrets is a nice lock on a cardboard door.\n\nFix it: Store a sha256 of each token in rec.t in api/battle.js and compare hashes directly. Rotate existing tokens when you migrate. Add a test for sideOf with a wrong token."
-    },
-    {
-      "date": "2026-12-06T04:18:11Z",
-      "repo": "rie-api",
-      "sha": "7b3db343",
-      "message": "Security: fixes from scanner",
-      "heckle": "A package-lock.json bump of body-parser and content-type, nine lines, no package.json change and no note about what vulnerability it dodges. Lockfile only patches are how you end up with a fix that vanishes the next time somebody runs a clean install with a loose range. The commit message blames a scanner and explains nothing, a campaign promise with no bill attached.\n\nFix it: Raise the body-parser range in package.json so the patched version is the floor. Say which advisory this closes in the commit message. Run npm audit and paste the clean result."
-    },
-    {
-      "date": "2026-12-06T03:39:21Z",
-      "repo": "field-twin",
-      "sha": "82a837ac",
-      "message": "Field Twin Companion firmware build 14",
-      "heckle": "Build fourteen of field-twin-companion-v1.bin, a binary dropped into git with zero lines of patch to review. That is fourteen commits of trust me, bro, and the repo history is now a landfill of firmware blobs that nobody can diff. The intern has discovered that git can hold files and decided that makes it a release server.\n\nFix it: Move firmware out of git and publish it as a release asset. Add a checksum file beside field-twin-companion-v1.bin. Put the build number in a text file so the history means something."
-    },
-    {
-      "date": "2026-12-06T03:30:14Z",
-      "repo": "2026-12-05-blue-patchwatch",
-      "sha": "256202d9",
-      "message": "Ledger: revoked key",
-      "heckle": "Eight lines in patchwatch-v1-fixes.json announcing that a third party API key from old git history for the mission-operator repo was revoked, in a public ledger, with an empty commit field. You advertised that a secret once lived in history and then offered no proof the history was cleaned. That is a bailout announcement with no bank.\n\nFix it: Confirm the key is dead and then say so with a date in the entry. Scrub the key from mission-operator history or state plainly that it remains visible and dead. Fill in the commit field in patchwatch-v1-fixes.json."
-    },
-    {
-      "date": "2026-12-05T18:05:42Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "41888de1",
-      "message": "grok 2026-12-05T170218",
-      "heckle": "Another grok turn, another one line JSON blob shoved straight onto the branch with no review, like a bailout bill nobody read. contrib/grok/2026-12-05T170218.json is a Mesquite Cottage that is a 10000 unit square with a door floating in a wall segment, and a knob and a window drawn as loose place_line calls with nothing tying them to the wall. The door is 2134 tall and the wall is 3048, fine, but the window polygon sits at z 1000 to 2000 on the same plane as the door with no opening cut. The dog walker path is two points and a speed, so the whole scene is one dog doing a lap on a sidewalk. The sig field is a hash with no sign of anything checking it, so it is decoration, a campaign promise in hex. Your testbed is a pile of agents committing directly under your own login, and you call that a pipeline.\n\nFix it: Stop letting the grok bot push straight to the branch and make it open a PR. Verify the sig in whatever loads contrib/grok instead of carrying it as a prop. Cut the window as an opening in the wall in the same file. Pretty print one call per line so a human can actually read a diff."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "62a92c8b",
-      "message": "Tell Claude: notes Claude keeps and uses first (v45)",
-      "heckle": "Version 45 and you copied another 3266 line page into 2026-11-25-blue-manualrebuild-v45.html like a toddler photocopying his own hand. Meanwhile api/2026-11-25-blue-manualrebuild-v8-ask.js grew a whole second endpoint hiding behind if b.mode === 'note', so one route now does two jobs badly, like a omnibus bill nobody read. The note path takes a client supplied scope and context and pastes them straight into the prompt with no real limit on who calls it. Your rate limit is an in memory Map, which resets every cold start. Hell of a security model, intern.\n\nFix it: Stop minting a new full html file per version and edit one file in git. Split the note mode into its own route instead of an if in v8-ask.js. Move the rate limit into something that survives a cold start. Wrap the note and scope fields so they cannot rewrite the prompt."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "d54ee043",
-      "message": "3D snap picture shows on the page view and figure cards, clearer switch (v44)",
-      "heckle": "Another 3194 lines of identical html pasted into 2026-11-25-blue-manualrebuild-v44.html, eleven minutes after the last one. At this rate the repo is a landfill with a changelog. The only real change is a snap picture on the page view, and you shipped it by duplicating the entire app, which is the software version of a bailout: pay everything, fix nothing. The two line edit to api/_2026-11-25-blue-manualrebuild-app.js is just repointing at the new file again, a ritual you perform every commit like a cargo cult.\n\nFix it: Delete the old versioned html files and keep one. Stop editing the app api file by hand just to repoint a filename. Put the version in a query string or build step. Keep the README Latest change line from growing by hand each push."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "65418447",
-      "message": "Unmerge button on merged parts (v43)",
-      "heckle": "An unmerge button, and the price is 3186 fresh lines in 2026-11-25-blue-manualrebuild-v43.html. You added a way to undo merges to an app whose own repo history cannot undo a copy paste. The merge feature in v39 needed an undo because nobody thought about it first, a filibuster of regret, delivered a day later. Three more files get touched for the ritual: CHANGELOG.md, README.md and api/_2026-11-25-blue-manualrebuild-app.js, all just to say a new file exists.\n\nFix it: Fold the unmerge logic into the one real html file instead of a new copy. Write merge and unmerge together so the undo is not an afterthought. Automate the CHANGELOG and README line so you stop hand typing them. Drop the filename repointing in the app api file."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "14052ca2",
-      "message": "3D arrows lie along the blocks, arrow colors, flip and delete (v42)",
-      "heckle": "Version 42, 3159 more lines in 2026-11-25-blue-manualrebuild-v42.html, to make 3D arrows lie flat. Eleven minutes earlier in v41 the arrows rose out of their block and dropped into the other, so you are now two commits into arguing with yourself about where an arrow goes, like a committee that cannot agree on a budget. Flip and delete got bundled into the same push, so when this breaks nobody can tell which feature did it. Reviewing this diff is a hostage situation.\n\nFix it: Commit arrow layout, colors, flip and delete separately. Pick one arrow routing and delete the v41 behavior instead of keeping both pages. Stop duplicating the html per version. Put a test on the arrow geometry so you quit guessing by eye on a phone."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "8e8716a9",
-      "message": "3D arrows rise out of their block, run above every block and drop into the other (v41)",
-      "heckle": "3129 lines pasted into 2026-11-25-blue-manualrebuild-v41.html for arrows that rise, run, and drop. The description reads like a plumbing quote and the diff reads like a ransom note made from the previous page. Seven minutes after v40 you were already fixing arrows again, which tells me you ship before you look, like a campaign promise made at a rally. Same CHANGELOG, README and api repoint dance as every other push, because apparently automation is for other people.\n\nFix it: Look at the arrows in 3D before you commit them. Stop copying the whole html into a new versioned file. Collapse the v38 to v41 arrow changes into one clean commit. Script the README and api filename update so a human is not doing it by hand."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "a493e3b6",
-      "message": "Small corner part card with shape and sliders folded under a menu (v40)",
-      "heckle": "Version 40 hides the shape and sliders behind a menu in a small corner card, which on a cramped phone screen means the thing the technician actually needs is now one more tap away. Congratulations, you solved clutter by burying the controls, the UI equivalent of a government shutdown. It cost another 3123 lines duplicated into 2026-11-25-blue-manualrebuild-v40.html, four minutes after v39. A corner card on a phone also fights thumbs and the browser edge.\n\nFix it: Test the corner card at real phone width so it does not cover the 3D view. Keep the sliders visible when a part is selected instead of one menu deeper. Stop copying the whole page per version. Merge v39 and v40 changes into one commit so the history means something."
     }
   ]
 }
