@@ -14,8 +14,10 @@ Add a job for each repo to scribe/publish.json as rules.md describes, so the scr
 
 Step 4. If any repo changed this run, clone sudosilo/sudosilo, run node scribe/profile.js from the control-troll folder, write its output to README.md in the sudosilo repo, and push it with the message "docs: scribe update".
 
+Step 4b. Keep the retro catalog current. Read the "Retro catalog" section of scribe/rules.md and follow it. Clone sudosilo/mohave-wtf outside control-troll, add catalog entries for apps that are missing from mohave-wtf-v1-catalog.js, run node scribe/catalog-check-v1.js on the edited file from the control-troll folder, and push only if it prints ok. If it prints FAIL, fix the entries and check again, and never push a catalog that fails.
+
 Step 5. Commit scribe/state.json, scribe/repos.json, and scribe/publish.json to control-troll main with the message "scribe state", pull with rebase first, and push.
 
-Step 6. End with a short plain prose summary: how many repos you documented, how many backfills remain, and any repo you could not reach and why. No bullet points, no headers, no bold, no em dashes. Short sentences.
+Step 6. End with a short plain prose summary: how many repos you documented, how many backfills remain, how many titles you added to the retro catalog, and any repo you could not reach and why. No bullet points, no headers, no bold, no em dashes. Short sentences.
 
 Last step. Write what you learned this run into agents/notes as agents/notes/rules.md describes, and include the agents/notes folder in your commit to control-troll.
