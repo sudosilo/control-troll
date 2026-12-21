@@ -119,5 +119,6 @@ tsReset('ts1');if(!r||!r.ok||!d.access_token){m.textContent=(d&&d.error)||'Sign 
 const s2=await sb.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});if(s2.error){m.textContent='Sign in failed';return}
 try{await gate()}catch(e){m.textContent='Two-factor could not start: '+(e.message||e)}});
 </script>
+<script src="https://2026-10-30-orange-scores.vercel.app/mtg-footer-v1.js" defer></script>
 </body>
 </html>
