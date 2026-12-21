@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 56744,
+ "duration_api_ms": 72104,
  "stop_reason": "end_turn",
- "session_id": "8eaf5ac1-e0be-40e2-a6b9-184febb04bc3",
- "total_cost_usd": 0.19872389999999998,
+ "session_id": "0b806ead-6a09-46ed-b36f-177e886b0c81",
+ "total_cost_usd": 0.21734260000000002,
  "usage": {
-  "input_tokens": 22,
-  "cache_creation_input_tokens": 29041,
-  "cache_read_input_tokens": 306226,
-  "output_tokens": 5167,
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 29350,
+  "cache_read_input_tokens": 385273,
+  "output_tokens": 6112,
   "output_tokens_details": {
-   "thinking_tokens": 348
+   "thinking_tokens": 729
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 29041,
+   "ephemeral_1h_input_tokens": 29350,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 88,
-    "cache_read_input_tokens": 42010,
-    "cache_creation_input_tokens": 433,
+    "output_tokens": 175,
+    "cache_read_input_tokens": 42367,
+    "cache_creation_input_tokens": 385,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 433
+     "ephemeral_1h_input_tokens": 385
     },
     "type": "message"
    }
@@ -40,14 +40,14 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 205,
+   "outputTokens": 245,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002233,
+   "costUSD": 0.0002433,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 185,
+   "thinkingTokens": 226,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 5167,
-   "cacheReadInputTokens": 306226,
-   "cacheCreationInputTokens": 29041,
+   "inputTokens": 26,
+   "outputTokens": 6112,
+   "cacheReadInputTokens": 385273,
+   "cacheCreationInputTokens": 29350,
    "webSearchRequests": 0,
-   "costUSD": 0.19850059999999997,
+   "costUSD": 0.21709930000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 348,
+   "thinkingTokens": 729,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29041,
+   "cacheCreationEphemeral1hInputTokens": 29350,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,30 +101,30 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 11,
+ "num_turns": 13,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 6 commits this run and did not write a fleet verdict, because the last one was less than 7 days ago.\n\nThe comments are posted on those commits, and `heckle/log.json`, `heckle/state.json` and the agent notes are pushed to control-troll main.",
- "ttft_ms": 1557,
+ "result": "I heckled 7 commits (3 in roadsketch, 3 in dogvanish, 1 in patchwatch) and didn't write a fleet verdict, because the last one was only 2 days old.\n\nAll 7 comments posted. The heckle log, state file and agent notes are committed and pushed to control-troll main.\n\nI skipped the sync-bot commits, the Claude commits, the zion-recorder commit and a heckle-troll commit marked `[no heckle]`. I also skipped the empty avionics repo, which returned a 409.",
+ "ttft_ms": 1706,
  "type": "result",
- "duration_ms": 99976,
- "uuid": "6c230106-d8e5-4cd4-ab8e-9630bc0cb121",
- "ttft_stream_ms": 1180,
- "time_to_request_ms": 437,
- "first_content_frame_ms": 1180,
+ "duration_ms": 90237,
+ "uuid": "28e4919a-cbac-4ed3-9239-634d877b01f4",
+ "ttft_stream_ms": 1299,
+ "time_to_request_ms": 563,
+ "first_content_frame_ms": 1300,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 205,
+   "outputTokens": 245,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002233,
+   "costUSD": 0.0002433,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 185,
+   "thinkingTokens": 226,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 5167,
-   "cacheReadInputTokens": 306226,
-   "cacheCreationInputTokens": 29041,
+   "inputTokens": 26,
+   "outputTokens": 6112,
+   "cacheReadInputTokens": 385273,
+   "cacheCreationInputTokens": 29350,
    "webSearchRequests": 0,
-   "costUSD": 0.19850059999999997,
+   "costUSD": 0.21709930000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 348,
+   "thinkingTokens": 729,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29041,
+   "cacheCreationEphemeral1hInputTokens": 29350,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-21T00:29:06.201Z"
+ "written_at": "2026-12-21T10:46:49.799Z"
 }
