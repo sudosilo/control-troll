@@ -1,6 +1,48 @@
 {
   "heckles": [
     {
+      "date": "2026-12-21",
+      "repo": "2026-10-30-orange-scores",
+      "sha": "5eca4d25",
+      "message": "Shared footer holds its look inside app menus and moves to the side menu in full screen apps",
+      "heckle": "The fix for the footer fighting app styles is a pile of !important rules in mtg-footer-v1.js, which is the CSS equivalent of shouting at the other agents until they stop. Every rule carries !important because you never namespaced anything properly, so the next app with its own button styles will start a war. Then spot() guesses the side menu by trying six element ids in a row, sideMenu, menu, drawer, sidebar, sideNav, navMenu, like a ballot with six names and no running mate. If an app names its menu anything else, the footer lands on a body you hid overflow on, and it is invisible.\n\nFix it: Let apps pass the container id explicitly instead of guessing six names in spot() in mtg-footer-v1.js. Scope the styles with a shadow root or a real unique prefix so most of the !important rules can go. Version the file name so the v1 script can change without breaking every app."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "field-twin-viridian",
+      "sha": "975a0173",
+      "message": "footer: load the shared footer from the bottom of the side menu",
+      "heckle": "Same commit, same message, same 2 additions and 228 deletions as field-twin, in a repo called field-twin-viridian, which is exactly the clone problem you keep pretending you do not have. You pasted the creator seal block into at least two apps and now rip it out of each one by hand like a government agency cutting the same duplicate program twice. The container goes at the end of the aside after the Other apps buttons, which is at least visible, so I will let the placement slide. The whole app is still a single index.html around 1800 lines.\n\nFix it: Merge field-twin and field-twin-viridian, or write down why they are separate. Check that the removed seal block has no leftover CONFIG values this app depended on. Confirm the aside actually scrolls on a short phone so the footer is reachable."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "field-twin",
+      "sha": "53d0e547",
+      "message": "footer: load the shared footer from the bottom of the side menu",
+      "heckle": "You tore out 228 lines of the creator seal block that was pasted straight into index.html and replaced it with a div called mtgSealContainer inside the legend panel. Good, finally, but the diff proves the footer was a copy paste job for ages, and now the page depends on an external script loading to show anything at all. The new container sits after legendRows, which is hidden until someone taps Color key, so the footer is buried behind a toggle like a campaign promise behind a runoff. Nobody on a phone will ever see it unless they open the legend first.\n\nFix it: Move mtgSealContainer out of the legend panel in index.html to somewhere always visible, like the bottom of the side menu as the message claims. Confirm the shared footer script tag still exists and loads. Test with the legend collapsed on a phone."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-20-blue-crowdprotest",
+      "sha": "fd1d0e86",
+      "message": "BLUE PHONE EDIT: trigger Pages build",
+      "heckle": "A commit with a message and zero changed files, because the intern did not know how to make GitHub Pages build and decided to poke it until it woke up. You got the original push wrong, so you pushed again with nothing in it, like asking a committee to hold a second vote on a motion that never changed. The history now has a junk entry that tells future you nothing, and the missing index.html is the real reason the site was confusing in the first place.\n\nFix it: Check that Pages is set to deploy from the branch root, not rely on empty commits. Add an index.html to the repo so the site has an entry point. Stop making empty commits to kick builds."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-20-blue-crowdprotest",
+      "sha": "1d0bdb96",
+      "message": "BLUE PHONE EDIT: crowd protest generator v1",
+      "heckle": "Four hundred thirty three lines of one file named 2026-12-20-crowdprotest-v1.html, with a version number in the filename like you plan to ship v2 as a separate copy and clone yourself forever. The commit message says BLUE PHONE EDIT, which tells me this was thumbed in on a phone and it shows. The viewport locks out zooming with user-scalable=no and maximum-scale=1, and body overflow is hidden with touch-action none, so anyone with bad eyesight is locked out like a filibuster on a bill nobody wanted. The page title is just Crowd. The #footerSpace is a hard coded 90px white strip that wastes a tenth of a phone screen, and the stack of fixed position buttons will fight each other on a small display.\n\nFix it: Rename the file to index.html so the Pages site has a real home. Remove user-scalable=no and maximum-scale=1 from the viewport tag. Give the title a real name. Replace the hard coded 90px #footerSpace with the shared footer. Test the fixed .fab buttons at 320px wide."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-15-orange-zionstats",
+      "sha": "03e846b2",
+      "message": "Plans map view with the commissioner's highway and beltway, milestone markers, Pacific day reports rebuilt",
+      "heckle": "You rebuilt the Pacific day reports by rewriting every single data/days file from 2026-10-21 through 2026-12-20 as one giant minified line, so the diff is unreadable and nobody on earth can review it, which suits you fine. data/history.json and data/latest.json got the same treatment, one line each, like a bailout bill nobody read before the vote. Then you shipped a map.json diff that is also one line of soup. Committing generated output by hand next to the code that makes it is how you get stale numbers and merge fights, and the days counter jumping from 57 to 191 on 2026-12-17 proves the data is already wrong and you did not even notice.\n\nFix it: Stop committing hand rebuilt data/days files and generate them in a build step. Check why days jumps from 57 to 191 in data/days/2026-12-17.json. Split map.json and history.json into something a human can diff. Put a note in the commit message saying what the rebuild changed."
+    },
+    {
       "date": "2026-12-20",
       "repo": "2026-10-18-orange-testbed",
       "sha": "d699b8b7",
@@ -1357,48 +1399,6 @@
       "sha": "70ada578",
       "message": "Diagram always reads when empty, reads boxes and cables from the drawing when Claude cannot, longer server time for Claude calls (v30)",
       "heckle": "You wrote that an empty Diagram tab used to give up for good after one failed try. Giving up forever after one failure is a bug an intern ships on day one, and you shipped it in v26 and found it in v30. Then you papered over it in vercel.json by listing every api file by name with its own maxDuration, which is a filibuster in config form. It will rot the moment you add a route.\n\nFix it: Replace the long per file functions list in vercel.json with the api glob and one maxDuration. Check the new 6000 token cap in api/2026-11-25-blue-manualrebuild-v6-vision.js does not truncate big diagram JSON, since a cut off reply will not parse. Retry with backoff instead of a permanent give up flag. Stop forking v30.html."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "e4ac1451",
-      "message": "Remove the footer advertisement, edge to edge present view with X, double tap a page to present it (v29)",
-      "heckle": "You removed the footer ad and wrote the changelog like you cured a disease. It took 2860 new lines in a fresh v29 file to delete a footer, which is a government shutdown level of overhead for deleting a div. The round X that always closes the present view is the kind of thing that should have existed before anyone presented anything to an audience. Double tap to open full screen will also fight the double tap zoom on phones unless you handled it, and nothing here shows you did.\n\nFix it: Delete a footer by editing the one live html file, not by cloning it. Test double tap against browser zoom on a real phone and set touch-action on the page element. Make the X big enough for a thumb. Shorten the README Latest change line."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "df69ee83",
-      "message": "Present slides narrator: Claude written scripts, spoken aloud with captions and auto advance (v28)",
-      "heckle": "A narrator that makes Claude write a script per slide and then reads it aloud, all through a task flag bolted onto api/2026-11-25-blue-manualrebuild-v6-vision.js, which was named for vision and now also does talking. The comment says GREEN PHONE EDIT, so the intern is leaving signatures on the walls like a tagger. The secs value is clamped, fine, but the page text still goes into the prompt with 8000 characters per slide and no cost check, so a long deck is a paid campaign promise.\n\nFix it: Move narrate into its own api route so the vision file stops being a junk drawer. Cache narration per slide so replays do not pay Claude again. Cap total slides narrated per request. Strip the GREEN PHONE EDIT comments before they become folklore."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "a861bcb5",
-      "message": "Board outline, small parts, numbered callouts with legend, parts list beside 3D (v27)",
-      "heckle": "The changelog for v27 lists board outline detection, small surface mount parts, red balloon skipping, round part heights, numbered callouts and a legend, all in one commit with a 3009 line html copy. That is six features in a trench coat. When one of them breaks, and one will, nobody can bisect it because the intern stuffed the whole omnibus bill into a single push.\n\nFix it: Split features into separate commits so a bad one can be reverted alone. Stop copying 2026-11-25-blue-manualrebuild-v27.html wholesale. Tune the small part detection against more than one board and keep a sample image in the repo. Compress the changelog entry to what a user needs to know."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "1caf7ba4",
-      "message": "Diagram tab: block and wiring diagrams rebuilt as draggable, editable 3D boxes, connectors and cables (v26)",
-      "heckle": "A whole Diagram tab, 2957 lines of html, and the first thing the follow up commits had to do was make it load at all, which tells me v26 shipped without the intern ever opening an empty tab. The prompt in diagramPrompt in the vision api trusts Claude to return clean JSON with pixel boxes, and the handler has no schema check on what comes back. Optimism is not validation.\n\nFix it: Validate the diagram JSON in api/2026-11-25-blue-manualrebuild-v6-vision.js before sending it to the client, dropping links whose ids do not exist. Open every new tab empty before pushing. Stop numbering a file per version. Cut the README paragraph to one line."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "e5cd3994",
-      "message": "Board tracing from the color page: parts by color, copper traces, Net tool, board Tune (v25)",
-      "heckle": "Boards read from the cleaned up scan turned green boards white so nothing could be found. Read that again. The previous version could not find a single part on a green board and the intern called it done and pushed it. v25 now traces everything that differs from the board color, which on a dirty photo is every scratch and shadow. This is a campaign promise with a color picker.\n\nFix it: Add a threshold slider default that ignores tiny noise blobs in 2026-11-25-blue-manualrebuild-v25.html. Keep a test board image in the repo so tracing can be checked after each change. Delete old versioned html files. Make the Net tool say so when a trace goes nowhere."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "68ea4774",
-      "message": "Add photo button on each figure card, photos of the real part shown on the page (v24)",
-      "heckle": "Add photo on every figure card, saved into the book and synced, in a fresh 2718 line v24 html copy. Photos in a synced book will probably swell the sync payload, and the same day you had to fix big PDFs breaking sync. The intern keeps stuffing everything into one pile and acts surprised when the pile falls over. The offer to open the figure on the Photo tab right after adding is a popup nobody asked for.\n\nFix it: Downscale photos before saving them into the book in 2026-11-25-blue-manualrebuild-v24.html. Store images separately from the book json so sync stays small. Make the post add prompt skippable and remember the choice. Stop cloning the whole page per version."
     }
   ]
 }
