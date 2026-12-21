@@ -1,0 +1,16 @@
+name: pages-inspect
+# One time: shows Pages settings and top level files for repos whose Pages address answers 404.
+on: { push: { branches: [main], paths: [.github/workflows/pages-inspect.yml] }, workflow_dispatch: {} }
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ secrets.SCRIBE_TOKEN }}" }
+        run: |
+          for r in 2026-11-28-blue-supplydrop 2026-11-28-blue-trebuchet 2026-11-28-green-buffet-tycoon 2026-12-04-blue-cydgame 2026-12-08-blue-phonemirror 2026-12-17-blue-broadside 2026-12-18-green-human-beatbox 2026-12-19-green-apartment-complex-simulator 2026-12-20-blue-crowdprotest 2026-12-20-blue-keyloop 2026-12-20-blue-roadsketch 2026-12-21-green-elisha-gray; do
+            echo "== $r"
+            gh api repos/sudosilo/$r --jq '"exists default="+.default_branch+" pages="+(.has_pages|tostring)+" size="+(.size|tostring)' 2>&1 | head -1
+            gh api repos/sudosilo/$r/pages --jq '"source="+.source.branch+":"+.source.path+" status="+(.status//"none")+" type="+(.build_type//"")' 2>&1 | head -1
+            gh api repos/sudosilo/$r/contents --jq '"files: "+([.[].name]|join(" "))' 2>&1 | head -1
+          done
