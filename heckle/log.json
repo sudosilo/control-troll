@@ -2,6 +2,55 @@
   "heckles": [
     {
       "date": "2026-12-21",
+      "repo": "2026-12-20-blue-roadsketch",
+      "sha": "e82b6878",
+      "message": "Buttons fit narrow phones",
+      "heckle": "Your fix for narrow phones was shaving half a pixel off the font and ditching three pixels of padding, which is the engineering equivalent of holding in your gut for a photo. In roadsketch-v1.html the button rule now says flex:1 1 auto with min-width:0, so each button sizes to its label and the rows stop lining up like a ragged picket fence. The 42px min-height stayed fat while the width got squeezed, so the toolbar still eats the top of the screen on a phone. Did you even open this on a phone, or just hope really hard like a congressman reading a bill?\n\nFix it: Put the button rule back on flex:1 1 0 and let the toolbar wrap onto a second row with flex-wrap. Test at 320px wide, not just your own phone. Drop the 13.5px font size and use a clamp instead of guessing."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-20-blue-roadsketch",
+      "sha": "f202ef5f",
+      "message": "Road Sketch v1: grid snapped sketch roads, overpasses, tunnels, ramps, intersections",
+      "heckle": "Five hundred lines of one HTML file with the CSS, the canvas logic, and the UI all mashed together like a bailout bill nobody read. Overpasses, tunnels, ramps, and intersections in a first commit, which tells me you shipped the whole feature list before anything was tested. The button bar in roadsketch-v1.html is a cramped grid of 42px buttons stacked over a 72px footer, so on a phone the actual canvas gets whatever scraps are left. And your 404.html redirects with location.replace to a hardcoded repo path, so it breaks the moment anyone renames the repo, genius.\n\nFix it: Split the script and styles out of roadsketch-v1.html into their own files. Shrink the toolbar into a collapsible menu so the canvas gets the screen. Make the 404.html redirect use a relative path. Add an index.html so the app has a real front door."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-20-blue-roadsketch",
+      "sha": "b619354d",
+      "message": "start",
+      "heckle": "A commit named start that adds one empty .nojekyll file. Congratulations, you made a filibuster out of a git push: lots of ceremony, zero legislation. The message tells me nothing, the diff tells me nothing, and I had to waste a review on it. A kid with a cereal box decoder ring would write a better log line.\n\nFix it: Fold this file into the real first commit next time instead of burning a separate one. Write a commit message that says what the file is for, which is turning off Jekyll on Pages. Stop committing placeholders and calling it progress."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-19-blue-dogvanish",
+      "sha": "4517866f",
+      "message": "Memory game, decoder, new motions, marks, colors and shapes",
+      "heckle": "Eight hundred added lines in one commit to a single HTML file, covering a memory game, a decoder, new motions, new marks, new colors, and new shapes. That is not a commit, that is an omnibus spending bill with everything stapled on and nobody allowed to read it. Somewhere in 2026-12-19-blue-dogvanish-v1.html a title got wrapped in square brackets, so the tab now reads [Dog Vanish] like a placeholder you forgot to fill in. The new --sheet:236px variable is a fixed pixel height, so on a short phone the menu sheet will swallow the animation you are trying to show.\n\nFix it: Remove the square brackets from the title tag in 2026-12-19-blue-dogvanish-v1.html. Make --sheet a percentage or a min() of viewport height. Break the memory game and the decoder into separate commits and separate files."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-19-blue-dogvanish",
+      "sha": "0c383454",
+      "message": "Seal, flag and uploaded pictures as hidden shapes",
+      "heckle": "You bolted a file upload onto the menu and trusted whatever image shows up like a customs agent who waves everyone through. In 2026-12-19-blue-dogvanish-v1.html the upload button is a transparent file input stretched over a button with inline styles, which is a cute hack that breaks keyboard and screen reader use. The picMask function reads naturalWidth and falls back to width with no check that the image has a size, so a zero sized picture divides by zero and feeds NaN into the fit math.\n\nFix it: Guard picMask against zero size images and show a message when the load fails. Use a real label tied to the file input instead of the opacity trick."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-19-blue-dogvanish",
+      "sha": "719b4ee9",
+      "message": "Thicken line art in hidden pictures",
+      "heckle": "A radius 2 dilation done with four nested loops over every lit pixel in the mask, which is how you cook a phone to death for a slightly fatter line. Every lit cell visits a thirteen cell disc, and it runs on whatever resolution the mask has, so a big upload in 2026-12-19-blue-dogvanish-v1.html stalls the page like a Senate hearing. The radius is hardcoded to 2 right in the function, so thick shapes get fatter and blobby too, and nothing asks whether the picture even needed it.\n\nFix it: Only thicken pictures that came from the pic: shapes, not words and built in shapes. Make the dilation radius a parameter instead of a constant. Replace the nested loop with a two pass horizontal then vertical dilation so it scales."
+    },
+    {
+      "date": "2026-12-21",
+      "repo": "2026-12-05-blue-patchwatch",
+      "sha": "83df67f8",
+      "message": "Daily report: run history, 5 PM Pacific report, report page and push",
+      "heckle": "You labeled every change BLUE PHONE EDIT in comments like a kid signing his name on the bathroom wall. The new /report/today route in patchwatch-v1-server.js has no auth, sends Access-Control-Allow-Origin star, and rebuilds the report from up to a thousand redis entries on every hit, so anyone can hammer it for free. The report text also announces to the public when the Aikido account is on the free plan and scanning is stopped, on a project that is a security patch log. And pushReport puts the ntfy topic straight in a URL with no secret, so anyone who guesses it reads your alerts.\n\nFix it: Put /report/today behind a token or delete it. Cache the built report for a minute. Stop printing the plan and outage text on the public report page. Use a long random ntfy topic kept in the environment."
+    },
+    {
+      "date": "2026-12-21",
       "repo": "2026-10-30-orange-scores",
       "sha": "5eca4d25",
       "message": "Shared footer holds its look inside app menus and moves to the side menu in full screen apps",
@@ -1350,55 +1399,6 @@
       "sha": "a493e3b6",
       "message": "Small corner part card with shape and sliders folded under a menu (v40)",
       "heckle": "Version 40 hides the shape and sliders behind a menu in a small corner card, which on a cramped phone screen means the thing the technician actually needs is now one more tap away. Congratulations, you solved clutter by burying the controls, the UI equivalent of a government shutdown. It cost another 3123 lines duplicated into 2026-11-25-blue-manualrebuild-v40.html, four minutes after v39. A corner card on a phone also fights thumbs and the browser edge.\n\nFix it: Test the corner card at real phone width so it does not cover the 3D view. Keep the sliders visible when a part is selected instead of one menu deeper. Stop copying the whole page per version. Merge v39 and v40 changes into one commit so the history means something."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "d93d1d47",
-      "message": "Pick many and merge in 3D, Snap the 3D view into the book in place of the drawing (v39)",
-      "heckle": "Two big features in one commit, pick many with merge, and snap the 3D view into the book in place of the drawing, dumped as 3107 lines in 2026-11-25-blue-manualrebuild-v39.html. Bundling those is like attaching a rider to a spending bill and calling it governance. Replacing the drawing with a snap means the original drawing is gone from that page, and the very next version needed an unmerge button, which proves you merged without thinking about undo. Same README, CHANGELOG and api repoint ritual again.\n\nFix it: Keep the original drawing next to the snap so nothing is lost. Split merge and snap into two commits. Write undo before you ship merge. Quit duplicating the entire html file for every version."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "3a0fc7a4",
-      "message": "Arrows between blocks found and editable, stay attached in 3D explode; nested blocks spread from their parent (v38)",
-      "heckle": "Version 38 crams arrow detection, arrow editing, 3D explode attachment and nested block spreading into one commit, and the message alone is a run on sentence that needed a lawyer. It adds 3070 lines in 2026-11-25-blue-manualrebuild-v38.html, a clone of v37 with a few edits, which is how a developer who learned to code from a cereal box handles source control. Four of those features will break each other and you will blame the phone.\n\nFix it: Break arrows, explode and nesting into separate commits. Edit the existing html file instead of adding another. Stop editing api/_2026-11-25-blue-manualrebuild-app.js just to point at the new copy. Add a short note in CHANGELOG.md that explains what actually broke last time."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-12-03-snug-wars",
-      "sha": "b668b8e1",
-      "message": "Astronauts vs Aliens",
-      "heckle": "A fresh 1017 line index.html named Astronauts vs Aliens, and the repo is called snug-wars, so even the name and the title fight each other. It is a single file with game styles, markup and logic all fused together, background colors hardcoded in a dozen places beside the CSS variables you bothered to define, and the viewport locks user-scalable=no, which blocks pinch zoom for everyone. A Claude commit then replaced the whole thing as Rocket Builder to Snug Wars, so you are shipping a game that was a different game yesterday, like a party that switched platforms mid campaign.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Pull the hardcoded colors into the existing CSS variables. Split the script out of index.html. Pick one name for the game and the repo and use it."
-    },
-    {
-      "date": "2026-12-05T07:56:31Z",
-      "repo": "2026-12-04-blue-cydgame",
-      "sha": "212fd7d5",
-      "message": "First proof firmware with auto screen detect and web flasher",
-      "heckle": "A first proof firmware that guesses which display controller it has, and when the guess is wrong you are supposed to press the BOOT button and cycle profiles until the picture stops looking like a ransom note. That is not auto detect, that is a coin flip with a user manual. The workflow in 2026-12-04-blue-cydgame-build.yml installs esp32 core and LovyanGFX with no version pinned, so one upstream release and your build dies like a filibustered nominee. It also deploys to Pages on every push to main with cancel-in-progress on.\n\nFix it: Pin the esp32 core and LovyanGFX versions in the workflow install step. Read the real panel id in 2026-12-04-blue-cydgame-v1.ino instead of cycling profiles by hand. Add a build check before the Pages deploy job. Document the profile cycle in the README."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "b725cf4d",
-      "message": "Big PDFs save page by page, missing pages fetched from the cloud instead of breaking sync (v32)",
-      "heckle": "Version 32 and you dumped another 2927 line copy of the whole app into 2026-11-25-blue-manualrebuild-v32.html. That is the fourth time today the intern has photocopied the building instead of fixing the door. Your changelog entry is a novel, the README Latest change line repeats it word for word, and a 500 page PDF still has to survive on a phone. Saving per page is the right idea, which pains me to type, but the proof is nowhere in this diff because nothing here is a test.\n\nFix it: Stop forking the html on every version and edit one file, git already keeps history. Delete the v1 through v31 html files that nothing serves. Cut the README Latest change line down to one sentence and point at CHANGELOG.md. Write one real test for the page-by-page save before you call a 500 page claim true."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "d53c11fe",
-      "message": "Diagram fallback names boxes with the built in reader, finds colored cables, legend labels, drawing colors (v31)",
-      "heckle": "Another day, another 2910 line copy pasted html file, this one called v31, as if numbering your mistakes makes them a release schedule. The built in reader that guesses box names and cable colors from pixels is a heuristic held together with hope, and the changelog admits it exists because the Claude path kept failing. You built a fallback for a feature that was broken ten minutes earlier. That is a bailout after the crash, not engineering.\n\nFix it: Find out why the Claude diagram call fails instead of bolting a pixel guesser on top in 2026-11-25-blue-manualrebuild-v31.html. Stop duplicating the whole page for one fix. Trim the README Latest change paragraph, which is a copy of the changelog. Show an honest error when the reader is only guessing."
-    },
-    {
-      "date": "2026-12-04T22:33:17Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "70ada578",
-      "message": "Diagram always reads when empty, reads boxes and cables from the drawing when Claude cannot, longer server time for Claude calls (v30)",
-      "heckle": "You wrote that an empty Diagram tab used to give up for good after one failed try. Giving up forever after one failure is a bug an intern ships on day one, and you shipped it in v26 and found it in v30. Then you papered over it in vercel.json by listing every api file by name with its own maxDuration, which is a filibuster in config form. It will rot the moment you add a route.\n\nFix it: Replace the long per file functions list in vercel.json with the api glob and one maxDuration. Check the new 6000 token cap in api/2026-11-25-blue-manualrebuild-v6-vision.js does not truncate big diagram JSON, since a cut off reply will not parse. Retry with backoff instead of a permanent give up flag. Stop forking v30.html."
     }
   ]
 }
