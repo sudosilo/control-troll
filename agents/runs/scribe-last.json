@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 188767,
+ "duration_api_ms": 200752,
  "stop_reason": "end_turn",
- "session_id": "7bb30796-9637-4c68-879b-e8ff0226a9bf",
- "total_cost_usd": 0.7121793999999998,
+ "session_id": "24b26855-e6ad-4259-ab14-443535626a79",
+ "total_cost_usd": 0.7536536000000001,
  "usage": {
-  "input_tokens": 60,
-  "cache_creation_input_tokens": 73283,
-  "cache_read_input_tokens": 1641882,
-  "output_tokens": 25461,
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 78079,
+  "cache_read_input_tokens": 1918624,
+  "output_tokens": 24921,
   "output_tokens_details": {
-   "thinking_tokens": 4863
+   "thinking_tokens": 5079
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 73283,
+   "ephemeral_1h_input_tokens": 78079,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 364,
-    "cache_read_input_tokens": 85938,
-    "cache_creation_input_tokens": 747,
+    "output_tokens": 391,
+    "cache_read_input_tokens": 90463,
+    "cache_creation_input_tokens": 1018,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 747
+     "ephemeral_1h_input_tokens": 1018
     },
     "type": "message"
    }
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 60,
-   "outputTokens": 25461,
-   "cacheReadInputTokens": 1641882,
-   "cacheCreationInputTokens": 73283,
+   "inputTokens": 68,
+   "outputTokens": 24921,
+   "cacheReadInputTokens": 1918624,
+   "cacheCreationInputTokens": 78079,
    "webSearchRequests": 0,
-   "costUSD": 0.7120501999999999,
+   "costUSD": 0.7535244000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 4863,
+   "thinkingTokens": 5079,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 73283,
+   "cacheCreationEphemeral1hInputTokens": 78079,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,17 +101,17 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 31,
+ "num_turns": 35,
  "subtype": "success",
  "api_error_status": null,
- "result": "I documented 12 repos this run and added 12 titles to the retro catalog. I couldn't confirm that the scribe-publish workflow carries out the release jobs.\n\nFour of the repos were new backfills: elisha-gray (the app is High Energy), roadsketch, crowdprotest and keyloop. The other eight were updates: dogvanish, zionstats, patchwatch, cliprig, scores, dickdeck, shirts and steward-repo. Shirts only needed a release job, because its README was already current and no docs commit was made.\n\nOne backfill still waits. The two repos left on purpose are control-troll and sudosilo, since the profile README is generated.\n\nThe catalog now has 135 titles. The scribe had never updated it before, and about 120 eligible apps are still missing, so it will take roughly ten more runs at 12 per run. The check script printed ok before I pushed.\n\nAll 12 pages answered 200. I refreshed the profile README. I committed `scribe/state.json`, `scribe/repos.json`, `scribe/publish.json` and the notes to control-troll main. I could reach every repo I tried.",
- "ttft_ms": 1572,
+ "result": "I documented 12 repos this run. That's nine backfills (eight new apps and one instruction repo) and three updates.\n\nThe backfills are Pajamastan Avionics, Lawn Mower Simulator, Pressure Washer Simulator, Floor Scrubber Simulator, Monolith, Prism Wall, D&T Flagging, Legs Last and Deploy Formula. The updates are High Energy, Keyloop and Dick Deck.\n\nDeploy Formula has no live site, so it has no website link in its job. The other eight serve from GitHub Pages and need no `vercel.json`.\n\nNo backfills remain except control-troll and sudosilo, which stay unbackfilled on purpose per earlier notes. Cliprig, manualrebuild and shirts have real changes waiting for the next run. About 100 other repos had only bot or noise commits, so I left their state alone.\n\nI added 12 titles to the retro catalog, and the check script printed ok before I pushed. About 65 dated apps plus roughly 39 undated apps are still missing from it.\n\nThe sudosilo profile page was refreshed. I could reach every repo, and the state commit and agent notes are pushed to control-troll main.",
+ "ttft_ms": 1487,
  "type": "result",
- "duration_ms": 318127,
- "uuid": "3ba43986-34ef-4170-9288-f07795ded6a4",
- "ttft_stream_ms": 1125,
- "time_to_request_ms": 421,
- "first_content_frame_ms": 1125,
+ "duration_ms": 312333,
+ "uuid": "caf74a7a-8c8f-47e8-b8ec-7ede07ddb5c7",
+ "ttft_stream_ms": 1082,
+ "time_to_request_ms": 417,
+ "first_content_frame_ms": 1082,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 60,
-   "outputTokens": 25461,
-   "cacheReadInputTokens": 1641882,
-   "cacheCreationInputTokens": 73283,
+   "inputTokens": 68,
+   "outputTokens": 24921,
+   "cacheReadInputTokens": 1918624,
+   "cacheCreationInputTokens": 78079,
    "webSearchRequests": 0,
-   "costUSD": 0.7120501999999999,
+   "costUSD": 0.7535244000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 4863,
+   "thinkingTokens": 5079,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 73283,
+   "cacheCreationEphemeral1hInputTokens": 78079,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-21T16:18:36.511Z"
+ "written_at": "2026-12-22T14:42:28.544Z"
 }
