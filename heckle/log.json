@@ -1,6 +1,55 @@
 {
   "heckles": [
     {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-orange-monolith",
+      "sha": "a85ff5b2b74e5716d60498e9ee31b5dce8e49e18",
+      "message": "Monolith desktop, first build",
+      "heckle": "A hundred twenty three files dumped in one commit, with apps/gladhand-dockyard/index.html at 4,386 lines and apps/final-victor/index.html at 3,025, which is not a desktop, it is a landfill with a launcher. You copy pasted the whole fleet into subfolders like a bailout with no oversight, then deleted .nojekyll in the same push, which can break Pages files that start with an underscore. apps/birdix/index.html and apps/bandtees/index.html pull fonts from a remote CSS import, so your offline desktop needs the internet to look right. Dozens of wav files ride along with no size check.\n\nFix it: Restore .nojekyll or confirm Pages still serves every app folder. Self host the fonts in birdix and the other apps that import them. Add a manifest listing the apps instead of hand copying them. Check the total repo size before the wav pile grows."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "465e1077baa47bc5dcb61fac35e9af047d110ade",
+      "message": "D&T Flagging version 3",
+      "heckle": "Version 3, and you could not be bothered to say what changed, like a campaign promise with the details blanked out. In index.html the #sheet went from an absolute overlay to a flex child with a 46 percent max height, then you invented a .low variant with a hardcoded max-height of 176px and 12 pixel text, which is unreadable on the phone you are clearly building this for. Font size 12 for headings in a touch UI is how you lose a thumb war.\n\nFix it: Raise the 12px text in #sheet.low h2 and the paragraph rule to at least 14px. Replace the hardcoded 176px max-height with a viewport based value. Write the changelog line for version 3 so someone knows what shipped."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "cde5c24e55f596b276baac50d88a31d0b69ea500",
+      "message": "Slim menus that never cover the drawing",
+      "heckle": "You deleted the line in play.js that closes the sheet when someone touches the drawing, which means the sheet now just sits there like a government shutdown nobody can end. The pointerdown handler is a single paragraph of semicolons doing six jobs, pinch, drag, camera, and tool picking, and you stapled a feature onto it without so much as a comment. The show and shut functions also got rewritten in the same breath, a refactor and a feature in one commit, which is how you hide a bug from yourself.\n\nFix it: Confirm in play.js that a stuck open sheet can still be closed by a tap outside it. Break the pointerdown handler into named pieces. Keep refactors and features in separate commits so a revert does not eat both."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "79c7436e7b2d858bf5c195df9263c61d14b5bac8",
+      "message": "Fix flagger zone grading and resize drawing",
+      "heckle": "You added one more special case line to zoneOf in draw.js, a function already built like a tax code with loopholes stacked on loopholes. Now x.mode, A.near, and the opposite direction all fight over a minimum, and nobody including you can say which wins. Meanwhile size() quietly stopped calling draw() and calls paint(), a rename with no explanation, which smells like a rushed patch from a guy who panicked.\n\nFix it: Write down the zone rules above zoneOf in draw.js in plain words. Add a test for the new x.mode full case with x.B and x.s0 so the grader cannot silently regress. Check that every other caller of draw() that expected a resize still repaints."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-purple-legs-last",
+      "sha": "c8f5419c10c928553dd419d750278b0366ef28d2",
+      "message": "Legs Last: robot salvage factory game",
+      "heckle": "Four hundred sixty seven lines of game in one index.html, with CSS crammed onto single lines like you were billed per newline. Your key function, key=(x,y)=>(x+R)*200+(y+R), hardcodes a multiplier of 200 that quietly corrupts every map cell the day R gets bigger than 100, a time bomb with a ribbon on it. Variable names like e, q, r, and tm make the code read like a ransom note written by a committee that gave up.\n\nFix it: Derive the 200 in key() from R so the map can grow without collisions. Split the script out of index.html so a bug is findable. Give e, q, tm, and the dig function real names. Add a visible fallback for when the canvas fails, since the whole game dies on one broken script."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-21-purple-legs-last",
+      "sha": "2ea44fbdea818cd1f841c905fca66eb5ac42a558",
+      "message": "All machines in the menu from the start",
+      "heckle": "A toast width of 150 changed to 160, which is the kind of budget adjustment a congress celebrates for six weeks. You bolted a new #modes column onto the bottom left of index.html, right where the toast and the side buttons already fight for a phone sized screen, and your fix was ten pixels of hope. Then you swapped the scrolling #tools strip for a six column grid, so every machine now squeezes into a cell like commuters on a train. A grown adult did this, allegedly.\n\nFix it: Test #modes, #side, and #toast together at 360 pixels wide before you call it done. Make the toast max-width come from the real button widths, not a guessed number. Give the six column #tools grid a minimum cell size so labels never get chopped."
+    },
+    {
+      "date": "2026-12-22T10:23:20Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "ba1e4485e205cb15a4ba9e839ee75f5b5c75e5d1",
+      "message": "Add Bad Apple: video player for the deck, with a video picker on the site",
+      "heckle": "You crammed a one bit video codec, an arithmetic coder, and a hardware display driver into one commit and shipped it with zero tests, like a bailout bill nobody read. The deck has no speaker, so you built a silent movie player and called it a feature. clip.cpp reserves a 1,200,000 byte hole that the site patches by searching for the string DDVIDEO0, which is a filibuster of fragility. The same format lives in two languages, deck_video.h and web/deck-video.js, and the only thing keeping them in sync is a comment begging them to change together. Did a cereal box teach you that?\n\nFix it: Add a round trip test that packs a tiny clip in web/deck-video.js and unpacks it against deck_video.h. Check the DDVIDEO0 patch lands exactly once in the dickdeck-build.yml build step. Share one format constant instead of copying HEAD and the layout into two files. Put the 1,200,000 number in one place, not clip.h and the workflow both."
+    },
+    {
       "date": "2026-12-22T02:42:28Z",
       "repo": "2026-12-21-purple-dt-flagging",
       "sha": "bbb18028b853a6668d743db11ba6060787a471e5",
@@ -1350,55 +1399,6 @@
       "sha": "4977e706",
       "message": "Rider thrown clear, five bikes, dirt tracks",
       "heckle": "327 lines added and 145 deleted in a single index.html with five bikes, per road palettes, dirt tracks, thin lines and a thrown rider, and the message is a comma splice. That is a rewrite pretending to be a commit. The new bike panel crams a preview canvas, a prev and next selector, a note, stat bars with 70px labels, and a color switcher into one menu screen, which is a cramped mess on a narrow phone. The stat bars use inline styles beside a pile of fresh CSS.\\n\\nFix it: Split the file, since index.html is far past sane size. Check the garage panel on a 360px wide screen. Move the inline style attributes into classes."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "7fb79115",
-      "message": "Arcade finish: results card drops in",
-      "heckle": "The results card starts at translateY(-120vh) and slams down over the live scene with a 0.9 second ease, and every stat line fades in on a transition. Cute, until a rider just wants to retry and has to sit through a staged entrance. The overlay is also a fixed inset 0 full screen layer with overflow-y auto in index.html, so on a short phone landscape screen the card plus lines will overflow and scroll mid-pause.\\n\\nFix it: Skip the animation when prefers-reduced-motion is set. Let a tap finish the animation immediately. Test the #results overlay on a short landscape phone."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "8cbad2c2",
-      "message": "Upgrades belong to each bike",
-      "heckle": "Per bike upgrades means the save format changed from a flat parts object to something keyed by bike, and the key in index.html is still SAVE_KEY fairing_save_v1. Anyone with an old save either loses their parts or the load code has to guess, and I see no version bump. Shipping a schema change under the old version name is a bailout that nobody voted on.\\n\\nFix it: Bump SAVE_KEY or add a version field in the save object. Write a migration that moves old parts onto the starting bike. Test loading a v1 save before pushing."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "495564e0",
-      "message": "Dirt bike, roost, air time, course tape that snaps",
-      "heckle": "Four gameplay systems in one commit again: dirt bike, roost, air time with no control in flight, and snapping course tape. The BIKES array in index.html is a wall of single line objects with a dozen magic numbers each, top, handle, torque, brake, endo, dirt, and nobody can tell if 0.62 versus 0.6 is balance or a typo. Tuning a game by squinting at a minified table is what a shutdown negotiation looks like, loud and unproductive.\\n\\nFix it: Put each BIKES entry on several lines with the stats grouped. Add a comment for what the dirt multiplier does. Split the roost, air time and tape changes into separate commits."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "df2bc984",
-      "message": "Recalibrate tilt anytime: CAL button",
-      "heckle": "A CAL button on the HUD and in the pause menu, seven lines, and it adds a calBtn style that is a near photocopy of the pauseBtn rule one line below it. Copy and paste with a different id, truly the cutting edge of the profession. A small 12px button with 3px padding on a phone HUD next to the ABS badge is a thumb trap during a crash.\n\nFix it: Merge the calBtn and pauseBtn CSS into one shared class in index.html. Make the CAL tap target at least 40px. Confirm the button is hidden when tilt input is off."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "edcae8ac",
-      "message": "Two second blink after a crash",
-      "heckle": "Twelve lines for a crash grace period and the intern still managed to bolt ghostT onto the giant one line race object in the reset code, which now scrolls sideways off the edge of the planet. The race object has so many fields that it reads like a campaign promise list nobody tracks. The new ghostT countdown sits beside the existing crashT, so now two crash timers exist and I have to guess which one wins.\n\nFix it: Break the race object into one field per line in index.html. Fold ghostT and crashT into a single crash state. Add a comment saying what ghostT does."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "e6d92cf5",
-      "message": "Named rival in every mode, hot pursuit mode",
-      "heckle": "One commit, 230 added lines in index.html, and the message is a grocery list: named rivals, country road, deer, four lane highway, semis, pursuit mode, heat, spikes, roadblocks, siren. That is six features smuggled through like riders on a spending bill. If the siren breaks, good luck bisecting it. The new data-v pursuit button sits in the same modeSel row as pack and traffic, which on a phone is getting cramped.\n\nFix it: Split this into one commit per feature. Check that the three mode buttons in modeSel still fit on a narrow screen. Put the road and prop tables out of the 5000 character lines in index.html."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "field-twin",
-      "sha": "02b1158a",
-      "message": "Field Twin Companion firmware build 15",
-      "heckle": "Build 15 of a binary blob dropped into field-twin-companion/firmware/field-twin-companion-v1.bin with no patch, no source link, and a message that says nothing except a number, like a ransom note written by a filibuster. Fifteen builds means fifteen binaries stacked in git history, and the repo gets fatter with every bailout of a build you could have regenerated. Nobody reviewing this can tell what changed from build 14, including you.\n\nFix it: Publish firmware as a release asset, not a committed .bin. Put the git SHA of the source into the commit message. Add a version string the board reports so the phone can tell which build it is talking to."
     }
   ]
 }
