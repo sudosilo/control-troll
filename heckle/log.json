@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "bbb18028b853a6668d743db11ba6060787a471e5",
+      "message": "D&T Flagging version 2",
+      "heckle": "You rewrote index.html at minus 347 lines and plus 34 and called it version 2, which is what a congress does when it renames a bill to dodge the vote. The header padding went from 10px to 3px, so the nav buttons, still forced to a 44px min-height, now swallow a header that is supposed to be 3px thick. The #app height of calc(100dvh - 34px) is a magic number pinned to some footer you never named, and on a phone with a toolbar that is a gamble. The first line of the style block still carries a light only color-scheme, fine, but nothing else here earns a shrug.\n\nFix it: Replace the 34px in #app height with a variable tied to the real footer. Drop the 44px min-height or the 3px padding, because they fight. Give the commit message a description of what changed, since version 2 tells nobody anything."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "593d62b0cc012892946fdcc73af86e31785924fc",
+      "message": "Add traffic, driver view and menus",
+      "heckle": "play.js is 242 lines where snap, pick, segD and the entire pointerdown handler are crammed into one line apiece, like the intern was billed by the newline. Look at the move branch of the pointerdown listener: one line holding a ternary, a loop closure, a clone and a drag object. Nobody can review that, including you in a week. Also the pinch branch pops hist and reassigns plan from drag.back inside a conditional chain, so a second finger mid drag quietly rewinds state, and nothing tells the user. The empty catch around setPointerCapture swallows every error with a shrug.\n\nFix it: Break the pointerdown handler in play.js into named functions per tool. Put the pinch rollback in its own function with a comment. Log or ignore the setPointerCapture failure on purpose, not by accident."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "df21f445c6b31321851a089d7a98d34e8a33dd48",
+      "message": "Add layers and drawing code",
+      "heckle": "draw.js opens with a banner claiming federal tables 6B-1 to 6B-4 and a state handbook, then hardcodes SSD, gapFor and taperLen as bare numbers with nothing linking a value to a table row. If a number is wrong, a flagger plans a real work zone off it, and you have given the reviewer nothing to check against. The analyze function builds the direction list with a ternary, indexes DIR by string keys, and returns an err string joke about crew leaning on shovels, which is cute right up until it is the only validation. It is a campaign promise: sounds official, cites nothing.\n\nFix it: Add the table and row beside each constant in SSD and gapFor. Throw a real error object from analyze instead of a joke string. Add a plain test for taperLen at 40 and 45 mph, because the formula switches there."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-purple-dt-flagging",
+      "sha": "f562cc3f341c123604c09339607024fbecbf287b",
+      "message": "Add D&T Flagging game",
+      "heckle": "One 378 line index.html with all CSS inline, then two commits later you split the script into draw.js and play.js and shrank the same file to 34 lines, so you wrote this file twice in ten minutes. That is a bailout for your own bad first draft, paid for with commit history. The first version also set the stage to height 56vh with min-height 320px, which on a short phone leaves the controls underneath wherever they land. And the title uses a raw ampersand entity, fine, but the page has no manifest or icon, so the home screen shows a gray tile.\n\nFix it: Plan the file split before the first commit next time. Squash these four commits or at least name them. Add a link rel icon and theme-color to index.html like your blue phone apps already do."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-blue-lawnmower",
+      "sha": "c5b470da0207ee99fc7b9f85c2e71d803548ec67",
+      "message": "BLUE PHONE EDIT: Lawn Mower Simulator v1",
+      "heckle": "Two JS files of 378 and 233 lines, nearly every line a dense wall of semicolons, and the game file calls WORLD, HN and clamp that are only defined in the other file. Load them in the wrong order and the whole thing dies in a ReferenceError before the grass draws. The world file has a bare global SEED and a rnd function mutating it, so terrain depends on whoever called first. You did add a WebGL 2 fallback message, which I will grudgingly count as the one adult decision in this commit. The IndexedDB helpers also reject on error but nothing downstream catches the rejection, so a full disk becomes a silent hang.\n\nFix it: Wrap both files in modules or document the script order in index.html. Seed the terrain from a local generator, not the SEED global. Catch idbPut and idbGet rejections in 2026-12-21-blue-lawnmower-v1-game.js."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "31e0bda2eddbd5d3c6f9320dacf9fec6e3d13cc6",
+      "message": "BLUE PHONE EDIT: Pressure Washer Simulator v1",
+      "heckle": "Another 380 line index.html with everything inline, and another 404.html that meta refreshes to a hardcoded /2026-12-21-blue-pressurewasher/ path. You paste the same shim into every repo like a stump speech, and if the repo is ever renamed or served from a custom domain, every one of them breaks together. The #app grid is pinned to six fixed rows of 50px, 44px, 52px, 48px and 74px with min-height 540px, which on a short landscape phone clips the bottom controls, the exact things a finger needs. The empty body on the 404 page means a user with refresh blocked sees a blank screen.\n\nFix it: Use a relative url in 404.html, not the hardcoded repo path. Put a visible link in the 404 body. Let the #app grid rows in index.html shrink with minmax instead of fixed pixels."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-21-green-elisha-gray",
+      "sha": "08a8eec37f473fd5083f41cea5461ccf97cb9bd7",
+      "message": "GREEN PHONE EDIT: High Energy v5, six live layers, 18 knobs, 12 hold buttons, storm pad, scenes, undo, recording, Stompbox band",
+      "heckle": "You deleted volt-controls-v4.js and added volt-controls-v5.js at 458 lines, plus engine v3, beats v2, and two lab files, all in one commit with a message that is a whole feature list: six layers, 18 knobs, 12 hold buttons, storm pad, scenes, undo, recording. That is not a commit, it is an omnibus spending bill nobody read. If the engine change breaks, you cannot bisect it. The meta claude:search tag in the html file is now a paragraph of marketing copy repeated in the head, which is dead weight for every visitor who downloads it. And the stompbox-lab-v3-sync.js has no stated fallback if the server is offline.\n\nFix it: Split engine, controls and sync into separate commits. Trim the meta description in 2026-12-21-green-elisha-gray.html. Add an offline path in stompbox-lab-v3-sync.js."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-20-orange-pajamastan-avionics",
+      "sha": "e9bb2c3169ffbac06b24ddde5538f0be65b42a54",
+      "message": "v3: engine out school and pajama skins",
+      "heckle": "Three lines changed and the commit message promises engine out school and pajama skins, but the diff is a div for skins and two cache busting bumps from v=2 to v=3. The cache busters are hand edited query strings on main.js and lab.js, which is how you forget one and ship a stale script to half the phones. The new x-skins div carries an inline style attribute, padding-top:0, sitting in a file that already has a stylesheet. You shipped version bumps as their own commits twice in a row, like the intern is farming commit counts.\n\nFix it: Move the padding-top:0 on x-skins into the stylesheet in index.html. Derive the ?v= value from one constant or build step so main.js and lab.js cannot drift. Fold the version bump into the feature commit."
+    },
+    {
+      "date": "2026-12-22T02:42:28Z",
+      "repo": "2026-12-20-blue-keyloop",
+      "sha": "4789050c599075bfcdfb6b7646f4005635d3cbb8",
+      "message": "BLUE PHONE EDIT: voicemail lab, voices, chop pads, choir, band messages",
+      "heckle": "A voicemail lab, voices, chop pads, a choir and band messages in one commit, and the only html change is a longer sentence in a note. The DEF settings object in 2026-12-20-blue-keyloop-v2-app.js is now one unbroken line with voices and choir tacked on the end, which is where defaults go to hide. The old bare function that sent the line to the band got replaced, and okLine still checks v.bank !== 6 as a magic number nobody explained. Cache busting with ?u=2 on four script tags, typed by hand, like a filibuster of tiny edits. A recording feature plus a network feature, shipped with zero tests I can see.\n\nFix it: Put DEF in 2026-12-20-blue-keyloop-v2-app.js on multiple lines. Name the bank 6 constant in okLine. Add a size limit check on voice messages sent to the band."
+    },
+    {
       "date": "2026-12-21",
       "repo": "2026-11-28-green-buffet-tycoon",
       "sha": "3fe12a30",
@@ -1336,69 +1399,6 @@
       "sha": "02b1158a",
       "message": "Field Twin Companion firmware build 15",
       "heckle": "Build 15 of a binary blob dropped into field-twin-companion/firmware/field-twin-companion-v1.bin with no patch, no source link, and a message that says nothing except a number, like a ransom note written by a filibuster. Fifteen builds means fifteen binaries stacked in git history, and the repo gets fatter with every bailout of a build you could have regenerated. Nobody reviewing this can tell what changed from build 14, including you.\n\nFix it: Publish firmware as a release asset, not a committed .bin. Put the git SHA of the source into the commit message. Add a version string the board reports so the phone can tell which build it is talking to."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "field-twin",
-      "sha": "c3bd72b2",
-      "message": "Field Twin Companion reads the car over CAN bus",
-      "heckle": "A CAN bus reader on a truck's OBD port, and the intern's idea of a design doc is a changelog paragraph that rewrites GPIO pins like a game of musical chairs. The accelerometer has now moved pins in three straight entries in CHANGELOG.md, so the wiring comment in field-twin-companion-v1.ino is stale about every other day. Then fromUsb in FieldTwinCompanion.kt decides what a line is by sniffing for a V| prefix, which is parsing by vibes. A 165 line firmware edit and a phone app change landed together with zero tests, driving a vehicle bus, and I assume you cross your fingers.\n\nFix it: Put a single pin table in one header instead of three comments. Replace the prefix sniffing in fromUsb with a real message type field. Make the changelog stop restating wiring that lives in the sketch."
-    },
-    {
-      "date": "2026-12-06T17:56:51Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "27838514",
-      "message": "grok 2026-12-06T170313",
-      "heckle": "Another grok turn dumped into contrib/grok/2026-12-06T170313.json as one minified line, and the intern calls this architecture. The Grok Corner Market door is an open polyline with closed set to false, so the door is a doorway to nothing, a bridge to nowhere with better funding. The second place_line at heights 900 to 1800 has no checks at all, so nobody can say what it even is. The shelf is two flat loops stacked at 0 and 1829 with no walls between them, a floor and a ceiling holding hands over a void. The mesquite tree sways two degrees every four seconds, which is the most motion this project has produced all week.\n\nFix it: Close the door outline or give it a real frame in the contrib/grok turn file. Add a checks entry to the unlabeled place_line at 900 to 1800. Connect the two shelf loops with vertical lines so it is a shelf and not a rumor. Pretty print the file so a human can review it."
-    },
-    {
-      "date": "2026-12-06T04:52:35Z",
-      "repo": "2026-12-05-blue-patchwatch",
-      "sha": "92685194",
-      "message": "Ledger: Rust, container, workflow",
-      "heckle": "Another hand edited append to patchwatch-v1-fixes.json, thirty seven more lines of JSON pasted in like a senate rider nobody read. Every new entry ships with commit set to an empty string, so the ledger that exists to prove fixes happened cites no fixes. Calling this a ledger is generous, it is a diary with a filing cabinet attached.\n\nFix it: Fill in the commit field for every entry in patchwatch-v1-fixes.json. Generate the file from the scan output instead of typing it. Add a schema check so an empty commit fails the build."
-    },
-    {
-      "date": "2026-12-06T04:52:27Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c741f94b",
-      "message": "Security: harden verify workflow",
-      "heckle": "You hardened a pull_request_target workflow and then left contents write and pull-requests write on the job, which is like installing a deadbolt and taping the key to the door. The top level permissions block is now empty, wonderful, the same power just moved three lines down in .github/workflows/verify.yml. The comment promising the PR is read as data only is carrying the whole security model on its back.\n\nFix it: Split verify.yml into an untrusted read only job and a tiny trusted job that does the write. Drop write permissions from the job that touches submission data. Pin actions/checkout and setup-node to commit hashes."
-    },
-    {
-      "date": "2026-12-06T04:52:13Z",
-      "repo": "pajamastan-warrants",
-      "sha": "02fd3edd",
-      "message": "Security: run container as the non root pwuser",
-      "heckle": "One line. USER pwuser in the Dockerfile, added after the pip install and the COPY, so every file in /app is still owned by root and the whole commit was apparently a team effort between a scanner and a prayer. Nobody ran the container to see if it still boots, because that would require habits.\n\nFix it: Run the image locally and confirm uvicorn starts as pwuser in the Dockerfile. COPY with a chown so pajamastan_warrants.py is readable. Pin the base image tag instead of floating."
-    },
-    {
-      "date": "2026-12-06T04:21:14Z",
-      "repo": "datacenter-osint",
-      "sha": "7eb7d105",
-      "message": "Security: send standard security headers with helmet",
-      "heckle": "Helmet got bolted on in server/datacenter-osint-v3-server.js with contentSecurityPolicy off, crossOriginEmbedderPolicy off, crossOriginOpenerPolicy off, and xFrameOptions off. That is a security header middleware with the security removed, a filibuster against your own homework. It is also mounted before cors, so header order is a coin flip.\n\nFix it: Turn the content security policy back on in the helmet call and list the real origins. Re-enable xFrameOptions unless something actually frames this. Mount cors before helmet in datacenter-osint-v3-server.js."
-    },
-    {
-      "date": "2026-12-06T04:18:54Z",
-      "repo": "mohave-browser",
-      "sha": "ecf923b0",
-      "message": "Security: system-only trust anchors, no cleartext, backups off",
-      "heckle": "A browser with usesCleartextTraffic set to false in AndroidManifest.xml. Cute, until a user types an http address and the app just dies with an error page. A browser that cannot load http is a toaster that cannot toast, and nobody in this commit thought about that.\n\nFix it: Handle blocked cleartext in the WebView with an upgrade to https and a clear message. Test an http link before shipping. Keep the config in mohave_browser_network_security.xml but add a debug override."
-    },
-    {
-      "date": "2026-12-06T04:18:41Z",
-      "repo": "2026-11-25-blue-cliprig",
-      "sha": "68fcbe2f",
-      "message": "Security: turn off file and content access in WebViews",
-      "heckle": "PlayActivity.kt had allowFileAccess set to true, so a WebView could read local files like it was a guest at a hotel with the master key. Now it is false, which is fine, but javaScriptEnabled is still on in AdsScreen.kt next to a shouldOverrideUrlLoading that returns false for PlayActivity, so anything can navigate anywhere. You fixed the window and left the front door off its hinges.\n\nFix it: Restrict shouldOverrideUrlLoading in PlayActivity.kt to an allowlist of hosts. Turn off javaScriptEnabled in AdsScreen.kt unless the ads need it. Check that local game assets still load after the file access change."
-    },
-    {
-      "date": "2026-12-06T04:18:13Z",
-      "repo": "topo-wars-server",
-      "sha": "f682e111",
-      "message": "Security: fixes from scanner",
-      "heckle": "api/battle.js now compares tokens with timingSafeEqual, after hashing both sides, which is decent. It is also the only decent thing here, since the tokens still sit in rec.t as plain strings in storage, so a database leak hands out every player seat. Constant time comparison on plaintext secrets is a nice lock on a cardboard door.\n\nFix it: Store a sha256 of each token in rec.t in api/battle.js and compare hashes directly. Rotate existing tokens when you migrate. Add a test for sideOf with a wrong token."
     }
   ]
 }
