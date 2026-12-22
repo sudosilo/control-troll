@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-22T15:45:26.335Z",
+  "builtAt": "2026-12-22T15:53:51.709Z",
   "budget": {
     "minutes": 15,
     "note": "Stop when the budget runs out, log what was found, move to the next job."
@@ -25,20 +25,6 @@
       ],
       "knownProblem": "Returns 404 at the root URL. If it is a backend, it needs a health endpoint. If it is a frontend, the deploy is missing.",
       "snapshot": "snapshots/snapshot-engine-pied.html"
-    },
-    {
-      "app": "2026-11-26-orange-casino",
-      "url": "https://2026-11-26-orange-casino.vercel.app",
-      "kind": "down",
-      "since": "2026-11-27",
-      "status": 404,
-      "failing": [],
-      "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 ()"
-      ],
-      "features": [],
-      "knownProblem": null,
-      "snapshot": "snapshots/2026-11-26-orange-casino.html"
     },
     {
       "app": "tower-builder-one",
@@ -109,11 +95,6 @@
       "since": "2026-11-15",
       "status": 200,
       "failing": [
-        {
-          "test": "survey form shows",
-          "error": "locator.waitFor: Timeout 6000ms exceeded.",
-          "testFile": "tests/rtss-sigma.json"
-        },
         {
           "test": "load demo data fills the form",
           "error": "locator.click: Timeout 6000ms exceeded.",
