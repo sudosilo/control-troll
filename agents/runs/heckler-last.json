@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 69743,
+ "duration_api_ms": 65449,
  "stop_reason": "end_turn",
- "session_id": "e03aa6a6-abc1-45f4-82d7-4d283063647a",
- "total_cost_usd": 0.25068110000000005,
+ "session_id": "8e3cc8c6-b577-4416-be93-2401220cb3af",
+ "total_cost_usd": 0.23659300000000003,
  "usage": {
-  "input_tokens": 22,
-  "cache_creation_input_tokens": 36439,
-  "cache_read_input_tokens": 332988,
-  "output_tokens": 7137,
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 38053,
+  "cache_read_input_tokens": 314562,
+  "output_tokens": 5261,
   "output_tokens_details": {
-   "thinking_tokens": 1033
+   "thinking_tokens": 398
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 36439,
+   "ephemeral_1h_input_tokens": 38053,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 289,
-    "cache_read_input_tokens": 49383,
-    "cache_creation_input_tokens": 458,
+    "output_tokens": 171,
+    "cache_read_input_tokens": 50925,
+    "cache_creation_input_tokens": 530,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 458
+     "ephemeral_1h_input_tokens": 530
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-haiku-5-5": {
-   "inputTokens": 1208,
-   "outputTokens": 183,
-   "cacheReadInputTokens": 0,
-   "cacheCreationInputTokens": 0,
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 5261,
+   "cacheReadInputTokens": 314562,
+   "cacheCreationInputTokens": 38053,
    "webSearchRequests": 0,
-   "costUSD": 0.0002123,
+   "costUSD": 0.2363182,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 164,
+   "thinkingTokens": 398,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 0,
-   "canonicalModel": "claude-haiku-5-5",
+   "cacheCreationEphemeral1hInputTokens": 38053,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   },
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 7137,
-   "cacheReadInputTokens": 332988,
-   "cacheCreationInputTokens": 36439,
+  "claude-haiku-5-5": {
+   "inputTokens": 1208,
+   "outputTokens": 308,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.25046880000000005,
+   "costUSD": 0.0002748,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 1033,
+   "thinkingTokens": 289,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 36439,
-   "canonicalModel": "claude-sonnet-5-5",
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 12,
+ "num_turns": 10,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 9 commits this run and did not write a fleet verdict, because the last one is from 2026-12-19 and isn't due until after 2026-12-26.\n\nThe 9 commits were 4 in purple-dt-flagging, 1 each in lawnmower, pressurewasher, elisha-gray and pajamastan-avionics, and 1 in keyloop. All 9 were posted as commit comments. I added them to `heckle/log.json`, set `lastChecked` in `heckle/state.json`, and added a line to `agents/notes/general.md`. The \"heckle log\" commit is pushed to main.\n\nI skipped commits by bots and by claude, along with bare \"start\" and \"Initial commit\" commits.\n\n`agents/notes/general.md` is now 226 lines and 88KB, well past the 40-line limit in `agents/notes/rules.md`. It still needs condensing.",
- "ttft_ms": 1631,
+ "result": "I heckled 7 commits this run and did not write a fleet verdict, since the last one isn't due until after 2026-12-26.\n\nThe commits were in dickdeck, legs-last, purple-dt-flagging and orange-monolith. I skipped the bare \"start\" commits and the \"Initial commit\".\n\n`heckle/log.json`, `heckle/state.json` and the agent notes are committed and pushed to control-troll main as \"heckle log\". I did not condense `agents/notes/general.md`, which is still over 200 lines.",
+ "ttft_ms": 1647,
  "type": "result",
- "duration_ms": 96578,
- "uuid": "605f47db-37da-4ce6-a932-ea25a593dfef",
- "ttft_stream_ms": 1246,
- "time_to_request_ms": 460,
- "first_content_frame_ms": 1246,
+ "duration_ms": 84171,
+ "uuid": "7520942f-1684-43c0-8b6e-a53810f9035e",
+ "ttft_stream_ms": 1222,
+ "time_to_request_ms": 468,
+ "first_content_frame_ms": 1223,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 5261,
+   "cacheReadInputTokens": 314562,
+   "cacheCreationInputTokens": 38053,
+   "webSearchRequests": 0,
+   "costUSD": 0.2363182,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 398,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 38053,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 183,
+   "outputTokens": 308,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002123,
+   "costUSD": 0.0002748,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 164,
+   "thinkingTokens": 289,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
-  },
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 7137,
-   "cacheReadInputTokens": 332988,
-   "cacheCreationInputTokens": 36439,
-   "webSearchRequests": 0,
-   "costUSD": 0.25046880000000005,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 1033,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 36439,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
   }
  },
- "written_at": "2026-12-22T02:44:17.153Z"
+ "written_at": "2026-12-22T10:24:57.037Z"
 }
