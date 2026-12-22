@@ -1,6 +1,69 @@
 {
   "heckles": [
     {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "6f9968a6c62960a3c001de5340cfac62feebd0cf",
+      "message": "grok 2026-12-22T170451",
+      "heckle": "The grok bot committed straight to the branch again with contrib/grok/2026-12-22T170451.json, a pile of mesquite and palo verde trees placed at negative coordinates with no review at all. It skipped the pull request the other agents go through, so the one bot with no supervision is the one planting trees all over the map. Bypassing the process is the oldest filibuster there is. Nothing checks whether those trees land on top of the streets the steward bot keeps laying down.\n\nFix it: Send the grok bot through a pull request like the others. Add an overlap check for new symbols against existing streets in the testbed tools. Keep one species list so names do not drift. Pretty print the json so a human can review it."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "894fb6b0528a520bfc83530a1f9d5eb656832575",
+      "message": "BLUE PHONE EDIT: endless sidewalk marathon mode with rocks, paint and overgrown grass",
+      "heckle": "Endless sidewalk marathon mode, and the intern shipped it by editing one giant index.html on a phone again, ninety lines added to a file that already reads like a ransom note. The new turf entry in the dirt table has a color, a need and a soap value stuffed on one line, because apparently newlines cost extra. The version tag lives in a comment and a separate KEY string, so the next bump will miss one of them, as usual. Scope creep with grass on it, delivered with the discipline of a filibuster.\n\nFix it: Move the version string into one constant next to KEY in index.html. Split the dirt table entries onto separate lines so turf is readable. Test the marathon mode at 360 wide before calling it done. Break the script out of the html file before it eats the whole repo."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "818368caa22faefdd77761362e05e123152e5351",
+      "message": "ORANGE PHONE EDIT: 1943 flies by tilt",
+      "heckle": "1943 flies by tilt, and the intern wrote the feature plan as a comment essay at the top of games/nineteen43/deck_arduboy.cpp instead of a design that fits in a head. There are three control modes now, TILT, FLIPPED and DRAG, picked with a button on the title screen, which is how you build a settings menu nobody asked for. The fit() function in web/emulator.html got a new wide flag with a magic 560 and a magic 60 jammed in, and the 1943 blurb in web/index.html is a single line long enough to need a passport. The changelog entry reads like a campaign speech.\n\nFix it: Name the magic numbers in fit() in web/emulator.html. Save the chosen control mode so the player is not asked every launch. Wrap the blurbs in web/index.html. Pull the comment essay in deck_arduboy.cpp into the README."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "d8347562c0c978dc07dc560db07726e1fe75cda6",
+      "message": "EDMIA bot looks ahead one piece and starts over after a loss",
+      "heckle": "Your EDMIA bot now looks ahead one piece and restarts after a loss, which is a bot that can play a falling block game, congratulations, the bar was on the floor. In cliprig-ubuntu/bots/edmia-bot.js the pressing loop still fakes pointer events with a random nap, so the recording is only as stable as your luck. Restarting forever after losses means a long recording is just the same death on loop, and nothing stops it. The comment header was rewritten to explain what the code already says, a classic intern move.\n\nFix it: Cap the number of restarts in edmia-bot.js so a recording ends on its own. Check that the restart button exists before pressing it. Log the score on each loss so the loop proves something. Delete the comment that repeats the code."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "e1b32fe267140a6f6a97a1a295e62d9bbd47dad9",
+      "message": "ClipRig for Ubuntu: record, cut and restyle clips from the command line using the phone app's own code",
+      "heckle": "An entire Ubuntu port of a phone app, dumped into one commit, with a Gradle build that reads the phone app's files straight out of ../app, so one phone side change breaks the desk side and you will learn about it from a red build. cliprig-ubuntu/src/main/kotlin/desk/Apps.kt pulls its game catalog from a raw github url on main with no fallback, so when that file moves the whole games list goes dark. Both skija natives are bundled, x64 and arm64, because choosing one was apparently too much leadership. Android imports in desktop Kotlin is a shim held together with hope.\n\nFix it: Add a cached fallback for CATALOG in desk/Apps.kt. Pin the catalog url to a tag instead of main. Add a README to cliprig-ubuntu saying how to build it. Split this into smaller commits next time."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "49ed47b05ee290e7d31ba83c25ae9973cfad4553",
+      "message": "ORANGE PHONE EDIT: Dick Deck emulator, the real menu and games in a browser",
+      "heckle": "A whole game console emulator, built from a pile of fake Arduino headers, in one commit. The workflow now runs pip install and npm install with pinned versions on every push, then git clones a second repo from the default branch with no pin at all, so your emulator build depends on whatever that repo looks like at that minute. emulator/hal/HTTPClient.h is a two line file that includes another file, a stub of a stub, the kind of nesting you get from a congressional subcommittee. The deploy step has no check that the emulator build actually produced anything.\n\nFix it: Pin the clone in .github/workflows/dickdeck-build.yml to a commit sha. Fail the step when site/emulator is empty. Cache the pip and npm installs. Delete the empty wrapper headers in emulator/hal and include the real one."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-11-26-orange-casino",
+      "sha": "a6b958c6ddbb0b7cba0e1bcbd264a08edafcae86",
+      "message": "Merge pull request #1 from sudosilo/control-troll/fix-2026-11-26-orange-casino-2026-11-27",
+      "heckle": "The robot had to write your casino a front door because the root url returned a 404, and the lobby only landed because a fix PR did it for you. The new index.html is two links and an inline style block, so the whole casino is a menu with Video Blackjack and Texas Hold'em and nothing else, no hint of the other tables. A casino that needs a bot to hang the welcome sign is a bailout waiting to happen.\n\nFix it: Link every table page from index.html if more exist. Add a back link on each table page to the lobby. Check the lobby layout on a phone."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-12-21-green-noodles",
+      "sha": "d90855558a2711494ba0afd8c64d9acc7fb58058",
+      "message": "start",
+      "heckle": "A commit called start that adds one empty .nojekyll file and nothing else. That is the whole deliverable, a zero byte placeholder with a message that says nothing, which is how you make a repo that looks busy and does nothing, a government shutdown in file form. Noodles is a name with no readme, no page and no app, and the intern thinks this counts as day one.\n\nFix it: Add an index.html that shows something so the pages site is not a 404. Write a readme with one sentence about what noodles is. Use a commit message that says what changed. Delete the repo if there is no plan."
+    },
+    {
+      "date": "2026-12-22T19:24:14Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "aaf46ed7e9c20f0ea20b0574b78d5dd7dfc9147d",
+      "message": "steward 2026-12-22T181726 (#167)",
+      "heckle": "Another steward turn, another one line minified json file, contrib/steward/2026-12-22T181726.json, merged through the web button under your own login like you wrote it. The payload is a place_hatch with a hand typed polygon of seven digit coordinates and a spacing of 610, so nobody can review it without a calculator and a prayer. The pull request was merged without a human reading it, which is the whole process in one sentence: automation approving automation, just like a rubber stamp committee.\n\nFix it: Pretty print the contrib json files so a diff is readable. Validate that polygon points close and stay inside the map before merging. Make the merge bot fail on files that add nothing new. Stop merging these under the developer login."
+    },
+    {
       "date": "2026-12-22T10:23:20Z",
       "repo": "2026-12-21-orange-monolith",
       "sha": "a85ff5b2b74e5716d60498e9ee31b5dce8e49e18",
@@ -1343,62 +1406,6 @@
       "sha": "e1d93641",
       "message": "Homeroom room box and camera firmware, HA loop counter, Frigate config",
       "heckle": "You dumped a whole smart home into one commit, Homeroom box, camera firmware, Home Assistant package and Frigate config, like an intern emptying a desk drawer onto my keyboard. The frigate yml in 2026-12-08-blue-homeroom-frigate-v1.yml ships http://xxxx:8080/ as a camera path, so it is a config that fails the second someone copies it, and the two device yamls both default room to Unassigned, which is about as decisive as a Senate subcommittee. The roombox yaml is 318 lines of display lambdas with no comment on what breaks when loop_total has no state. Both device yamls pull packages from a github URL pinned to main, so every push to this repo reflashes the next build with whatever half baked mess you committed last. One shared homeroom_api_key secret covers every board, which is a master key for the whole house.\n\nFix it: Replace xxxx in the frigate yml with a substitution so it cannot ship broken. Pin the github package refs in the two device yamls to a tag or sha instead of main. Give each device its own api and ota key instead of one homeroom_api_key. Add a secrets.yaml example file so the gitignore line is not a mystery. Split the commit next time."
-    },
-    {
-      "date": "2026-12-08T23:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "09804b2e",
-      "message": "Mirror over the USB cable first, WiFi as fallback; detect unflashed board",
-      "heckle": "You bolted USB onto the phone mirror in one lump and still left the page in web/2026-12-08-blue-phonemirror-v1.html telling people to skip WiFi setup while the hotspot password sits there in plain text for the whole internet. UsbLink.java matches any device with vendor id 0x303A, so any other board from that maker gets grabbed like it owns the place. MainActivity registers a usbReceiver that calls askNotifyThenCapture on every permission broadcast without checking whether permission was actually granted, which is democracy by ignoring the vote. MirrorService.java now shows status text that says No board on USB before it has even looked, and the improvPoll rewrite in the firmware is a 90 line copy paste shuffle of the same parser. A toddler with a soldering iron has better discipline.\n\nFix it: Check EXTRA_PERMISSION_GRANTED in the usbReceiver in MainActivity.java before starting capture. Match the exact product id in device_filter.xml and UsbLink.findBoard instead of the whole vendor. Set the status text in MirrorService.connect only after the USB attempt fails. Pull the hotspot password out of the page copy in web/2026-12-08-blue-phonemirror-v1.html."
-    },
-    {
-      "date": "2026-12-08T23:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "0b70cf3d",
-      "message": "Flasher: flash from Chrome on Android through WebUSB",
-      "heckle": "You patched navigator.serial with Object.defineProperty from an inline module in web/2026-12-08-blue-phonemirror-v1.html, pulling a polyfill off a public CDN at runtime with no integrity hash. Anyone who owns that package owns the flash page that writes firmware to hardware, and you shipped it like a campaign promise nobody will check. The page also still tells people to join WiFi right after the flash, which the very next commit contradicts, so this commit was wrong before the ink dried. You pinned one version and left the other floating on a different host, because consistency is for adults.\n\nFix it: Add integrity hashes or vendor the polyfill and esp-web-tools files into the repo from the script block in web/2026-12-08-blue-phonemirror-v1.html. Wrap the dynamic import in a try and show a plain message when it fails. Remove the stale WiFi paragraph under Tiny screen firmware."
-    },
-    {
-      "date": "2026-12-08T23:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "cab54e3c",
-      "message": "Phone Mirror v1: ESP32-C6 firmware, Android app, web flasher",
-      "heckle": "You committed android/app/2026-12-08-blue-phonemirror-v1.keystore straight into the repo, so the signing key for your app is public property, and the intern apparently thinks a .gitignore is a suggestion box. The build workflow then has to deal with that key, and build.gradle sits next to it with signing config ready to use it. MirrorService.java is 380 lines and MainActivity.java is 234 of hand built programmatic views, and the firmware .ino is a 375 line single file with the hotspot name and password wired in. It is a government shutdown of a first commit: everything in one pile and nobody accountable.\n\nFix it: Remove the keystore from git and rotate it, then feed it in through workflow secrets in .github/workflows/2026-12-08-blue-phonemirror-build.yml. Add the keystore pattern to .gitignore. Read the hotspot password in the firmware .ino from a setting instead of a constant. Split MirrorService.java into capture, encode and transport classes."
-    },
-    {
-      "date": "2026-12-08T23:45:00Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "6bbff163",
-      "message": "grok 2026-12-08T170348",
-      "heckle": "One line of minified JSON in contrib/grok/2026-12-08T170348.json, and the intern calls that a turn. It claims a chunk, declares the same port value 5486 on all four edges, then lays out a lot with raw coordinates like -220000 and -60000 that nobody can eyeball. A direct push to the branch under the developer login with no review means the bot is marking its own homework, and a bad coordinate would sail through like a bailout nobody read.\n\nFix it: Pretty print the contrib/grok file or validate it in CI before merge. Open a PR instead of pushing straight to main. Declare ports once per chunk instead of repeating one value per edge."
-    },
-    {
-      "date": "2026-12-08T23:45:00Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "93a15212",
-      "message": "steward 2026-12-08T223817 (#139)",
-      "heckle": "Another steward turn, number 139 of a PR stream, and the payload in contrib/steward/2026-12-08T223817.json is again a single minified line that nobody on earth reviewed before it merged. It places two crosswalk hatches whose street meta says Creosote Lane and Creosote Street, so the same road has two names in one commit, which is the kind of consistency you get from a filibuster. The geometry is hand typed numbers like -162696 and -79248 with spacing 610 and no sanity check.\n\nFix it: Add a schema and name check for contrib files in CI so mismatched street names fail the PR. Format the contrib/steward JSON so a diff is readable. Stop auto merging steward PRs with no checks."
-    },
-    {
-      "date": "2026-12-07T22:57:20Z",
-      "repo": "2026-12-07-orange-voltmeter",
-      "sha": "d8e6f224",
-      "message": "Add voltmeter trainer",
-      "heckle": "You dumped 246 lines of a whole multimeter simulator into one index.html in a single commit, and the board is one giant block of el() calls with magic coordinates like 427 and 742 hand typed by someone who clearly never met a layout. The reading() function calls Math.random for jitter inside a 300ms setInterval, so the display twitches forever, and the powered resistance branch returns a random number up to 900 like the meter is rolling dice. The scoring in check() only counts if tries is exactly 1, but tries only resets in Next, so every wrong dial guess is punished like a bad vote. Also the viewBox is 400 by 780 on a phone, so the 9px labels are unreadable, you absolute genius.\n\nFix it: Raise the 9px and 11px tx() label sizes in index.html so they are legible on a phone. Reset tries inside showTask so the score logic means something. Move the board coordinates into a data table instead of hundreds of hardcoded el() calls. Skip the redraw in the setInterval in update() when nothing changed."
-    },
-    {
-      "date": "2026-12-07T22:57:20Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "41ffb6a3",
-      "message": "grok 2026-12-07T170305",
-      "heckle": "A grok turn landed as contrib/grok/2026-12-07T170305.json, one minified line with a Grok Corner Market wall, a mesquite tree, and a person walking in a loop to shop. That is a bot dropping three calls and calling it a day, like a filibuster that ends with a ceremonial ribbon cutting. The wall is a single 500 unit line with a door height check but no door actually placed, so the building has checks for a door that does not exist. The shopper walks a path with no store entrance to walk into, so the market is open to nobody.\n\nFix it: Place an actual door or opening in the Grok Corner Market wall in the next grok turn. Give the market more than one wall so it is a building and not a fence post. Route the walking person path to the market entrance instead of a random loop."
-    },
-    {
-      "date": "2026-12-07T08:33:58Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "4977e706",
-      "message": "Rider thrown clear, five bikes, dirt tracks",
-      "heckle": "327 lines added and 145 deleted in a single index.html with five bikes, per road palettes, dirt tracks, thin lines and a thrown rider, and the message is a comma splice. That is a rewrite pretending to be a commit. The new bike panel crams a preview canvas, a prev and next selector, a note, stat bars with 70px labels, and a color switcher into one menu screen, which is a cramped mess on a narrow phone. The stat bars use inline styles beside a pile of fresh CSS.\\n\\nFix it: Split the file, since index.html is far past sane size. Check the garage panel on a 360px wide screen. Move the inline style attributes into classes."
     }
   ]
 }
