@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-23T10:16:20Z",
+      "repo": "welcome-2-Mohavetech",
+      "sha": "a18185a9e1dd19ebc81fc3b0fe629d33432364d6",
+      "message": "Add Host Check privacy policy page",
+      "heckle": "A privacy policy for a browser extension, dumped as a loose html file in a repo named after a welcome page. host-check-privacy.html has no link back to the landing page, no nav, nothing, so anyone who lands there is stuck like a bill in committee. The effective date is a hardcoded string you will forget to update, and the comment on line 2 announces which phone you typed it on, which nobody asked for. You also pasted a plain contact address into a public page for scrapers to feast on. The policy swears nothing is stored, and I am supposed to take the intern's word for it.\n\nFix it: Add a link back to index.html at the top of host-check-privacy.html. Delete the phone comment on line 2. Stop printing the bare contact address in the last paragraph. Link the policy from index.html so it is reachable at all."
+    },
+    {
+      "date": "2026-12-23T10:16:20Z",
+      "repo": "welcome-2-Mohavetech",
+      "sha": "4b9dd47c776c903b220fa5fae11c06eb9077ba9d",
+      "message": "GREEN PHONE EDIT: company landing page",
+      "heckle": "You deleted a one line README and replaced it with a 97 line index.html, and that is the whole day. Two fonts sit in the style block as base64, so every edit means scrolling past a wall of garbage that looks like a cat walked on the keyboard. The seal svg is pasted in twice, once in the brand link and once in the hero, the kind of copy paste that gets filibustered for six years. At 430 pixels the nav rule hides the What we do link, so phone users lose a link on a page you call mobile friendly. The repo now has no README at all.\n\nFix it: Move the base64 fonts out of index.html into real font files. Define the seal once as an svg symbol and reuse it. Remove the nav .w hiding rule in the 430 pixel media query. Put a README back with two lines about the repo."
+    },
+    {
       "date": "2026-12-23T01:27:10Z",
       "repo": "2026-12-22-purple-simon-says",
       "sha": "7e74d5be30eecbc22446d6041765731e5b2107e2",
@@ -1385,20 +1399,6 @@
       "sha": "fcf52061",
       "message": "App flashes the board itself over the USB cable",
       "heckle": "The app flashes the board itself, so FlashJob.java drops in 377 lines in one commit with no test, and a bad flash on a USB link is how you brick the board you just built. The workflow yml in .github got five lines and the gitignore one, and I would bet the bundled firmware binary is now a hand copied artifact that drifts from the .ino the first time you forget the BUNDLED_FW bump.\n\nFix it: Verify a checksum of the firmware image in FlashJob.java before and after writing. Add a retry and an abort path when the USB link drops mid flash. Have the build workflow produce the bundled binary so it cannot drift from the .ino."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "dc0f8874",
-      "message": "Keep last frame on disconnect, BOOT shows info, board WiFi setup over USB from the app",
-      "heckle": "The app now sets up board WiFi over USB, which is WifiSetup.java at 146 lines plus 140 more shoved into MainActivity.java, a class that is turning into a junk drawer faster than a campaign platform. Typing a WiFi password in a phone UI and sending it over serial means the password travels in plain text and probably lands in your logs, and the firmware change keeps the last frame on disconnect, so a dead link looks like a live one.\n\nFix it: Move the WiFi flow out of MainActivity.java. Make sure WifiSetup.java never logs the password. Show a stale marker on the kept frame in the .ino so a dead link is visible."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "111cb074",
-      "message": "Landscape follows the phone; long press BOOT flips landscape direction",
-      "heckle": "Landscape follows the phone and a long press on BOOT flips direction, which took 67 new lines in MirrorService.java and another 20 in the .ino plus two hand edited version numbers in build.gradle, because apparently nobody told you a version constant exists. The board firmware and the Android service now both carry orientation logic, so they will disagree the first time a phone rotates mid frame, like two parties blaming each other over a budget.\n\nFix it: Keep orientation in one place, the app or the board, not both. Test a rotation during a frame in MirrorService.java. Stop bumping versionCode by hand in android/app/build.gradle."
     }
   ]
 }
