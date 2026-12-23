@@ -1015,6 +1015,46 @@
    "outcome": "needs decision",
    "pullRequest": null,
    "note": "Live app is still RDSS V3 with no push since 12-06, so the developer must set the new spec."
+  },
+  {
+   "date": "2026-12-23",
+   "app": "snapshot-engine-pied",
+   "kind": "down",
+   "outcome": "test fixed",
+   "pullRequest": "https://github.com/sudosilo/control-troll/pull/14",
+   "note": "The /health url from apps.json never replaced the root check because the merge matched only on identical url, so the merge now matches on name too."
+  },
+  {
+   "date": "2026-12-23",
+   "app": "2026-11-26-orange-bingo",
+   "kind": "test-failing",
+   "outcome": "test fixed",
+   "pullRequest": "https://github.com/sudosilo/control-troll/pull/13",
+   "note": "The generic renders check needed 20 characters of text and this small screen has fewer, so the minimum is now 5."
+  },
+  {
+   "date": "2026-12-23",
+   "app": "2026-12-01-orange-pressparts",
+   "kind": "test-failing",
+   "outcome": "test fixed",
+   "pullRequest": "https://github.com/sudosilo/control-troll/pull/13",
+   "note": "The generic renders check needed 20 characters of text and this small screen has fewer, so the minimum is now 5."
+  },
+  {
+   "date": "2026-12-23",
+   "app": "2026-12-01-orange-webpath",
+   "kind": "test-failing",
+   "outcome": "test fixed",
+   "pullRequest": "https://github.com/sudosilo/control-troll/pull/13",
+   "note": "The generic renders check needed 20 characters of text and this small screen has fewer, so the minimum is now 5."
+  },
+  {
+   "date": "2026-12-23",
+   "app": "mary-jane-man",
+   "kind": "test-failing",
+   "outcome": "needs decision",
+   "pullRequest": null,
+   "note": "Live URL still serves the Vercel Stumbler page and no sudosilo repo matches, so the developer must redeploy the maze game or remove the link and spec."
   }
  ]
 }

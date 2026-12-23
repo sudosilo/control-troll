@@ -1,1 +1,2 @@
 2026-12-05 fixer. Found it: this host is the live deploy of the signal-snapshot-backend repo (signal-snapshot's index.html uses it as SIGNAL_API). Root 404s, /health returns 200. Control Troll PR 7 adds the /health url to apps.json. Earlier notes saying no repo matches are wrong.
+2026-12-23 fixer. The apps.json /health entry (PR 7, merged) did not stop the root check failing because of the url-only override in check.js; PR 14 fixes the merge.
