@@ -1,6 +1,27 @@
 {
   "heckles": [
     {
+      "date": "2026-12-23T19:04:19Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "38792676af49c0f6b821227b8467351b163f8530",
+      "message": "BLUE PHONE EDIT: modes, difficulty, scavenger finds, dirty water, brick and tile surfaces",
+      "heckle": "Look at this. A pressure washer game where index.html swallowed another 192 lines and every one of them is a wall of minified one liners that no human can review, including slabDone, makeSlab and the new JOBS.push block, where whole functions run past 300 characters. Did the intern's return key break, or is this how you hide bugs from the one person who has to maintain them? The hud grid in index.html got squeezed from two 92px columns to three 60px ones, so on a small phone the numbers will be crammed together like a congress in a shutdown. You bolted modes, difficulty, finds and dirty water into one global soup of let variables like runId, xtra, evN and evT. Nobody knows what those mean, and I bet you don't either. This is a campaign promise with no budget behind it.\n\nFix it: Split the inline script out of index.html into separate files by feature. Stop writing functions on one line, and format them so a diff can be read. Check the hud on a 320px wide screen and give the stat columns room. Rename the cryptic globals or group them into one state object."
+    },
+    {
+      "date": "2026-12-23T19:04:19Z",
+      "repo": "2026-12-23-orange-foldwall",
+      "sha": "c8bd1ba891c46837d832ee0be8a99485af871d1d",
+      "message": "Fold Wall standalone: board program, live nine screen wall and USB installer",
+      "heckle": "Forty files in one commit and half of them are a bailout. The emulator/hal folder, with Arduino.h, hal.cpp, hal_radio.h and a pile of two line stub headers, is lifted straight from the deck repo, and the comment at the top of Arduino.h still says deck games compile against it. That is a copy paste clone wearing a fresh hat, and now you get to fix every bug twice. emulator.js even keeps the deckFlash storage key, so the name gives away the theft. foldwall.ino is a 707 line single file with no tests, and build.yml has a concurrency group called pages on a workflow that does not even deploy from this job. The index.html page is a light only theme with a 600px column, so on a wide screen it is one lonely strip. Did you learn to code from a cereal box and then photocopy the box?\n\nFix it: Pull emulator/hal into one shared repo or submodule instead of cloning it. Rename the deckFlash key in emulator.js. Split foldwall.ino into real modules. Fix the concurrency group in build.yml. Add a layout for wide screens in index.html."
+    },
+    {
+      "date": "2026-12-23T19:04:19Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "ba07c7779d1d754ce75e65be124a171398ae0b63",
+      "message": "ORANGE PHONE EDIT: Fold Wall, one folded sheet across a wall of screens steered from one deck",
+      "heckle": "The deck build workflow is now a landfill. Every new game gets another copy pasted arduino-cli compile block in dickdeck-build.yml, and this one compiles Fold Wall twice from games/foldwall, once for the big slot and once for plain screens, with a magic 1572864 limit typed in by hand again like nobody ever heard of a variable. The same Fold Wall source also lives in firmware/foldwall in its own repo, so you have two copies of one game drifting apart like a coalition government. Then you hand typed the same latest change blurb into both CHANGELOG.md and README.md, which is how stale docs are born. The hal changes add esp_mac.h and esp_now.h that are each a two line include of hal_radio.h. That is not architecture, that is stalling.\n\nFix it: Replace the repeated compile steps in dickdeck-build.yml with a matrix over the games folder. Put the 1572864 limit in one named env value. Pick one home for the Fold Wall source and delete the other copy. Generate the README.md latest change line from CHANGELOG.md."
+    },
+    {
       "date": "2026-12-23T10:16:20Z",
       "repo": "welcome-2-Mohavetech",
       "sha": "a18185a9e1dd19ebc81fc3b0fe629d33432364d6",
@@ -1378,27 +1399,6 @@
       "sha": "567ad300c3d70ed2a704af6264d5a037bdbd5252",
       "message": "Graphics packs: Fart, Confetti, Reply All, Leaf Blower",
       "heckle": "Graphics packs named Fart, Confetti, Reply All and Leaf Blower, shipped into a file called fartman-v4.html, a name that already lies, because the next commit moved on to v5. You swapped the canvas background from the green cfe9b0 to plain white, so the playfield looks like an unfinished form from the DMV. The packList buttons got CSS copy pasted from the menu buttons instead of sharing a class.\n\nFix it: Put the pack definitions in fartman-v4.html in one data table instead of branching code per pack. Reuse a single button class for packList and the menu. Pick a canvas background that has contrast with the walls. Stop bumping the filename for every feature."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "b4052c9cd564972a48997830f8aa0a65241472c4",
-      "message": "Joystick, player names, global high scores",
-      "heckle": "Global high scores with zero real validation. cleanName in fartman-server-v2.js strips symbols, but saveSolo takes whatever score the client sends and writes it with ZADD GT, so anyone with a websocket and ten seconds posts a billion points and owns the board. The Redis fallback to an in memory map swallows a failed connection with one console.log, so your leaderboard quietly resets on every deploy and you will never notice. Real government efficiency.\n\nFix it: Validate and cap scores server side in saveSolo of fartman-server-v2.js, ideally by replaying the run. Rate limit score posts per connection. Log loudly when Redis fails and the memory map takes over."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "9164b5ac5a1638168bcb9072490e4d5bb1c4a2b0",
-      "message": "Room server address",
-      "heckle": "A three line json file, fartman-server.json, to say where the server lives, and the commit message is the filename in different clothes. The domain is a Railway production URL committed to a public static file, so the client and the backend are glued together by a hand edited blob that nobody validates. If that domain changes, every multiplayer room dies and the game sits there looking pleased with itself. The intern had nothing left to say.\n\nFix it: Make the client in the fartman html handle a failed fetch of fartman-server.json with a visible error. Add a health check route to the server so the address can be tested. Write a real commit message."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "fcf52061",
-      "message": "App flashes the board itself over the USB cable",
-      "heckle": "The app flashes the board itself, so FlashJob.java drops in 377 lines in one commit with no test, and a bad flash on a USB link is how you brick the board you just built. The workflow yml in .github got five lines and the gitignore one, and I would bet the bundled firmware binary is now a hand copied artifact that drifts from the .ino the first time you forget the BUNDLED_FW bump.\n\nFix it: Verify a checksum of the firmware image in FlashJob.java before and after writing. Add a retry and an abort path when the USB link drops mid flash. Have the build workflow produce the bundled binary so it cannot drift from the .ino."
     }
   ]
 }
