@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-23T01:27:10Z",
+      "repo": "2026-12-22-purple-simon-says",
+      "sha": "7e74d5be30eecbc22446d6041765731e5b2107e2",
+      "message": "Teeny Simon Says",
+      "heckle": "Another single index.html dumped on my desk, 283 lines, like the intern thinks a repo is a junk drawer. Every size in the CSS is calc(var(--u)*something), so one bad --u and the whole layout collapses like a coalition government. The onMotion() function totals yaw twice with both axis orders because, and I quote the comment, browsers disagree, which is a guess dressed up as engineering. askMotion() wraps DeviceMotionEvent.requestPermission in an empty catch, so when iOS says no the player gets silence and a dead game. There is no README either. Can you actually read your own phone sensors, or did you just shake the thing until it worked?\n\nFix it: Show a visible message in askMotion() in index.html when permission is denied instead of the empty catch. Add a plain tap fallback for people without motion sensors. Pick one axis order in onMotion() after testing and delete the double yaw guess. Add a README.md with how to play."
+    },
+    {
+      "date": "2026-12-23T01:27:10Z",
+      "repo": "2026-12-22-green-orange-sports-ball",
+      "sha": "bb757f44b33e2de1d4b270c2b2ad205d7c4cabf3",
+      "message": "GREEN PHONE EDIT: Orange Sports Ball first version",
+      "heckle": "Two hundred ninety lines of index.html and the intern deleted the only line in README.md like a man bailing out of a burning budget bill. The whole game is a pile of one line functions that read like a filibuster transcript, tone() and noise() and say() crammed together so tight nobody sane will ever debug them. The say() function calls speechSynthesis.cancel() and then speaks every shout, so a dunk streak turns your phone into a hostage negotiator. The claude:search meta tag is a whole advertising brochure stuffed into the head like a campaign promise. Did a cereal box teach you to leave a GREEN PHONE EDIT comment in two places and call that documentation?\n\nFix it: Restore a real README.md with controls and a one line description. Split the dense audio and say() code in index.html into readable lines and drop the speechSynthesis.cancel() spam or throttle it. Delete the pasted meta description or cut it to one sentence."
+    },
+    {
       "date": "2026-12-22T19:24:14Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "6f9968a6c62960a3c001de5340cfac62feebd0cf",
@@ -1385,27 +1399,6 @@
       "sha": "111cb074",
       "message": "Landscape follows the phone; long press BOOT flips landscape direction",
       "heckle": "Landscape follows the phone and a long press on BOOT flips direction, which took 67 new lines in MirrorService.java and another 20 in the .ino plus two hand edited version numbers in build.gradle, because apparently nobody told you a version constant exists. The board firmware and the Android service now both carry orientation logic, so they will disagree the first time a phone rotates mid frame, like two parties blaming each other over a budget.\n\nFix it: Keep orientation in one place, the app or the board, not both. Test a rotation during a frame in MirrorService.java. Stop bumping versionCode by hand in android/app/build.gradle."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "e1431cde",
-      "message": "Find the board on home WiFi: board reports its address over USB, app scans the network",
-      "heckle": "You wrote a scan that makes the app hunt for the board on home WiFi, and the board in 2026-12-08-blue-phonemirror-v1.ino now prints its IP over USB, so the app finally learns what a phone book is. Fine. But MirrorService.java still cuts the discovery window from 3500 to 2000 ms with a bare magic number, a coin flip dressed up as tuning, and the versionCode, versionName, BUNDLED_FW and FW_VERSION are four separate hand edited numbers in three files. Miss one and a board never gets reflashed.\n\nFix it: Move the discovery timeout in MirrorService.discover to a named constant. Make the .ino FW_VERSION and MainActivity BUNDLED_FW come from one source. Check that rememberIp handles a hello of 0 instead of storing it as an address."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-phonemirror",
-      "sha": "cec27865",
-      "message": "SCREENS menu: board IDs, wall mode with synced flips, same-on-every-board broadcast, Rainbow Run drawn on the boards",
-      "heckle": "Five commits in one night on an ESP32 screen mirror, and each one is a grab bag. The wall mode commit cec27865 adds Boards.java at 275 lines and 194 more lines of runWall in MirrorService.java, with exception handlers that swallow everything and say nothing, like a politician at a hearing. The network scan loops i from 1 to 254 on the subnet one address at a time, the wall protocol blasts unauthenticated UDP at port 8688 so anyone on the WiFi can drive your screens, and MainActivity.java grew 200 lines of menu code in one go. The version bumps in build.gradle and BUNDLED_FW are hand edited every commit, which you will forget the one time it matters. The signing keystore is still sitting in android/app, which I already told you was a disaster.\n\nFix it: Log something inside the empty catch blocks in Boards.java and runWall. Scan the subnet in parallel with a short timeout or use the board's own beacon instead of the 1 to 254 loop. Add a shared token to the WALL_PORT packets. Pull the menu code out of MainActivity.java into its own class. Remove the keystore from android/app and rotate it. Derive version numbers from one place."
-    },
-    {
-      "date": "2026-12-09T11:45:00Z",
-      "repo": "2026-12-08-blue-homeroom",
-      "sha": "e1d93641",
-      "message": "Homeroom room box and camera firmware, HA loop counter, Frigate config",
-      "heckle": "You dumped a whole smart home into one commit, Homeroom box, camera firmware, Home Assistant package and Frigate config, like an intern emptying a desk drawer onto my keyboard. The frigate yml in 2026-12-08-blue-homeroom-frigate-v1.yml ships http://xxxx:8080/ as a camera path, so it is a config that fails the second someone copies it, and the two device yamls both default room to Unassigned, which is about as decisive as a Senate subcommittee. The roombox yaml is 318 lines of display lambdas with no comment on what breaks when loop_total has no state. Both device yamls pull packages from a github URL pinned to main, so every push to this repo reflashes the next build with whatever half baked mess you committed last. One shared homeroom_api_key secret covers every board, which is a master key for the whole house.\n\nFix it: Replace xxxx in the frigate yml with a substitution so it cannot ship broken. Pin the github package refs in the two device yamls to a tag or sha instead of main. Give each device its own api and ota key instead of one homeroom_api_key. Add a secrets.yaml example file so the gitignore line is not a mystery. Split the commit next time."
     }
   ]
 }
