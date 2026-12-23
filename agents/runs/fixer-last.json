@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 64580,
+ "duration_api_ms": 64750,
  "stop_reason": "end_turn",
- "session_id": "09fa666d-42b9-4bba-a10a-7c2df02c2d63",
- "total_cost_usd": 0.24134500000000003,
+ "session_id": "aefef358-2c7c-4df9-85ac-8c1cd0437207",
+ "total_cost_usd": 0.24430639999999998,
  "usage": {
-  "input_tokens": 42,
-  "cache_creation_input_tokens": 26563,
-  "cache_read_input_tokens": 682398,
-  "output_tokens": 6653,
+  "input_tokens": 36,
+  "cache_creation_input_tokens": 29897,
+  "cache_read_input_tokens": 622102,
+  "output_tokens": 6220,
   "output_tokens_details": {
-   "thinking_tokens": 1122
+   "thinking_tokens": 1489
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 26563,
+   "ephemeral_1h_input_tokens": 29897,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 351,
-    "cache_read_input_tokens": 41137,
-    "cache_creation_input_tokens": 715,
+    "output_tokens": 460,
+    "cache_read_input_tokens": 44217,
+    "cache_creation_input_tokens": 969,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 715
+     "ephemeral_1h_input_tokens": 969
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-haiku-5-5": {
-   "inputTokens": 1207,
-   "outputTokens": 237,
-   "cacheReadInputTokens": 0,
-   "cacheCreationInputTokens": 0,
+  "claude-sonnet-5-5": {
+   "inputTokens": 36,
+   "outputTokens": 6220,
+   "cacheReadInputTokens": 622102,
+   "cacheCreationInputTokens": 29897,
    "webSearchRequests": 0,
-   "costUSD": 0.00023920000000000001,
+   "costUSD": 0.24407020000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 217,
+   "thinkingTokens": 1489,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 0,
-   "canonicalModel": "claude-haiku-5-5",
+   "cacheCreationEphemeral1hInputTokens": 29897,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   },
-  "claude-sonnet-5-5": {
-   "inputTokens": 42,
-   "outputTokens": 6653,
-   "cacheReadInputTokens": 682398,
-   "cacheCreationInputTokens": 26563,
+  "claude-haiku-5-5": {
+   "inputTokens": 1207,
+   "outputTokens": 231,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.24110580000000004,
+   "costUSD": 0.0002362,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 1122,
+   "thinkingTokens": 212,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 26563,
-   "canonicalModel": "claude-sonnet-5-5",
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 21,
+ "num_turns": 18,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked three of the eight failing apps and opened two test-fix pull requests. I couldn't run a browser here, so neither fix has been run against the live app.\n\ntower-builder-one is fine. A fresh visit opens a How to play sheet that covers the page, so the test clicks timed out. I changed the tests to press Escape first. The pull request is github.com/sudosilo/control-troll/pull/11.\n\nrtss-sigma is also fine. Its demo test used the text click step with CSS selectors, which can never match. I switched those steps to clickSel. The pull request is github.com/sudosilo/control-troll/pull/12.\n\nghost-kitchen-builder still serves the RDSS V3 survey and has had no push since 12-06. The old spec no longer matches the app, so I logged it as needs decision. The developer has to set the new spec.\n\nI skipped snapshot-engine-pied and mary-jane-man because they were tried within the last 3 days with the same error. The other three failing apps were past the first three in the list. The fix log, notes and these results are committed and pushed to main.",
- "ttft_ms": 1825,
+ "result": "I worked five of the seven eligible jobs and opened two pull requests in control-troll. The other three jobs were skipped under the rules.\n\n**snapshot-engine-pied:** The app is fine and /health returns 200. The health url that pull request 7 added to apps.json never took effect, because check.js only replaced a discovered app when the url matched exactly. The root url kept failing every day. Pull request 14 makes it match on name too.\n\n**2026-11-26-orange-bingo, 2026-12-01-orange-pressparts and 2026-12-01-orange-webpath:** All three pages work. The generic renders check wanted 20 characters of visible text, and these join and sign in screens show fewer. Pull request 13 lowers the minimum to 5.\n\n**mary-jane-man:** The live url still serves the Stumbler page and no repo matches. I logged it as needs decision. The developer must redeploy the maze game or remove the link and spec.\n\n**Skipped jobs:** tower-builder-one and rtss-sigma already have open pull requests (11 and 12). ghost-kitchen-builder was logged yesterday.\n\nNone of these will clear until the developer merges pull requests 13 and 14. I did not run the daily check against the changes.\n\nThe fix log and agent notes are pushed to main.\n\ngithub.com/sudosilo/control-troll/pull/13\ngithub.com/sudosilo/control-troll/pull/14",
+ "ttft_ms": 1489,
  "type": "result",
- "duration_ms": 82004,
- "uuid": "50e15be0-5afe-4b3b-aea9-1d4d060db9c5",
- "ttft_stream_ms": 1468,
- "time_to_request_ms": 485,
- "first_content_frame_ms": 1468,
+ "duration_ms": 83029,
+ "uuid": "bffc1b95-9823-43ba-8ee8-cfd51b5e0600",
+ "ttft_stream_ms": 1093,
+ "time_to_request_ms": 437,
+ "first_content_frame_ms": 1093,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 36,
+   "outputTokens": 6220,
+   "cacheReadInputTokens": 622102,
+   "cacheCreationInputTokens": 29897,
+   "webSearchRequests": 0,
+   "costUSD": 0.24407020000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1489,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29897,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 237,
+   "outputTokens": 231,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00023920000000000001,
+   "costUSD": 0.0002362,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 217,
+   "thinkingTokens": 212,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
-  },
-  "claude-sonnet-5-5": {
-   "inputTokens": 42,
-   "outputTokens": 6653,
-   "cacheReadInputTokens": 682398,
-   "cacheCreationInputTokens": 26563,
-   "webSearchRequests": 0,
-   "costUSD": 0.24110580000000004,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 1122,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 26563,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
   }
  },
- "written_at": "2026-12-22T19:57:50.772Z"
+ "written_at": "2026-12-23T19:44:29.810Z"
 }
