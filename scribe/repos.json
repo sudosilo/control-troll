@@ -158,8 +158,8 @@
    "summary": "A field log with a map, receipts, mileage, and an Android app that tracks stops",
    "name": "Field Twin",
    "latest": {
-    "date": "2026-12-06",
-    "text": "The Field Twin Companion reads the truck through the OBD port over CAN bus: speed, engine speed, coolant, fuel and odometer where the car offers them, and it counts miles from the car's own speed. The phone app shows the car readings under the FT Companion switch and adds up car miles for each day. The CAN board is on GPIO19 and GPIO20 with power from GPIO18, and the accelerometer moved to GPIO23 and RXD with power from TXD. Speed and road roughness readings use the car's speed and the phone's position when the board has no GPS. The Companion firmware is now at build 15."
+    "date": "2026-12-23",
+    "text": "The server now keeps reconnecting to its data store after a restart. A new watch job checks the live app and opens an issue when it is down."
    }
   },
   "mohavetech-website": {
@@ -3002,8 +3002,8 @@
    "summary": "An Android app that records the screen, finds highlights, and edits clips",
    "category": "Tools",
    "latest": {
-    "date": "2026-12-22",
-    "text": "Added a front camera window that shows the player's reaction while an app records. Added ClipRig for Ubuntu, which records, cuts and restyles clips from the command line using the phone app's own code. The EDMIA bot now looks ahead one piece and starts over after a loss."
+    "date": "2026-12-23",
+    "text": "Added music videos to ClipRig for Ubuntu. It finds every beat of a whole song, plays your apps on that beat while filming them, lets visualizers hear the song, and cuts it all together on the beat. Added a setup script for headless servers."
    }
   },
   "2026-11-25-blue-manualrebuild": {
@@ -3316,8 +3316,8 @@
    "summary": "A top down strategy game with astronauts against aliens, wolves against coyotes, and squirrels.",
    "category": "Games",
    "latest": {
-    "date": "2026-12-04",
-    "text": "Created Snug Wars, a top down strategy game. Pick a matchup of astronauts against aliens, wolves against coyotes, or squirrels, then press Start. You spend gold to build structures and train units, and raids arrive in waves."
+    "date": "2026-12-23",
+    "text": "Snug Wars is easier to play on a phone. You can drag to scroll and pinch to zoom, tap a unit twice to select every unit of its kind on screen, and tap the ground to send an army to fight. Workers now gather gold and wood on their own, and the stuck worker bug is fixed. Maps no longer wall off the start, units no longer get trapped, builds no longer get boxed in, and the balance was tuned."
    }
   },
   "2026-12-04-blue-cydgame": {
@@ -3700,13 +3700,15 @@
   "2026-12-11-orange-highway": {
    "apps": [],
    "private": false,
-   "urls": [],
+   "urls": [
+    "https://sudosilo.github.io/2026-12-11-orange-highway/"
+   ],
    "name": "Highway",
    "summary": "A road builder game where you lay roads and signals to keep cars moving",
    "category": "Games",
    "latest": {
-    "date": "2026-12-11",
-    "text": "Created Highway, a road builder game. You lay roads for five dollars, upgrade them, add signals for thirty dollars, and bulldoze mistakes. Cars drive trips between buildings and pay you for each trip, while a rage meter tracks how angry the drivers get. When the round ends you can build again."
+    "date": "2026-12-23",
+    "text": "Every road now has a lane each way, so oncoming cars pass instead of locking up nose to nose. Cars stay out of a junction until there is room past it. The money, trips, anger and clock bar at the top is visible again. A building blinks red when its roads do not reach anywhere to go."
    }
   },
   "2026-12-11-orange-retailtherapy": {
@@ -3827,8 +3829,8 @@
    "summary": "A workshop for taking shirt designs from idea to print files and sellable packs.",
    "name": "Shirts",
    "latest": {
-    "date": "2026-12-20",
-    "text": "Added Rotisserie Chicken Merry-Go-Round as an idea: a rotisserie chicken as a chicken on a merry-go-round, going around in circles."
+    "date": "2026-12-23",
+    "text": "Redrew all 25 Nuke series shirts with a new billowing explosion, a gloved cartoon hand and new detailed objects, still three inks. The art now builds from designs/nuke, which replaces the older nuke scripts in designs."
    }
   },
   "2026-12-12-orange-retrolauncher": {
@@ -3937,8 +3939,8 @@
    "summary": "A handheld ESP32 game deck with a web installer that sends games to it over USB",
    "name": "Dick Deck",
    "latest": {
-    "date": "2026-12-21",
-    "text": "Added Bad Apple, a video player for the deck that plays a clip packed in by the site, silent because the deck has no speaker. The site has a new video picker. Added an Easy Mellow simulator on the site."
+    "date": "2026-12-23",
+    "text": "Added Fold Wall. One sheet of folded paper from the fold pattern generator runs across a wall of screens, and any deck with touch spins, tilts, stretches, sizes and folds it on all of them at once over ESP-NOW. Boards without touch get their own installer on the site."
    }
   },
   "2026-12-17-blue-broadside": {
@@ -4077,8 +4079,8 @@
    "summary": "A touch platformer starring a clumsy ninja who never dies",
    "name": "Blue Belt",
    "latest": {
-    "date": "2026-12-18",
-    "text": "Created Blue Belt, a touch platformer about a clumsy ninja. You can slide between the arrow pads without lifting a finger. Levels are now big and scroll, holding the jump button jumps higher, and walls can be climbed with wall jumps.\n"
+    "date": "2026-12-23",
+    "text": "Blue Belt got its big release update. There are now four worlds, the dojo, the rooftops, the laundry and the castle, with twenty four levels, sound, seven pairs of shoes that change how he moves and a title screen. It plays in portrait and landscape and on a desktop. A store package with covers, screenshots, videos and listing text was added."
    }
   },
   "2026-12-18-green-human-beatbox": {
@@ -4105,8 +4107,8 @@
    "summary": "A grid of tiny pixel cats that walk and recolor to redraw a video.",
    "name": "Cat Mosaic",
    "latest": {
-    "date": "2026-12-19",
-    "text": "Created Cat Mosaic. A grid of small cats walks and recolors itself to redraw a built-in cat or a video you load. You can pause it and change the grid size."
+    "date": "2026-12-23",
+    "text": "Cat Mosaic is now a game. The screen starts as static, your finger is a laser pointer, and the characters chase it into a hidden picture before time runs out. There are 155 characters to swap in as the pixels, or everybody at once, and any of them can be the picture. The original moving mosaic is under Watch, which now also turns static into objects."
    }
   },
   "2026-12-19-orange-tvwall": {
@@ -4287,8 +4289,8 @@
    "summary": "A cleaning game where your finger is the nozzle and hitting too hard scars the surface.",
    "name": "Pressure Washer Simulator",
    "latest": {
-    "date": "2026-12-22",
-    "text": "Added an endless sidewalk marathon mode with rocks, paint and overgrown grass."
+    "date": "2026-12-23",
+    "text": "Added job and hunt modes and a difficulty setting. Scavenger finds are hidden in the grime, and dirty water now runs downhill and stains what it dries on. New brick and tile surfaces bring jobs like a courtyard, a diner floor and a pool deck."
    }
   },
   "2026-12-21-orange-floorscrubber": {
@@ -4425,8 +4427,8 @@
    "category": "Tools",
    "summary": "A landing page for a small software company with a privacy page for a browser extension",
    "latest": {
-    "date": "2026-12-22",
-    "text": "Created the landing page. It says what the company makes, shows its work, and tells visitors how to get in touch."
+    "date": "2026-12-23",
+    "text": "Added a privacy policy page for Host Check, a browser extension that shows which hosting provider serves the site in your tab. Added a second privacy policy page, for a video upload tool."
    }
   },
   "2026-04-20-blue-dustdevil": {
@@ -4441,6 +4443,34 @@
    "latest": {
     "date": "2026-12-23",
     "text": "Renamed Looper to Dust Devil and moved it to GitHub Pages. Light theme by default with a dark switch. Eight loops play at once, with a mixer, effects, tempo and grid, notes in key, microphone pads, more sounds and grooves, undo and redo, saved loops and mix export. Songs save themselves, with backup and restore. Save Parts gives every loop as its own sound file in one zip. The app opens with no internet after the first visit, and private room codes join a shared band."
+   }
+  },
+  "2026-12-23-purple-pajamastanradio": {
+   "apps": [],
+   "urls": [
+    "https://sudosilo.github.io/2026-12-23-purple-pajamastanradio/"
+   ],
+   "private": false,
+   "name": "Pajamastan Radio",
+   "category": "Pajamastan",
+   "summary": "An internet radio station you run yourself, with a talking DJ and a desk page.",
+   "latest": {
+    "date": "2026-12-23",
+    "text": "Created Pajamastan Radio, an internet radio station you run yourself. Listeners get a page with a play button, a listener count and a volume slider. The owner gets a desk page to skip songs, make the DJ talk, add music and send the station to other streaming sites. A script now sends songs from a phone straight to the station."
+   }
+  },
+  "2026-12-23-orange-foldwall": {
+   "apps": [],
+   "urls": [
+    "https://sudosilo.github.io/2026-12-23-orange-foldwall/"
+   ],
+   "private": false,
+   "name": "Fold Wall",
+   "category": "Field and Equipment",
+   "summary": "A wall of small screens running one folded sheet, with a USB installer.",
+   "latest": {
+    "date": "2026-12-23",
+    "text": "Created Fold Wall as its own page. It shows a live wall of nine screens running one folded sheet, with touch on the middle one. A USB installer puts the board program on ESP32 boards with a screen, and you can set how many screens go across and down."
    }
   }
  }
