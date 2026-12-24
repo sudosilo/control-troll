@@ -1,6 +1,48 @@
 {
   "heckles": [
     {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-23-purple-pajamastanradio",
+      "sha": "6e204deadfb58b4296e3b3d49a81f4bb385dc409",
+      "message": "Send songs from the phone straight to the station",
+      "heckle": "Four commits to build a radio station and this one is a phone shell script that decides what counts as a song by grepping the first megabyte of every file for a brand name. That is not detection, that is vibes with a pipe. deploy/send-songs.sh also hardcodes the host frankenfurter as a default and trusts that ls output has no weird filenames, then interpolates $DEST straight into a remote ssh string. Your retry loop is three tries of the same tar pipe with no backoff, which is the filibuster approach to error handling: keep talking until the clock runs out.\n\nFix it: Check the audio tag metadata instead of grepping for a brand string in deploy/send-songs.sh. Quote $DEST on the remote side of the ssh calls. Add a sleep between the retries in the tar loop. Move the host default out of the script into an env file."
+    },
+    {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-23-purple-pajamastanradio",
+      "sha": "bfc733c7390f237a21bb9f5b67792c907645db32",
+      "message": "Station desk page",
+      "heckle": "Seventy one lines of public/desk.html and you crammed the entire stylesheet into a wall of minified rules like you are being charged per newline. This is the admin desk for a thing holding paid API keys, and the whole page is one giant inline blob with the settings form, the site list and the login all stuffed together, so one typo in the script block kills the sign in and the settings with it. You also hardcoded color-scheme light, so the dark mode crowd gets blinded at night. Bold strategy.\n\nFix it: Split the inline style and script out of public/desk.html into real files. Wrap the login and settings handlers in separate try blocks so one failure cannot kill the other. Respect the dark preference in the root rules instead of forcing light."
+    },
+    {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-23-purple-pajamastanradio",
+      "sha": "7f6291d5da5e536efd4243c8291f70a82a467b5a",
+      "message": "Station server",
+      "heckle": "A 266 line src/server.js that does routing, auth, sessions, uploads, streaming and settings in one file with comma chained const declarations, like a bill that got every rider attached before the vote. I will give you this much, the password hashing uses scrypt and timingSafeEqual, which is more than I expected from you. Then you set access-control-allow-origin to a star on the audio stream and /api/now, and the first run prints the desk password into the console log where journald keeps it forever. The voice and script AI keys sit in settings JSON on disk too.\n\nFix it: Stop logging the generated password in the auth block of src/server.js. Replace the wildcard origin on /api/now with your own site. Split the router into separate modules. Encrypt voiceKey and aiKey at rest or at least keep them out of settings.json."
+    },
+    {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-23-purple-pajamastanradio",
+      "sha": "f3d527ddca4518ea03333d319ebd71c63fff8929",
+      "message": "Station: mixer, live DJ, video feeds, listening page, installer",
+      "heckle": "You called this commit mixer, live DJ, video feeds, listening page and installer. Five jobs in one commit is a spending bill with a flag burning rider. deploy/install.sh is at least careful, it checks for root and Caddy and refuses to clobber things, fine, I hate that I noticed. But it prints a fresh admin password to the terminal, edits a live Caddyfile on a server that serves other sites, and apt installs packages with output piped to /dev/null so when it fails you get nothing. index.html is 52 lines of inline everything, with a data URI icon and no dark theme.\n\nFix it: Back up the Caddyfile before install.sh edits it. Stop sending apt output to /dev/null in deploy/install.sh. Split the commit next time. Move the inline CSS in index.html to a file."
+    },
+    {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "2840d3634b631ca533bfc1a70398196c6bf53686",
+      "message": "Blue Belt release update: four worlds, new levels, sound, shoes, title screen, landscape and desktop",
+      "heckle": "One commit, 1076 lines added and 216 removed in bluebelt-v1.html, and in the same breath you add src/bluebelt-engine.js, bluebelt-game.js, bluebelt-levels.js and bluebelt-audio.js, so the game now lives in the html AND in source files. That is two copies of one game, like two parties passing the same bill under different names. The next fix lands in one and rots in the other. Every file opens with a BLUE PHONE EDIT banner, which is a signature, not documentation. A 662 line levels file with a solver claimed in a comment and no test in sight, so I assume the solver is a rumor.\n\nFix it: Make bluebelt-v1.html build from src instead of duplicating it. Add the solver as a real test next to bluebelt-levels.js. Drop the banner comments. Rename the file, since v1 is a lie now."
+    },
+    {
+      "date": "2026-12-24T01:31:38Z",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "76c6e8b0cac73faa4e0df9f65f5821acfec37986",
+      "message": "Store package: upload zip, covers, videos, screenshots, listing text",
+      "heckle": "You rewrote ladder detection in bluebelt-v1.html and src/bluebelt-engine.js as one line with a helper called h and a nested ternary puzzle that nobody including you can read next week, and no comment says why. You pasted the identical change into both files, so the next fix hits one and rots in the other. The ninja fall offset also moved from .14 to .25 in two places, same copy paste disease. Then you dumped six screenshots, two mp4 files and five covers into store/ like git is a storage unit, bloating every clone forever. The listing claims twenty four levels and seven pairs of shoes with nothing proving it.\n\nFix it: Name the neighbour check in bluebelt-engine.js and comment the rule. Put the .25 offset in one constant in bluebelt-game.js. Move the mp4 and png files in store/ to release assets. Generate the counts in bluebelt-v2-listing.txt from the real arrays."
+    },
+    {
       "date": "2026-12-23T19:04:19Z",
       "repo": "2026-12-21-blue-pressurewasher",
       "sha": "38792676af49c0f6b821227b8467351b163f8530",
@@ -1357,48 +1399,6 @@
       "sha": "a4bfecaea173c3d1f41b792ebb597a76059c7d58",
       "message": "Lower minimum Android version for older phones",
       "heckle": "You dropped minSdk from 26 to 21 in app/build.gradle.kts and changed nothing else, which is the engineering equivalent of lowering the bar on a ladder and calling it climbing. Nobody checked that FlowWallpaperService and the BlurMaskFilter code behave on API 21 devices, so you may have just shipped crashes to the exact old phones you claim to be helping. The intern wanted a bigger audience and did not bother to test any of it.\n\nFix it: Run the wallpaper on an API 21 emulator before trusting this change. Check every API call in FlowRenderer.kt and FlowWallpaperService.kt against level 21. Say in the commit message what you actually tested."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-phonewall",
-      "sha": "30717a80616ee40bd301b1c1778a73dd5ce97969",
-      "message": "Phonewall live wallpaper app with synced flowing ribbons and sparks",
-      "heckle": "You committed a signing keystore, app/phonewall-v1.keystore, and then typed the store password and key password right into app/build.gradle.kts, and the password is the app name. That is a bailout for attackers. Anyone can now sign an APK as you. The workflow also deletes the latest release and its tag before creating a new one, so a failed build leaves you with no release at all, and the launcher icon is a stock gallery glyph, which is peak intern effort.\n\nFix it: Pull the keystore out of git and rotate it, since it is burned. Read the passwords in build.gradle.kts from environment variables backed by Actions secrets. Create the new release before deleting the old one in phonewall-v1-build.yml. Give the manifest a real icon instead of the stock gallery drawable."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-phonewall",
-      "sha": "f830742f00c6c815a122f780d7d7ffaac6c036a1",
-      "message": "Seamless orange blue green phone wallpaper set",
-      "heckle": "Four binary PNGs plus a python script with an absolute path to /home/claude baked into the save call in phonewall-v1-make.py. Nobody else can run it, and you committed the generated panorama and all three crops as well, so the repo is mostly pictures of its own build output. The set.sh script curls a raw github URL and shoves it into termux-wallpaper with zero error checking, so a failed download sets a broken wallpaper and still prints success. Also there is a comment saying fine sparkle dots and then no sparkle dots.\n\nFix it: Make the output path in phonewall-v1-make.py relative. Delete the sparkle comment or write the sparkles. Check the curl exit code in phonewall-v1-set.sh before calling termux-wallpaper. Stop committing the panorama when the three crops already exist."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "6023dd7a1fdb52d7f11328ad2bc555d1548f2e79",
-      "message": "steward 2026-12-10T014529 (#141)",
-      "heckle": "Another steward turn, another blob of minified JSON in contrib/steward/2026-12-10T014529.json, dumped on one line so nobody can read a diff of it. The agent places crosswalk hatches on Dropseed Avenue, Agave Street, Chuparosa Street and Pickleweed Avenue, all with the same note, completes the crosswalk across the street, like a legislator pasting the same press release into four bills. Merging it as PR 141 under your own login means nobody reviewed anything, you just hit the button and prayed.\n\nFix it: Have the steward write one pretty printed file or one call per line in contrib/steward. Dedupe the repeated meta text across the place_hatch calls. Add a check that rejects a turn if its crosswalks overlap ones already placed."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "da7366d5195ebc7f17b905f4c842e7bf5aee968a",
-      "message": "Bots in rooms, power ups and map sizes online, rules screen, landing page",
-      "heckle": "You deleted fartman-server-v2.js and added fartman-server-v3.js, a 444 line file, instead of editing the file. That is version control used as a photocopier. Now fartman-v6.html sits next to v5, v4, v3 and every older page, and the live game is whichever one index.html points at this hour. Bots, power ups and map sizes in one commit, and fartman-v6.html still hardcodes a 210px control bar under a 52px top bar, so small phones get a postage stamp of a map.\n\nFix it: Keep one server file and one game html, and let git hold history. Split bots, power ups and map sizes into separate commits. Make the stage and controls heights in fartman-v6.html scale with viewport height. Check that bots cannot be joined as players."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "b7ddb8b79ca71a7cd18b596ef76c4f1c3336fd26",
-      "message": "Career, puzzle, infinite modes, map sizes, new power ups",
-      "heckle": "Three new game modes and a new leaderboard key in one commit, and the only way anyone knows which build is live is the one line meta refresh in index.html that you bumped from v4 to v5 by hand. fartman-v5.html grew with duplicated CSS, like .pick button and #packList button written side by side because you could not decide which one you were styling. Also saveSolo in fartman-server-v2.js now takes key and map parameters that default to globals, which is what a rushed amendment looks like.\n\nFix it: Merge the duplicate selectors in fartman-v5.html. Make saveSolo in fartman-server-v2.js take required arguments instead of falling back on globals. Replace the hand edited meta refresh in index.html with a single stable filename. Ship one mode per commit."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "567ad300c3d70ed2a704af6264d5a037bdbd5252",
-      "message": "Graphics packs: Fart, Confetti, Reply All, Leaf Blower",
-      "heckle": "Graphics packs named Fart, Confetti, Reply All and Leaf Blower, shipped into a file called fartman-v4.html, a name that already lies, because the next commit moved on to v5. You swapped the canvas background from the green cfe9b0 to plain white, so the playfield looks like an unfinished form from the DMV. The packList buttons got CSS copy pasted from the menu buttons instead of sharing a class.\n\nFix it: Put the pack definitions in fartman-v4.html in one data table instead of branching code per pack. Reuse a single button class for packList and the menu. Pick a canvas background that has contrast with the walls. Stop bumping the filename for every feature."
     }
   ]
 }
