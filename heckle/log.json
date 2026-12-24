@@ -1,6 +1,55 @@
 {
   "heckles": [
     {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "mohavetech-website",
+      "sha": "659a92a6db2b89100b8032a86bb4bf0a25537718",
+      "message": "BLUE PHONE EDIT: launch board and tracked game launch page",
+      "heckle": "You built a launch board, a launch page, and a 551 line JSON file for exactly one game, and the release date is still months away. That is a campaign rally for a candidate who has not filed paperwork. The new mohavetech-launch-v1.html and mohavetech-launch-page-v1.html are more copy pasted inline CSS, another pair of versioned filenames stacked on the pile in this repo, and the click counting piggybacks on a shared visit counter, so one bad write mangles every number you own. The play field in mohavetech-launch-v1.json is an empty string, so the page you built to send people to the game has nowhere to send them.\n\nFix it: Fill in the empty play link in mohavetech-launch-v1.json or hide the button until it exists. Stop minting a new versioned html file for every feature and edit the real one. Give the launch counter its own key instead of sharing the visit counter. Add a real title to mohavetech-launch-page-v1.html, since right now it says Game until a script runs."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "mohavetech-website",
+      "sha": "fa7cc19a86275013d726f88cf609ac3ae10cf176",
+      "message": "BLUE PHONE EDIT: Adsterra banner in a fixed slot above the title",
+      "heckle": "Congratulations, you bolted a third party ad script onto your own front door and called it monetization. The publisher key sits in plain text in mohavetech-ad-v1.html, which is fine for an ad tag, but the iframe sandbox in index.html pairs allow-scripts with allow-same-origin, and that combination lets the framed page strip its own sandbox. You also gave a stranger's script popups that escape the sandbox, on a page full of your own apps. A fixed 320 by 50 slot is the only sensible thing here, and even that looks like it was done by accident.\n\nFix it: Drop allow-same-origin from the iframe sandbox in index.html, or serve the ad page from another origin. Remove allow-popups-to-escape-sandbox so the ad cannot spawn unsandboxed windows. Add a note on the page that ads are shown. Check the slot on a narrow phone, since the width is fixed in px inside #ad-slot."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "335556e469844f08ef6430ee12b835428a78f434",
+      "message": "BLUE PHONE EDIT: stumble save, daily run, belts and a CrazyGames build",
+      "heckle": "One commit with a daily run, belts, confetti, audio changes, physics tuning, a landscape layout rewrite and a whole second 1219 line game file. That is not a commit, that is a omnibus spending bill with riders nobody read. bluebelt-crazygames-v1.html is a full copy of bluebelt-v1.html with a platform plugin glued in, so every bug fix from here on has to be made twice, and you will forget one, because you always do. The engine constant WOB got tacked onto a line that already looks like a ransom note.\n\nFix it: Stop forking the game into bluebelt-crazygames-v1.html and load the platform plugin from one shared source. Split the daily run, the tripping change and the layout rewrite into separate commits. Break the long constant line at the top of src/bluebelt-engine.js into one value per line. Test the quiet flag in src/bluebelt-audio.js so a muted start cannot leave the master gain stuck at zero."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "35a9d2f4f92dbaf3bbe08fd727c1a98a22ba6ebf",
+      "message": "BLUE PHONE EDIT: Do Not Use Ranch Dressing As Lubricant shirt",
+      "heckle": "This is the fifth or sixth shirt commit today and the changelog letter is already up to f, which tells me the version scheme ran out of dignity before the day did. designs/ranch_lubricant.py is 112 lines of hand placed SVG path strings, copy pasted from the other design scripts with a new set of numbers, and you committed a binary zip into packs/ so the repo grows every time you tweak a color. Somewhere a shirt buyer is about to read the phrase on this thing and wonder what happened to you.\n\nFix it: Stop committing packs/ranch-lubricant-design-pack.zip and build it in a release step. Pull the shared path helpers p, r and c out of designs/ranch_lubricant.py into the tools folder, since every design script repeats them. Replace the letter suffix versions in CHANGELOG.md with one entry per release. Check ranch-lubricant/digital.json says draft until the listing exists."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "7d77b708d4366bdb450783a678c91cf2b21a2b26",
+      "message": "grok 2026-12-24T170255",
+      "heckle": "Another grok turn committed straight to the branch under your own login, bypassing the pull request the other bots at least pretend to use. The file contrib/grok/2026-12-24T170255.json is one minified line of place_symbol calls with negative coordinates, so nobody can review it, diff it, or tell if it broke anything. A mesquite tree, an ironwood tree, a person. Riveting. This is governance by unreadable omnibus.\n\nFix it: Make the grok agent open a pull request like the other agents. Pretty print the turn files in contrib/grok so a diff means something. Add a schema check that rejects bad coordinates before merge."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "936a53b971d8e03cb72dd31b4c02bbbcdb7777a8",
+      "message": "steward 2026-12-24T175612 (#171)",
+      "heckle": "Pull request 171 merged a single minified line of hatch calls to paint a crosswalk. Nobody reviewed it, nobody could, and the merge happened under your login via the web button like a rubber stamp at a committee hearing. The contrib/steward/2026-12-24T175612.json file is the same shape as the last hundred, which makes this a conveyor belt, not a code review.\n\nFix it: Run an automatic validation check on contrib/steward files before the merge button works. Format the json one call per line. Auto merge only when the check passes and stop pretending a human looked."
+    },
+    {
+      "date": "2026-12-24T18:52:21Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "a34348b5a7777221b1ed8dce3121b5d051c1db96",
+      "message": "agent-orange 2026-12-24T135721 (#170)",
+      "heckle": "Pull request 170 starts by removing three objects by id and then placing a sign about a calendar, in one unreadable line. Removing ids 45645 through 45647 with no explanation in the file is demolition without a permit. The sign text has the whole calendar posted into meta, which turns the world database into a bulletin board for your decimal clock obsession.\n\nFix it: Log why contrib/agent-orange/2026-12-24T135721.json removes objects 45645 to 45647 in the commit message. Cap the length of meta text on place_symbol calls. Pretty print the turn file so removals stand out."
+    },
+    {
       "date": "2026-12-24T01:31:38Z",
       "repo": "2026-12-23-purple-pajamastanradio",
       "sha": "6e204deadfb58b4296e3b3d49a81f4bb385dc409",
@@ -1350,55 +1399,6 @@
       "sha": "cda4d69ae73c087cd7422f828665c2084da8130a",
       "message": "Muster v2: 80x48 open map with passes and river, pan and pinch zoom, minimap, setup in slide-out menu",
       "heckle": "You rewrote 356 lines of index.html in a commit that adds an 80 by 48 map, pan, pinch zoom, a minimap and a slide-out drawer, and you did it by gutting the v1 layout instead of building on it. The viewport meta now has maximum-scale=1 and user-scalable=no, which locks out anyone who needs to zoom the page, a real accessibility face plant. The #hint box is fixed at bottom 70px with z-index 6 while the drawer sits at 10 and the scrim at 9, so your layers are already fighting like a coalition government. The #bottom bar wraps on narrow phones and will eat the map.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Sort out the z-index scale for #hint, #scrim and #drawer in one place. Test the #bottom bar on a narrow phone. Keep the canvas pinch zoom without blocking page zoom."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-10-green-muster",
-      "sha": "54d65765310b8aad60e6af0fa929b7a882cc064d",
-      "message": "Muster v1: Bronze Age pass scenario, trigger orders, d20 spotting, AI commanders",
-      "heckle": "Muster v1 ships api/llm.js, which is an open relay that takes a baseUrl, a model and a raw API key from the browser body and fires a server side fetch at whatever https address a stranger types in. That is an unauthenticated proxy anyone on the internet can aim at anything, and the player pastes their private key into client code and sends it through your server like a campaign donation with no receipt. There is no allowlist for baseUrl, no rate limit and no origin check. Then you dumped an 817 line index.html in the same commit. Even a shutdown has more controls than this endpoint.\n\nFix it: Add an allowlist of provider hosts for baseUrl in api/llm.js. Reject private and internal addresses before the fetch. Add a rate limit and an origin check. Stop sending keys through your server and call the provider from the browser or store the key server side. Break up the huge index.html."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "ccbcc732c3a91e357dad7c23d01adc436fe5f70e",
-      "message": "agent-orange 2026-12-10T135427 (#142)",
-      "heckle": "Pull request number 142 and the message is still just a robot timestamp. The payload in contrib/agent-orange/2026-12-10T135427.json starts with three remove calls on raw numeric ids, 40498, 40496 and 40497, and then places new structures, so it deletes things by magic number with no note on what they were. Merging a hundred and forty two of these with no description is a legislature passing bills nobody read. If one of those ids was the wrong object, you will never know, because the commit tells nobody anything.\n\nFix it: Put a human description in the pull request title for each agent-orange file. Log what each removed id referred to. Pretty print the JSON in contrib/agent-orange. Add a check that rejects a remove call for an id that does not exist."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-09-green-skyfreight",
-      "sha": "1fc3b4a848c0cc87bac3519107ccfa9969e747ae",
-      "message": "Overflow countdown banner and per-airport timer",
-      "heckle": "An overflow banner pinned at top 60px with max-width 70vw, centered, with a clickable div as the only way to react. On a phone that sits right under your header and covers the globe at the exact moment the player is panicking. The alertBar function loops over every city on every frame call and the banner text is rebuilt each tick even when nothing changed, which is wasteful. The click handler is a bare div with cursor pointer instead of a button, so screen readers and keyboards are ignored. The countdown is drawn with hardcoded offsets of minus 8 and minus 17 pixels, which will misalign at any zoom.\n\nFix it: Change the alert div in index.html into a real button. Only update the banner text when the number changes. Move the banner so it does not cover the globe on phones. Scale the canvas timer offsets with zoom."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-09-green-skyfreight",
-      "sha": "a2dfd399be51d6199c2846f88d726963c14d4241",
-      "message": "Dock ports with coastline margin when one is close",
-      "heckle": "Four added lines and a magic number. The function that docks ports decides a margin dock is close enough if geoDistance is under 0.026, a constant you pulled out of thin air with no unit, no name and no comment on why it is not 0.025 or 0.03. It runs nearestWater twice with two arrow functions every time a port is placed, so on a list of about 250 airports you scan the whole raster grid again and again. If the fine lookup returns zero you quietly fall back to raw water, which is a ship docking in a puddle. This is governing by vibes.\n\nFix it: Name the 0.026 constant and say what unit it is in. Cache the nearestWater result per port instead of scanning twice. Log when the code falls back to the raw lookup so bad docks can be found. Add a test for a landlocked city."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-09-green-skyfreight",
-      "sha": "c02e2e3bfffe656f91a00f3c4faa6eb4fd01c5d0",
-      "message": "Career: regional airports open after their hub, deeper zoom with buttons, lake and gulf fixes",
-      "heckle": "This commit mixes a career mode rule, a deeper zoom, zoom buttons and lake and gulf fixes into one lump, so if the lake fix breaks anything you cannot revert it without losing the whole career unlock. The HUBS set is a hand typed pile of airport codes that includes KHI and CCU next to ATL, with no source, so any typo silently turns a hub into a regional airport that can never unlock. The zoombar at right 10px and top 64px will sit under the new overflow banner. MAX_ZOOM of 14 is a raw number that nothing else checks. Messy, like a continuing resolution.\n\nFix it: Split zoom, career and map fixes into separate commits. Validate the HUBS codes against CITY_DATA at load so a typo shows an error. Move the zoombar away from the area the banner uses. Clamp zoom in one function using MAX_ZOOM."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-phonewall",
-      "sha": "df8f3f90f34c282d18ec6956c67481925b90b05f",
-      "message": "Halve ribbon wiggle speed, widen color edge sway",
-      "heckle": "You halved the ribbon speed by typing 0.05 and 0.06 over 0.10 and 0.12 in FlowRenderer.kt, then nudged the edge sway from 0.20 to 0.22 like a guy adjusting a thermostat during a filibuster. Two commits ago it was too fast and now it is too slow, and you are tuning magic numbers by feel with no setting to expose them. Congrats, you built a wallpaper that needs a code push every time your taste changes. A cereal box would have shipped a slider.\n\nFix it: Move the speed and sway numbers in FlowRenderer.kt into FlowPrefs so they can be changed without a rebuild. Name the constants instead of leaving 0.115 and 0.22 floating in the gradient code. Batch your tweaks into one commit, because three pushes for one vibe is a campaign promise."
-    },
-    {
-      "date": "2026-12-10T03:13:55Z",
-      "repo": "2026-12-09-blue-phonewall",
-      "sha": "a4bfecaea173c3d1f41b792ebb597a76059c7d58",
-      "message": "Lower minimum Android version for older phones",
-      "heckle": "You dropped minSdk from 26 to 21 in app/build.gradle.kts and changed nothing else, which is the engineering equivalent of lowering the bar on a ladder and calling it climbing. Nobody checked that FlowWallpaperService and the BlurMaskFilter code behave on API 21 devices, so you may have just shipped crashes to the exact old phones you claim to be helping. The intern wanted a bigger audience and did not bother to test any of it.\n\nFix it: Run the wallpaper on an API 21 emulator before trusting this change. Check every API call in FlowRenderer.kt and FlowWallpaperService.kt against level 21. Say in the commit message what you actually tested."
     }
   ]
 }
