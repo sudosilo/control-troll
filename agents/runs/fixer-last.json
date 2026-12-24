@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 64750,
+ "duration_api_ms": 17677,
  "stop_reason": "end_turn",
- "session_id": "aefef358-2c7c-4df9-85ac-8c1cd0437207",
- "total_cost_usd": 0.24430639999999998,
+ "session_id": "385e1348-8164-45d8-8cf5-94d9dc093372",
+ "total_cost_usd": 0.1087685,
  "usage": {
-  "input_tokens": 36,
-  "cache_creation_input_tokens": 29897,
-  "cache_read_input_tokens": 622102,
-  "output_tokens": 6220,
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 19321,
+  "cache_read_input_tokens": 146198,
+  "output_tokens": 1671,
   "output_tokens_details": {
-   "thinking_tokens": 1489
+   "thinking_tokens": 436
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 29897,
+   "ephemeral_1h_input_tokens": 19321,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 460,
-    "cache_read_input_tokens": 44217,
-    "cache_creation_input_tokens": 969,
+    "output_tokens": 396,
+    "cache_read_input_tokens": 34299,
+    "cache_creation_input_tokens": 311,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 969
+     "ephemeral_1h_input_tokens": 311
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 36,
-   "outputTokens": 6220,
-   "cacheReadInputTokens": 622102,
-   "cacheCreationInputTokens": 29897,
-   "webSearchRequests": 0,
-   "costUSD": 0.24407020000000001,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 1489,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29897,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 231,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002362,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 212,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1671,
+   "cacheReadInputTokens": 146198,
+   "cacheCreationInputTokens": 19321,
+   "webSearchRequests": 0,
+   "costUSD": 0.1086378,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 436,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19321,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 18,
+ "num_turns": 6,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked five of the seven eligible jobs and opened two pull requests in control-troll. The other three jobs were skipped under the rules.\n\n**snapshot-engine-pied:** The app is fine and /health returns 200. The health url that pull request 7 added to apps.json never took effect, because check.js only replaced a discovered app when the url matched exactly. The root url kept failing every day. Pull request 14 makes it match on name too.\n\n**2026-11-26-orange-bingo, 2026-12-01-orange-pressparts and 2026-12-01-orange-webpath:** All three pages work. The generic renders check wanted 20 characters of visible text, and these join and sign in screens show fewer. Pull request 13 lowers the minimum to 5.\n\n**mary-jane-man:** The live url still serves the Stumbler page and no repo matches. I logged it as needs decision. The developer must redeploy the maze game or remove the link and spec.\n\n**Skipped jobs:** tower-builder-one and rtss-sigma already have open pull requests (11 and 12). ghost-kitchen-builder was logged yesterday.\n\nNone of these will clear until the developer merges pull requests 13 and 14. I did not run the daily check against the changes.\n\nThe fix log and agent notes are pushed to main.\n\ngithub.com/sudosilo/control-troll/pull/13\ngithub.com/sudosilo/control-troll/pull/14",
- "ttft_ms": 1489,
+ "result": "I worked no jobs this run, because every app in fixes.json was already attempted within the last 3 days.\n\nAll seven jobs are still failing: snapshot-engine-pied, tower-builder-one, ghost-kitchen-builder, rtss-sigma, 2026-12-01-orange-pressparts, 2026-12-01-orange-webpath and mary-jane-man. Their last attempts were logged on 12-22 and 12-23.\n\nControl-troll pull requests 11, 12, 13 and 14 hold the test fixes for five of them. They are still open and unmerged, so the failing tests are still on main. ghost-kitchen-builder and mary-jane-man need a decision from the developer. I added no fix-log entries and opened no new pull requests.\n\nI added one note to agents/notes/general.md and pushed it to main as \"agent notes\". The note says that merging those four pull requests would clear five of the seven jobs.\n\nPull requests waiting for a merge: github.com/sudosilo/control-troll/pull/11, github.com/sudosilo/control-troll/pull/12, github.com/sudosilo/control-troll/pull/13 and github.com/sudosilo/control-troll/pull/14.",
+ "ttft_ms": 1470,
  "type": "result",
- "duration_ms": 83029,
- "uuid": "bffc1b95-9823-43ba-8ee8-cfd51b5e0600",
- "ttft_stream_ms": 1093,
- "time_to_request_ms": 437,
- "first_content_frame_ms": 1093,
+ "duration_ms": 20015,
+ "uuid": "525896cb-3295-4d75-9c35-22edebf2cc3b",
+ "ttft_stream_ms": 1129,
+ "time_to_request_ms": 495,
+ "first_content_frame_ms": 1129,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 36,
-   "outputTokens": 6220,
-   "cacheReadInputTokens": 622102,
-   "cacheCreationInputTokens": 29897,
-   "webSearchRequests": 0,
-   "costUSD": 0.24407020000000001,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 1489,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29897,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 231,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002362,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 212,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 1671,
+   "cacheReadInputTokens": 146198,
+   "cacheCreationInputTokens": 19321,
+   "webSearchRequests": 0,
+   "costUSD": 0.1086378,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 436,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19321,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-23T19:44:29.810Z"
+ "written_at": "2026-12-24T19:36:05.894Z"
 }
