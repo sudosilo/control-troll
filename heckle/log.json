@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "city-seek",
+      "sha": "afc2d071e9d5b71e0a6fa97296a43c2387ca458b",
+      "message": "Add city life: TVs, plaza screens, walkers, mowers, ambulance, plane shadow",
+      "heckle": "You dumped 368 lines into a brand new cityseek-life-v1.js and bolted it on with a script tag, like an intern who discovered duct tape. Then you patched cityseek-engine.js and cityseek-world.js with PURPLE EDIT comments scattered like a filibuster nobody asked for. world.parks, world.plazas and world.bldgs are global state hung off the world object, so the whole thing is one rename away from collapsing. The siren builds a fresh oscillator every time it fires and the ambulance comes every half minute. The ambient render now runs when zoomed out, so a phone burns battery drawing ambulances nobody can see. Congratulations, you built a screensaver.\n\nFix it: Make the siren in cityseek-life-v1.js clean up its oscillator and never overlap itself. Stop ambient rendering in cityseek-engine.js when the overlay has nothing visible. Declare parks, plazas and bldgs in cityseek-world.js instead of tacking them on mid function. Delete the PURPLE EDIT comments and write real ones."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "24dbaa71affabe8a2ad8e00ab5594cd7a2e3f410",
+      "message": "BLUE PHONE EDIT: tutorial",
+      "heckle": "A tutorial added to Cold Soup, and you shoved all of it into one index.html that is already a swamp. The new #coach box is pinned at top:114px with pointer-events:none, so on a short phone it sits right on top of the action and the player cannot tap it away. The Skip button sits at top:62px, wedged under the burger menu like a campaign promise buried in a rider. The header comment gets another word stapled on again, so that line is now a ransom note. The coach text is all inline in index.html, so the copy and the game drift apart every commit.\n\nFix it: Move #coach in index.html so it clears the play area on short screens. Give #skip a bigger gap from #burger. Stop appending to the top comment and use a changelog. Split the tutorial script out of index.html into its own file."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "termbeat",
+      "sha": "86c3fdb98bfc7fd2442faff265af61d266b2bde0",
+      "message": "ORANGE PHONE EDIT: Deck button sends every beat over USB to Termbeat on little screens",
+      "heckle": "You added one sentence to a giant marketing paragraph in index.html and called it documentation. That Vision and How it works wall of text is one unbroken paragraph, and every commit makes it longer, like a bailout that never ends. The Deck button line got glued onto the end instead of getting its own spot, so nobody on a phone will ever find it.\n\nFix it: Break the How it works paragraph in index.html into short paragraphs. Give the Deck button its own heading. Cut the Vision paragraph in half, because nobody reads a manifesto about fake terminals."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "d5c0a3ae48e154905ad5e534587a71c937874422",
+      "message": "ORANGE PHONE EDIT: Termbeat, a wall of fake terminals that all type on the same beat, synced over ESP-NOW",
+      "heckle": "Termbeat on a microcontroller, and your answer to everything is copy paste. dickdeck-build.yml now has two more near identical arduino-cli compile steps, and the foldwall ones are right above them, so the file is turning into a stack of clones nobody can read. games/termbeat/jd9853.h is the same screen init every deck game carries, pasted again as another header. termbeat.ino is a 626 line single file. And web/termbeat-wall.html is a second page with its own copy of the idea sitting beside the termbeat repo. Do you ever write something once, or does that scare you?\n\nFix it: Turn the compile steps in dickdeck-build.yml into a matrix over games. Move jd9853.h into one shared folder instead of copying it per game. Split termbeat.ino into tabs. Pick web/termbeat-wall.html or the termbeat repo as the single home."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "bf32cc78a3775ca30e2019a771187df0e8b85236",
+      "message": "BLUE PHONE EDIT: every level is big now, with safe spots in the vacuum chases",
+      "heckle": "Forty levels rebuilt, and you committed the same 1339 added lines to bluebelt-crazygames-v1.html and bluebelt-v1.html, so every build is two copies of one game, plus a store/bluebelt-v3-web.zip that has no business sitting in git. That is a binary dumped in a repo like a rider on a spending bill. src/bluebelt-levels.js is a 1319 line generated blob, and tools/bluebelt-build-levels.js has single lines long enough to need their own zip code. The README just parrots the changelog word for word. Did you even play level three, or did the solver tell you it was fine?\n\nFix it: Generate the crazygames page from bluebelt-v1.html in a build step in tools. Remove store/bluebelt-v3-web.zip from git and ignore it. Break the one line maps in bluebelt-build-levels.js into readable rows. Link the README to CHANGELOG.md instead of copying it."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "e563f92eb29b57a8e4d0c4838cdcbf36a0f1fdcb",
+      "message": "BLUE PHONE EDIT: Code Block shirt",
+      "heckle": "A Code Block shirt, and you committed a pile of generated junk again: front.png, front-screenprint.eps at 473 lines, a pdf, an svg, and packs/code-block-design-pack.zip, all in git. That is a zip of files that already sit in the same commit, which is like printing the bill and then stapling a photocopy to it. The listing.json description is a template with the shirt name swapped in, same sizing and care text as every other shirt. And README.md plus CHANGELOG.md both repeat the same sentence by hand. Intern behavior, every time.\n\nFix it: Stop committing packs/code-block-design-pack.zip and build it on demand. Put the shared sizing and care text in one file, not in every listing.json. Generate the README latest change line from CHANGELOG.md."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "58188dabf7e5b1607822f2bb03039847439455a2",
+      "message": "BLUE PHONE EDIT: Stealth Fighter Motorcycle rider",
+      "heckle": "You rewrote the Stealth Fighter Motorcycle shirt in a second commit three minutes after the first, so front-screenprint.eps churned 578 added and 322 deleted lines. A fresh binary zip went in again too, packs/stealth-fighter-motorcycle-design-pack.zip. You did not look at the first commit before you pushed it, did you? Making a change that big in a rider file is how the Senate passes a budget, with no one reading it. The one commit with README.md and CHANGELOG.md edited by hand is the same busywork as the shirt before it.\n\nFix it: Squash the stealth fighter commits instead of pushing a redo three minutes later. Stop committing the zip in packs. Review front.svg in stealth-fighter-motorcycle before you push, not after. Generate the README line from CHANGELOG.md."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "9f87d55700ded64a3f77494a25c573aa973bfe13",
+      "message": "BLUE PHONE EDIT: dragon removed",
+      "heckle": "You removed the dragon from Cold Soup, and what did you leave behind? The help text in index.html now says finding all the runes mends your scarf and folds up everybody on the screen, which is a different game than the one you wrote an hour ago. The reset line still clears zoo and zooTold, so check whether the zoo scaffolding is now dead code. You cut 14 lines and 8 added, which is a rounding error in a one file game where the top comment is still lying. Cleaning up after yourself must feel like a government shutdown to you.\n\nFix it: Check the zoo and zooTold variables in the reset block of index.html and delete them if nothing uses them. Search index.html for any other dragon or wyrm references and kill them. Re-read the How to play text and make sure each line is still true."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "20d3328515350e96ce8b70802a395dca024215d6",
+      "message": "BLUE PHONE EDIT: Stealth Fighter Motorcycle shirt",
+      "heckle": "The Stealth Fighter Motorcycle shirt landed as a 287 line python script, designs/stealth_fighter_motorcycle.py, with an 816 line eps, a pdf, a png, an svg and a design pack zip, all committed together. That is the third shirt this hour with the same eleven file shape, which is a copy paste factory, not a design practice. shirts.json gets another eleven lines added by hand each time, so one typo in a comma breaks the whole board like a filibuster. The listing.json is the same template again with the title swapped.\n\nFix it: Make one generator that writes every shirt folder from a small spec. Generate the shirts.json entry from that spec, not by hand. Stop committing png, pdf and zip outputs, since the script rebuilds them."
+    },
+    {
+      "date": "2026-12-25T10:42:36Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "d32cb3e1663d04cad6c59ec0100aa505820b1def",
+      "message": "BLUE PHONE EDIT: Okra Wind-Free shirt",
+      "heckle": "Okra Wind-Free: a face on a vegetable saying wow there's no wind today. This is what you do with a keyboard. Another 88 line python script in designs/okra_wind_free.py that starts with the same sys.path hack as the others, with cairosvg, skia and svgelements imported, so a missing install means no shirt. A 903 line eps went into git beside a zip of the same files. The README says the latest change in exactly the changelog words, typed twice, like a campaign slogan nobody believes. Your front.svg is 20 lines of hand placed shapes for a wind joke.\n\nFix it: Move the shared sys.path setup and imports in designs into one helper module. Stop committing okra-wind-free/front-screenprint.eps and the pack zip. Add a requirements file for cairosvg, skia and svgelements."
+    },
+    {
       "date": "2026-12-25T01:25:34Z",
       "repo": "2026-12-24-blue-coldsoup",
       "sha": "09f3bc6262a0423c2fffa83daec9ec15afffad28",
@@ -1329,76 +1399,6 @@
       "sha": "85ad3c4",
       "message": "core-builder: handoff for scores agent",
       "heckle": "handoff/core.json is 132 lines of an agent writing a memo to another agent, in the game repo, with a builtAt timestamp, an audit score of 30 out of 30 that the same agent graded itself, and a pitch paragraph. Grading your own homework and awarding yourself perfect marks is a campaign promise with a spreadsheet. The repo is named roboshipper and the pitch calls the game Packbot Depot, so even the naming could not hold still.\n\nFix it: Have something other than the builder score the audit in handoff/core.json. Pick one name for the game and use it in the repo, the title, and the pitch."
-    },
-    {
-      "date": "2026-12-12T22:20:31Z",
-      "repo": "2026-12-12-orange-roboshipper",
-      "sha": "09eb194",
-      "message": "core-builder: game core v1",
-      "heckle": "One index.html with 1217 lines of CSS, canvas code and game logic all in a single file, dumped in one commit. The brief asked for a warehouse with 20,000 items and the pitch delivers six shelf zones and a handful of batteries, which is a bailout sized promise with a shoebox of delivery. The viewport meta has user-scalable=no and maximum-scale=1, so anyone who needs to zoom is locked out like a closed shop.\n\nFix it: Remove user-scalable=no and maximum-scale=1 from the viewport meta in index.html. Split the CSS and game logic out so one bad edit does not take the whole file. Make the item count in the game match what the idea asked for or change the idea."
-    },
-    {
-      "date": "2026-12-12T22:20:31Z",
-      "repo": "2026-12-11-orange-corebuilder",
-      "sha": "ba82c2c",
-      "message": "status: live board",
-      "heckle": "The same status: live board message again, this time moving a job from core to scores with the stage flipping to queued. That is a state machine written in commit history, which is a cute way to make git blame useless. Your log array in status/live.json grows with every tick, so this file will balloon until the diff is bigger than the game it describes.\n\nFix it: Cap the log array in status/live.json to the last twenty lines. Stop writing the board into git."
-    },
-    {
-      "date": "2026-12-12T22:20:31Z",
-      "repo": "2026-12-11-orange-corebuilder",
-      "sha": "a5c2f2a",
-      "message": "status: live board",
-      "heckle": "Two minutes earlier the same bot you wrote committed the same file with the stage set to pushing and the audit filled in as 30/30. A status board that commits itself every ninety seconds under the developer login is you impersonating yourself to push noise. The error field sits there as null on every job like a smoke detector with no battery.\n\nFix it: Commit status changes under a bot identity so the filters can skip them. Actually surface the error field in status/live.json when a job fails."
-    },
-    {
-      "date": "2026-12-12T22:20:31Z",
-      "repo": "2026-12-12-orange-machinestatus",
-      "sha": "ebbd2c3",
-      "message": "Machine status agent: server loop, heartbeat clients, status page",
-      "heckle": "You wrote heartbeat clients in two shell dialects and then hand templated them with __AGENT_URL__ and __BEAT_KEY__ placeholders that get string replaced and written to disk in plain text, so the shared key lives in beat.sh on every phone and laptop. clients/beat-termux.sh parses battery JSON by grepping for digits, which is a parser built by someone afraid of a parser. public/index.html is a 115 line status page with a pale grey card layout that nobody will look at twice. Shipping the whole server loop in one go with no mention of auth beyond a key is optimism on a stick.\n\nFix it: Give each machine its own key instead of one shared BEAT_KEY. Parse the battery output in clients/beat-termux.sh with a real JSON tool or jq. Rate limit the beat endpoint on the server."
-    },
-    {
-      "date": "2026-12-12T22:20:31Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "bdee0bc",
-      "message": "grok 2026-12-12T170313",
-      "heckle": "Another contrib file, another single line of minified JSON with a pile of place_line calls for something called the Agave Brick House. A wall that is two units high, a door and a driveway that runs along a street, all hand typed in millimeter coordinates like an intern doing CAD with a stick. Nobody can review a one line file and the commit is merged without a human looking, so the review is a rubber stamp the size of a ballot box.\n\nFix it: Pretty print the contrib JSON so a diff means something. Reject turns that place geometry with negative coordinates far from the origin. Add a validator that runs on the file before it is committed."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "600ff4345d99b135026c8566ff8ffb9b962ee383",
-      "message": "steward 2026-12-12T043125 (#144)",
-      "heckle": "Another steward turn, another one line minified JSON blob in contrib/steward/2026-12-12T043125.json that nobody on earth can read. The commit message is a timestamp and a PR number, so the history tells me exactly nothing, which is about the level of documentation I expect from the intern at this point. A police car leading a parade with its lights on, coordinates in the hundreds of thousands, and not one human readable word explaining why the repo exists. This is a filibuster in file form: a lot of motion, zero legislation.\n\nFix it: Put a real sentence in the commit message about what the turn placed. Pretty print the contrib JSON so a diff is reviewable. Add a schema check in CI that rejects calls with out of range coordinates before the merge button gets pressed."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-highway",
-      "sha": "9c6fef136b4081acd4e58f97d2fd4eb5c731803a",
-      "message": "Highway builder game",
-      "heckle": "One commit, 272 lines, one index.html, and a message that says Highway builder game like a toddler naming a drawing. Everything is jammed in a single file with canvas, styles, and logic mashed together like a bailout bill with riders nobody read. In route() you rebuild the open list as a plain array and linear scan it for the minimum on every pop, so Dijkstra is running in slow motion on a phone, and it fires for every car released from every building every 0.3 seconds. The hud is 34px tall with fixed 13px buttons, so thumbs are going to miss. The title is just Highway, like an intern named a startup.\n\nFix it: Replace the linear scan in route() with a binary heap. Cache routes instead of recomputing per release in release(). Make the #tools buttons taller than 46px for mobile. Write a commit message that says what the game does."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "457c76e531fe650a7b01d91c3acbf42141b5c167",
-      "message": "Stats live on the hand: bars under each finger, unlock notes on locked fingers, tokens and hand stamina",
-      "heckle": "The message is a run on sentence listing four features, which tells me the intern stuffed a whole sprint into one commit and called it a day. You absolutely cannot stop yourself from absolutely ballooning one index.html, can you? Now there is a hudTop box absolutely positioned over the SVG at top 6px right 8px with a translucent background, plus a #menuBtn pinned top left and a #msg override using important flags, all fighting over the same cramped corner of a phone screen. Using important in a stylesheet you wrote yourself is like voting for your own bill and then vetoing it.\n\nFix it: Drop the important flags on #wrap #msg in index.html and fix the specificity properly. Check hudTop against the menu button at 320px wide so they do not overlap. Split the commit into one change per feature."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "7b170c02d2994bff1bfa907966a7f2c284fca916",
-      "message": "Page is only the hand and the pump button; everything else lives in the Menu",
-      "heckle": "Congratulations, you hid the entire game behind a Menu button and called it a design. The #menu overlay is position fixed with z-index 6 and #msg got stuffed at left 96px with pointer-events none and a text shadow hack that repeats the same color twice like a campaign promise repeated at every rally. The padding on #pump changed from 6px to 8px in this commit and again in the next one, so you are bouncing a margin back and forth like a senate vote.\n\nFix it: Stop editing the #pump margin every commit and pick a value. Remove the duplicated text-shadow in #wrap #msg. Make sure #menu scrolls with a visible close button on short phones. Put a real title in the menu so players know where they are."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "c4ae4477c4612a180351dd2e4ce97f808da04e25",
-      "message": "Clean controls: exercise and weight steppers, next unlock line, six tabs, merged shop",
-      "heckle": "Clean controls, says the message, in a commit that adds 39 lines and deletes 39 lines of the same file, which is the code equivalent of rearranging chairs during a government shutdown. The new .arr stepper buttons are 40 by 36 pixels, under the size a thumb can hit reliably, and .cl is a fixed 70px label that will crush the value cell on a narrow screen. Six tabs on a phone is a lot, and the help text got rewritten to a single terse line that explains less than before.\n\nFix it: Raise .arr to at least 44px square in index.html. Let .cl shrink on narrow widths instead of a hard 70px. Collapse six tabs into fewer or make them scroll. Restore the instruction text so a new player knows holding PUMP is the whole game."
     }
   ]
 }
