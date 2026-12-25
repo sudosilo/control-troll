@@ -72,10 +72,10 @@ async function discover(browser) {
   const browser = await chromium.launch();
   let list = [];
   try { list = await discover(browser); } catch (e) { console.log("index load failed: " + e.message); }
-  // apps.json adds extra apps or health endpoints. Same url overrides the discovered entry.
+  // apps.json adds extra apps or health endpoints. Same url or same name overrides the discovered entry, so a health url replaces the root url.
   const extra = JSON.parse(fs.readFileSync("apps.json", "utf8")).apps || [];
   for (const x of extra) {
-    const i = list.findIndex((a) => a.url === x.url);
+    const i = list.findIndex((a) => a.url === x.url || a.name === x.name);
     if (i >= 0) list[i] = { ...list[i], ...x }; else list.push(x);
   }
   console.log("checking " + list.length + " apps");
