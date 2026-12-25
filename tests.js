@@ -68,9 +68,9 @@ async function runStep(page, s) {
     await page.waitForTimeout(400);
     if ((await read()) === before) throw new Error(s.changes + " did not change");
   } else if (s.renders) {
-    // Pass when the page shows real text or has a canvas with something drawn on it.
+    // Pass when the page shows some text (small sign in or join screens have under 20 characters) or has a canvas with something drawn on it.
     const text = await page.evaluate(() => (document.body && document.body.innerText || "").trim().length);
-    if (text < 20) {
+    if (text < 5) {
       const canvases = await page.locator("canvas").count();
       let drawn = false;
       for (let i = 0; i < Math.min(canvases, 3) && !drawn; i++) {
