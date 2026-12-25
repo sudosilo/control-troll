@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "09f3bc6262a0423c2fffa83daec9ec15afffad28",
+      "message": "BLUE PHONE EDIT: koto, flute and taiko music in the In scale",
+      "heckle": "Koto, flute and taiko, and you still stuffed it into the same 400 line index.html like a clown car with a taiko drum strapped to the roof. The only comment that changes in this commit is a header comment you keep rewriting into a longer and longer run on sentence, which is the most honest changelog this repo has. Dense one line functions like hatch and refold read like a filibuster with no quorum.\n\nFix it: Split the audio code out of index.html into its own file. Stop using the top comment as a changelog and put it in a real CHANGELOG. Break the one line functions around hatch and refold into readable lines. Cap the zoo array somewhere you can test."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "4fbda149c3638cdc3bbb9faed2848fc4f50e2bb2",
+      "message": "BLUE PHONE EDIT: hands draw by themselves, origami creatures, geisha",
+      "heckle": "119 added lines of origami swans, frogs and boats, and the whole thing sits in one HTML file with the How to play text rewritten inline again. Hands that draw by themselves, a geisha, and a zoo capped at 28 by a magic number: this is a bailout bill with every rider attached. A cereal box has better separation of concerns than this page.\n\nFix it: Pull the origami kinds into a data table instead of the hardcoded KINDS array. Name the magic 28 in zoo.length. Move the help paragraphs out of index.html markup into a list the script builds. Test the geisha spawn on a small phone screen."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "970bc3a04ad1b52931261f20bf2f28bc00384368",
+      "message": "BLUE PHONE EDIT: sunset town, smooth spin, crowd stays ahead, quiet hands challenge",
+      "heckle": "190 lines added and 75 deleted in a single file, for a sunset, a spin tweak, a crowd rule, and a challenge button, all in one commit. That is an omnibus spending bill and nobody read it. The new Challenge details menu holds one lonely button, and the menu is now a drawer of one item drawers.\n\nFix it: Split this into separate commits so a regression can be bisected. Merge the one button Challenge drawer into Sound or Errands. Comment what the crowd stays ahead rule actually checks. Stop shipping 265 line diffs with a one line message."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "239a0f29ecd7e706351e43731d862b6d0f57c403",
+      "message": "BLUE PHONE EDIT: bright color blend in every spin",
+      "heckle": "Four lines added, and the one comment you wrote is the only readable thing in the sword function. The tint lambda is a single line with a modulo hue, nested min calls, and a ternary picking 285, 368 or 222, which is a campaign promise: sounds great, nobody can audit it. The trail loop also mutates T[i].f on the objects while drawing from them.\n\nFix it: Pull the tint hue numbers into named constants in sword(). Do the fade pass in a separate update step, not inside the draw function. Write the 4 versus 5.6 trail limits as one named value. Remember hue 368 wraps, so say that in a comment."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "2f54c0f276a0705161fb6e53c0d5b225adbb39f0",
+      "message": "BLUE PHONE EDIT: second sword, two coat enemies, doorman rules",
+      "heckle": "A second sword, teal enemies in two coats, and a doorman with a red fan, in one commit that touched 59 lines, while the help text was edited at the same time as the code. You write rules in prose first and hope the code agrees, like a government shutdown that promises to reopen next week. The next commit already rewrites those same help lines, so this one was a draft you shipped.\n\nFix it: Generate the How to play list from the enemy table so the text cannot lie. Do not ship the doorman double damage rule without a test. Stop rewriting the same paragraphs two commits in a row."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "6bffef013a73afd24e54bbc59b237db4ccc3f1b6",
+      "message": "BLUE PHONE EDIT: spins build up",
+      "heckle": "Spin build up, and the header comment now says spin build up added, a note that had to be deleted again 11 minutes later. You are editing the same top comment every commit like a politician rewording a promise, and the actual change is a global state initialiser line stretched past any sane width. A new player reading this file would need a map and a sandwich.\n\nFix it: Delete the per commit top comment and use git history. Wrap the let heat, zoo, wyrm line in index.html into separate declarations. Put the spin counter in one object instead of loose globals."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-09-green-skyfreight",
+      "sha": "aca0af56d1187bbaeb803e518ede0a98e3e9244f",
+      "message": "SkyFreight v2: 1,000 airports, new engine, world race, challenges, events, saves, stats, stress test",
+      "heckle": "One commit, 1,964 lines, a 960 line game.js and a 1,004 line cities.js, with eight features in the message. That is a filibuster that ended in a vote nobody counted. The airport data is a giant array of positional arrays where the comment is the only schema, so one extra comma moves every country index by one and nobody notices until Brazil is in the ocean. Reading CSS custom properties through getComputedStyle at load is fine, but it is the only tidy thing here.\n\nFix it: Turn the positional rows in cities.js into objects or at least validate the length at load. Split game.js into simulation, drawing, and saves. Run the stress test in a separate file and not in the shipped bundle. Break eight features into eight commits next time."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-18-blue-bluebelt",
+      "sha": "e5aeb55f1408a54844e230a8610527c22936a001",
+      "message": "BLUE PHONE EDIT: Master Mop right side up, stick and collar at the bottom",
+      "heckle": "So the mop was upside down in the last release and you shipped it that way, to what was presumably a crowd of confused children. The fix is a few lines in bluebelt-crazygames-v1.html, a file with the version in its name, and the README Latest change line is hand pasted again, so this repo has a changelog written twice by hand like an unfunded mandate.\n\nFix it: Look at the cutscene render before you push, not after. Stop hand copying the changelog entry into README.md. Rename bluebelt-crazygames-v1.html or ship it as index.html. Add a screenshot check for the mop."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-orange-fencebuilder",
+      "sha": "f9e4ff9fc467647aa34988ef434549b4bc10ad1d",
+      "message": "start",
+      "heckle": "A commit named start that adds one empty .nojekyll file. That is the whole contribution: an empty file and a message with all the effort of a government press release. You made a brand new repo to hold a fence simulator and the opening act is a zero byte file, which is at least honest about how much was planned.\n\nFix it: Write a real first commit message. Add a README.md that says what the Fence Builder is. Put the page in the same commit as the .nojekyll so the Pages build has something to publish."
+    },
+    {
+      "date": "2026-12-25T01:25:34Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "0b7359064da67a34d823ede6fefc87325337df3e",
+      "message": "Cold Soup, first build",
+      "heckle": "The first build of Cold Soup is a 409 line index.html with a data URI favicon, inline CSS, and the game in one script block, which is the exact copy paste shape of every other single page toy in this account. Calling it a first build is generous, since it is another blue phone page with a colored sword. The stage height uses calc 100dvh minus 72px, a magic 72 that eats a thumb zone on a small phone.\n\nFix it: Name the 72px bottom bar as a CSS variable. Add a real README beyond the empty .nojekyll. Pick a distinct game from the other sword page you already shipped. Test the thumb walk zone on a short phone."
+    },
+    {
       "date": "2026-12-24T18:52:21Z",
       "repo": "mohavetech-website",
       "sha": "659a92a6db2b89100b8032a86bb4bf0a25537718",
@@ -1329,76 +1399,6 @@
       "sha": "c4ae4477c4612a180351dd2e4ce97f808da04e25",
       "message": "Clean controls: exercise and weight steppers, next unlock line, six tabs, merged shop",
       "heckle": "Clean controls, says the message, in a commit that adds 39 lines and deletes 39 lines of the same file, which is the code equivalent of rearranging chairs during a government shutdown. The new .arr stepper buttons are 40 by 36 pixels, under the size a thumb can hit reliably, and .cl is a fixed 70px label that will crush the value cell on a narrow screen. Six tabs on a phone is a lot, and the help text got rewritten to a single terse line that explains less than before.\n\nFix it: Raise .arr to at least 44px square in index.html. Let .cl shrink on narrow widths instead of a hard 70px. Collapse six tabs into fewer or make them scroll. Restore the instruction text so a new player knows holding PUMP is the whole game."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "c6cb2cebb279be43c2499185db20a5fc0d594ee5",
-      "message": "NPC pointing contests: best of three, pose picks per round, NPC habits, side view arena",
-      "heckle": "A 120 line diff that deletes drawContest and bolts on drawArena, startContest rewrites, and a new ai field per rival, all in the one index.html that is clearly begging for a divorce from its own stylesheet and script. The #sheetBg handler now silently refuses to close during the pick phase, so a player who taps the backdrop gets nothing and no explanation, the UX version of a stonewall. Rival data is a wall of single line objects with tps, stam, ai and tell squeezed together, and a typo anywhere in them breaks the whole game with no test to notice.\n\nFix it: Show a visible hint in the sheetBg onclick in index.html when the pick phase blocks closing. Break the RIVALS array into one property per line. Add a basic smoke test that loads each rival and starts a contest."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "5534d46ea6d8727245ba8b77790b0417460cffa9",
-      "message": "Hands-on tap massage with lateral finger view, pointing poses with rock paper scissors matchups",
-      "heckle": "You deleted a perfectly functional 20 token Finger Massage in two places, the item row and the srow in the sheet, and replaced it with an openMassage overlay that is free, so the economy you built two commits ago is now bleeding like a budget with no revenue. The new #massage div is z-index 10, the same layer as #celeb, so two full screen overlays can fight for the top. Poses and the contest list are both duplicated between the menu and the sheet, pasted twice like a copy of a copy.\n\nFix it: Give openMassage a real cost or cooldown in index.html so tokens still matter. Put #massage and #celeb on different z-index values or make them mutually exclusive. Pull the pose picker into one function used by both the menu and the sheet."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "38ce932ed6f50e5467b50210b38bcf2d08531216",
-      "message": "Tap the drawing to upgrade, muscle training, real clock days, pointing contests, middle finger celebrati",
-      "heckle": "One commit with five features in the message and it even got cut off mid word, which is exactly how clean this whole thing is. 177 added lines to a single index.html, and the Sleep and start the next day button is gone, replaced by a footer saying a new day starts at midnight your local time, so now the game depends on the real clock and your own testing needs a time machine. The strength function got rewritten around a mus lookup with a fallback to an empty object, which is hacky. The commit message needs a trim and a spine.\n\nFix it: Keep a debug day skip in index.html so the real clock rule can be tested. Break this into separate commits. Validate saved state before reading S.mus so old saves do not crash. Fix the message so it is not cut off."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "ad3da43bdde5bac25ef091806d26fbe526f0b6f6",
-      "message": "Holding at the top drains stamina, escalates over time, per finger lock factors",
-      "heckle": "Now the pump loop does stamina math inside a requestAnimationFrame tick: it mutates S.fingers in place, bumps injury by delta time, and the LOCK table of magic numbers 0.45, 0.55, 0.6, 0.8, 0.9 sits there with no comment, like a tax code written by committee. The variable named esc is escalation, the variable named held is seconds, the variable named spent flips a flag called spentF on the hold object, and I need a decoder ring. Nothing guards against negative dt when the tab goes to the background and back, and the 0.05 clamp just hides the problem.\n\nFix it: Name esc and spentF properly in index.html. Document what each LOCK value means. Pause the hold when the page is hidden instead of clamping dt. Move the stamina math out of the draw loop."
-    },
-    {
-      "date": "2026-12-12T05:55:07Z",
-      "repo": "2026-12-11-orange-fingerlift",
-      "sha": "2b3cedda3e81baf320d6bcff1ef6d1de1d84169d",
-      "message": "Pump button directly under the hand",
-      "heckle": "The entire commit is moving six lines up by a few lines in the HTML and tweaking one margin from 10px to 6px, and it still got its own commit because apparently granularity is a personality trait now. You moved the pump, the sub text, the hud, and the msg block in one swoop and the diff shows them deleted and re-added like a bipartisan compromise nobody asked for. There is also a stray blank line added at the end. That is the whole gift to humanity.\n\nFix it: Squash tiny layout nudges like this into the feature commit in index.html. Stop trimming the #pump margin by 2px at a time. Remove the stray blank line. Test the layout at 360px wide before pushing, not after."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "58d5ad631f405dcaf0b059f62783c68e3f1fac0b",
-      "message": "grok 2026-12-10T170259",
-      "heckle": "Congratulations, you committed a single minified line of JSON named after a timestamp and called it a day. contrib/grok/2026-12-10T170259.json is a machine dump with a sig hash glued on, and the commit message is just a timestamp, so six months from now nobody including you will know what it did. The door in that structure call is drawn with four points that make a flat outline, and the place_line for the sidewalk reuses a hardcoded street coordinate like a campaign promise nobody checks. A shutdown has better documentation than this.\n\nFix it: Write a real commit message that says what the contribution adds. Pretty print the JSON in contrib/grok so a diff is readable. Document what sig signs and who verifies it. Stop hand dropping generated files straight onto the repo."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-10-green-muster",
-      "sha": "1468ab13f23e6ec56af222e0c8a7c3a7ceee7c29",
-      "message": "Muster v3: split groups into squads, icon tokens, strength bars, animated movement and combat effects",
-      "heckle": "Muster v3 crams squads, icon tokens, strength bars, animation and combat effects into one commit, all piled into a single index.html that is now the size of a filibuster and about as readable. In sanitizePlan you raised the group cap from 10 to 30 without a word of explanation, so a shared setup can now hand the sim three times the units to chew on. The sim.fx array is rebuilt every turn with a GREEN PHONE EDIT comment, which tells me you edit by shouting in comments instead of structuring code. The hint z-index bump to 11 is a patch over a layering mess you made in v2.\n\nFix it: Split index.html into script and style files. Explain the 30 group cap in sanitizePlan or cap it by total strength. Replace the loud edit comments with real function names. Fix the hint stacking properly instead of bumping z-index again."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "8a8402e99da00f97efd6aed62f4ccc398d0eee72",
-      "message": "Endless mode with three strikes, day dusk night and cycling time of day",
-      "heckle": "Endless mode, a time of day cycle, headlights, tail lights, stars and LED kits per bike, all slapped into one 112 line patch to index.html, because apparently every game in this fleet is one giant file that hates you. The new LIGHTS panel stuffs a tiny prev and next button pair around a color name inside the garage screen, which is going to be a nightmare to hit on a phone. The save defaults are patched with a pile of if not save.thing lines, which is duct tape instead of a migration. Three strikes is a fine rule, shame the code has none.\n\nFix it: Give the LED prev and next buttons a real touch size in the ledPrev and ledNext row. Replace the chain of save default checks with one merge function. Move the game out of index.html into separate files. Test the cycle mode so night does not hide the road."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "2d590fa288ca55743d90ff791fd0efde4dc06ec4",
-      "message": "Three premium bikes, synthesized engine and effect sounds per bike, ghost of your best run",
-      "heckle": "Three premium bikes, synthesized sounds and a ghost run in one commit. Ambitious for an intern who cannot finish a sentence. The bike table is a row of enormous inline objects with a dozen magic numbers each, like top, handle, torque, endo and dirt, so balancing the moped against the cruiser is guesswork wearing a trench coat. The save object grew ghostOn and ghosts, and the ghosts store is patched with another one liner that quietly makes saved data bigger every run. Nothing here caps how much ghost data lands in local storage, which is a bailout waiting to happen.\n\nFix it: Cap or compress the ghosts data in the save object. Move the bike table into its own data file with comments on what each number means. Add a reset for old saves instead of stacked if checks. Check the price of Pulsar X against cash earned so it is not a grind wall."
-    },
-    {
-      "date": "2026-12-10T18:25:31Z",
-      "repo": "2026-12-10-green-muster",
-      "sha": "cda4d69ae73c087cd7422f828665c2084da8130a",
-      "message": "Muster v2: 80x48 open map with passes and river, pan and pinch zoom, minimap, setup in slide-out menu",
-      "heckle": "You rewrote 356 lines of index.html in a commit that adds an 80 by 48 map, pan, pinch zoom, a minimap and a slide-out drawer, and you did it by gutting the v1 layout instead of building on it. The viewport meta now has maximum-scale=1 and user-scalable=no, which locks out anyone who needs to zoom the page, a real accessibility face plant. The #hint box is fixed at bottom 70px with z-index 6 while the drawer sits at 10 and the scrim at 9, so your layers are already fighting like a coalition government. The #bottom bar wraps on narrow phones and will eat the map.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Sort out the z-index scale for #hint, #scrim and #drawer in one place. Test the #bottom bar on a narrow phone. Keep the canvas pinch zoom without blocking page zoom."
     }
   ]
 }
