@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 86435,
+ "duration_api_ms": 44337,
  "stop_reason": "end_turn",
- "session_id": "05a12a90-11d0-4042-9c3c-726b005b773c",
- "total_cost_usd": 0.2758945,
+ "session_id": "9143499f-4608-44c0-8256-d4597f023caa",
+ "total_cost_usd": 0.1698053,
  "usage": {
-  "input_tokens": 22,
-  "cache_creation_input_tokens": 39429,
-  "cache_read_input_tokens": 341732,
-  "output_tokens": 8368,
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 26809,
+  "cache_read_input_tokens": 254660,
+  "output_tokens": 3685,
   "output_tokens_details": {
-   "thinking_tokens": 895
+   "thinking_tokens": 512
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 39429,
+   "ephemeral_1h_input_tokens": 26809,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 242,
-    "cache_read_input_tokens": 52066,
-    "cache_creation_input_tokens": 765,
+    "output_tokens": 140,
+    "cache_read_input_tokens": 39790,
+    "cache_creation_input_tokens": 421,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 765
+     "ephemeral_1h_input_tokens": 421
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 8368,
-   "cacheReadInputTokens": 341732,
-   "cacheCreationInputTokens": 39429,
-   "webSearchRequests": 0,
-   "costUSD": 0.2756132,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 895,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 39429,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 321,
+   "outputTokens": 193,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002813,
+   "costUSD": 0.00021730000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 303,
+   "thinkingTokens": 174,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 3685,
+   "cacheReadInputTokens": 254660,
+   "cacheCreationInputTokens": 26809,
+   "webSearchRequests": 0,
+   "costUSD": 0.16958800000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 512,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 26809,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 12,
+ "num_turns": 9,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 10 commits and didn't write a fleet verdict, because the last one is under 7 days old.\n\nI posted a heckle comment on each of these:\n- **city-seek:** one commit.\n- **coldsoup:** two commits.\n- **termbeat:** one commit.\n- **dickdeck:** one commit.\n- **bluebelt:** one commit.\n- **shirts:** four commits.\n\nThe cap of 10 left three newer-than-lastChecked commits unheckled: one in tile-topia and two older ones in coldsoup. I logged the heckles in `heckle/log.json`, moved `lastChecked` forward, added a note to `agents/notes/general.md`, and pushed it all to control-troll main as \"heckle log\".",
- "ttft_ms": 1490,
+ "result": "I heckled 4 commits (three testbed turns and one steward-repo report) and did not write a fleet verdict, because the last one is only 6 days old.\n\nThe footer sweep, scribe and sync-bot commits were filtered out as bot commits.\n\nI also added a note to `agents/notes/general.md`. That file is about 99KB, far past the 40-line limit in `agents/notes/rules.md`, and still needs condensing.",
+ "ttft_ms": 3177,
  "type": "result",
- "duration_ms": 108856,
- "uuid": "00ef123f-6583-4fe2-91cc-52d818c1c1ad",
- "ttft_stream_ms": 1124,
- "time_to_request_ms": 483,
- "first_content_frame_ms": 1125,
+ "duration_ms": 75054,
+ "uuid": "7d4dd0d9-8fc0-468f-95d3-9229f4f97123",
+ "ttft_stream_ms": 2786,
+ "time_to_request_ms": 433,
+ "first_content_frame_ms": 2787,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 22,
-   "outputTokens": 8368,
-   "cacheReadInputTokens": 341732,
-   "cacheCreationInputTokens": 39429,
-   "webSearchRequests": 0,
-   "costUSD": 0.2756132,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 895,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 39429,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 321,
+   "outputTokens": 193,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002813,
+   "costUSD": 0.00021730000000000002,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 303,
+   "thinkingTokens": 174,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 3685,
+   "cacheReadInputTokens": 254660,
+   "cacheCreationInputTokens": 26809,
+   "webSearchRequests": 0,
+   "costUSD": 0.16958800000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 512,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 26809,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-25T10:44:35.847Z"
+ "written_at": "2026-12-25T18:47:23.113Z"
 }
