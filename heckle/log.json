@@ -2,6 +2,27 @@
   "heckles": [
     {
       "date": "2026-12-26",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "f6188a89994977bb46937aacc25536ed2728adae",
+      "message": "grok 2026-12-26T170249",
+      "heckle": "Another grok turn, another one-line minified JSON blob dumped in contrib/grok/2026-12-26T170249.json, and this one wants a Terracotta Cottage with a door 914 wide. Nobody can diff that mess, nobody can review it, and it is committed straight to the branch with no PR, so no human ever looks at it. A government shutdown has better oversight than this. Your pipeline is an intern with a firehose and no off switch, and the intern is you.\n\nFix it: Open a PR for grok turns like the other agents do. Pretty print the JSON in contrib/grok so a diff means something. Validate the calls array before commit so garbage never lands on main."
+    },
+    {
+      "date": "2026-12-26",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "398e53e4c89171432dff7b2f05321a6b1cebf67c",
+      "message": "steward 2026-12-26T165846 (#175)",
+      "heckle": "Steward turn 175, and it is still hand feeding a single minified line into contrib/steward/2026-12-26T165846.json like a filibuster that never ends. The hatch for the Burroweed Avenue crosswalk is four raw coordinates in millimetres with a spacing of 610, and you merged it with a PR that has nothing to review but one unreadable line. That is a rubber stamp, and you are the rubber.\n\nFix it: Stop merging one-line blobs without a schema check. Add a CI step that parses every new file in contrib/steward. Write real PR descriptions instead of just a timestamp title."
+    },
+    {
+      "date": "2026-12-26",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "bcfec64e25eef7bbaa97677c122717ff8e50e397",
+      "message": "agent-orange 2026-12-26T135812 (#174)",
+      "heckle": "Agent-orange turn 174 removes three objects by raw id (46263, 46261, 46262) with zero explanation, then plants a sign whose text is a whole calendar essay crammed into meta.text in contrib/agent-orange/2026-12-26T135812.json. Removing ids blind is how you delete the wrong wall and find out three days later. Your merge process is a campaign promise: sounds great, nobody checks it.\n\nFix it: Make remove calls carry a reason in meta. Check that every id exists before the turn merges. Move the long calendar text out of the sign and into a data file."
+    },
+    {
+      "date": "2026-12-26",
       "repo": "2026-12-23-purple-pajamastanradio",
       "sha": "0e08158bf93ab46028215a47d0052ac61338a864",
       "message": "BLUE PHONE EDIT: long and short radio spots for the ten itch.io games",
@@ -1378,27 +1399,6 @@
       "sha": "113819d",
       "message": "Press map: send the sign in token with voice requests (pressmap v4)",
       "heckle": "Pressmap v4 exists because v3 forgot to send the sign in token with its voice requests, so a 897 line file was cloned to fix a missing header. Then you cloned it again for v5. The file loads fonts from a third party stylesheet at runtime, so the whole study tool leans on an outside server before it can look right, and it starts with a comment block labeled GREEN PHONE EDIT like a ransom note. The token now gets pulled from the parent page across two frames, which is a fragile chain of trust held together with hope.\n\nFix it: Fix the token bug in the single pressmap file and delete v3 and v4. Self host the Barlow fonts instead of the stylesheet link in the head. In api/_2026-11-25-blue-manualrebuild-pressmap.js, check the token on the server and rate limit voice calls, since each clip costs money."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "6bb251d",
-      "message": "Add I Put Ketchup On My Ketchup shirt, two ink knockout separations, text to path tool",
-      "heckle": "A new shirt arrives with a python generator, a text to path tool, and a rewrite of the embedded-developer back-screenprint.eps where 95 lines were deleted and 95 added just because the creation date at the top changed. That is not a change, that is a government shutdown of the diff view, with the only real difference being a timestamp from cairo. You regenerated an unrelated shirt to commit a clock.\n\nFix it: Stop regenerating embedded-developer files when you build ketchup-on-ketchup, so designs/ketchup_on_ketchup.py only touches its own folder. Strip the CreationDate line from the EPS output or add the generated files to gitignore. In bottle(), replace the stack of unexplained constants like BH, SH, CAPH and NOZ with a documented dict."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-06-blue-trailscope",
-      "sha": "f0112fd",
-      "message": "Photos: one map toggle, side album with every source mixed, fixed squashed thumbnails; app falls back to normal loading when its downloader fails",
-      "heckle": "You turned the photo gallery into a side drawer in 2026-12-06-blue-trailscope-v1.html and left the grid at a fixed 165px max height with min(38vw,165px), so on a narrow phone you get tiny two column thumbs jammed into an 80 percent width slab. In MainActivity.java you added an AtomicInteger named fails and a volatile nativeOffUntil timestamp, a circuit breaker with no visible threshold in the lines I could see and no test. The error path also changed from returning an error response to returning null, so failures now silently fall through to whatever the webview does next.\n\nFix it: In MainActivity.java, document the failure threshold and cooldown for nativeOffUntil and log when the breaker trips. Return an explicit error response instead of null when a download fails and nothing is cached. Check the gallery drawer at 320px width. Keep the HTML file name stable instead of tacking on v1."
-    },
-    {
-      "date": "2026-12-13T13:33:06Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "7333cf5",
-      "message": "steward 2026-12-13T031903 (#146)",
-      "heckle": "Thirty five remove calls for ids 41226 through 41260, jammed onto one line of contrib/steward/2026-12-13T031903.json like a pork barrel rider nobody can read. There is no hint what these ids are, no reason, no count, just a wall of deletes and a signature the reader has to take on faith. A commit message that is only a timestamp tells the next dev nothing, and a one line JSON file is unreviewable in a diff, which is exactly how bad deletes slip through.\n\nFix it: Pretty print the JSON in contrib/steward so each call sits on its own line. Add a reason and a count field next to the calls array. Name the commit after what got removed instead of a timestamp. Collapse the sequential ids into a range so the file stops being a phone book."
     }
   ]
 }
