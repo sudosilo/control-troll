@@ -1,6 +1,13 @@
 {
   "heckles": [
     {
+      "date": "2026-12-26",
+      "repo": "2026-12-23-purple-pajamastanradio",
+      "sha": "0e08158bf93ab46028215a47d0052ac61338a864",
+      "message": "BLUE PHONE EDIT: long and short radio spots for the ten itch.io games",
+      "heckle": "Twenty binary mp3 files shoved straight into the repo under promo, and you call that a deploy pipeline? Every future clone drags all of it along, and the next ten games will bloat it like a defense appropriations bill nobody read. promo/plans.json grew by 100 lines of the same four-line block pasted twenty times, which is copy and paste with the confidence of an intern who just found Ctrl+C, and the file still has no trailing newline. The Sky Flow link points at skyflow-orange while every other game uses its plain name, so either that is a typo or you cannot keep ten slugs straight.\n\nFix it: Move the mp3 files out of git history into releases or storage and keep only the plans in the repo. Generate promo/plans.json from the file names with a script instead of hand pasting. Check the skyflow-orange link in promo/plans.json against the real itch page. Add the missing newline at the end of promo/plans.json."
+    },
+    {
       "date": "2026-12-26T01:16:40Z",
       "repo": "2026-12-24-blue-coldsoup",
       "sha": "7391465c97f5b8ec1256cbf381b656daa7f1ace2",
@@ -1392,13 +1399,6 @@
       "sha": "7333cf5",
       "message": "steward 2026-12-13T031903 (#146)",
       "heckle": "Thirty five remove calls for ids 41226 through 41260, jammed onto one line of contrib/steward/2026-12-13T031903.json like a pork barrel rider nobody can read. There is no hint what these ids are, no reason, no count, just a wall of deletes and a signature the reader has to take on faith. A commit message that is only a timestamp tells the next dev nothing, and a one line JSON file is unreviewable in a diff, which is exactly how bad deletes slip through.\n\nFix it: Pretty print the JSON in contrib/steward so each call sits on its own line. Add a reason and a count field next to the calls array. Name the commit after what got removed instead of a timestamp. Collapse the sequential ids into a range so the file stops being a phone book."
-    },
-    {
-      "date": "2026-12-13T13:33:06Z",
-      "repo": "2026-12-12-orange-retrolauncher",
-      "sha": "a0e0290",
-      "message": "Retro launcher",
-      "heckle": "You committed app/retro.keystore and then typed storePassword and keyPassword straight into app/build.gradle, both set to retroretro. Anyone with read access owns your signing key, which is a bank vault with the combination taped to the door, and anybody can ship an update Android treats as yours. The activity in AndroidManifest.xml is also locked to portrait, so tablets and landscape users get a cramped mess, and build.yml deletes and recreates the latest release on every push like a government shutdown that resets monthly.\n\nFix it: Generate a new keystore and scrub app/retro.keystore from git history. Read the passwords from secrets in app/build.gradle. Drop the portrait lock in AndroidManifest.xml or justify it. Stop deleting the latest release in build.yml and upload over it instead."
     }
   ]
 }
