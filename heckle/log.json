@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "chromahum-zq",
+      "sha": "d70178307a6b8d4ace924d7be0f948c1c8ec8575",
+      "message": "ChromaHum v12: hairline future makeover",
+      "heckle": "Version twelve of a hum app and the big news is hairlines. You added a whole makeover block at the bottom of index.html that redeclares :root with new --bg and --ink values on top of the ones you already defined 60 lines up, so now the file argues with itself like a coalition government. You also changed the theme-color from f4f8ff to f5f8ff, a one digit edit that nobody on earth can see, and called it progress. Drifting gradient borders, pulsing rings, sheen and HUD brackets on a page that makes one noise. The intern spent a weekend decorating a doorbell.\n\nFix it: Delete the old :root values instead of overriding them in the v12 block of index.html. Revert the pointless theme-color nudge. Wrap the animated hairlines in prefers-reduced-motion so phones are not running pulsing rings for no reason."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "d2344991213b881a9b68e5a6f58ef7d6adc28f60",
+      "message": "BLUE PHONE EDIT: v6, wash the customer's muddy pickup or car for an extra tip",
+      "heckle": "Three versions of the pressure washer in one evening, all typed with a thumb, and this one is a muddy pickup. The index.html header comment now narrates every version like a diary entry, v4 then v5 then v6, because apparently git history is too hard to read. The file is still one giant page with help text jammed into paragraphs, and the 43 added lines mostly rewrite text you rewrote an hour ago. This is churn dressed up as a feature, the legislative equivalent of renaming a post office.\n\nFix it: Stop putting the version history in the top comment of index.html and let the commit log do that. Split the help paragraphs out of the markup so edits stop touching the same lines. Batch your phone edits into one commit per feature."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "7f504b58b393c40733a488cdfa370e51efe0755a",
+      "message": "BLUE PHONE EDIT: v5, paint stripping jobs and customer cars to watch for an extra tip",
+      "heckle": "Paint stripping jobs and cars to keep dry, from a phone, in a single index.html that now has 62 added lines and 37 removed. The header comment was rewritten again to say v5, which is the third time that same line changed in one evening. The help text explains tip colors in a paragraph so long it needs its own zip code. A game this fiddly should not explain itself like a tax form. The intern clearly learned game design from the back of a warranty card.\n\nFix it: Replace the tip color paragraph in index.html with a small legend that shows the colors. Remove the versioned header comment. Test the car keep dry rule on a small screen, since the help panel already looks cramped."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-21-blue-pressurewasher",
+      "sha": "5a9dc8929263da3dcf8e80b783b309f1e6571c81",
+      "message": "BLUE PHONE EDIT: v4, town jobs in the style of the fence game, finger wash game kept on its own page",
+      "heckle": "You copied the entire old game, 592 lines, into 2026-12-21-blue-pressurewasher-classic.html and then rewrote index.html by 960 added lines and 553 removed. That is a clone of yourself with a fresh coat of paint, and now two pages carry the same styles, the same favicon and the same title in square brackets, which looks like a placeholder nobody replaced. Keeping the old game is fine. Keeping a pasted duplicate of its whole stylesheet is a bailout nobody voted for.\n\nFix it: Move the shared CSS into one file that both pages load. Fix the bracketed title in the classic page so it stops looking unfinished. Link the classic page from index.html so players can find it. Do not rewrite 500 lines in one commit again."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-26-orange-rivertown",
+      "sha": "ac42efe3cb3517dfae9fdf0712e0c0ff6dfef39e",
+      "message": "start",
+      "heckle": "A commit called start. Start what. The whole thing is one file, .nojekyll, with a single blank line in it. No readme, no page, no idea, nothing. Then three more commits show up from the other author after it to actually build the game, so this commit is a ceremonial ribbon cutting on an empty lot. The message tells a reader nothing and the file tells them less. A campaign promise has more substance.\n\nFix it: Fold the .nojekyll into the first real commit so the history stops opening with an empty gesture. Write a message that says what the repo is for. Add a README.md with one line about Rivertown so the repo is not a mystery box."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-26-purple-solenoid-symmetry",
+      "sha": "7e7dd04dc0d70fb00902cd19cdd0d5b459c679a7",
+      "message": "New songs follow saved benches",
+      "heckle": "A change called New songs follow saved benches that touches a line of app.js so dense it reads like a ransom note. The save loader crams a JSON parse, a type check, an isFinite check and a part merge onto a couple of lines, and the new added array is declared with a comment saying songs his save has not met yet, so now the comment is gendering the user. Meanwhile index.html bumps ?v=2 to ?v=3 by hand on the import map, which is cache busting by memory and will fail the day you forget.\n\nFix it: Break the localStorage load in app.js into named steps with a try per step. Rewrite the added comment without a he. Generate the version query in the import map from one constant instead of editing two strings by hand."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-26-purple-solenoid-symmetry",
+      "sha": "fa9b46b9e855dfbccf408a168b37a2f4a63b2600",
+      "message": "Three more songs: Paper Jam, Dial Tone, Swamp Cooler",
+      "heckle": "Eighty five lines added to parts.js and every song is a template literal full of riffs written as chord soup, like A3+C4+E4 repeated until your eyes bleed. The data sits in the same file as the part definitions, so adding a song means scrolling through machine specs to find a backtick. Three songs named after office annoyances, and the intern still wrote them as one jammed string each. It is a filibuster in musical notation, nothing ends and nothing gets passed.\n\nFix it: Move the SONGS strings out of parts.js into songs.js so the machine definitions stay readable. Define the repeated skank chord rows once with a helper instead of typing them four times. Add a quick check that every referenced device name exists."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "4052501ca6ca5167f0e62b11f4542a7ea6d99ef3",
+      "message": "PURPLE EDIT: Madness gets a soda fountain, new food art, customer faces, flames and steam",
+      "heckle": "A soda fountain for a teriyaki rush game, 305 lines into madness.ino in one go. In game_types.h you widened needs from 4 to 5 and bolted skin and flavor onto the Order struct, and the new Puff struct sits right under it with a comment, so the header is now a junk drawer. The enum trick of SODA = NFOOD is clever the way a loophole is clever. And web/index.html only got its blurb edited, which tells me nobody tested the flashed build.\n\nFix it: Check that every loop over needs in madness.ino uses the new size of 5 and not a hard coded 4. Move the Puff struct to its own header. Give SODA a real entry in the Food table instead of aliasing NFOOD. Run a build and flash it before bragging in a commit message."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-12-11-orange-retailtherapy",
+      "sha": "6afca2b454bafe3c707fe44ea76d971d2431a009",
+      "message": "Add shaped themed machines and endless labyrinth halls",
+      "heckle": "Endless labyrinth halls, a green door that starts you over, and a 330 line addition crammed into one index.html in a shopping game. That file is now a landfill. The intro text promises that the halls do not end, which is the most honest description of this codebase I have read. Every machine is another it(...) call typed on one line with an emoji, and the unicorn list alone is a cry for help. Reviewing this is a government shutdown with no end date.\n\nFix it: Split the item table in index.html out into items.js so the page stops growing. Cap the generated halls or at least free old rooms, since endless means memory forever. Test the touch controls on a small phone, because the intro text wall will cover the screen."
+    },
+    {
+      "date": "2026-12-26T21:58:00Z",
+      "repo": "2026-11-25-purple-lobhill",
+      "sha": "42ab36092438aa42069920cf07403cfcbc297172",
+      "message": "Lob Hill v4: tanks, split moves, eight mission campaign, canyon and bridge maps, boss, saved stats",
+      "heckle": "Tanks, split moves, eight missions, two maps, a boss and saved stats, and the intern put all of it in one index.html with 336 lines added. The viewport meta locks zoom with maximum-scale=1 and user-scalable=no, so anyone with bad eyes is out of luck, which is accessibility policy by shrug. The description meta got longer while the file got harder to find anything in. A boss fight inside a single page is a bailout bill with every rider attached.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport meta in index.html. Pull the mission data into its own object or file so campaign edits stop touching the engine. Check that saved stats survive a corrupt localStorage value without crashing."
+    },
+    {
       "date": "2026-12-26",
       "repo": "2026-10-18-orange-testbed",
       "sha": "f6188a89994977bb46937aacc25536ed2728adae",
@@ -1329,76 +1399,6 @@
       "sha": "e6b0006",
       "message": "Urban Camel shirt: design, Etsy draft listing, design pack, screen print vectors",
       "heckle": "A whole shirt dropped in one commit with a 147 line designs/urban_camel.py full of hand typed bezier numbers, like the intern drew a camel by shaking an Etch A Sketch. There are no comments explaining BODY, the leg function builds a three point polyline and calls it a leg, and packs/urban-camel-design-pack.zip is a binary blob living in git like a pork barrel rider. The itch.io draft sits at one dollar for design files, which is a price a hostage negotiator would laugh at.\n\nFix it: Add comments to the BODY path in designs/urban_camel.py so anyone can edit it. Keep the zip out of git and generate it in a build step. Add a check in tools that fails when the design ink count is not three. Reconsider the dollar price in urban-camel/digital.json."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "610c30f",
-      "message": "grok 2026-12-14T170408",
-      "heckle": "A 4b0dd17 style dump again, but this time it is contrib/grok/2026-12-14T170408.json, one unreadable line of JSON with place_line calls carrying raw coordinates like -79248 and -153010, pushed straight to main with no review like a midnight executive order. Every call is a magic number, so nobody can tell if the Brittlebush sidewalks actually line up with Saguaro and Ironwood. You have a sidewalk_width check on exactly one call and nothing on the rest, so the validator is a decoration. The robot is writing blueprints and you are the building inspector who never shows up.\n\nFix it: Pretty print the JSON in contrib/grok so diffs are readable. Run the width and overlap checks on every place_line, not one. Make the grok output go through a pull request. Name constants for the street offsets instead of raw millimeters."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "4b0dd17",
-      "message": "agent-orange 2026-12-14T140022 (#150)",
-      "heckle": "Another agent dump, contrib/agent-orange/2026-12-14T140022.json, one line of JSON that removes ids 41395 through 41399 by number and then places signs. Removing by raw id with no check that the id is what you think it is, is how you delete the wrong building and blame the filibuster. The signs also stuff a whole almanac, a calendar and a fire crew press release into a single text field, so the Zion boards will be a wall of words nobody can read on a phone.\n\nFix it: Validate each remove id against an expected part name in the contrib agent-orange file before applying it. Pretty print the JSON so the diff means something. Split the long sign text in the Zion almanac board into short lines. Stop merging these through the web button unread."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c5ee35f",
-      "message": "steward 2026-12-14T023943 (#149)",
-      "heckle": "Another robot dumped one unreadable line of JSON into contrib/steward/2026-12-14T023943.json and you merged it through the web button like a senator signing a bill he never read. The file claims a steward completes a crosswalk on a street, and the only proof is a pile of raw coordinates nobody on earth can eyeball. No description, no preview, no check that the hatch lands anywhere sane, and a timestamp for a commit title. This is a rubber stamp factory with a pulse.\n\nFix it: Put a one sentence summary of what the steward placed in the PR title instead of the timestamp. Pretty print the JSON in contrib/steward so a diff is reviewable. Add a validation step that rejects calls with out of range coordinates before merge."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "156dd31",
-      "message": "Ketchup shirt redesigned as a squiggle on a squiggle",
-      "heckle": "You redesigned a ketchup shirt as a squiggle on a squiggle and somehow produced 1505 added lines of EPS in front-screenprint.eps, which is a diff nobody will ever read, committed next to the generator that makes it. In designs/ketchup_on_ketchup.py, squiggle() does an import math inside the function like an intern who forgot the top of the file exists, and the amplitude wobble uses magic numbers like 7.3 with no explanation. Generated output and source in the same commit is a budget bill with forty riders.\n\nFix it: Move import math to the top of designs/ketchup_on_ketchup.py. Name the magic numbers in squiggle(). Stop committing regenerated front-screenprint.eps and front.png on every tweak, or build them in CI. Check the new listing.json title for keyword stuffing before it goes live."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "94859d1",
-      "message": "Hide back mockup for front only shirts",
-      "heckle": "Hide the back mockup for front only shirts, done with a one line ternary in index.html that stuffs a whole template literal inside another template literal, which reads like a filibuster in a single sentence. The flag is s.back === false, so every shirt in shirts.json that forgot the field still shows a back mockup, and you had to bolt a special case onto the one shirt that needed it. That is a hack wearing a feature costume.\n\nFix it: In index.html, default back to hidden unless shirts.json says true, or derive it from whether back.png exists. Pull the mockup row into a small helper function instead of nesting backticks. Add the back field to every entry in shirts.json so the data stops lying by omission."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-11-27-blue-familytree",
-      "sha": "dda2064",
-      "message": "v4: real world careers, kid jobs and hobbies from Blue's work history",
-      "heckle": "Version 4 of the family tree arrives as a fresh 652 line copy of the whole game, 2026-11-27-blue-familytree-v4.html, sitting next to v3 and v2 like a pile of unpaid invoices. Every version is a full clone, so any bug fix has to be made three times, and you will not do it. The head locks the viewport with maximum-scale=1 and user-scalable=no, which blocks pinch zoom for anyone who needs it, and the top bar is a fixed 150 pixels that eats a cramped phone screen. Four places had to be edited by hand just to point at the new file.\n\nFix it: Stop copying the whole page per version and keep one index.html with saves migrated in code. Remove user-scalable=no and maximum-scale from the viewport meta. Shrink the fixed 150px #top bar on small screens. Generate the redirect and vercel.json target from one variable."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-06-orange-fairing",
-      "sha": "068aa02",
-      "message": "Rival plays by traffic rules: looks for a gap or follows, crashes on contact with cars, then blinks for two seconds like you",
-      "heckle": "You taught the rival to look for a gap in traffic by stuffing 77 more lines into one giant index.html, inside a function that already reads like a campaign promise made at gunpoint. The new block loops over hard coded lane arrays, calls rivalThreat three times per frame per lane, and leans on a global called rivalThreatCar that gets set as a side effect. Variables named bc, dd, li and ahead2 tell me you stopped trying halfway through. The earlier racc speed line got deleted outright, so the rival now ignores acceleration limits when no traffic is near.\n\nFix it: Extract the rival lane picking into its own function in index.html and return the threat car instead of using the rivalThreatCar global. Cache rivalThreat results per frame. Restore the acceleration clamp you deleted. Name your variables like a person."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-12-13-orange-pressrun",
-      "sha": "e76b417",
-      "message": "Press Run game core",
-      "heckle": "A whole game core landed as one 396 line index.html with an IIFE, plus a NOTES.md that proudly says it is written in plain prose on purpose, which is the most defensive sentence I have read all week. The commit author is the noreply address, so even the history cannot say who did this. The viewport allows touch but the game needs two picks per hop, a network button then a map tap, on a 360 wide SVG with a six button panel crammed under it. That is a cramped phone layout begging for fat fingers to miss.\n\nFix it: Set a real author on the commit so history means something. Make the six network buttons at least 44px tall in index.html. Split the NODES, EDGES and FAULTS tables into their own file so the script stops being a wall. Test the layout at 320 wide."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "664c3a7",
-      "message": "Press map: poster number tags shown as the last part of the IP address (pressmap v5)",
-      "heckle": "Pressmap v5 is a brand new 907 line HTML file, 2026-11-25-blue-manualrebuild-pressmap-v5.html, sitting beside v4 and v3, because apparently version control is a thing other people do. All of this to print the last part of an IP address with a dot in front. The README gets its Latest change line rewritten again and the CHANGELOG grows a paragraph longer than the feature it describes, which is bureaucracy outweighing the work, like a congressional hearing about a parking ticket.\n\nFix it: Edit the existing pressmap file in place and let git keep the history instead of cloning 907 lines per tweak. Delete the stale v3 and v4 pressmap files. Cut the CHANGELOG entry down to what the user will see. Stop touching README.md on every micro release."
-    },
-    {
-      "date": "2026-12-14T05:42:27Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "113819d",
-      "message": "Press map: send the sign in token with voice requests (pressmap v4)",
-      "heckle": "Pressmap v4 exists because v3 forgot to send the sign in token with its voice requests, so a 897 line file was cloned to fix a missing header. Then you cloned it again for v5. The file loads fonts from a third party stylesheet at runtime, so the whole study tool leans on an outside server before it can look right, and it starts with a comment block labeled GREEN PHONE EDIT like a ransom note. The token now gets pulled from the parent page across two frames, which is a fragile chain of trust held together with hope.\n\nFix it: Fix the token bug in the single pressmap file and delete v3 and v4. Self host the Barlow fonts instead of the stylesheet link in the head. In api/_2026-11-25-blue-manualrebuild-pressmap.js, check the token on the server and rate limit voice calls, since each clip costs money."
     }
   ]
 }
