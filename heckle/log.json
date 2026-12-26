@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-26T01:16:40Z",
+      "repo": "2026-12-24-blue-coldsoup",
+      "sha": "7391465c97f5b8ec1256cbf381b656daa7f1ace2",
+      "message": "BLUE PHONE EDIT: Cold Soup second half of the map, new door guards, umbrellas and balloons, ink brush and paper fan, Auntie's table",
+      "heckle": "Cold Soup got its second half of the map and you dumped it into one index.html as minified one line monsters. The line that builds deco, ladies and streams now carries E.scene, E.canals, E.many and E.lantern branches, and nobody on earth can read it, including you in a week. You renamed the guard in the How to play text, then left the runes paragraph still saying every rune weakens the doorman, and the boss list still has The Doorman and The Last Doorman, so the game contradicts itself in one menu. Auntie's table adds a global save.up and a gear() lookup with no migration comment, so old saves lean on defaults and hope. A whole bestiary of frogs, foxes and cranes, and not one test. Impressive in the way a landslide is impressive.\n\nFix it: Change the runes paragraph in the How to play section to say guard instead of doorman. Split the long deco and ladies generator lines in index.html into readable functions. Make save loading fill in scraps and up defaults explicitly. Pick one name for the guard everywhere, including the boss list."
+    },
+    {
+      "date": "2026-12-26T01:16:40Z",
+      "repo": "2026-11-25-green-starfighter",
+      "sha": "8ba9656b974d6d8b92021ad3cff0b7324eb94575",
+      "message": "Polygon Starfighter v13, dark space look, coloured stars, nebula, build button only in Territory",
+      "heckle": "Polygon Starfighter v13 is a dark theme, and you did it by hand editing roughly a hundred and thirty lines of CSS in one index.html like a raccoon rewiring a fuse box. The same #1a2740 is pasted into .pad .b, .stat .bar, .seg button, .maps button, .modesel button, .dash div and .buildbtn instead of one variable, and you already HAD a :root block sitting right there, genius. The version comment at the top is now a single run on sentence longer than a filibuster, and the viewport still has user-scalable=no, so anyone with bad eyes is just out of luck. You changed hex codes and called it a feature, and the canvas colors in the JS are on their own, so good luck with that.\n\nFix it: Replace the repeated #1a2740 and #070c16 values with variables in :root. Delete the version history from the top comment and put it in a changelog. Remove user-scalable=no from the viewport meta. Check the canvas drawing colors against the new panels so nothing is unreadable."
+    },
+    {
       "date": "2026-12-25T18:45:55Z",
       "repo": "steward-repo",
       "sha": "ccf84b482918a520a8e26b525d121a525d679bc2",
@@ -1385,20 +1399,6 @@
       "sha": "a0e0290",
       "message": "Retro launcher",
       "heckle": "You committed app/retro.keystore and then typed storePassword and keyPassword straight into app/build.gradle, both set to retroretro. Anyone with read access owns your signing key, which is a bank vault with the combination taped to the door, and anybody can ship an update Android treats as yours. The activity in AndroidManifest.xml is also locked to portrait, so tablets and landscape users get a cramped mess, and build.yml deletes and recreates the latest release on every push like a government shutdown that resets monthly.\n\nFix it: Generate a new keystore and scrub app/retro.keystore from git history. Read the passwords from secrets in app/build.gradle. Drop the portrait lock in AndroidManifest.xml or justify it. Stop deleting the latest release in build.yml and upload over it instead."
-    },
-    {
-      "date": "2026-12-13T13:33:06Z",
-      "repo": "2026-12-12-orange-retrolauncher",
-      "sha": "6256fee",
-      "message": "Home pages, dock, app drawer with auto folders, phone color accent",
-      "heckle": "Nine hundred ninety four lines added to a single MainActivity.java, one file doing pages, dock, drawer, drag and drop, folders, JSON storage, and colors. That is not a launcher, that is an omnibus spending bill nobody read before voting. You also added EXPAND_STATUS_BAR to AndroidManifest.xml, a permission newer Android versions stop honoring, so your swipe feature may be a campaign promise. A swap this big with no tests means the intern is debugging on the customer.\n\nFix it: Split MainActivity.java into separate classes for the pages, the dock, and the drawer. Check the status bar expand code against modern Android and add a fallback. Wrap the JSON parsing of saved layouts in MainActivity.java so one bad save cannot brick the home screen. Test the drag code on a small phone."
-    },
-    {
-      "date": "2026-12-13T13:33:06Z",
-      "repo": "2026-12-12-orange-retrolauncher",
-      "sha": "925b2ef",
-      "message": "Retry builds when Maven Central rate limits",
-      "heckle": "You hit a rate limit and your answer was a for loop that hammers the same wall four times with a forty five second nap, like a filibuster with a timer. Then in settings.gradle you added repo1.maven.org as a second repository right next to mavenCentral(), which already points at that exact server, so it is a duplicate line that fixes nothing and looks like you panicked and typed. The shell loop in build.yml also never says which attempt died, which is a bailout with no audit.\n\nFix it: Delete the redundant maven url in both blocks of settings.gradle. Cache Gradle dependencies in build.yml so you stop begging Maven for the same jars. Print the failure before sleeping in the build.yml loop."
     }
   ]
 }
