@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 24390,
+ "duration_api_ms": 22850,
  "stop_reason": "end_turn",
- "session_id": "75a127f3-ebc0-49e6-8ad2-fce59e1ee797",
- "total_cost_usd": 0.1330062,
+ "session_id": "8e761594-bda5-4080-acca-2612fc05dc44",
+ "total_cost_usd": 0.10852710000000002,
  "usage": {
-  "input_tokens": 18,
-  "cache_creation_input_tokens": 21025,
-  "cache_read_input_tokens": 249500,
-  "output_tokens": 2379,
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 16285,
+  "cache_read_input_tokens": 166284,
+  "output_tokens": 2660,
   "output_tokens_details": {
-   "thinking_tokens": 507
+   "thinking_tokens": 504
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 21025,
+   "ephemeral_1h_input_tokens": 16285,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 385,
-    "cache_read_input_tokens": 35981,
-    "cache_creation_input_tokens": 333,
+    "output_tokens": 466,
+    "cache_read_input_tokens": 30729,
+    "cache_creation_input_tokens": 845,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 333
+     "ephemeral_1h_input_tokens": 845
     },
     "type": "message"
    }
@@ -40,11 +40,11 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 19,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00013020000000000002,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
    "thinkingTokens": 0,
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 18,
-   "outputTokens": 2379,
-   "cacheReadInputTokens": 249500,
-   "cacheCreationInputTokens": 21025,
+   "inputTokens": 14,
+   "outputTokens": 2660,
+   "cacheReadInputTokens": 166284,
+   "cacheCreationInputTokens": 16285,
    "webSearchRequests": 0,
-   "costUSD": 0.132876,
+   "costUSD": 0.1083964,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 507,
+   "thinkingTokens": 504,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 21025,
+   "cacheCreationEphemeral1hInputTokens": 16285,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,27 +101,27 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 9,
+ "num_turns": 7,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked none of the seven jobs this run, because each one was already handled recently or is waiting on a pull request. I added no fix-log entries.\n\nFour apps are waiting on open control-troll pull requests. These are snapshot-engine-pied, tower-builder-one, rtss-sigma, and two of the 2026-12-01 orange apps, pressparts and webpath. Those two share one pull request.\n\nThe pull request numbers are 11, 12, 13 and 14, and they are open at github.com/sudosilo/control-troll/pull/11 through pull/14.\n\nThe other two need a decision from the developer and no code change:\n\n- **ghost-kitchen-builder:** It is still the rebuilt RDSS V3 app, and the old spec no longer matches it. Its last log entry was exactly three days ago. Its only new push was a shared footer load.\n- **mary-jane-man:** It still serves the Vercel Stumbler page.\n\nI checked the live sites with curl. Everything answers 200 except snapshot-engine-pied, which still returns 404 at its root until pull request 14 is merged.\n\nI also added one line to agents/notes/general.md and pushed it to main as \"agent notes\".",
- "ttft_ms": 1949,
+ "result": "I worked three apps today: tower-builder-one, ghost-kitchen-builder and rtss-sigma. I changed no code, because none of them needed a new fix.\n\nThe tower-builder-one and rtss-sigma failures are already fixed in control-troll pull requests 11 and 12. Both are still open and unmerged, so the tests on main keep failing until someone merges them. Both are logged as needs decision.\n\nGhost-kitchen-builder is still the RDSS V3 survey app. The old Build, Demo and Export tests can't pass against it. Its only new push is a footer change. The developer has to set a new spec, so I logged it as needs decision.\n\nI skipped the other four jobs because I logged them on 2026-12-23, within the last 3 days. Those are snapshot-engine-pied, mary-jane-man, 2026-12-01-orange-pressparts and 2026-12-01-orange-webpath.\n\nThe pull requests are:\n- github.com/sudosilo/control-troll/pull/11\n- github.com/sudosilo/control-troll/pull/12\n\nI added three entries to fix-log.json and one note to agents/notes/general.md, then pushed both to main. Rewriting fix-log.json changed its indentation, so the diff is far larger than the three new entries.",
+ "ttft_ms": 1503,
  "type": "result",
- "duration_ms": 28465,
- "uuid": "93d46818-e99a-452d-8568-a7bd997615cc",
- "ttft_stream_ms": 1588,
- "time_to_request_ms": 473,
- "first_content_frame_ms": 1588,
+ "duration_ms": 26797,
+ "uuid": "07532efd-bc09-4b10-b0be-2f7434405dfe",
+ "ttft_stream_ms": 1116,
+ "time_to_request_ms": 480,
+ "first_content_frame_ms": 1116,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 19,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00013020000000000002,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
    "thinkingTokens": 0,
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 18,
-   "outputTokens": 2379,
-   "cacheReadInputTokens": 249500,
-   "cacheCreationInputTokens": 21025,
+   "inputTokens": 14,
+   "outputTokens": 2660,
+   "cacheReadInputTokens": 166284,
+   "cacheCreationInputTokens": 16285,
    "webSearchRequests": 0,
-   "costUSD": 0.132876,
+   "costUSD": 0.1083964,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 507,
+   "thinkingTokens": 504,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 21025,
+   "cacheCreationEphemeral1hInputTokens": 16285,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-25T19:23:51.505Z"
+ "written_at": "2026-12-26T18:11:22.222Z"
 }
