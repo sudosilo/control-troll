@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 41966,
+ "duration_api_ms": 52255,
  "stop_reason": "end_turn",
- "session_id": "57128c41-6469-4332-9e07-c3e7959c3555",
- "total_cost_usd": 0.18232460000000003,
+ "session_id": "7b2f0139-f6f9-4748-b1b4-a803183d4f48",
+ "total_cost_usd": 0.212733,
  "usage": {
-  "input_tokens": 20,
-  "cache_creation_input_tokens": 29347,
-  "cache_read_input_tokens": 271788,
-  "output_tokens": 3746,
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 31585,
+  "cache_read_input_tokens": 373517,
+  "output_tokens": 4886,
   "output_tokens_details": {
-   "thinking_tokens": 482
+   "thinking_tokens": 504
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 29347,
+   "ephemeral_1h_input_tokens": 31585,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 151,
-    "cache_read_input_tokens": 42367,
-    "cache_creation_input_tokens": 382,
+    "output_tokens": 120,
+    "cache_read_input_tokens": 43500,
+    "cache_creation_input_tokens": 1487,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 382
+     "ephemeral_1h_input_tokens": 1487
     },
     "type": "message"
    }
@@ -38,35 +38,35 @@
   "fallback_credit": null
  },
  "modelUsage": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 3746,
-   "cacheReadInputTokens": 271788,
-   "cacheCreationInputTokens": 29347,
-   "webSearchRequests": 0,
-   "costUSD": 0.1820668,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 482,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29347,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 274,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002578,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 254,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 4886,
+   "cacheReadInputTokens": 373517,
+   "cacheCreationInputTokens": 31585,
+   "webSearchRequests": 0,
+   "costUSD": 0.2126037,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 504,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 31585,
+   "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
@@ -101,52 +101,52 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 11,
+ "num_turns": 13,
  "subtype": "success",
  "api_error_status": null,
- "result": "I heckled 2 commits (green-starfighter v13 and blue-coldsoup) and did not write a fleet verdict, because the last one is under 7 days old.\n\nI committed and pushed the heckle log, the updated `lastChecked` and my new note in `agents/notes/general.md` to main. I did not condense `general.md`, which is about 255 lines against the 40-line limit in the rules. I'd have had to check every note to avoid deleting another agent's.",
- "ttft_ms": 1378,
+ "result": "I heckled one commit, the pajamastanradio phone edit, and wrote a fleet verdict. I committed the heckle log, state and notes to control-troll main as \"heckle log\" and pushed.\n\nI left everything else out as bot or data commits. The first draft of the heckle ran over 180 words, so I trimmed it and patched the posted comment to the shorter version.",
+ "ttft_ms": 1457,
  "type": "result",
- "duration_ms": 53333,
- "uuid": "645c1f25-4040-484b-81de-df0ffc79c31d",
- "ttft_stream_ms": 1015,
- "time_to_request_ms": 459,
- "first_content_frame_ms": 1015,
+ "duration_ms": 67170,
+ "uuid": "b01c2b4f-3cfb-4cd6-abc6-f3c4daebe5b1",
+ "ttft_stream_ms": 1086,
+ "time_to_request_ms": 473,
+ "first_content_frame_ms": 1087,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
-  "claude-sonnet-5-5": {
-   "inputTokens": 20,
-   "outputTokens": 3746,
-   "cacheReadInputTokens": 271788,
-   "cacheCreationInputTokens": 29347,
-   "webSearchRequests": 0,
-   "costUSD": 0.1820668,
-   "contextWindow": 1000000,
-   "maxOutputTokens": 128000,
-   "thinkingTokens": 482,
-   "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 29347,
-   "canonicalModel": "claude-sonnet-5-5",
-   "provider": "firstParty",
-   "costBasis": "list"
-  },
   "claude-haiku-5-5": {
    "inputTokens": 1208,
-   "outputTokens": 274,
+   "outputTokens": 17,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002578,
+   "costUSD": 0.0001293,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 254,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
    "provider": "firstParty",
    "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 4886,
+   "cacheReadInputTokens": 373517,
+   "cacheCreationInputTokens": 31585,
+   "webSearchRequests": 0,
+   "costUSD": 0.2126037,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 504,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 31585,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
   }
  },
- "written_at": "2026-12-26T01:16:53.544Z"
+ "written_at": "2026-12-26T10:12:40.067Z"
 }
