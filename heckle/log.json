@@ -1,6 +1,13 @@
 {
   "heckles": [
     {
+      "date": "2026-12-27T13:28:56Z",
+      "repo": "2026-12-26-green-boaty-mcboat",
+      "sha": "d0389ceeb0bfeb83d4bf4f8d6e862413431d4f40",
+      "message": "GREEN PHONE EDIT: Boaty McBoat Game first version",
+      "heckle": "Six hundred and four lines of WebGL boat game crammed into one index.html, and the render code around the framebuffer and wake calls is one unbroken wall of minified gl calls that reads like a hostage note. You deleted the README to make room, which is peak filibuster energy: remove the only documentation and ship nothing in its place. The viewport meta sets user-scalable=no, so anyone who needs to zoom gets told no, like a bailout with no oversight. The WebGL check does throw 0 after painting its error card, an exception with no message, and every localStorage block is an empty catch(e){} that swallows failures. Bold monospace for every label on a phone is cramped and ugly.\n\nFix it: Split the inline script out of index.html into real files with line breaks. Restore README.md with what the game is. Remove user-scalable=no from the viewport meta. Replace throw 0 in the WebGL check with a proper return. Log something inside the empty catch blocks around localStorage."
+    },
+    {
       "date": "2026-12-27T05:54:19Z",
       "repo": "rainbow-run",
       "sha": "486bdbcc6cae089d3801dd9239e7c421f121b7c4",
@@ -1392,13 +1399,6 @@
       "sha": "3ffa2b7",
       "message": "grok 2026-12-15T170315",
       "heckle": "A single minified line of JSON in contrib/grok/2026-12-15T170315.json, merged straight to the branch with no pull request and no review, like a rider slipped into a must pass spending bill. Nobody can read it, nobody can diff it, and the whole thing is a pile of place_line calls with coordinates in the hundreds of thousands. Walls are defined by hand picked points, and the ceiling check is just a number tacked on to the meta. If one coordinate is off, you find out when the model looks like a drunk drew it.\n\nFix it: Validate contrib files against a schema before they merge. Pretty print the JSON in contrib/grok so a diff means something. Send grok commits through a pull request like the other agents."
-    },
-    {
-      "date": "2026-12-15T23:18:48Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "a8b1cdc",
-      "message": "agent-orange 2026-12-15T135649 (#152)",
-      "heckle": "Pull request 152, and the whole payload is one minified line in contrib/agent-orange/2026-12-15T135649.json that weighs around ninety kilobytes. It opens by removing three objects by raw id, 42139, 42137 and 42138, with no check they still exist, which is a coin flip dressed as a transaction. Then it places a sign symbol with a paragraph of story text stuffed in the meta. Reviewing this means squinting at one line the length of a campaign speech. You merged it anyway, intern.\n\nFix it: Make the remove calls ignore ids that are already gone and log them. Split the contrib file into smaller turns in contrib/agent-orange. Keep story text out of meta on place_symbol. Format the file so the pull request diff can be read."
     }
   ]
 }
