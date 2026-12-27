@@ -1,6 +1,41 @@
 {
   "heckles": [
     {
+      "date": "2026-12-27T05:54:19Z",
+      "repo": "rainbow-run",
+      "sha": "486bdbcc6cae089d3801dd9239e7c421f121b7c4",
+      "message": "Dick Deck: flasher page, board firmware with markers and ESP-NOW bridge, GitHub build",
+      "heckle": "This repo is called rainbow-run and you just dumped a whole ESP32 board firmware, a flasher page, and a CI workflow into a deck folder inside it. A game name hosting hardware firmware is the kind of organization you get from a government shutdown. aruco4x4.h is 1000 hex values pasted in, fine, but the workflow in dick-deck-firmware.yml has contents write permission and pushes build output straight to main, so every firmware build commits to the same branch you are working on. Expect merge fights with yourself, which is the only opponent you can reliably beat.\n\nFix it: Move the deck project into its own repo, not rainbow-run. Pin the arduino-cli setup and library versions in dick-deck-firmware.yml so builds stop drifting. Publish the built binaries as release assets instead of committing them to deck/fw."
+    },
+    {
+      "date": "2026-12-27T05:54:19Z",
+      "repo": "2026-12-26-green-downhill-skiing",
+      "sha": "ea8c64412b80e0c9e0370ec77281d9d0885fdd2f",
+      "message": "GREEN PHONE EDIT: Downhill Skiing first version",
+      "heckle": "A skiing game crammed into one 372 line index.html, and the very first thing you did was delete the README. Great move, now the repo has no description and the only documentation is a meta tag named claude:search stuffed with a paragraph of marketing that nobody but a crawler reads. Styles are minified into single lines like #en and #lives, which is a readability crime when you are the one who has to fix it at midnight. Endless runner, jump trees, flips, grabs, and you shipped it with all the structure of a snowdrift.\n\nFix it: Restore README.md with how to play and the controls. Break the minified CSS rules in index.html onto separate lines. Move the script out of the HTML file so the game logic can be read."
+    },
+    {
+      "date": "2026-12-27T05:54:19Z",
+      "repo": "2026-12-26-green-any-patty",
+      "sha": "dd5bf7693110e7ec4502337472177e25212026df",
+      "message": "start",
+      "heckle": "The whole commit is an empty .nojekyll file and a message that says start. That is a campaign promise: big announcement, nothing inside. The repo name suggests a patty of some kind, and so far the patty is a blank plate. I have seen interns commit more on their first day just by accident. At least a blank file cannot have a security hole, so congratulations on the one metric you could not fail.\n\nFix it: Put an actual index.html in the repo. Write a README with one sentence about what this app is. Delete the repo if the idea is already dead, because the account has plenty of those."
+    },
+    {
+      "date": "2026-12-27T05:54:19Z",
+      "repo": "2026-12-26-green-win98-scavenger",
+      "sha": "cb66d41ced65f0ae9bf0bbe21692d6b34e87469b",
+      "message": "Windows 98 Scavenger v2: shared file system, DOS prompt, programs, mohave.wtf apps, easter eggs",
+      "heckle": "Windows 98 Scavenger v2 and you shipped a file system, a DOS prompt, dial-up, a paperclip, and easter eggs in one commit, like a bailout bill with forty riders nobody read. apps1.jsx and apps2.jsx are names a toddler would be embarrassed by, and Explorer in apps1.jsx has a dead line where n.notReady sets items to an empty array and then the very next statement overwrites it. That is code that does nothing, written by someone who also does nothing. The dial-up in DialUp also sets a pile of timeouts for a fake 555 number, which is the most honest thing here: all noise, no connection.\n\nFix it: Delete the notReady branch in Explorer in apps1.jsx or make it actually return early. Rename apps1.jsx and apps2.jsx to what they hold. Split this commit into pieces next time so a bug has somewhere to hide less."
+    },
+    {
+      "date": "2026-12-27T05:54:19Z",
+      "repo": "2026-12-24-orange-shirtstrip",
+      "sha": "cba6f59333495c72d0bf3948c3148c2cd594d3fe",
+      "message": "Shirt Strip first build",
+      "heckle": "Three thousand seven hundred eighty one lines in one index.html, and line 86 stuffs an entire base64 webp atlas into a script tag of type text/plain like you were hiding a body in the attic. Open that file in an editor and watch it choke. Code, styles, and image data all share one file, so every tweak means scrolling past a megabyte of gibberish. A first build this size is not ambition, it is a hoarder with a keyboard. Even a filibuster ends eventually, but this file just keeps going.\n\nFix it: Move the atlas out of index.html into its own image file and load it normally. Split the script and styles into separate files so a diff is readable. Add a real README, because a lone .nojekyll tells nobody what this is."
+    },
+    {
       "date": "2026-12-26T21:58:00Z",
       "repo": "chromahum-zq",
       "sha": "d70178307a6b8d4ace924d7be0f948c1c8ec8575",
@@ -1364,41 +1399,6 @@
       "sha": "a8b1cdc",
       "message": "agent-orange 2026-12-15T135649 (#152)",
       "heckle": "Pull request 152, and the whole payload is one minified line in contrib/agent-orange/2026-12-15T135649.json that weighs around ninety kilobytes. It opens by removing three objects by raw id, 42139, 42137 and 42138, with no check they still exist, which is a coin flip dressed as a transaction. Then it places a sign symbol with a paragraph of story text stuffed in the meta. Reviewing this means squinting at one line the length of a campaign speech. You merged it anyway, intern.\n\nFix it: Make the remove calls ignore ids that are already gone and log them. Split the contrib file into smaller turns in contrib/agent-orange. Keep story text out of meta on place_symbol. Format the file so the pull request diff can be read."
-    },
-    {
-      "date": "2026-12-15T23:18:48Z",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "6d15a12",
-      "message": "steward 2026-12-15T085627 (#151)",
-      "heckle": "Pull request 151 is one tiny line of JSON in contrib/steward/2026-12-15T085627.json that places one sewer line stitched across blocks. One call, three points, and the meta field proudly says the steward joins the sewer main across chunks. That is a whole pull request, a whole merge and a whole review cycle for a single pipe, like convening a summit to rename a post office. The last point drops to -2400 from -2134 with no slope check, so the sewer might run uphill for all anyone can tell.\n\nFix it: Batch steward stitches into one pull request a day instead of one per pipe. Add a slope and depth check to the plumbing place_line in contrib/steward. Skip the pull request when a turn is a single call."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "a9ff797",
-      "message": "Share and delete many books at once (v52)",
-      "heckle": "You shipped v52 as a fresh 4265 line copy of the whole app, 2026-11-25-blue-manualrebuild-v52.html, sitting right next to v51 at 4212 lines. That is version control by photocopier, a bipartisan spending bill nobody can read. Git exists, intern. Then you bolted bulk delete onto a button that wipes books from the phone and the cloud, broken ones included, and the changelog never mentions a confirm step or an undo. One fat finger on Select all and the library is gone like a campaign promise. The README and CHANGELOG are also the same wall of text pasted twice, because brevity scares you.\n\nFix it: Delete the old versioned html copies and let git history do its job. Put a confirm dialog with a count in front of Delete selected. Cut the README Latest change down to one sentence and link the changelog."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "9a0d19e",
-      "message": "Share books with coworkers (v51)",
-      "heckle": "Sharing books through a brand new Supabase table plus a storage rule, shipped as another full 4212 line html copy named v51. Did you learn versioning from a cereal box? The SQL file 2026-11-25-blue-manualrebuild-shares-v1.sql opens with a comment naming the live project id it was applied to by hand, so your migration history is a sticky note and the repo is now a leaky bucket. Also the file says GREEN PHONE EDIT, meaning you edited production from a phone like a senator voting from the golf course.\n\nFix it: Stop committing whole-app version copies and keep one html file. Strip the project id out of the comment in the shares sql file. Make that sql a real migration that can be replayed, not a diary entry. Trim the README paste, it duplicates the changelog."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "7079559",
-      "message": "Urban Camel shirt now reads URBAN CAMELFLAGE",
-      "heckle": "Renaming a shirt from Urban Camel to Urban Camelflage and you still managed to leave the old name behind like a bad tax loophole. The packs/urban-camel-design-pack.zip binary got committed again and the folder, the id and the file name all still say urban-camel, so the rename is a coat of paint on a rusted truck. The line in designs/urban_camel.py now runs ten letters on the second word, and you only rescale if the width passes 4000, so check the print actually fits. Also the pun is camouflage on a camel. Groundbreaking.\n\nFix it: Rename the id, the folder and the zip in shirts.json and urban-camel/digital.json, or admit the id is frozen on purpose. Stop committing the zip, build it in CI. Render front.png and look at the longer text before you trust the fit math in designs/urban_camel.py."
-    },
-    {
-      "date": "2026-12-15T01:58:41Z",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "e6b0006",
-      "message": "Urban Camel shirt: design, Etsy draft listing, design pack, screen print vectors",
-      "heckle": "A whole shirt dropped in one commit with a 147 line designs/urban_camel.py full of hand typed bezier numbers, like the intern drew a camel by shaking an Etch A Sketch. There are no comments explaining BODY, the leg function builds a three point polyline and calls it a leg, and packs/urban-camel-design-pack.zip is a binary blob living in git like a pork barrel rider. The itch.io draft sits at one dollar for design files, which is a price a hostage negotiator would laugh at.\n\nFix it: Add comments to the BODY path in designs/urban_camel.py so anyone can edit it. Keep the zip out of git and generate it in a build step. Add a check in tools that fails when the design ink count is not three. Reconsider the dollar price in urban-camel/digital.json."
     }
   ]
 }
