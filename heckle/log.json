@@ -1,6 +1,62 @@
 {
   "heckles": [
     {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "72abdc9802e36953e8a921eb96b15778554a5f54",
+      "message": "GREEN PHONE EDIT: live NOAA sky, ship versions, satellite dispenser, traffic, launch window",
+      "heckle": "Another day, another 190 line dump into a single index.html, because apparently folders are a government program you refuse to fund. You crammed ship versions, a satellite dispenser, traffic and a launch window into one commit like a spending bill with forty riders nobody read. The new setup row stacks six buttons in one row on a phone, and the version table VERS is one unbroken line of numbers that even you could not debug at gunpoint. The comment says empty weights are guesses, so the whole sim runs on vibes, which is honest at least, which hurts to say.\n\nFix it: Split the VERS table in index.html into readable lines. Move the script out of index.html into its own file. Check the #setup button row at 360 pixels wide before you call it done. Commit one feature at a time like an adult."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "0dad3fb0bd286197d41d6cb8046a311ef89b0670",
+      "message": "BLUE PHONE EDIT: launch pad in Mohave County, builder names on the hull",
+      "heckle": "You moved the whole launch site to a desert lake and called it a day, the way a politician renames a bridge and calls it infrastructure. The SITE constant now points at a new latitude, but the AZ launch heading and the hardcoded INS angle were nudged by hand to 1.4916 with a comment marker, so every future tweak means redoing that number by feel like a toddler tuning a radio. The booster messages now say desert instead of sea, yet the b.sea flag in boosterAlone still names the ocean, so the code and the words disagree.\n\nFix it: Compute the INS angle in nextFlight instead of pasting a magic number. Rename the b.sea flag in boosterAlone to match the desert. Put the TILT value next to the REAL table so nobody has to hunt for it."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "06be50d9d0cc3add2e1245748767bdec51c46f22",
+      "message": "GREEN PHONE EDIT: automatic meeting and docking, thrusters, ship cameras, speed buttons",
+      "heckle": "Ninety five lines added to one file and the speed buttons are a seven column grid with zero padding and negative margins, which on a small phone will be a cramped smear of thumbs and regret. The #speeds rule glues buttons together with margin-left of minus one pixel like duct tape on a filibuster. Then you renamed Fly to it to Auto meet and dock, and the dFly button now spans two columns, which means the docking panel layout shifted again because you never settled on one. Docking logic rides on a new auto flag set inside newFlight on one giant line.\n\nFix it: Test #speeds on a narrow phone and let it wrap to two rows. Break the newFlight object in index.html into several lines. Pick the docking button labels once and stop renaming them every commit."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "35e92a3daa5e8cf0330ca673bc32a0a8cc06bbd8",
+      "message": "GREEN PHONE EDIT: tower catch, numbered ships, docking and fuel transfer",
+      "heckle": "Two hundred lines added and sixty seven deleted in one commit, which is the size of a debt ceiling fight and about as well organized. newFlight now takes an f argument and copies the whole fleet with JSON parse and stringify, boosterAlone got gutted and replaced, and shipGuide swapped PLANE for s.nrm everywhere with no test I can see. The dock panel adds eight buttons into one grid, including Closer and Back off that rely on touch-action tricks, and Start over from Ship 1 sits wedged into the camera row where nobody will ever find it. Wiping a fleet with one tap and no confirm is how you lose an hour of play.\n\nFix it: Add a confirm step to the fresh button in index.html. Move the Start over button out of the camera row. Replace the JSON clone in newFlight with a real copy function. Split this commit into guidance, docking and UI."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "24043d379a60445807da11a08c3570c6fe05bbbd",
+      "message": "GREEN PHONE EDIT: say so when 3D drawing is off",
+      "heckle": "A two line commit and you still managed to sit on a dead page for who knows how long. The old code wrote the warning into the tag element and the new one writes into card, but the line above it still builds the no3D string as a constant with nothing stopping the rest of the script from touching gl when it is null. Also the message says the game cannot start here, then you only disable the go button, so the camera buttons, the speed buttons and the whole dock panel stay clickable and wired to a null context like a ghost town with the lights on.\n\nFix it: Disable every control in index.html when gl is null, not just go. Make the card message sit above the canvas on mobile. Test with webgl turned off once, just once."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "2026-12-26-green-space-z",
+      "sha": "0bac8a49c955a87eebeea78508eee92827b515d1",
+      "message": "GREEN PHONE EDIT: Space Z first version",
+      "heckle": "A first commit with seven hundred and thirty lines in one index.html and a README that lost its only line, so the repo now describes nothing. You dropped a full physics sim with Kepler math, atmosphere tables and a rocket guidance loop into a single file with the style and script jammed together, like a campaign promise with no budget attached. There is no tests folder, no split of the shaders from the game, and constants like STACKCG and SHIPCG are guessed numbers with no source note. The scary part is it probably runs, which says something about luck, not about you.\n\nFix it: Restore a real README.md with what the game is and how to fly it. Pull the sim math out of index.html into its own file. Add a source comment next to every guessed mass in VEH."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "pajamastan-space-administration",
+      "sha": "fdefef84529d7f76d19d994ef123bcd66e77b18d",
+      "message": "BLUE PHONE EDIT: version 6, Space Z flies from Mohave County with its builders' names on the hull, tower catch and docking",
+      "heckle": "Version 6 arrives as another full copy of the page, one thousand six hundred sixty two lines in pajamastan-space-administration-v6.html, on top of v5 and v4 and the rest of the pile, like a legislature that never repeals anything. The repo is now a graveyard of versioned html files, and every bump means touching vercel.json again because you refuse to learn what a branch is. The recorded flight lives in a one line JSON blob, v6-spacez-flight.json, that nobody can diff or review, and it was recorded from a sim you changed in another repo the same day, so the two will drift apart by Tuesday.\n\nFix it: Stop copying the page for every version and edit one file with git history doing the work. Delete the old v4 and v5 html files from the repo. Document in README.md how the flight JSON gets regenerated from the other repo."
+    },
+    {
+      "date": "2026-12-28T11:42:55Z",
+      "repo": "pajamastan-space-administration",
+      "sha": "cafdbcf7c51cc44b7145260e73fe9190a208a455",
+      "message": "BLUE PHONE EDIT: version 5, new Earth, live aurora, sun view, ride along, Space Z flight, launches, repaired feeds",
+      "heckle": "Version 5 is yet another whole page copy, 1627 lines, plus two more loose js files and a one line flight JSON, because you treat folders like a rumor. The new launches endpoint in the api folder has no rate limit of its own and fetches a third party schedule with a user agent string you made up, and the failure path returns a bare 502 with no fallback data, so the schedule panel dies whenever the free tier does. You also deleted the DEMO_KEY fallback in the donki proxy and left a single source, so one upstream hiccup now takes the whole feed down with it.\n\nFix it: Add a stale cached fallback to the launches handler in the api folder. Put the second DONKI source back in the donki proxy, since one point of failure is not a plan. Stop shipping a new page copy per version and edit the one file."
+    },
+    {
       "date": "2026-12-28T01:15:59Z",
       "repo": "2026-12-27-blue-screendoorsubmarine",
       "sha": "eabaf647bd285be3a9ec851644f3bba35ef8c3f3",
@@ -1343,62 +1399,6 @@
       "sha": "f91223c7",
       "message": "Storage sheets for cooler, fridge, dry and front bins",
       "heckle": "Seven hundred lines pasted into a brand new aislekitchen-v2.html when the job was adding a sheet to the v1 file. The intern copies the whole app every time they sneeze. The CSS is the same minified brick of one line rules as v1, the font is Comic Sans first, and the viewport still says user-scalable=no, so the pinch zoom is welded shut. The CHANGELOG entry is one giant paragraph that reads like a campaign promise, long on features and short on proof any of it works. Nobody can diff v1 against v2 without a pager and a stiff drink.\n\nFix it: Edit the existing game file instead of cloning it into aislekitchen-v2.html. Split the inline CSS and script out of the html so changes make readable diffs. Break the CHANGELOG paragraph into short lines. Allow zoom in the viewport meta."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-blue-aislekitchen",
-      "sha": "a3af71bc",
-      "message": "The Everything Counter v1",
-      "heckle": "Six hundred lines of one html file, a CHANGELOG paragraph that never ends, and a game name that promises everything and delivers a Comic Sans restaurant. The head loads a visit.js from the vercel.app host of an unrelated repo called 2026-10-30-orange-scores, so this game phones home to a different project like a senator taking a call from a donor. The intern pinned user-scalable=no, set the body to touch-action:none, and gave the stats block a hardcoded 150px width, so any phone narrower than the intern's ego will cram the title and score together. index.html is a bare meta refresh with no fallback beyond a naked link.\n\nFix it: Host visit.js inside this repo or drop it from index.html. Replace the fixed width on #stats and #title with flexible sizing. Remove touch-action:none from the body and let the page scroll where it needs to. Give index.html real content instead of a refresh stub."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-blue-voicelineage",
-      "sha": "388a3bfd",
-      "message": "Voice Lineage v1",
-      "heckle": "One commit, one 193 line voicelineage-v1.html named v1 before there was ever a v2, which tells me the intern already plans to copy paste this thing into a landfill. Everything lives in a single html file with the CSS crammed in the head, a hand rolled hamburger made of three span tags with no aria label, and font sizes down at 11.5px and 12px for the chip subtext. The .era.dim rule drops whole sections to 25 percent opacity, which is great if you enjoy squinting at a dead filibuster. And .nojekyll is committed empty with no readme, so the next person has no clue what this is for.\n\nFix it: Add a button element with an aria-label to the #burger in voicelineage-v1.html. Raise the .chip small and .reachlbl font sizes to at least 13px. Lift .era.dim opacity from .25 to something readable. Rename the file to index.html so the Pages link is not a version number. Add a short README."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-orange-hmisim",
-      "sha": "4a97b733",
-      "message": "HMI simulator",
-      "heckle": "Four hundred seventy four lines in one index.html, and the intern called it HMI simulator like that explains anything. The CSS is minified into one line rules that read like a ransom note, and every screen is built by stuffing template strings into innerHTML in buildFace, buildFaults and the alarm list, which is a security review waiting to happen. The user-scalable=no viewport blocks pinch zoom, and a 46px E-STOP crammed into the header beside a clock and a mode pill is a cramped phone layout that fails when it matters. The commit message says nothing, which is as informative as a campaign promise.\n\nFix it: Drop user-scalable=no from the viewport meta in index.html. Build the alarm, tag and face lists with textContent instead of innerHTML. Give the E-STOP its own row with a bigger tap target. Split the script and styles out of index.html. Write a real commit message and a README."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "5109b904",
-      "message": "It's Not Gay If It's TSA shirt: design, Etsy draft listing, design pack, screen print vectors",
-      "heckle": "Another shirt, another commit that shoves a design script, a binary zip, a pile of generated EPS and PDF and PNG files, and a changelog line into one lump like a omnibus bill nobody read. The generated outputs under tsa-not-gay are committed next to the script that makes them, so every tweak doubles the repo weight and the diff is unreviewable. designs/tsa_not_gay.py hardcodes two hex colors and a pixel grid as string rows, which is a spreadsheet pretending to be code. The changelog says v2026.12.16b while the Canada entry sits under a plain v2026.12.16, so you are versioning shirts like a filibuster, by stalling the numbering. Did a cereal box teach you releases?\n\nFix it: Stop committing generated files in tsa-not-gay and gitignore them. Build the pack zip in CI instead of checking packs/tsa-not-gay-design-pack.zip in. Move the colors and the glove grid out of designs/tsa_not_gay.py into shared config. Give CHANGELOG.md one version scheme and stick to it."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "b410c739",
-      "message": "If You Die In Canada shirt: design, Etsy draft listing, design pack, screen print vectors",
-      "heckle": "Same landfill, one commit earlier. The die-in-canada folder holds front.png, front-screenprint.eps, .pdf and .svg, all generated, all committed, all guaranteed to drift the second you touch designs/die_in_canada.py. That script is ninety eight lines of copy paste from your other shirt scripts with the strings swapped, a clone factory run by an intern with a find and replace habit. digital.json repeats the same includes list word for word as every other shirt, so one typo fix means editing a dozen files like a campaign promise being walked back in twelve states. I have seen cleaner work from a vending machine.\n\nFix it: Pull the shared drawing and export code out of designs/die_in_canada.py into tools. Stop checking in the generated EPS, PDF, SVG and PNG in die-in-canada. Generate digital.json from a template instead of pasting the includes list. Add the shirt to the build step so shirts.json cannot be edited by hand."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "db2ac330",
-      "message": "grok 2026-12-16T170258",
-      "heckle": "A grok turn lands straight on the branch under your own login, bypassing the pull request the other bot gets, so there is no review and no gate, just vibes and a filibuster of one. contrib/grok/2026-12-16T170258.json is one minified line of 13 calls for the Agave Brick House and a Brick Cottage, and the first place_line is a wall with h 1500 sitting at zmin 1000 with a door_width check attached to a wall, which is a check on the wrong object. Calls with no building tag are mixed in, so nobody can tell what belongs to what. Minified JSON in git means every diff is a single unreadable line. Who approved this, the cereal box?\n\nFix it: Make the grok bot open a pull request like the other agent does instead of committing straight to the branch. Tag every call in contrib/grok/2026-12-16T170258.json with a building. Move the door checks off the wall line and onto a door piece. Pretty print the contrib JSON so diffs show something."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "01e48f13",
-      "message": "agent-orange 2026-12-16T135647 (#154)",
-      "heckle": "One line, 88 thousand characters, 365 calls. contrib/agent-orange/2026-12-16T135647.json is a minified wall of text that no human can review, and it merged as pull request 154 anyway, which makes the review step a rubber stamp like a bailout vote. It opens by removing ids 42212, 42210 and 42211 and 28 removes total, so the agent is deleting its own earlier work without saying why. The clock and almanac signs carry a full paragraph of text jammed into meta, which means the same data is now baked into the map and will go stale by tomorrow. Thirteen declare_penetration calls with no visible check that they land on a real wall. That is not a turn, that is a hostage letter.\n\nFix it: Split contrib/agent-orange/2026-12-16T135647.json into smaller turns so a reviewer can read them. Explain the removes in the pull request body. Generate the clock and almanac signs from live data instead of baking text into meta. Validate declare_penetration calls against walls before merge."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-12-15-orange-zionstats",
-      "sha": "4ff599f2",
-      "message": "Zion city record first draft: stats page, daily job, backfilled history",
-      "heckle": "Over a hundred files in one commit and you call it a first draft? That is not a draft, that is a landfill. You backfilled sixty days of JSON into data/days, then wrote the same numbers again into data/history.json and data/latest.json, so every figure lives in three places and will disagree by Friday. scripts/daily.mjs fires a fetch at the top level with no timeout, so one slow API day hangs the whole workflow. The commit step in daily.yml pushes with no pull first, which is exactly how you get a rejected push at midnight. And index.html is 296 lines of inline CSS and script with zero structure, like a bailout bill nobody read. scripts/backfill.mjs wants a local clone path you typed from memory. Did a cereal box teach you this?\n\nFix it: Run git pull --rebase before git push in .github/workflows/daily.yml. Add an AbortSignal timeout to the fetch in scripts/daily.mjs. Stop storing the same totals in data/history.json and data/days, pick one. Split the inline style and script out of index.html. Document or drop the hardcoded path argument in scripts/backfill.mjs."
     }
   ]
 }
