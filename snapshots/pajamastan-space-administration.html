@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- BLUE PHONE EDIT -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -56,7 +57,7 @@
   }
   .scale { width: 40px; text-align: center; }
   .scale b { display: block; font-size: 20px; }
-  .scale small { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+  .scale small { font-size: 8px; letter-spacing: -.2px; color: var(--muted); text-transform: uppercase; }
 
   #panel {
     position: fixed; left: 0; right: 0; bottom: 0; height: 38dvh; z-index: 15;
@@ -112,8 +113,8 @@
   #burstbtn { color: #e07a00; border-color: #e07a00; font-size: 22px; }
   #burstbtn.on { background: #fff1de; }
   #simsheet {
-    position: fixed; left: 0; right: 0; bottom: 0; height: 38dvh; z-index: 16;
-    background: #fff; border-top: 3px solid #e07a00; display: none; flex-direction: column;
+    position: fixed; left: 0; right: 0; bottom: 0; height: 38dvh; z-index: 17;
+    background: rgba(255,255,255,.97); border-top: 3px solid #e07a00; display: none; flex-direction: column;
     padding: 6px 8px 0;
   }
   #simsheet.on { display: flex; }
@@ -145,6 +146,25 @@
   .sirow b { font-size: 13px !important; color: var(--ink) !important; }
   .siwhy { margin-top: 6px; color: var(--ink); line-height: 1.4; }
   #satcounts { font-size: 13px; line-height: 1.6; }
+  .tab { font-size: 12px; padding: 0 1px; min-width: 0; }
+  #views { position: fixed; left: 10px; right: 10px; bottom: calc(38dvh + 9px); z-index: 14; display: flex; gap: 5px; }
+  #views button { flex: 1 1 0; min-width: 0; height: 40px; border: 1.5px solid var(--blue); border-radius: 10px; background: rgba(255,255,255,.93); color: var(--blue); font: 700 12.5px system-ui, sans-serif; padding: 0 2px; }
+  #views button.on { background: var(--blue); color: #fff; }
+  #satride { position: absolute; top: 8px; right: 56px; height: 40px; padding: 0 12px; border-radius: 10px; border: none; background: var(--blue); color: #fff; font: 700 13px system-ui, sans-serif; }
+  #satinfobody > b:first-child { display: block; padding-right: 96px; }
+  #satinfobody > small { padding-right: 96px; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 38dvh; z-index: 16; background: rgba(255,255,255,.97); border-top: 3px solid var(--blue); display: none; flex-direction: column; padding: 6px 8px 0; }
+  .sheet.on { display: flex; }
+  .sheet .head { flex: 0 0 24px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 800; color: var(--blue); white-space: nowrap; overflow: hidden; }
+  .sheet .head span { color: var(--muted); font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .tele { flex: 0 0 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tele div { min-width: 0; } .tele small { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; } .tele b { font-size: 14px; white-space: nowrap; }
+  .body { flex: 1 1 auto; overflow-y: auto; font-size: 13px; line-height: 1.45; padding: 4px 2px 14px; }
+  .body b { color: var(--blue); } .body a { color: var(--blue); font-weight: 700; }
+  .txtbtn { height: 40px; flex: 0 0 auto; min-width: 58px; border: 1.5px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font: 700 13px system-ui, sans-serif; }
+  #zslider { flex: 1 1 auto; min-width: 0; accent-color: var(--blue); height: 30px; }
+  .lrow { width: 100%; text-align: left; font: 13px/1.4 system-ui, sans-serif; color: inherit; border: none; }
+  #no3d { position: fixed; top: 34dvh; left: 24px; right: 24px; z-index: 12; background: #fff; border: 2px solid var(--blue); border-radius: 12px; padding: 14px; font-size: 14px; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -156,6 +176,10 @@
 </head>
 <body>
 <canvas id="scene"></canvas>
+<div id="no3d" hidden>This browser has 3D drawing turned off, so the globe cannot show here. The live readings below still work.</div>
+<div id="views">
+  <button data-view="earth" class="on">Earth</button><button data-view="shield">Shield</button><button data-view="sun">Sun</button><button data-view="ride">Ride</button><button data-view="z">Space Z</button>
+</div>
 
 <div id="topbar">
   <button class="iconbtn" id="menubtn" aria-label="Menu">☰</button>
@@ -180,6 +204,7 @@
   <div id="tabs">
     <button class="tab on" data-p="now">Now</button>
     <button class="tab" data-p="sat">Satellites</button>
+    <button class="tab" data-p="launch">Launches</button>
     <button class="tab" data-p="field">Field</button>
     <button class="tab" data-p="events">Events</button>
     <button class="tab" data-p="alerts">Alerts</button>
@@ -216,6 +241,8 @@
       </div>
     </div>
 
+    <div class="page" id="p-launch"><div id="launchlist" class="empty">Loading the launch schedule…</div></div>
+
     <div class="page" id="p-field">
       <div class="grid">
         <div class="card"><small>Magnetopause nose</small><b id="vR0">--</b> <i>Earth radii</i></div>
@@ -239,7 +266,25 @@
   </div>
 </div>
 
-<div id="satinfo"><button class="iconbtn" id="satclose" aria-label="Close">✕</button><div id="satinfobody"></div></div>
+<div id="satinfo"><button class="iconbtn" id="satclose" aria-label="Close">✕</button><button id="satride">Ride along</button><div id="satinfobody"></div></div>
+
+<div id="ridesheet" class="sheet">
+  <div class="head"><b id="rName">Finding the station</b><span id="rKind"></span></div>
+  <div class="segrow" id="ridePick">
+    <button class="seg on" data-r="iss">ISS</button><button class="seg" data-r="tiangong">Tiangong</button><button class="seg" data-r="hubble">Hubble</button><button class="seg" data-r="gps">GPS</button><button class="seg" data-r="goes">GOES</button><button class="seg" data-r="starlink">Starlink</button>
+  </div>
+  <div class="tele"><div><small>Altitude, km</small><b id="rAlt">--</b></div><div><small>Speed, km/s</small><b id="rSpd">--</b></div><div><small>Over</small><b id="rOver">--</b></div><div><small>Sunlight</small><b id="rSun">--</b></div></div>
+  <div class="ctlrow"><button class="txtbtn" id="rWarp" style="flex:1 1 0">Time x1</button><button class="txtbtn" id="rNow" style="flex:1 1 0">Back to now</button><button class="iconbtn" id="rClose" aria-label="Back to the globe">✕</button></div>
+  <div class="body" id="rText"></div>
+</div>
+
+<div id="zsheet" class="sheet">
+  <div class="head"><b id="zT">T-0:10</b><span id="zPhase">On the pad</span></div>
+  <div class="segrow" id="zCam"><button class="seg on" data-z="ship">Ship</button><button class="seg" data-z="booster">Booster</button><button class="seg" data-z="dock">Docking</button><button class="seg" data-z="globe">Globe path</button><button class="seg" id="zRate">x4</button></div>
+  <div class="tele"><div><small id="zlAlt">Height, km</small><b id="zAlt">--</b></div><div><small id="zlSpd">Speed, km/h</small><b id="zSpd">--</b></div><div><small id="zlEng">Engines lit</small><b id="zEng">--</b></div><div><small id="zlGo">Space weather</small><b id="zGo">--</b></div></div>
+  <div class="ctlrow"><button class="iconbtn" id="zPlay" aria-label="Play">▶</button><button class="iconbtn" id="zBack" aria-label="Restart">⏮</button><input type="range" id="zslider" min="0" max="1000" value="0" aria-label="Flight time"><button class="iconbtn" id="zClose" aria-label="Back to the globe">✕</button></div>
+  <div class="body" id="zText"></div>
+</div>
 
 <div id="simsheet">
   <div class="segrow" id="segScen">
@@ -278,13 +323,16 @@
     <label class="opt"><input type="checkbox" data-l="poles" checked> Poles and labels</label>
     <label class="opt"><input type="checkbox" data-l="aurora" checked><span class="swatch" style="background:#27c26b"></span> Auroral ovals</label>
     <label class="opt"><input type="checkbox" data-l="thermo" checked><span class="swatch" style="background:#ff9b54"></span> Upper atmosphere (drag)</label>
-    <label class="opt"><input type="checkbox" data-l="sun" checked><span class="swatch" style="background:#f5b700"></span> Sun direction</label>
+    <label class="opt"><input type="checkbox" data-l="sun" checked><span class="swatch" style="background:#f5b700"></span> Sun</label>
+    <label class="opt"><input type="checkbox" data-l="moon" checked> Moon</label>
+    <label class="opt"><input type="checkbox" data-l="pads" checked><span class="swatch" style="background:#d6336c"></span> Launch sites</label>
   </details>
   <details open>
     <summary>Magnetosphere layers</summary>
     <label class="opt"><input type="checkbox" data-l="fieldlines" checked><span class="swatch" style="background:#1e6fd9"></span> Magnetic field lines</label>
     <label class="opt"><input type="checkbox" data-l="magnetopause" checked><span class="swatch" style="background:#6fa8ff"></span> Magnetopause shell</label>
     <label class="opt"><input type="checkbox" data-l="bowshock"><span class="swatch" style="background:#9aa9bb"></span> Bow shock</label>
+    <label class="opt"><input type="checkbox" data-l="wind" checked><span class="swatch" style="background:#f28a0c"></span> Live solar wind</label>
     <label class="opt"><input type="checkbox" data-l="belts" checked><span class="swatch" style="background:#e0569b"></span> Radiation belts</label>
     <label class="opt"><input type="checkbox" data-l="geo" checked><span class="swatch" style="background:#333"></span> Geostationary ring</label>
   </details>
@@ -306,12 +354,13 @@
   </details>
   <details open>
     <summary>Pajamastan programs</summary>
+    <a class="opt" href="https://sudosilo.github.io/2026-12-26-green-space-z/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">🚀 Space Z, fly the big ship yourself ↗</a>
     <a class="opt" href="https://2026-11-26-orange-rocketbench.vercel.app" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">🚀 Rocketbench, design and fly rockets ↗</a>
     <div class="menutext">The Rocketbench launch badge reads the same live NOAA storm scales shown here and calls a HOLD when space weather is bad.</div>
   </details>
   <details>
     <summary>About</summary>
-    <div class="menutext">Solar wind, Kp, radio flux, storm scales, GOES particle counts, and alerts come from the NOAA Space Weather Prediction Center feed. Flares, coronal mass ejections, and storms come from the NASA DONKI event database. The magnetopause shape uses the Shue model driven by live solar wind pressure and Bz. Field lines are a dipole squeezed on the day side and stretched on the night side, which is a teaching picture and not a full physics model. Pole positions are approximate current values.</div>
+    <div class="menutext">Solar wind, Kp, radio flux, storm scales, GOES particle counts, sunspot regions, the aurora map, the sun picture and alerts come from the NOAA Space Weather Prediction Center. Flares, coronal mass ejections and storms come from the NASA DONKI event database. Orbits come from CelesTrak and launches from Launch Library.<br><br>The aurora is NOAA's live forecast grid, drawn as curtains. The shield uses the Shue model driven by live wind pressure and Bz. Field lines are a dipole squeezed by day and stretched by night, a teaching picture and not a full physics model. Clouds are a fixed picture, not today's weather. Spacecraft are modeled near true size, and most satellites wear a typical body for their type. The sun and its distance are not to scale. The Space Z flight was recorded from the Space Z simulator's own physics.</div>
   </details>
   <div id="mtgSealContainer"></div>
 </div>
@@ -320,6 +369,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import * as satellite from 'satellite.js';
+import { U, loadEarth, makeEarth, makeRayEarth, setAurora, Ribbons, makeShell, makeWind, makeSun } from './pajamastan-space-administration-v5-earth.js';
+import { craft, kindOf, spaceZ, puff } from './pajamastan-space-administration-v6-craft.js';
 
 const GEOMAG_N = { lat: 80.8, lon: -72.7 };
 const GEOMAG_S = { lat: -80.8, lon: 107.3 };
@@ -327,25 +378,33 @@ const DIP_N = { lat: 85.8, lon: 139.3 };
 const DIP_S = { lat: -63.8, lon: 135.9 };
 
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+let renderer, has3D = true;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { // no 3D here, so the readings carry on without the globe
+  has3D = false; document.getElementById('no3d').hidden = false; document.getElementById('views').style.display = 'none';
+  renderer = { setPixelRatio() { }, setSize() { }, render() { }, getPixelRatio: () => 1 };
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 800);
-camera.position.set(14, 9, 22);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
-controls.minDistance = 1.6;
+controls.minDistance = 1.35;
 controls.maxDistance = 180;
 controls.enablePan = false;
+// the ride along view has its own small world, measured in meters
+const scene2 = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(50, 1, 0.5, 300000), rideCtl = new OrbitControls(cam2, canvas);
+rideCtl.enableDamping = true; rideCtl.enablePan = false; rideCtl.enabled = false; scene2.add(cam2);
 
+const ribs = [];
+let lift = 0; // how far the picture moves up so the globe sits in the open part of the screen
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  lift = Math.round(h / 2 - (54 + h * 0.62 - 50) / 2);
+  for (const c of [camera, cam2]) { c.aspect = w / h; c.setViewOffset(w, h, 0, lift, w, h); c.updateProjectionMatrix(); }
+  for (const r of ribs) r.mat.uniforms.res.value.set(w, h);
 }
-window.addEventListener('resize', resize);
-resize();
 
 function ll2v(lat, lon, r = 1) {
   const phi = (lon + 180) / 360 * Math.PI * 2;
@@ -353,79 +412,76 @@ function ll2v(lat, lon, r = 1) {
   return new THREE.Vector3(-r * Math.cos(phi) * Math.sin(theta), r * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta));
 }
 
-const ambient = new THREE.AmbientLight(0xffffff, 0.32);
-scene.add(ambient);
-const sunLight = new THREE.DirectionalLight(0xffffff, 1.5);
-scene.add(sunLight);
-
-const earthMat = new THREE.MeshPhongMaterial({ color: 0x3b7dd8, shininess: 12 });
-const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), earthMat);
-scene.add(earth);
-new THREE.TextureLoader().setCrossOrigin('anonymous').load(
-  'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_atmos_2048.jpg',
-  (t) => { t.colorSpace = THREE.SRGBColorSpace; earthMat.map = t; earthMat.color.set(0xffffff); earthMat.needsUpdate = true; }
-);
-
+if (has3D) loadEarth();
 const layers = {};
 function layer(name) { const g = new THREE.Group(); scene.add(g); layers[name] = g; return g; }
 const gPoles = layer('poles'), gAurora = layer('aurora'), gThermo = layer('thermo'), gSun = layer('sun');
 const gField = layer('fieldlines'), gMP = layer('magnetopause'), gBow = layer('bowshock'), gBelts = layer('belts'), gGeo = layer('geo');
+const gWind = layer('wind'), gMoon = layer('moon'), gPads = layer('pads');
 gBow.visible = false;
 const gImpact = layer('impact'), gParticles = layer('particles');
 gParticles.visible = false;
-let sunBall = null;
+
+const earth = makeEarth();
+scene.add(earth.group); gThermo.add(earth.air); gAurora.add(earth.curtains);
+const mpShell = makeShell(0x3f86f0, 146, 1), bowShell = makeShell(0x7c8ea6, 118, .7); gMP.add(mpShell); gBow.add(bowShell);
+const wind = makeWind(); gWind.add(wind);
+const sunBall = makeSun(3); gSun.add(sunBall);
+const moon = new THREE.Mesh(new THREE.SphereGeometry(0.2727, 48, 32), new THREE.MeshLambertMaterial({ color: 0xc9c6c0 })); gMoon.add(moon);
+const moonLight = new THREE.DirectionalLight(0xffffff, 3); scene.add(moonLight, moonLight.target); scene.add(new THREE.AmbientLight(0xffffff, .35));
+if (has3D) new THREE.TextureLoader().setCrossOrigin('anonymous').load('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/moon_1024.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; moon.material.map = t; moon.material.color.set(0xffffff); moon.material.needsUpdate = true; });
 
 function clearGroup(g) {
   while (g.children.length) {
-    const c = g.children.pop();
+    const c = g.children[g.children.length - 1]; g.remove(c);
     c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
   }
 }
 
+// Labels hold one size on the screen however far out the camera sits
 function makeLabel(text, color) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 96;
-  const g = c.getContext('2d');
-  g.font = 'bold 40px system-ui, sans-serif';
-  const w = Math.min(500, g.measureText(text).width + 36);
-  g.fillStyle = 'rgba(255,255,255,0.92)';
-  g.strokeStyle = color; g.lineWidth = 5;
-  const x = (512 - w) / 2;
-  g.beginPath(); g.roundRect(x, 12, w, 72, 18); g.fill(); g.stroke();
-  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, 256, 49);
+  const c = document.createElement('canvas'), g = c.getContext('2d'), F = 'bold 40px system-ui, sans-serif';
+  g.font = F; const w = Math.ceil(g.measureText(text).width) + 40; c.width = w; c.height = 72;
+  g.font = F; g.fillStyle = 'rgba(255,255,255,0.93)'; g.strokeStyle = color; g.lineWidth = 5;
+  g.beginPath(); g.rect(3, 3, w - 6, 66); g.fill(); g.stroke();
+  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, 38);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-  s.scale.set(1.4, 0.26, 1); s.renderOrder = 10;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
+  s.scale.set(0.00036 * w, 0.026, 1); s.renderOrder = 10;
   return s;
 }
-
-function addPole(p, color, text, lift) {
-  const v = ll2v(p.lat, p.lon, 1.0);
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color }));
+const hidden = []; // labels and markers on the ground that go away when the ground turns away
+function addPole(p, color, text, up, cx) {
+  const v = ll2v(p.lat, p.lon, 1.0), top = ll2v(p.lat, p.lon, 1.0 + up);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.018, 16, 12), new THREE.MeshBasicMaterial({ color }));
   dot.position.copy(v); gPoles.add(dot);
-  const stick = new THREE.BufferGeometry().setFromPoints([v, ll2v(p.lat, p.lon, 1.0 + lift)]);
-  gPoles.add(new THREE.Line(stick, new THREE.LineBasicMaterial({ color })));
+  gPoles.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([v, top]), new THREE.LineBasicMaterial({ color })));
   const lab = makeLabel(text, '#' + new THREE.Color(color).getHexString());
-  lab.position.copy(ll2v(p.lat, p.lon, 1.0 + lift + 0.08)); gPoles.add(lab);
+  lab.position.copy(top); lab.center.set(cx, cx === .5 ? (p.lat > 0 ? 0 : 1) : .5); gPoles.add(lab); hidden.push({ o: lab, n: v, k: -0.45, far: 40 });
 }
-addPole({ lat: 90, lon: 0 }, 0x1e6fd9, 'Geographic N', 0.55);
-addPole({ lat: -90, lon: 0 }, 0x1e6fd9, 'Geographic S', 0.55);
-addPole(GEOMAG_N, 0xc0392b, 'Geomagnetic N', 0.85);
-addPole(GEOMAG_S, 0xc0392b, 'Geomagnetic S', 0.85);
-addPole(DIP_N, 0x8e44ad, 'Dip N', 0.3);
-addPole(DIP_S, 0x8e44ad, 'Dip S', 0.3);
+addPole({ lat: 90, lon: 0 }, 0x1e6fd9, 'North pole', 0.16, .5);
+addPole({ lat: -90, lon: 0 }, 0x1e6fd9, 'South pole', 0.16, .5);
+addPole(GEOMAG_N, 0xc0392b, 'Magnetic axis N', 0.08, 1.06);
+addPole(GEOMAG_S, 0xc0392b, 'Magnetic axis S', 0.08, 1.06);
+addPole(DIP_N, 0x8e44ad, 'Compass N', 0.05, -.06);
+addPole(DIP_S, 0x8e44ad, 'Compass S', 0.05, -.06);
 const axisN = ll2v(GEOMAG_N.lat, GEOMAG_N.lon).normalize();
-const axisLine = new THREE.BufferGeometry().setFromPoints([axisN.clone().multiplyScalar(-1.9), axisN.clone().multiplyScalar(1.9)]);
-gPoles.add(new THREE.Line(axisLine, new THREE.LineDashedMaterial({ color: 0xc0392b, dashSize: 0.08, gapSize: 0.06 })).computeLineDistances());
-const spinLine = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -1.7, 0), new THREE.Vector3(0, 1.7, 0)]);
-gPoles.add(new THREE.Line(spinLine, new THREE.LineDashedMaterial({ color: 0x1e6fd9, dashSize: 0.08, gapSize: 0.06 })).computeLineDistances());
+U.magN.value.copy(axisN);
 
-const geoPts = [];
-for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; geoPts.push(new THREE.Vector3(Math.cos(a) * 6.6, 0, Math.sin(a) * 6.6)); }
-gGeo.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(geoPts), new THREE.LineDashedMaterial({ color: 0x333333, dashSize: 0.25, gapSize: 0.2 })).computeLineDistances());
-const geoLab = makeLabel('Geostationary', '#333333'); geoLab.position.set(6.6, 0.35, 0); gGeo.add(geoLab);
+const ring = new Ribbons(1, 129, 1.3); { const p = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; p.push(Math.cos(a) * 6.6, 0, Math.sin(a) * 6.6); } ring.set(0, p, new THREE.Color(0x4a5b6e), .6); ring.done(); } gGeo.add(ring.mesh); ribs.push(ring);
+const geoLab = makeLabel('Geostationary', '#33475c'); geoLab.position.set(6.6, 0, 0); gGeo.add(geoLab); hidden.push({ o: geoLab, far: 60 });
+const field = new Ribbons(108, 61, 1.5); gField.add(field.mesh); ribs.push(field);
+window.addEventListener('resize', resize);
+resize();
 
 const magQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axisN);
+
+function moonAt(date) { // short series, good to about a degree
+  const d = date.getTime() / 86400000 + 2440587.5 - 2451545, r = Math.PI / 180, L = (218.316 + 13.176396 * d) * r, M = (134.963 + 13.064993 * d) * r, F = (93.272 + 13.22935 * d) * r;
+  const l = L + 6.289 * r * Math.sin(M), b = 5.128 * r * Math.sin(F), e = 23.439 * r;
+  const x = Math.cos(b) * Math.cos(l), y = Math.cos(e) * Math.cos(b) * Math.sin(l) - Math.sin(e) * Math.sin(b), z = Math.sin(e) * Math.cos(b) * Math.sin(l) + Math.cos(e) * Math.sin(b);
+  return ll2v(Math.asin(z) / r, Math.atan2(y, x) / r - (280.46062 + 360.98564737 * d), (385001 - 20905 * Math.cos(M)) / 6371);
+}
 
 function subsolar(date) {
   const d = (date.getTime() / 86400000 + 2440587.5) - 2451545.0;
@@ -469,156 +525,93 @@ function kpToAp(kp) {
   return t[i];
 }
 
-function lathe(points2, color, opacity, segs = 72) {
-  const geo = new THREE.LatheGeometry(points2, segs);
-  const mat = new THREE.MeshPhongMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false, shininess: 30 });
-  return new THREE.Mesh(geo, mat);
+function lathe(points2, color, opacity, segs = 72) { return new THREE.Mesh(new THREE.LatheGeometry(points2, segs), glass(color, opacity)); }
+// See through surface that is stronger edge on
+function glass(color, opacity) {
+  return new THREE.ShaderMaterial({
+    uniforms: { col: { value: new THREE.Color(color) }, op: { value: opacity }, time: U.time, vf: U.vf }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `varying vec3 N,V,P;void main(){P=position;vec4 w=modelViewMatrix*vec4(position,1.);N=normalMatrix*normal;V=-w.xyz;gl_Position=projectionMatrix*w;}`,
+    fragmentShader: `precision highp float;varying vec3 N,V,P;uniform vec3 col;uniform float op,time,vf;void main(){float f=1.-abs(dot(normalize(N),normalize(V)));float a=atan(P.z,P.x);float s=.5+.5*sin(a*9.+P.y*5.-time*1.3);gl_FragColor=vec4(col,vf*op*(.3+1.5*f*f+.3*s));
+      #include <colorspace_fragment>
+      }`
+  });
 }
+function beltProfile(L1, L2) {
+  const pts = [];
+  const m2 = Math.acos(Math.sqrt(1.08 / L2)), m1 = Math.acos(Math.sqrt(1.08 / L1));
+  for (let k = 0; k <= 40; k++) { const lam = -m2 + 2 * m2 * k / 40; const r = L2 * Math.cos(lam) ** 2; pts.push(new THREE.Vector2(r * Math.cos(lam), r * Math.sin(lam))); }
+  for (let k = 0; k <= 40; k++) { const lam = m1 - 2 * m1 * k / 40; const r = L1 * Math.cos(lam) ** 2; pts.push(new THREE.Vector2(r * Math.cos(lam), r * Math.sin(lam))); }
+  pts.push(pts[0].clone());
+  return pts;
+}
+const beltIn = lathe(beltProfile(1.25, 2.0), 0xd4145a, .1), beltOut = lathe(beltProfile(3.2, 6.0), 0xc2185b, .06);
+beltIn.quaternion.copy(magQ); beltOut.quaternion.copy(magQ); gBelts.add(beltIn, beltOut);
+const fieldLines = [];
+for (let mi = 0; mi < 12; mi++) for (const L of [1.6, 2.2, 3, 4, 5.5, 7, 9, 11, 14]) {
+  const lm = Math.acos(Math.sqrt(1 / L)), base = [], mu = mi / 12 * Math.PI * 2;
+  for (let k = 0; k <= 60; k++) { const lam = -lm + 2 * lm * k / 60, r = L * Math.cos(lam) ** 2; base.push(new THREE.Vector3(r * Math.cos(lam) * Math.cos(mu), r * Math.sin(lam), r * Math.cos(lam) * Math.sin(mu)).applyQuaternion(magQ)); }
+  fieldLines.push({ L, base });
+}
+const fBuf = new Float32Array(61 * 3), cCalm = new THREE.Color(0x1e6fd9), cStorm = new THREE.Color(0xe0413a), cOpen = new THREE.Color(0x8a2be2), cLine = new THREE.Color(), Y = new THREE.Vector3(0, 1, 0);
 
 function build() {
   const e = eff();
   const x = (sim.active && sim.vals) ? sim.vals : { flare: 0, polar: 0, geo: 0, snap: 0, load: 0 };
-  const sun = sim.active ? sim.sun : subsolar(new Date());
+  const now = new Date(), sun = sim.active ? sim.sun : subsolar(now);
   const sunDir = ll2v(sun.lat, sun.lon).normalize();
   const { r0, alpha, pd } = shue(e);
   const tail = 0.6 + e.kp * 0.18 + Math.max(0, -e.bz) * 0.03 + x.snap * 1.6;
   const stormy = clamp(e.kp / 9);
+  globeSun.copy(sunDir);
 
-  sunLight.position.copy(sunDir.clone().multiplyScalar(50));
+  sunBall.position.copy(sunDir).multiplyScalar(60);
+  const su = sunBall.u; su.e.value.copy(sunDir).negate(); su.rt.value.crossVectors(sunDir, Y).normalize(); su.upv.value.crossVectors(su.rt.value, sunDir).normalize();
+  sunBall.halo.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(su.rt.value, su.upv.value, su.e.value));
+  U.flare.value = x.flare;
+  moon.position.copy(moonAt(now)); moon.lookAt(0, 0, 0); moon.rotateY(-Math.PI / 2);
+  moonLight.position.copy(sunDir).multiplyScalar(100);
 
-  if (!sim.active || !gSun.children.length || sim.needSun) {
-  sim.needSun = false;
-  clearGroup(gSun);
-  sunBall = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 24), new THREE.MeshBasicMaterial({ color: 0xf5b700 }));
-  sunBall.position.copy(sunDir.clone().multiplyScalar(60)); gSun.add(sunBall);
-  const sunLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([sunDir.clone().multiplyScalar(1.1), sunDir.clone().multiplyScalar(57)]),
-    new THREE.LineDashedMaterial({ color: 0xf5b700, dashSize: 0.6, gapSize: 0.4 }));
-  sunLine.computeLineDistances(); gSun.add(sunLine);
-  const sunLab = makeLabel('Sun', '#c98d00'); sunLab.position.copy(sunDir.clone().multiplyScalar(60).add(new THREE.Vector3(0, 3, 0))); sunLab.scale.set(5, 0.95, 1); gSun.add(sunLab);
-  const ssDot = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 10), new THREE.MeshBasicMaterial({ color: 0xf5b700 }));
-  ssDot.position.copy(sunDir.clone().multiplyScalar(1.005)); gSun.add(ssDot);
-  }
+  const sunQ = new THREE.Quaternion().setFromUnitVectors(Y, sunDir);
+  mpShell.quaternion.copy(sunQ); bowShell.quaternion.copy(sunQ); wind.quaternion.copy(sunQ);
+  mpShell.u.r0.value = r0; mpShell.u.al.value = alpha; mpShell.u.col.value.set(0x3f86f0).lerp(cStorm, stormy); mpShell.u.flow.value = e.v / 4000;
+  bowShell.u.r0.value = r0 * 1.32; bowShell.u.al.value = Math.min(0.95, alpha + 0.22);
+  wind.u.r0.value = r0; wind.u.al.value = alpha; wind.u.dens.value = clamp(e.n / 14, .14, 1);
 
-  const sunQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), sunDir);
-  function surface(rNose, a, maxDeg) {
-    const pts = [];
-    for (let d = 0; d <= maxDeg; d += 3) {
-      const th = d * Math.PI / 180;
-      const r = rNose * Math.pow(2 / (1 + Math.cos(th)), a);
-      pts.push(new THREE.Vector2(r * Math.sin(th), r * Math.cos(th)));
+  for (let i = 0; i < fieldLines.length; i++) {
+    const { L, base } = fieldLines[i]; let open = false;
+    for (let k = 0; k <= 60; k++) {
+      const p = base[k], rr = p.length(), s = p.dot(sunDir) / rr, w = (rr - 1) / rr;
+      let f = s > 0 ? 1 - s * w * clamp(1 - r0 / 11.5, -0.2, 0.6) : 1 - s * w * tail;
+      const lim = r0 * Math.pow(2 / (1 + clamp(s, -0.999, 1)), alpha) * 0.97;
+      if (rr * f > lim) { if (s > 0) f = lim / rr; else open = true; }
+      fBuf[k * 3] = p.x * f; fBuf[k * 3 + 1] = p.y * f; fBuf[k * 3 + 2] = p.z * f;
     }
-    return pts;
+    const day = base[30].dot(sunDir) / base[30].length() > 0.3, linked = e.bz < -5 && L > r0 * 0.7 && day;
+    field.set(i, fBuf, open || linked ? cOpen : cLine.copy(cCalm).lerp(cStorm, stormy * 0.8), linked ? 1 : L > r0 * 0.9 ? 0.3 : 0.62);
   }
-  clearGroup(gMP);
-  const mpColor = new THREE.Color(0x6fa8ff).lerp(new THREE.Color(0xff5a5a), stormy);
-  const mp = lathe(surface(r0, alpha, 135), mpColor, 0.16, 64);
-  mp.quaternion.copy(sunQ); gMP.add(mp);
-  const mpWire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.LatheGeometry(surface(r0, alpha, 135), 24)),
-    new THREE.LineBasicMaterial({ color: mpColor, transparent: true, opacity: 0.25 }));
-  mpWire.quaternion.copy(sunQ); gMP.add(mpWire);
+  field.done();
 
-  clearGroup(gBow);
-  const bow = lathe(surface(r0 * 1.32, Math.min(0.95, alpha + 0.22), 120), 0x9aa9bb, 0.1, 48);
-  bow.quaternion.copy(sunQ); gBow.add(bow);
-
-  function mpRadiusAt(dirUnit) {
-    const c = clamp(dirUnit.dot(sunDir), -0.999, 1);
-    const th = Math.acos(c);
-    return r0 * Math.pow(2 / (1 + Math.cos(th)), alpha);
-  }
-
-  clearGroup(gField);
-  const fieldColor = new THREE.Color(0x1e6fd9).lerp(new THREE.Color(0xe0413a), stormy * 0.8);
-  const Ls = [1.6, 2.2, 3, 4, 5.5, 7, 9, 11, 14];
-  for (let mi = 0; mi < 12; mi++) {
-    const mu = mi / 12 * Math.PI * 2;
-    for (const L of Ls) {
-      const lamMax = Math.acos(Math.sqrt(1 / L));
-      const pts = [];
-      let open = false;
-      for (let k = 0; k <= 80; k++) {
-        const lam = -lamMax + (2 * lamMax) * k / 80;
-        const r = L * Math.cos(lam) ** 2;
-        const p = new THREE.Vector3(r * Math.cos(lam) * Math.cos(mu), r * Math.sin(lam), r * Math.cos(lam) * Math.sin(mu)).applyQuaternion(magQ);
-        const rr = p.length();
-        const u = p.clone().normalize();
-        const s = u.dot(sunDir);
-        const w = (rr - 1) / rr;
-        let f;
-        if (s > 0) f = 1 - s * w * clamp(1 - r0 / 11.5, -0.2, 0.6);
-        else f = 1 + (-s) * w * tail;
-        p.multiplyScalar(f);
-        const lim = mpRadiusAt(u) * 0.97;
-        if (p.length() > lim) { if (s > 0) p.setLength(lim); else open = true; }
-        pts.push(p);
-      }
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const op = L > r0 * 0.9 ? 0.25 : 0.6;
-      const dayMid = pts[40].clone().normalize().dot(sunDir) > 0.3;
-      const reconnected = e.bz < -5 && L > r0 * 0.7 && dayMid;
-      gField.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: (open || reconnected) ? 0x8a2be2 : fieldColor, transparent: true, opacity: reconnected ? 0.9 : op })));
-    }
-  }
-
-  clearGroup(gBelts);
-  function beltProfile(L1, L2) {
-    const pts = [];
-    const m2 = Math.acos(Math.sqrt(1.08 / L2)), m1 = Math.acos(Math.sqrt(1.08 / L1));
-    for (let k = 0; k <= 40; k++) { const lam = -m2 + 2 * m2 * k / 40; const r = L2 * Math.cos(lam) ** 2; pts.push(new THREE.Vector2(r * Math.cos(lam), r * Math.sin(lam))); }
-    for (let k = 0; k <= 40; k++) { const lam = m1 - 2 * m1 * k / 40; const r = L1 * Math.cos(lam) ** 2; pts.push(new THREE.Vector2(r * Math.cos(lam), r * Math.sin(lam))); }
-    pts.push(pts[0].clone());
-    return pts;
-  }
   const pLog = clamp((Math.log10(Math.max(e.pFlux, 0.01)) + 1) / 5);
   const eLog = clamp((Math.log10(Math.max(e.eFlux, 1)) - 2) / 3.5);
-  const inner = lathe(beltProfile(1.25, 2.0), new THREE.Color(0xf29ac4).lerp(new THREE.Color(0xd4145a), pLog), 0.12 + 0.3 * pLog, 72);
-  inner.quaternion.copy(magQ); gBelts.add(inner);
-  const outer = lathe(beltProfile(3.2, 6.0), new THREE.Color(0xf6b8d6).lerp(new THREE.Color(0xc2185b), eLog), 0.07 + 0.3 * eLog, 72);
-  outer.quaternion.copy(magQ); gBelts.add(outer);
+  beltIn.material.uniforms.op.value = 0.1 + 0.3 * pLog; beltOut.material.uniforms.op.value = 0.05 + 0.26 * eLog;
 
-  clearGroup(gAurora);
   const edge = clamp(66 - 2.1 * e.kp, 44, 70);
-  function ovalProfile(a, b, sign) {
-    const pts = [];
-    for (let k = 0; k <= 16; k++) {
-      const lat = (a + (b - a) * k / 16) * Math.PI / 180 * sign;
-      pts.push(new THREE.Vector2(Math.cos(lat) * 1.012, Math.sin(lat) * 1.012));
-    }
-    return pts;
-  }
-  const auroraColor = new THREE.Color(0x27c26b).lerp(new THREE.Color(0xd8327a), clamp((e.kp - 5) / 4));
-  const auOp = clamp(0.45 + 0.4 * x.geo + 0.35 * x.snap, 0, 0.95);
-  const ovN = lathe(ovalProfile(edge, edge + 9, 1), auroraColor, auOp, 96); ovN.quaternion.copy(magQ); gAurora.add(ovN);
-  const ovS = lathe(ovalProfile(edge, edge + 9, -1), auroraColor, auOp, 96); ovS.quaternion.copy(magQ); gAurora.add(ovS);
+  U.aurLive.value = S.aurora && !sim.active ? 1 : 0; U.aurEdge.value = edge; U.aurHot.value = clamp((e.kp - 5) / 4);
+  U.aurPow.value = clamp(.22 + e.kp / 9 * .7 + .3 * x.snap, 0, 1); U.aurOn.value = gAurora.visible ? 1 : 0;
 
   clearGroup(gImpact);
-  if (x.flare > 0.01) {
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(1.03, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: 0xff3b1f, transparent: true, opacity: 0.6 * x.flare, depthWrite: false }));
-    cap.quaternion.copy(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), sunDir));
-    gImpact.add(cap);
-  }
   if (x.polar > 0.01) {
     const pc = [];
     for (let k = 0; k <= 12; k++) { const lat = (edge + 4 + (90 - edge - 4) * k / 12) * Math.PI / 180; pc.push(new THREE.Vector2(Math.cos(lat) * 1.02, Math.sin(lat) * 1.02)); }
-    const pcS = pc.map(p => new THREE.Vector2(p.x, -p.y)).reverse();
-    for (const prof of [pc, pcS]) {
-      const m = lathe(prof, 0xe0245e, 0.65 * x.polar, 64); m.quaternion.copy(magQ); gImpact.add(m);
-    }
+    for (const prof of [pc, pc.map(p => new THREE.Vector2(p.x, -p.y)).reverse()]) { const m = lathe(prof, 0xe0245e, 0.55 * x.polar, 64); m.quaternion.copy(magQ); gImpact.add(m); }
   }
 
-  clearGroup(gThermo);
   const ap = kpToAp(e.kp);
   const dragIdx = clamp((e.f107 - 70) / 180 * 0.6 + ap / 120 * 0.4);
-  const th = new THREE.Mesh(new THREE.SphereGeometry(1.045 + 0.03 * dragIdx, 64, 48),
-    new THREE.MeshPhongMaterial({ color: new THREE.Color(0x9cc9ff).lerp(new THREE.Color(0xff8a3d), dragIdx), transparent: true, opacity: 0.1 + 0.28 * dragIdx, depthWrite: false }));
-  gThermo.add(th);
-
-  ambient.intensity = layers.daynight === false ? 1.2 : 0.32;
-  sunLight.intensity = layers.daynight === false ? 0 : 1.5;
-
+  earth.air.material.uniforms.drag.value = dragIdx;
   return { r0, pd, tail, edge, ap, dragIdx, pLog, eLog, sun };
 }
+const globeSun = new THREE.Vector3(1, 0, 0);
 
 const $ = (id) => document.getElementById(id);
 function setMeter(id, f) { $(id).style.width = (clamp(f) * 100).toFixed(0) + '%'; $(id).style.background = f > 0.66 ? 'var(--bad)' : f > 0.33 ? 'var(--warn)' : 'var(--blue)'; }
@@ -693,7 +686,7 @@ function renderEvents() {
     items.push({ t: g.startTime, h: 'Geomagnetic storm', d: `Peak Kp ${mx}` });
   }
   items.sort((a, b) => (b.t || '').localeCompare(a.t || ''));
-  if (!items.length) { box.className = 'empty'; box.textContent = S.src.donki === false ? 'NASA DONKI did not answer. The demo key may be rate limited; try refresh later.' : 'No flares, mass ejections, or storms logged in the last seven days.'; return; }
+  if (!items.length) { box.className = 'empty'; box.textContent = S.src.donki === false ? 'NASA\'s event log did not answer. It is asked again at every refresh.' : 'No flares, mass ejections, or storms logged in the last seven days.'; return; }
   box.className = '';
   box.innerHTML = '<h4>Last seven days, NASA DONKI</h4>' + items.slice(0, 40).map(i =>
     `<div class="ev"><b>${esc(i.h)}</b><small>${esc((i.t || '').replace('T', ' ').replace('Z', ' UTC'))}</small>${esc(i.d)}</div>`).join('');
@@ -711,7 +704,7 @@ function renderAlerts() {
   }).join('');
 }
 function renderSources() {
-  const names = { kp: 'Kp index', kpf: 'Kp forecast', plasma: 'Solar wind plasma', mag: 'Solar wind magnetic field', flux: 'Radio flux', protons: 'GOES protons', electrons: 'GOES electrons', scales: 'NOAA scales', alerts: 'NOAA alerts', donki: 'NASA DONKI' };
+  const names = { kp: 'Kp index', kpf: 'Kp forecast', wind: 'Solar wind', aurora: 'Aurora map', sun: 'Sun picture', launches: 'Launch schedule', flux: 'Radio flux', protons: 'GOES protons', electrons: 'GOES electrons', scales: 'NOAA scales', alerts: 'NOAA alerts', donki: 'NASA DONKI' };
   $('srclist').innerHTML = Object.keys(names).map(k => `<div class="src">${S.src[k] === true ? '<span class="ok">✔</span>' : S.src[k] === false ? '<span class="no">✖</span>' : '…'} ${names[k]}</div>`).join('');
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -740,7 +733,15 @@ function lastValid(arr, keys) {
 function scaleNum(x) { if (x === null || x === undefined) return 0; const m = String(typeof x === 'object' ? (x.Scale ?? x.scale ?? '') : x).match(/\d/); return m ? +m[0] : 0; }
 
 const SW = 'https://services.swpc.noaa.gov';
-const DONKI_KEY = 'DEMO_KEY';
+
+async function getLaunches() {
+  try { const c = JSON.parse(localStorage.getItem('psa.launches') || 'null'); if (c && Date.now() - c.at < 1800000) return c.l; } catch (e) { }
+  let l;
+  try { l = await getJSON('/api/pajamastan-space-administration-v1-launches'); if (!Array.isArray(l)) throw 0; }
+  catch (e) { const d = await getJSON('https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=16&mode=normal'); l = d.results.map(x => ({ name: x.name, net: x.net, status: x.status && x.status.abbrev, place: x.pad && x.pad.location && x.pad.location.name, lat: x.pad && +x.pad.latitude, lon: x.pad && +x.pad.longitude, orbit: x.mission && x.mission.orbit && x.mission.orbit.name })); }
+  try { localStorage.setItem('psa.launches', JSON.stringify({ at: Date.now(), l })); } catch (e) { }
+  return l;
+}
 
 async function load() {
   if (!sim.active) $('updated').textContent = 'Refreshing…';
@@ -749,7 +750,7 @@ async function load() {
   const q = `startDate=${ds(start)}&endDate=${ds(end)}`;
   const donki = async (type) => {
     try { return await getJSON(`/api/pajamastan-space-administration-v1-donki?type=${type}&${q}`); }
-    catch (err) { return await getJSON(`https://api.nasa.gov/DONKI/${type}?${q}&api_key=${DONKI_KEY}`); }
+    catch (err) { return await getJSON(`https://ccmc.gsfc.nasa.gov/DONKI-API/get/${type}?${q}`); }
   };
   const donkiFresh = S.donkiAt && Date.now() - S.donkiAt < 1800000;
 
@@ -763,25 +764,25 @@ async function load() {
       for (const o of r) { const t = Date.parse((o.time_tag || '').replace(' ', 'T') + ((o.time_tag || '').endsWith('Z') ? '' : 'Z')); const v = pick(o, ['kp', 'kp_index']); if (v !== null && (isNaN(t) || t >= now)) mx = Math.max(mx ?? 0, v); }
       if (mx === null) throw 0; S.kpFcMax = mx;
     }),
-    plasma: getJSON(`${SW}/products/solar-wind/plasma-1-day.json`).then(d => {
-      const r = rows(d);
-      const n = lastValid(r, ['density', 'proton_density']); const v = lastValid(r, ['speed', 'proton_speed', 'bulk_speed']);
-      if (!n && !v) throw 0; if (n) S.n = n.v; if (v) S.v = v.v;
+    wind: getJSON(`${SW}/products/geospace/propagated-solar-wind-1-hour.json`).then(d => {
+      const r = rows(d); const n = lastValid(r, ['density']), v = lastValid(r, ['speed']), bz = lastValid(r, ['bz']), bt = lastValid(r, ['bt']);
+      if (n) S.n = n.v; if (v) S.v = v.v; if (bz) S.bz = bz.v; if (bt) S.bt = bt.v; if (!v || !bz) throw 0;
+    }).catch(async () => { // short summaries as the second source
+      const [a, b] = await Promise.all([getJSON(`${SW}/products/summary/solar-wind-speed.json`), getJSON(`${SW}/products/summary/solar-wind-mag-field.json`)]);
+      const v = lastValid(rows(a), ['proton_speed', 'windspeed']), bz = lastValid(rows(b), ['bz_gsm', 'bz']), bt = lastValid(rows(b), ['bt']);
+      if (!v || !bz) throw 0; S.v = v.v; S.bz = bz.v; if (bt) S.bt = bt.v;
     }),
-    mag: getJSON(`${SW}/products/solar-wind/mag-1-day.json`).then(d => {
-      const r = rows(d);
-      const bz = lastValid(r, ['bz_gsm', 'bz']); const bt = lastValid(r, ['bt']);
-      if (!bz) throw 0; S.bz = bz.v; if (bt) S.bt = bt.v;
-    }),
+    aurora: S.auroraAt && Date.now() - S.auroraAt < 600000 ? Promise.resolve() : getJSON(`${SW}/json/ovation_aurora_latest.json`).then(d => { setAurora(d); S.aurora = true; S.auroraAt = Date.now(); }),
+    launches: S.launchAt && Date.now() - S.launchAt < 1800000 ? Promise.resolve() : getLaunches().then(l => { S.launches = l; S.launchAt = Date.now(); }).finally(drawLaunches),
     flux: getJSON(`${SW}/products/10cm-flux-30-day.json`).then(d => {
       const r = rows(d); const x = lastValid(r, ['flux', 'f10.7', 'observed_flux', 'f107']);
       if (!x) throw 0; S.f107 = x.v;
     }),
-    protons: getJSON(`${SW}/json/goes/primary/integral-protons-1-day.json`).then(d => {
+    protons: getJSON(`${SW}/json/goes/primary/integral-protons-6-hour.json`).then(d => {
       const r = rows(d).filter(o => /(>=|≥)\s*10\s*mev/i.test(o.energy || ''));
       const x = lastValid(r, ['flux']); if (!x) throw 0; S.pFlux = x.v;
     }),
-    electrons: getJSON(`${SW}/json/goes/primary/integral-electrons-1-day.json`).then(d => {
+    electrons: getJSON(`${SW}/json/goes/primary/integral-electrons-6-hour.json`).then(d => {
       const r = rows(d).filter(o => /(>=|≥)\s*2\s*mev/i.test(o.energy || ''));
       const x = lastValid(r, ['flux']); if (!x) throw 0; S.eFlux = x.v;
     }),
@@ -809,7 +810,7 @@ async function load() {
   res.forEach((r, i) => { S.src[keys[i]] = r.status === 'fulfilled'; });
   const okCount = res.filter(r => r.status === 'fulfilled').length;
   S.updatedText = okCount ? `Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · live NOAA and NASA data` : 'Feeds unreachable, showing quiet day defaults';
-  if (!sim.active) { $('updated').textContent = S.updatedText; build(); }
+  if (!sim.active) $('updated').textContent = S.updatedText;
   render();
 }
 
@@ -824,15 +825,15 @@ $('menuveil').addEventListener('click', () => openMenu(false));
 $('refreshbtn').addEventListener('click', load);
 document.querySelectorAll('[data-l]').forEach(cb => cb.addEventListener('change', () => {
   const k = cb.dataset.l;
-  if (k === 'daynight') { layers.daynight = cb.checked; ambient.intensity = cb.checked ? 0.32 : 1.2; sunLight.intensity = cb.checked ? 1.5 : 0; }
-  else if (layers[k]) layers[k].visible = cb.checked;
+  if (k === 'daynight') { layers.daynight = cb.checked; U.dayOn.value = cb.checked ? 1 : 0; }
+  else if (layers[k]) { layers[k].visible = cb.checked; if (k === 'aurora') U.aurOn.value = cb.checked ? 1 : 0; }
 }));
 layers.daynight = true;
 
 let timer = setInterval(() => { if ($('autorefresh').checked) load(); }, 300000);
 setInterval(() => { if (!sim.active) build(); }, 60000);
 
-const sim = { active: false, playing: false, u: 0, scen: 'full', k: 1, south: true, vals: null, sun: null, sunDir: null, needSun: false, lastBuild: 0, r0: 10, cam: null };
+const sim = { active: false, playing: false, u: 0, scen: 'full', k: 1, south: true, vals: null, sun: null, sunDir: null, lastBuild: 0, r0: 10, cam: null };
 const SIM_T = 50;
 const STR = {
   speed: [900, 1600, 2600], n: [25, 45, 80], bzS: [-15, -30, -55], bzN: [8, 14, 22], kpS: [6.3, 8, 9], kpN: [3.7, 4.3, 5],
@@ -906,15 +907,16 @@ function simNarr(u) {
   return ['After the flare', `<b>Flare over.</b> With no ejection behind it, that is the whole show. Day side radio recovers as soon as the X rays fade, usually within an hour. The magnetosphere never moved.`];
 }
 
+const dotTex2 = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 14, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })();
 const NC = 1400, NP = 500;
 function makeCloud(N, color, size) {
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(N * 3).fill(0);
   for (let i = 0; i < N; i++) pos[i * 3 + 1] = -9999;
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, transparent: true, opacity: 0.8, depthWrite: false }));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, map: dotTex2, alphaTest: .3, transparent: true, opacity: 0.85, depthWrite: false }));
   pts.frustumCulled = false; gParticles.add(pts);
-  return { N, pos, geo, vel: new Float32Array(N * 3), t0: new Float32Array(N), alive: new Uint8Array(N) };
+  return { N, pos, geo, pts, vel: new Float32Array(N * 3), t0: new Float32Array(N), alive: new Uint8Array(N) };
 }
 const cmeC = makeCloud(NC, 0xff7a1a, 0.38);
 const proC = makeCloud(NP, 0xe0245e, 0.2);
@@ -1002,7 +1004,7 @@ function reSim(target) {
   sim.vals = simValues(0); sim.r0 = shue(sim.vals).r0;
   const dt = 0.05;
   while (sim.u < target - 1e-9) simAdvance(Math.min(dt / SIM_T, target - sim.u), dt);
-  simUI(); build(); render(true);
+  simUI(); render(true);
 }
 function simUI() {
   const [phase, txt] = simNarr(sim.u);
@@ -1015,7 +1017,7 @@ function simUI() {
 }
 
 function simFrame(dt, t) {
-  if (sim.cam) {
+  if (sim.cam && mode !== 'ride' && mode !== 'z') {
     sim.cam.k = Math.min(1, sim.cam.k + dt / 1.6);
     const s = sim.cam.k * sim.cam.k * (3 - 2 * sim.cam.k);
     camera.position.lerpVectors(sim.cam.from, sim.cam.to, s);
@@ -1025,13 +1027,9 @@ function simFrame(dt, t) {
   if (sim.playing) {
     simAdvance(dt / SIM_T, dt);
     if (sim.u >= 1) sim.playing = false;
-    if (t - sim.lastBuild > 0.12) { sim.lastBuild = t; build(); render(true); simUI(); if ((sim.satT = (sim.satT || 0) + 1) % 3 === 0) satTick(); }
+    if (t - sim.lastBuild > 0.12) { sim.lastBuild = t; render(true); simUI(); if ((sim.satT = (sim.satT || 0) + 1) % 3 === 0) satTick(); }
   }
-  if (sunBall && sim.vals) {
-    const f = sim.vals.flare;
-    sunBall.scale.setScalar(1 + f * 1.4);
-    sunBall.material.color.setRGB(0.96 + 0.04 * f, 0.72 + 0.28 * f, f * 0.9);
-  }
+  if (sim.vals) sunBall.scale.setScalar(1 + sim.vals.flare * .5);
 }
 
 function startSim() {
@@ -1042,30 +1040,30 @@ function startSim() {
   if (e1.lengthSq() < 1e-6) e1.set(1, 0, 0);
   e1.normalize();
   e2 = new THREE.Vector3().crossVectors(sim.sunDir, e1).normalize();
-  sim.needSun = true;
+  glide = null; controls.minDistance = 1.35; loadSun();
+  if (mode !== 'ride') { if (mode === 'z') leaveClose(); mode = 'storm'; marksView(); }
   gParticles.visible = true;
-  $('simsheet').classList.add('on');
+  $('simsheet').classList.add('on'); covered();
   $('burstbtn').classList.add('on');
   $('updated').style.color = '#e07a00';
-  const tgt = sim.sunDir.clone().multiplyScalar(16);
-  sim.cam = { from: camera.position.clone(), to: tgt.clone().addScaledVector(e1, 82).add(new THREE.Vector3(0, 22, 0)), tFrom: controls.target.clone(), tTo: tgt, k: 0 };
+  const tgt = sim.sunDir.clone().multiplyScalar(7);
+  sim.cam = { from: camera.position.clone(), to: tgt.clone().addScaledVector(e1, 104).add(new THREE.Vector3(0, 22, 0)), tFrom: controls.target.clone(), tTo: tgt, k: 0 };
   reSim(0);
 }
-function stopSim() {
+function stopSim(quiet) {
   sim.active = false; sim.playing = false; sim.cam = null;
-  controls.target.set(0, 0, 0);
   gParticles.visible = false;
-  $('simsheet').classList.remove('on');
+  $('simsheet').classList.remove('on'); covered();
   $('burstbtn').classList.remove('on');
   $('updated').style.color = '';
   $('updated').textContent = S.updatedText || 'Live data';
-  if (sunBall) { sunBall.scale.setScalar(1); }
-  clearGroup(gSun);
-  build(); render();
+  sunBall.scale.setScalar(1);
+  render();
+  if (quiet !== true && mode === 'storm') goView('earth');
 }
 
 $('burstbtn').addEventListener('click', () => { if (sim.active) stopSim(); else startSim(); });
-$('simclose').addEventListener('click', stopSim);
+$('simclose').addEventListener('click', () => stopSim());
 $('simplay').addEventListener('click', () => {
   if (sim.u >= 1) reSim(0);
   sim.playing = !sim.playing; simUI();
@@ -1104,10 +1102,10 @@ const gSats = layer('sats');
 const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(23,50,77,0.9)'; g.lineWidth = 6; g.stroke(); const t = new THREE.CanvasTexture(c); return t; })();
 const satGroups = {};
 let satSel = null;
-const selMarker = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0x1e6fd9, transparent: true, opacity: 0.55, depthTest: false }));
+const selMarker = new THREE.Mesh(new THREE.SphereGeometry(0.02, 16, 12), new THREE.MeshBasicMaterial({ color: 0x1e6fd9, transparent: true, opacity: 0.6, depthTest: false }));
 selMarker.visible = false; selMarker.renderOrder = 12; gSats.add(selMarker);
 let selOrbit = null;
-const issLabel = makeLabel('ISS', '#e07a00'); issLabel.visible = false; issLabel.scale.set(0.9, 0.17, 1); gSats.add(issLabel);
+const issLabel = makeLabel('ISS', '#e07a00'); issLabel.visible = false; issLabel.center.set(.5, -.5); hidden.push({ o: issLabel, sat: 1, far: 30 }); gSats.add(issLabel);
 
 function parseTLE(text) {
   const lines = text.split(/\r?\n/).map(l => l.trimEnd()).filter(Boolean);
@@ -1171,7 +1169,8 @@ async function backupTLE(id) {
 
 async function loadSatGroup(g) {
   const st = satGroups[g.id] || (satGroups[g.id] = { def: g, sats: [], points: null, loading: false, loaded: false, failed: false });
-  if (st.loading) return;
+  if (st.loading) return st.wait;
+  let ready; st.wait = new Promise(r => ready = r);
   st.loading = true; st.failed = false;
   const seen = new Set(); const sats = [];
   const add = (text) => {
@@ -1186,7 +1185,7 @@ async function loadSatGroup(g) {
   st.source = 'CelesTrak';
   if (!sats.length) { try { add(await backupTLE(g.id)); st.source = 'TLE API backup'; } catch (e) { } }
   st.loading = false;
-  if (!sats.length) { st.failed = true; satCounts(); return; }
+  if (!sats.length) { st.failed = true; satCounts(); ready(); return; }
   if (st.points) { gSats.remove(st.points); st.points.geometry.dispose(); st.points.material.dispose(); }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(sats.length * 3), 3));
@@ -1195,7 +1194,7 @@ async function loadSatGroup(g) {
   pts.frustumCulled = false; pts.userData.sats = sats; pts.visible = satVisible(g.id);
   gSats.add(pts);
   st.sats = sats; st.points = pts; st.loaded = true; st.at = Date.now();
-  satTick();
+  satTick(); ready();
 }
 function satVisible(id) { const cb = document.querySelector(`[data-sat="${id}"]`); return cb ? cb.checked : false; }
 
@@ -1253,7 +1252,7 @@ function satTick() {
       const sc = STATUS[s.status].color;
       if (sc === null) _c.copy(base); else _c.set(sc);
       col[i * 3] = _c.r; col[i * 3 + 1] = _c.g; col[i * 3 + 2] = _c.b;
-      if (/^ISS \(ZARYA\)/.test(s.name)) { issLabel.position.set(p.x * 1.0, p.y + 0.12, p.z); issLabel.visible = st.points.visible; }
+      if (/^ISS \(ZARYA\)/.test(s.name)) { issLabel.position.set(p.x, p.y, p.z); issLabel.userData.on = st.points.visible; }
     });
     st.points.geometry.attributes.position.needsUpdate = true;
     st.points.geometry.attributes.color.needsUpdate = true;
@@ -1288,6 +1287,7 @@ function satInfo() {
   const g = SAT_GROUPS.find(x => x.id === s.group);
   const st = STATUS[s.status];
   const per = (2 * Math.PI / s.satrec.no);
+  if (mode === 'ride' || mode === 'z') return;
   $('satinfo').classList.add('on');
   $('satinfobody').innerHTML = `<b>${esc(s.name)}</b><small>${esc(g.label)} · NORAD ${esc(s.id)}</small>` +
     `<div class="sirow"><span>Altitude</span><b>${Math.round(s.alt).toLocaleString()} km</b></div>` +
@@ -1322,6 +1322,7 @@ const ray = new THREE.Raycaster();
 let downXY = null;
 canvas.addEventListener('pointerdown', (ev) => { downXY = [ev.clientX, ev.clientY]; });
 canvas.addEventListener('pointerup', (ev) => {
+  if (mode === 'ride' || (mode === 'z' && z.cam !== 'globe')) return;
   if (!downXY || Math.hypot(ev.clientX - downXY[0], ev.clientY - downXY[1]) > 8) return;
   const ndc = new THREE.Vector2(ev.clientX / window.innerWidth * 2 - 1, -(ev.clientY / window.innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
@@ -1340,7 +1341,7 @@ document.querySelectorAll('[data-sat]').forEach(cb => cb.addEventListener('chang
   const st = satGroups[g.id];
   if (cb.checked && (!st || !st.loaded)) { loadSatGroup(g); }
   if (st && st.points) st.points.visible = cb.checked;
-  if (g.id === 'stations' && !cb.checked) issLabel.visible = false;
+  if (g.id === 'stations') issLabel.userData.on = cb.checked;
   if (satSel && satSel.group === g.id && !cb.checked) selectSat(null);
   satCounts();
 }));
@@ -1350,18 +1351,310 @@ SAT_GROUPS.filter(g => g.on).forEach(g => loadSatGroup(g));
 setInterval(satTick, 1000);
 setInterval(() => { for (const id in satGroups) { const st = satGroups[id]; if (st.loaded && Date.now() - st.at > 7200000) loadSatGroup(st.def); } }, 600000);
 
+// ---------- views ----------
+let mode = 'earth';
+const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+let glide = null;
+function flyCam(to, target, dur = 1.6) { glide = { from: camera.position.clone(), to, tf: controls.target.clone(), tt: target, k: 0, dur }; }
+function glideStep(dt) {
+  if (!glide) return; glide.k = Math.min(1, glide.k + dt / glide.dur); const s = glide.k * glide.k * (3 - 2 * glide.k);
+  controls.target.lerpVectors(glide.tf, glide.tt, s);
+  // swing around the planet instead of through it
+  const a = glide.from, b = glide.to, la = a.length(), lb = b.length(), d = a.clone().normalize().lerp(b.clone().normalize(), s);
+  if (d.lengthSq() < 1e-4) d.set(0, 1, 0); camera.position.copy(d.normalize().multiplyScalar(la + (lb - la) * s));
+  if (glide.k >= 1) glide = null;
+}
+const sideOf = d => V3().crossVectors(d, Y).normalize();
+function goView(v) {
+  if (v === 'ride') { startRide(ride.pick || 'iss'); return; }
+  if (v === 'z') { startZ(); return; }
+  leaveClose(); mode = v; marksView();
+  const s = globeSun, e = sideOf(s);
+  controls.minDistance = v === 'sun' ? 5 : 1.35;
+  if (v === 'earth') flyCam(s.clone().multiplyScalar(4.2).addScaledVector(e, 5.4).add(V3(0, 2, 0)), V3());
+  if (v === 'shield') flyCam(s.clone().multiplyScalar(6).addScaledVector(e, 104).add(V3(0, 26, 0)), s.clone().multiplyScalar(-7));
+  if (v === 'sun') { loadSun(); const p = s.clone().multiplyScalar(60); flyCam(p.clone().addScaledVector(s, -25).addScaledVector(e, 2).add(V3(0, 1, 0)), p); }
+}
+const marksView = () => document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.view === mode));
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => { if (sim.active && !['ride', 'z'].includes(b.dataset.view)) stopSim(true); goView(b.dataset.view); }));
+function sheet(id) { for (const k of ['ridesheet', 'zsheet']) $(k).classList.toggle('on', k === id); covered(); }
+const covered = () => $('panel').style.visibility = sim.active || document.querySelector('.sheet.on') ? 'hidden' : '';
+function leaveClose() { sheet(null); z.play = false; rideCtl.enabled = false; controls.enabled = true; gZ.visible = false; zReset(); if (satSel && !$('satinfo').classList.contains('on')) selectSat(null); build(); }
+
+// ---------- the sun, live ----------
+let sunAsked = 0; const gRegions = new THREE.Group(); gSun.add(gRegions);
+async function loadSun() {
+  if (!has3D || Date.now() - sunAsked < 1800000) return; sunAsked = Date.now();
+  new THREE.TextureLoader().setCrossOrigin('anonymous').load(`${SW}/images/animations/suvi/primary/304/latest.png`, t => { t.colorSpace = THREE.SRGBColorSpace; sunBall.u.tSun.value = t; sunBall.u.ready.value = 1; S.src.sun = true; renderSources(); }, undefined, () => { S.src.sun = false; sunAsked = 0; renderSources(); });
+  try {
+    const d = await getJSON(`${SW}/json/solar_regions.json`), day = d.reduce((m, r) => r.observed_date > m ? r.observed_date : m, '');
+    clearGroup(gRegions); const put = [], seen = new Set(), u = sunBall.u;
+    for (const r of d) {
+      const m = /^([NS])(\d+)([EW])(\d+)/.exec(r.location || ''); if (r.observed_date !== day || !m || !r.number_spots || seen.has(r.region) || +m[4] > 80) continue; seen.add(r.region);
+      const la = (m[1] === 'N' ? 1 : -1) * m[2] * Math.PI / 180, lo = (m[3] === 'W' ? 1 : -1) * m[4] * Math.PI / 180;
+      const p = u.upv.value.clone().multiplyScalar(Math.sin(la)).addScaledVector(u.rt.value, Math.cos(la) * Math.sin(lo)).addScaledVector(u.e.value, Math.cos(la) * Math.cos(lo));
+      const risk = r.x_flare_probability ?? 0, lab = makeLabel(`${r.region}${r.m_flare_probability ? '  M ' + r.m_flare_probability + '%' : ''}`, risk >= 10 || r.m_flare_probability >= 30 ? '#c0392b' : '#a65300');
+      const px = Math.cos(la) * Math.sin(lo), py = Math.sin(la); let dy = 0; for (const c of [.13, -.13, .31, -.31, .49, -.49, .67, -.67, .85]) { dy = c; if (!put.some(q => Math.abs(q[0] - px) < .62 && Math.abs(q[1] - py - c) < .17)) break; } put.push([px, py + dy]);
+      lab.position.copy(sunBall.position).addScaledVector(p, 3.05).addScaledVector(u.upv.value, dy * 3); lab.scale.multiplyScalar(.8);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0x1e6fd9 })); dot.position.copy(sunBall.position).addScaledVector(p, 3.03); gRegions.add(dot); gRegions.add(lab);
+    }
+    gRegions.visible = mode === 'sun';
+  } catch (e) { }
+}
+
+// ---------- ride along ----------
+const rayEarth = makeRayEarth(); scene2.add(rayEarth);
+const sunL = new THREE.DirectionalLight(0xfff6e8, 3.4), shine = new THREE.HemisphereLight(0x1c3a6e, 0x6fa8ec, .8); scene2.add(sunL, sunL.target, shine);
+if (has3D) { // what shiny metal sees: deep blue above, bright Earth below, one hard sun
+  const es = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer);
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: `varying vec3 P;void main(){P=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `precision highp float;varying vec3 P;void main(){float y=normalize(P).y;vec3 c=mix(vec3(.5,.72,1.)*1.1,vec3(.03,.07,.18),smoothstep(-.35,-.18,y));c+=vec3(.6,.8,1.)*1.6*exp(-pow((y+.27)*16.,2.));gl_FragColor=vec4(c,1.);}` })));
+  scene2.environment = pm.fromScene(es, .02).texture;
+}
+const holder = new THREE.Group(); scene2.add(holder);
+const hits = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 })); // protons striking the camera
+hits.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(260 * 6), 3)); hits.frustumCulled = false; hits.visible = false; cam2.add(hits);
+const ride = { pick: 'iss', s: null, kind: null, off: 0, warp: 1, last: 0 };
+const PICK = { iss: ['stations', /^ISS \(ZARYA\)/], tiangong: ['stations', /^CSS \(TIANHE/], hubble: ['science', /^HST/], gps: ['nav', /^GPS|NAVSTAR/], goes: ['weather', /^GOES 19/], starlink: ['starlink', /^STARLINK-3\d{4}/] };
+const TALK = {
+  iss: 'The biggest thing people have parked in orbit, wider than a football field. The wings turn to follow the sun, and the white panels dump heat.',
+  tiangong: 'China\'s station: one core with a lab on each side and a pair of long wings that track the sun.', capsule: 'A visiting ship from the station group.',
+  hubble: 'The telescope, wrapped in silver blankets, with its lid open at the front.', gps: 'A navigation satellite in the thick of the outer radiation belt. The cluster of rods underneath sends the signal your phone listens to.',
+  geo: 'A relay in high orbit that keeps pace with the ground below it, so a fixed dish never has to move.', goes: 'The kind of satellite that takes the weather loop pictures. The box on the wing watches the sun, and one of them took the sun picture in this app.',
+  starlink: 'A flat pack internet satellite with two long wings, one of thousands.', polar: 'An Earth watcher that crosses near the poles and sees the whole planet turn underneath.'
+};
+const basis = { u: V3(), f: V3(), x: V3() }, M4 = new THREE.Matrix4();
+function setBasis(pos, fwd) { basis.u.copy(pos).normalize(); basis.x.crossVectors(basis.u, fwd).normalize(); basis.f.crossVectors(basis.x, basis.u); }
+const toLocal = v => V3(v.dot(basis.x), v.dot(basis.u), v.dot(basis.f));
+const toEarth = v => V3().addScaledVector(basis.x, v.x).addScaledVector(basis.u, v.y).addScaledVector(basis.f, v.z);
+function satPos(s, ms) { const d = new Date(ms), p = propagate(s, d, satellite.gstime(d)); return p && V3(p.x, p.y, p.z); }
+
+async function startRide(pick, sat) {
+  if (!has3D) return;
+  ride.pick = pick || null; document.querySelectorAll('#ridePick .seg').forEach(b => b.classList.toggle('on', b.dataset.r === pick));
+  $('satinfo').classList.remove('on'); openClose('ride'); sheet('ridesheet'); $('rText').textContent = '';
+  let s = sat;
+  if (!s) {
+    const [gid, re] = PICK[pick]; $('rName').textContent = 'Finding it in orbit'; $('rKind').textContent = '';
+    const find = () => satGroups[gid] && (satGroups[gid].sats.find(q => re.test(q.name) && !q.dead && !(q.alt < 420 && gid === 'starlink')) || (satGroups[gid].loaded && gid !== 'stations' && satGroups[gid].sats.find(q => q.name.startsWith(pick.toUpperCase()))));
+    s = find();
+    if (!s) { const cb = document.querySelector(`[data-sat="${gid}"]`); if (!satGroups[gid] || !satGroups[gid].loaded) { const g = SAT_GROUPS.find(q => q.id === gid); if (satGroups[gid] && satGroups[gid].wait) await satGroups[gid].wait; else await loadSatGroup(g); } s = find() || (satGroups[gid] && satGroups[gid].sats[0]); }
+    if (mode !== 'ride' || ride.pick !== pick) return;
+  }
+  if (!s) { $('rName').textContent = 'Orbit feed did not answer'; $('rText').textContent = 'The orbit data for this one is not coming through right now. The others may still work.'; return; }
+  if (s.alt === undefined) satTick();
+  ride.s = s; ride.off = 0; ride.warp = 1; ride.kind = kindOf(s); warpLabel(); ride.last = 0;
+  holder.clear(); const c = craft(ride.kind); holder.add(c.g);
+  const d = c.size * 1.55; cam2.position.set(-d * .72, d * .5, -d * .95).multiplyScalar(cam2.aspect < .7 ? 2.1 : 1); rideCtl.target.set(0, 0, 0); rideCtl.minDistance = c.size * .3; rideCtl.maxDistance = c.size * 9; rideCtl.update();
+  $('rName').textContent = s.name; $('rKind').textContent = c.label;
+}
+function openClose(m) { if (mode !== m) { mode = m; marksView(); } glide = null; controls.enabled = false; rideCtl.enabled = true; z.play = false; gZ.visible = false; zReset(); $('satinfo').classList.remove('on'); }
+const warpLabel = () => $('rWarp').textContent = 'Time x' + ride.warp;
+$('rWarp').addEventListener('click', () => { ride.warp = { 1: 30, 30: 200, 200: 1 }[ride.warp]; warpLabel(); });
+$('rNow').addEventListener('click', () => { ride.off = 0; ride.warp = 1; warpLabel(); });
+$('rClose').addEventListener('click', () => goView('earth'));
+$('satride').addEventListener('click', () => { const s = satSel; if (s) startRide(null, s); });
+document.querySelectorAll('#ridePick .seg').forEach(b => b.addEventListener('click', () => startRide(b.dataset.r)));
+
+let dayNow = -1;
+function closeLight(pos, sun) { // sunlight on the craft, with a real eclipse when Earth is in the way
+  const L = toLocal(sun), al = pos.dot(sun), miss = Math.sqrt(Math.max(0, pos.lengthSq() - al * al)), day = al > 0 ? 1 : clamp((miss - .995) / .02);
+  sunL.position.copy(L).multiplyScalar(1000); sunL.intensity = 3.4 * day;
+  const under = clamp(pos.dot(sun) / pos.length() * 1.6 + .25); shine.intensity = .55 + .75 * under;
+  const env = .3 + .6 * under + .15 * day; if (Math.abs(env - dayNow) > .01) { dayNow = env; scene2.traverse(o => { if (o.material && o.material.isMeshStandardMaterial) o.material.envMapIntensity = env; }); }
+  return day;
+}
+function closeCamera(pos, sun) { // hand the Earth shader the exact camera, from numbers worked out in full precision
+  cam2.updateMatrixWorld(); const u = rayEarth.material.uniforms, e = cam2.position, RM = 6371000, r = pos.length() * RM;
+  const q = 2 * r * e.y + e.lengthSq(), L = Math.sqrt(r * r + q), h = Math.max(2, r - RM + q / (L + r));
+  u.up.value.copy(pos).multiplyScalar(RM).add(toEarth(e)).normalize(); u.h.value = h / RM;
+  const m = cam2.matrixWorld.elements; u.cr.value.copy(toEarth(V3(m[0], m[1], m[2]))); u.cu.value.copy(toEarth(V3(m[4], m[5], m[6]))); u.cf.value.copy(toEarth(V3(-m[8], -m[9], -m[10])));
+  const t = Math.tan(cam2.fov * Math.PI / 360), H = window.innerHeight; u.tn.value.set(t * cam2.aspect, t); u.off.value = -2 * lift / H; u.pix.value = 2 * t / (H * renderer.getPixelRatio());
+  U.sunDir.value.copy(sun);
+}
+function storm(alt) { // what the present or simulated storm does to this seat
+  const e = eff(), n = e.pFlux >= 10 ? Math.min(260, Math.round(40 * Math.log10(e.pFlux))) : 0; hits.visible = n > 0;
+  if (n) { const a = hits.geometry.attributes.position.array; for (let i = 0; i < 260; i++) { const j = i * 6; if (i >= n) { a.fill(0, j, j + 6); continue; } const x = (Math.random() - .5) * 1.1, y = (Math.random() - .5) * 2, l = Math.random() ** 3 * .06 + .004, q = Math.random() * 6.3; a[j] = x; a[j + 1] = y; a[j + 2] = -2; a[j + 3] = x + Math.cos(q) * l; a[j + 4] = y + Math.sin(q) * l; a[j + 5] = -2; } hits.geometry.attributes.position.needsUpdate = true; }
+  const dr = clamp((e.f107 - 70) / 180 * 0.6 + kpToAp(e.kp) / 120 * 0.4); rayEarth.material.uniforms.hot.value = alt < 700 ? clamp((dr - .45) * 1.8) : 0;
+}
+function rideFrame(dt, t) {
+  const s = ride.s; if (!s) return false;
+  ride.off += dt * 1000 * (ride.warp - 1); const ms = Date.now() + ride.off, p = satPos(s, ms), q = satPos(s, ms + 1000); if (!p || !q) return false;
+  // the path over the stars, not over the turning ground, sets which way is forward
+  const w = 7.2921e-5, v = q.clone().sub(p); v.x += w * p.z; v.z -= w * p.x; setBasis(p, v);
+  const sun = sim.active ? sim.sunDir : (() => { const o = subsolar(new Date(ms)); return ll2v(o.lat, o.lon).normalize(); })();
+  const c = craft(ride.kind), sl = toLocal(sun); for (const a of c.sun) { let g = Math.atan2(sl.z, sl.y) - a.rotation.x; g = Math.atan2(Math.sin(g), Math.cos(g)); a.rotation.x += g * Math.min(1, ride.last ? dt * 2 * ride.warp : 1); }
+  const day = closeLight(p, sun), alt = (p.length() - 1) * RE; storm(alt); rideCtl.update(); closeCamera(p, sun);
+  if (t - ride.last > .4) { ride.last = t;
+    const la = Math.asin(p.y / p.length()) * 180 / Math.PI, lo = Math.atan2(-p.z, p.x) * 180 / Math.PI, st = STATUS[s.status || 'ok'];
+    $('rAlt').textContent = Math.round(alt).toLocaleString(); $('rSpd').textContent = s.speed ? s.speed.toFixed(2) : '--'; $('rOver').textContent = `${Math.abs(la).toFixed(0)}°${la >= 0 ? 'N' : 'S'} ${Math.abs(lo).toFixed(0)}°${lo >= 0 ? 'E' : 'W'}`; $('rSun').textContent = day > .5 ? 'Daylight' : 'In shadow';
+    const when = Math.abs(ride.off) > 60000 ? ` The clock here is ${(ride.off / 3600000).toFixed(1)} hours ahead of now.` : '';
+    const txt = `<b>${st.label}.</b> ${st.why} ${TALK[ride.kind]}${when}`; if ($('rText').dataset.x !== txt) { $('rText').dataset.x = txt; $('rText').innerHTML = txt; } }
+  return true;
+}
+
+// ---------- Space Z ----------
+const gZ = new THREE.Group(); scene.add(gZ); gZ.visible = false;
+const z = { data: null, t: -10, play: false, rate: 4, cam: 'ship', ship: null, asked: null, day: 0, told: '' };
+const zStep = (i, o, n) => { const a = z.data.track[i]; return V3(a[o], a[o + 2], -a[o + 1]).multiplyScalar(n); };
+function zReset() { if (z.ship) { holder.remove(z.ship.B, z.ship.S, z.ship.S2, z.ship.tower); } }
+async function startZ() {
+  if (!has3D) return; openClose('z'); sheet('zsheet'); $('zText').textContent = 'Rolling the rocket out.';
+  if (!z.data) { try { z.asked ??= getJSON('pajamastan-space-administration-v6-spacez-flight.json'); z.data = await z.asked; } catch (e) { z.asked = null; $('zText').textContent = 'The flight recording did not load. Tap Space Z again.'; return; } buildZ(); }
+  if (mode !== 'z') return;
+  const d = new Date(); d.setUTCHours(17, 40, 0, 0); z.day = d.getTime(); // mid morning in Mohave County, so the climb is always in daylight
+  z.t = -10; z.k = 0; z.play = true; z.told = ''; z.cam = 'ship'; zCam();
+}
+function buildZ() {
+  const T = z.data.track, n = T.length, R = 1 / 6371000; z.pos = T.map((_, i) => zStep(i, 1, R)); z.bpos = T.map((a, i) => a.length > 15 ? zStep(i, 15, R) : null);
+  const line = new Ribbons(2, 400, 2.4), pick = (arr, a, b) => { const o = []; for (let i = 0; i < 400; i++) { const f = a + (b - a) * i / 399, k = Math.floor(f), p = arr[k], q = arr[Math.min(k + 1, b)] || p; const v = p.clone().lerp(q, f - k).multiplyScalar(1.002); o.push(v.x, v.y, v.z); } return o; };
+  const b0 = z.bpos.findIndex(Boolean); let b1 = b0; while (z.bpos[b1 + 1]) b1++; z.b0 = b0; z.b1 = b1;
+  line.set(0, pick(z.pos, 0, n - 1), new THREE.Color(0x1e6fd9), .95); line.set(1, pick(z.bpos, b0, b1), new THREE.Color(0xe07a00), .95); line.done(); line.mat.uniforms.res.value.set(window.innerWidth, window.innerHeight); ribs.push(line); gZ.add(line.mesh);
+  z.dot = makeLabel('Ship', '#1e6fd9'); z.bdot = makeLabel('Booster', '#e07a00'); z.dot.center.set(.5, -.4); z.bdot.center.set(.5, 1.5);
+  z.pip = new THREE.Mesh(new THREE.SphereGeometry(.011, 12, 10), new THREE.MeshBasicMaterial({ color: 0x1e6fd9 })); z.bpip = new THREE.Mesh(z.pip.geometry, new THREE.MeshBasicMaterial({ color: 0xe07a00 })); gZ.add(z.dot, z.bdot, z.pip, z.bpip);
+}
+function zIndex(t) { const T = z.data.track; let a = 0, b = T.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (T[m][0] <= t) a = m; else b = m; } return a + clamp((t - T[a][0]) / (T[b][0] - T[a][0])); }
+function curve(arr, f, T) { // smooth path between recorded points
+  const i = Math.min(arr.length - 2, Math.floor(f)), u = f - i, p1 = arr[i], p2 = arr[i + 1]; if (!p2) return p1.clone(); const p0 = arr[i - 1] || p1, p3 = arr[i + 2] || p2, h = T[i + 1][0] - T[i][0];
+  const m1 = p2.clone().sub(p0).multiplyScalar(h / Math.max(.01, T[i + 1][0] - (arr[i - 1] ? T[i - 1][0] : T[i][0]))), m2 = p3.clone().sub(p1).multiplyScalar(h / Math.max(.01, (arr[i + 2] ? T[i + 2][0] : T[i + 1][0]) - T[i][0])), u2 = u * u, u3 = u2 * u;
+  return p1.clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(m1, u3 - 2 * u2 + u).addScaledVector(p2, -2 * u3 + 3 * u2).addScaledVector(m2, u3 - u2);
+}
+const zBoost = () => z.t < 140.9 || z.t > 453, zLab = d => { for (const [id, a, b] of [['zlAlt', 'Height, km', 'Ports apart, m'], ['zlSpd', 'Speed, km/h', 'Closing, m/s'], ['zlEng', 'Engines lit', 'Ship 1 fuel, t'], ['zlGo', 'Space weather', 'Ship 2 fuel, t']]) setT(id, d ? b : a); };
+// Where the camera would like to be. It drifts there by itself until a finger takes over.
+function zWant(v) { const t = z.t, k = cam2.aspect < .7 ? 1 : .68, m = (a, b) => { const q = clamp((t - a) / (b - a)); return q * q * (3 - 2 * q); }, up = m(15, 60), st = z.cam === 'booster' ? 1 : m(141, 175);
+  if (z.cam === 'booster') { const l = m(300, 350); return v.set(-190, 40 - 14 * l, -70 + 60 * l).multiplyScalar(k * (1 + .12 * l)); }
+  return v.set(-335 + 85 * st, 30 - 100 * st, 175 - 195 * up - 50 * st).multiplyScalar(k * (1 + .2 * up - .2 * st)); }
+function zCam() {
+  zLab(z.cam === 'dock'); $('zGo').style.color = '';
+  document.querySelectorAll('#zCam [data-z]').forEach(b => b.classList.toggle('on', b.dataset.z === z.cam));
+  if (z.cam === 'globe') { zReset(); gZ.visible = true; controls.enabled = true; rideCtl.enabled = false; controls.minDistance = 1.2; const p = (z.t > 500 ? z.pos[Math.floor(zIndex(z.t))].clone().normalize() : ll2v(24, -102)).multiplyScalar(2.5); flyCam(p, V3(), 1.4); return; }
+  gZ.visible = false; controls.enabled = false; rideCtl.enabled = true; glide = null;
+  z.ship ??= spaceZ(); holder.clear(); dayNow = -1;
+  if (z.cam === 'dock') { holder.add(z.ship.S, z.ship.S2); for (const f of z.ship.fs) f.visible = false; z.span = 0; cam2.position.set(-1, .34, -.42); rideCtl.target.set(0, 0, 0); rideCtl.minDistance = 30; rideCtl.maxDistance = 3000; rideCtl.update(); return; }
+  holder.add(z.ship.B, z.ship.S, z.ship.tower);
+  if (z.cam === 'booster' && zBoost()) z.t = 141;
+  z.mine = false; zWant(cam2.position); rideCtl.target.set(0, z.t < 140 ? -8 : 0, 0); rideCtl.minDistance = 40; rideCtl.maxDistance = 1500; rideCtl.update();
+}
+document.querySelectorAll('#zCam [data-z]').forEach(b => b.addEventListener('click', () => { if (!z.data) return; if (b.dataset.z === 'dock' && z.cam !== 'dock') { z.k = 0; z.play = true; } z.cam = b.dataset.z; z.told = ''; zCam(); }));
+$('zRate').addEventListener('click', () => { z.rate = { 1: 4, 4: 15, 15: 1 }[z.rate]; $('zRate').textContent = 'x' + z.rate; });
+$('zPlay').addEventListener('click', () => { if (!z.data) return; if (z.cam === 'dock') { if (z.k >= z.data.dock.at(-1)[0] - z.data.dock[0][0]) z.k = 0; } else if (z.t >= z.data.track.at(-1)[0]) z.t = -10; z.play = !z.play; });
+$('zBack').addEventListener('click', () => { if (!z.data) return; z.play = true; if (z.cam === 'dock') { z.k = 0; zCam(); return; } z.t = -10; if (z.cam === 'booster') z.cam = 'ship'; zCam(); });
+$('zslider').addEventListener('input', () => { if (!z.data) return; z.play = false; if (z.cam === 'dock') { const D = z.data.dock; z.k = $('zslider').value / 1000 * (D.at(-1)[0] - D[0][0]); return; } const T = z.data.track, f = $('zslider').value / 1000 * (T.length - 1), i = Math.min(T.length - 2, Math.floor(f)); z.t = T[i][0] + (T[i + 1][0] - T[i][0]) * (f - i); if (z.cam === 'booster' && zBoost()) { z.cam = 'ship'; zCam(); } });
+$('zClose').addEventListener('click', () => goView('earth'));
+const ZTXT = {
+  pad: ['On the pad', 'Space Z is built by Mohave Technology Group in Pajamastan. The stack stands as tall as a forty story building on a dry lake in Mohave County, Arizona. This run was recorded from the Space Z simulator, so the numbers are its own physics.'],
+  lift: ['Booster climb', 'All the booster engines are lit. Most of the weight is propellant, so it starts slow and gets lighter by the second.'],
+  maxq: ['Past the hardest air', 'The rocket just went through the point where the air pushes hardest. The engines ease off through it, then open back up.'],
+  meco: ['Booster cutoff', 'Most of the booster engines shut down and the ship gets ready to leave.'],
+  stage: ['Hot staging', 'The ship lights its engines while still riding on the booster and flies away from it.'],
+  bbOn: ['Boostback', 'The booster flips and burns back toward Mohave County while the ship keeps going for orbit. Tap Booster to ride with it.'],
+  bbOff: ['Booster falling', 'The booster coasts over the top and drops engines first, steered by its grid fins.'],
+  lbOn: ['Landing burn', 'The booster relights and brakes hard, then slides in between the open arms of the tower.'],
+  bdown: ['Booster caught', 'The arms closed on the booster and are lowering it back onto its mount. The ship is still climbing.'],
+  seco: ['Coasting', 'The ship engines are off. It drifts up toward the top of its path, over the Gulf and the Atlantic.'],
+  insOn: ['Insertion burn', 'One engine burns at the top of the path to round out the orbit.'],
+  insOff: ['In orbit', 'The ship is in orbit, circling with the stations. Tap Docking to see Ship 2 come up from the same pad and join it.']
+};
+const DTXT = {
+  0: ['Closing in', 'This is hours later. Ship 1 is waiting in orbit with its ports facing Earth, and Ship 2 has come up from the same pad to meet it. Small thrusters do the steering from here.'],
+  1: ['Lining up', 'Ship 2 creeps in belly to belly at less than walking pace, holding its ports on the center line.'],
+  2: ['Docked', 'The ports are latched and the two ships fly as one.'],
+  3: ['Moving fuel', 'Ship 2 is pumping its spare fuel into Ship 1, half a tonne every second.'],
+  4: ['Fuel moved', 'Ship 1 now holds the fuel from both flights. Ship 2 keeps the rest to go home.']
+};
+// Two ships in orbit. Recorded in the waiting ship's own directions: across, nose, toward Earth.
+function dockFrame(dt, tt) {
+  const D = z.data.dock, t0 = D[0][0], end = D.at(-1)[0] - t0; if (z.play) { z.k = Math.min(end, z.k + dt * z.rate * 2); if (z.k >= end) z.play = false; }
+  let a = 0, b = D.length - 1; const t = t0 + z.k; while (b - a > 1) { const m = (a + b) >> 1; if (D[m][0] <= t) a = m; else b = m; }
+  const p = D[a], q = D[b], u = clamp((t - p[0]) / (q[0] - p[0])), mx = i => p[i] + (q[i] - p[i]) * u, at = (r, k) => V3(r[1], r[3], -r[2]).multiplyScalar(1 / 6371000), loc = i => V3(mx(i), -mx(i + 2), mx(i + 1));
+  const A = at(p), B = at(q), o = A.clone().normalize().lerp(B.clone().normalize(), u).normalize().multiplyScalar(A.length() + (B.length() - A.length()) * u), i0 = Math.max(0, a - 3), i1 = Math.min(D.length - 1, b + 3), v = at(D[i1]).sub(at(D[i0])).multiplyScalar(1 / (D[i1][0] - D[i0][0])), w = 7.2921e-5; v.x += w * o.z; v.z -= w * o.x; setBasis(o, v);
+  const o0 = subsolar(new Date(z.day + t * 1000)), sun = ll2v(o0.lat, o0.lon).normalize(), { S: S1, S2 } = z.ship;
+  const place = (g, pos, y, roll) => { const x = V3(1, 0, 0).addScaledVector(y, -y.x).normalize().applyAxisAngle(y, roll); g.quaternion.setFromRotationMatrix(M4.makeBasis(x, y, V3().crossVectors(x, y))); g.position.copy(pos).add(V3(0, -95, 0).applyQuaternion(g.quaternion)); };
+  const gap = loc(4), mid = gap.clone().multiplyScalar(.5); place(S1, mid.clone().negate(), V3(0, 0, 1), 0); place(S2, mid, loc(7).normalize(), mx(10));
+  puff(S2, loc(12).applyQuaternion(S2.quaternion.clone().invert()), p[11], tt);
+  const span = (gap.length() * 1.45 + 56) * (cam2.aspect < .7 ? 1.75 : 1.1); cam2.position.multiplyScalar(z.span ? span / z.span : span / cam2.position.length()); z.span = span; rideCtl.minDistance = 30;
+  // the middle of the pair is the center of the view, a hair away from the waiting ship
+  o.add(toEarth(mid).multiplyScalar(1 / 6371000)); closeLight(o, sun); storm(270); rideCtl.update(); closeCamera(o, sun);
+  if (tt - (z.ui || 0) > .1) { z.ui = tt; const c = t, st = p[17]; setT('zT', `T+${Math.floor(c / 3600)}:${String(Math.floor(c % 3600 / 60)).padStart(2, 0)}:${String(Math.floor(c % 60)).padStart(2, 0)}`);
+    setT('zPhase', DTXT[st][0]); const g = Math.max(0, gap.length() - 9.7), g2 = V3(q[4], q[5], q[6]).length(), g1 = V3(p[4], p[5], p[6]).length(); setT('zAlt', g.toFixed(g < 10 ? 2 : 0)); setT('zSpd', st > 1 ? '0.00' : ((g1 - g2) / (q[0] - p[0])).toFixed(2)); setT('zEng', mx(16).toFixed(1)); setT('zGo', mx(15).toFixed(1));
+    if (z.told !== 'd' + st) { z.told = 'd' + st; $('zText').innerHTML = `${DTXT[st][1]}<br><br>${ZLINK}`; } $('zslider').value = Math.round(z.k / end * 1000); setT('zPlay', z.play ? '❚❚' : '▶'); }
+  return true;
+}
+const ZLINK = '<a href="https://sudosilo.github.io/2026-12-26-green-space-z/" target="_blank" rel="noopener">Take the controls in Space Z ↗</a>';
+const qA = new THREE.Quaternion();
+function dirQ(d, side) { const y = toLocal(d).normalize(), x = toLocal(side); x.addScaledVector(y, -x.dot(y)); if (x.lengthSq() < 1e-6) x.set(1, 0, 0); x.normalize(); return qA.setFromRotationMatrix(M4.makeBasis(x, y, V3().crossVectors(x, y))).clone(); }
+function zFrame(dt, tt) {
+  if (!z.data) return false; if (z.cam === 'dock') return dockFrame(dt, tt); const T = z.data.track, end = T.at(-1)[0];
+  if (z.play) { const coast = z.t > 500 && (z.t < 1535 || z.t > 1575); z.t = Math.min(end, z.t + dt * z.rate * (coast ? 12 : z.t < 0 ? .5 : 1)); if (z.t >= end) z.play = false; }
+  if (z.cam === 'booster' && z.t > 452) { z.t = 452; z.play = false; }
+  const f = zIndex(z.t), i = Math.min(T.length - 2, Math.floor(f)), u = f - i, a = T[i], b = T[i + 1], sep = a[11] === 1, has = i >= z.b0 && i < z.b1, mix = (o, r) => V3(r[o], r[o + 2], -r[o + 1]);
+  const ps = curve(z.pos, f, T), ds = mix(4, a).lerp(mix(4, b), u).normalize(), pb = has ? curve(z.bpos, f, T) : null, db = has ? mix(18, a).lerp(mix(18, b), u).normalize() : null;
+  const o0 = subsolar(new Date(z.day + z.t * 1000)), sun = ll2v(o0.lat, o0.lon).normalize(), alt = ps.length() * 6371000 - 6371000;
+  let drew = false;
+  if (z.cam === 'globe') { z.pip.position.copy(ps).multiplyScalar(1.002); z.dot.position.copy(z.pip.position); const bv = !!pb; z.bpip.visible = z.bdot.visible = bv; if (bv) { z.bpip.position.copy(pb).multiplyScalar(1.002); z.bdot.position.copy(z.bpip.position); } globeSun.copy(sun);
+    if (!glide && performance.now() - (z.touch || 0) > 4000) { const d = camera.position.length(), n = camera.position.clone().divideScalar(d).lerp(ps.clone().normalize(), Math.min(1, dt * 1.1)).normalize(); camera.position.copy(n.multiplyScalar(d)); } } // keep the ship in sight unless a finger is steering
+  else {
+    const boost = z.cam === 'booster' && pb, o = boost ? pb : ps, nx = z.pos[Math.min(i + 2, T.length - 1)].clone().sub(z.pos[Math.max(0, i - 1)]);
+    const sd = z.data.side; z.side ??= V3(sd[0], sd[2], -sd[1]).normalize(); const shipSide = z.side.clone().applyAxisAngle(Y, -7.2921e-5 * Math.max(0, z.t)); // the pad and booster turn with the ground, the orbit does not
+    basis.u.copy(o).normalize(); basis.x.copy(z.side).addScaledVector(basis.u, -z.side.dot(basis.u)).normalize(); basis.f.crossVectors(basis.x, basis.u);
+    const { B, S: SS, tower, fb, fs } = z.ship, gap = p => toLocal(p.clone().sub(o)).multiplyScalar(6371000), put = (g, p, d, cg, side = z.side) => { const q = dirQ(d, side); g.quaternion.copy(q); g.position.copy(gap(p)).add(V3(0, -cg, 0).applyQuaternion(q)); };
+    if (!sep) { put(B, ps, ds, 45); put(SS, ps, ds, 45); B.visible = true; } else { put(SS, ps, ds, 95, shipSide); B.visible = !!pb; if (pb) put(B, pb, db, 30); }
+    const pad = z.pos[0], tp = gap(pad); tower.visible = tp.length() < 40000; if (tower.visible) { const g = pad.clone().normalize(), x = z.side.clone().addScaledVector(g, -z.side.dot(g)).normalize(); tower.quaternion.setFromRotationMatrix(M4.makeBasis(toLocal(x), toLocal(g), toLocal(V3().crossVectors(x, g)))); tower.position.copy(tp).addScaledVector(toLocal(g), -65); const L = i => a[i] + (b[i] - a[i]) * u; tower.pose(L(13), L(14), Math.min(80, Math.max(0, (z.t + 2) * 30))); }
+    const fire = (list, n, thr, h, base) => { const vac = clamp((h - 15000) / 60000); list.forEach((q, k) => { const on = base ? n > k : n > [0, 3, 13][k]; q.visible = on && thr > .02; if (!q.visible) return; const m = q.material.uniforms; m.time.value = tt % 100; m.vac.value = vac * .8; m.p.value = .5 + .5 * thr; q.scale.set(q.r, (base ? 26 : 52) * (.5 + .5 * thr) * (1 + vac * 1.2), q.r); }); };
+    fire(fb, a[9], a[10], pb ? (pb.length() - 1) * 6371000 : alt, false); fire(fs, a[7], a[8], alt, true);
+    if (!z.mine) { zWant(vA); cam2.position.lerp(vA, 1 - Math.exp(-dt * 1.5)); } closeLight(o, sun); storm(0); hits.visible = false; rayEarth.material.uniforms.hot.value = 0; rideCtl.update();
+    const oh = (o.length() - 1) * 6371000; if (cam2.position.y + oh < 4) cam2.position.y = 4 - oh; cam2.lookAt(rideCtl.target); closeCamera(o, sun); drew = true;
+  }
+  if (tt - (z.ui || 0) > .1) { z.ui = tt; const c = z.t < 0 ? -z.t : z.t, h = Math.floor(c / 3600), m = Math.floor(c % 3600 / 60), s = Math.floor(c % 60); setT('zT', `T${z.t < 0 ? '-' : '+'}${h ? h + ':' + String(m).padStart(2, 0) : m}:${String(s).padStart(2, 0)}`);
+    let key = 'pad'; if (z.t >= 0) { key = 'lift'; for (const [k, , t] of z.data.log) if (z.t >= t && ZTXT[k]) key = k; } if (key === 'bdown' && z.t > 489.7) key = 'seco';
+    if (key === 'bdown' && z.t > 428) { setT('zPhase', 'Booster back on its mount'); } else setT('zPhase', ZTXT[key][0]); const bo = z.cam === 'booster' && pb, hh = bo ? (pb.length() - 1) * 6371 - .03 : alt / 1000 - (z.t < 0 ? .065 : .065 * Math.max(0, 1 - z.t / 60));
+    setT('zAlt', Math.max(0, hh).toFixed(hh < 100 ? 1 : 0)); let sp = a[12] + (b[12] - a[12]) * u; if (bo) sp = z.bpos[i + 1] ? z.bpos[i + 1].distanceTo(z.bpos[i]) * 6371000 / (b[0] - a[0]) : 0; setT('zSpd', Math.round(sp * 3.6).toLocaleString()); setT('zEng', String(bo ? a[9] : sep ? a[7] : a[9] || a[7]));
+    const q = S.scales, go = q.G < 3 && q.S < 2 && q.R < 3; setT('zGo', go ? 'GO' : 'HOLD'); $('zGo').style.color = go ? 'var(--good)' : 'var(--bad)';
+    if (z.told !== key) { z.told = key; $('zText').innerHTML = `${ZTXT[key][1]}<br><br>${ZLINK}`; }
+    $('zslider').value = Math.round(f / (T.length - 1) * 1000); setT('zPlay', z.play ? '❚❚' : '▶'); }
+  return drew;
+}
+canvas.addEventListener('wheel', () => { z.mine = true; }, { passive: true }); canvas.addEventListener('pointerdown', () => { z.mine = true; z.touch = performance.now(); }); canvas.addEventListener('pointermove', e => { if (e.buttons) z.touch = performance.now(); });
+const vA = V3();
+const setT = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+
+// ---------- launches ----------
+function drawLaunches() {
+  const L = S.launches || [], box = $('launchlist'); clearGroup(gPads); for (let i = hidden.length - 1; i >= 0; i--) if (hidden[i].pad) hidden.splice(i, 1);
+  if (!L.length) { box.className = 'empty'; box.textContent = 'The launch schedule did not answer.'; return; }
+  const now = Date.now(), next = L.filter(l => Date.parse(l.net) > now - 3600000), seen = {};
+  next.forEach((l, i) => { if (!isFinite(l.lat) || !isFinite(l.lon)) return; const k = l.lat.toFixed(0) + l.lon.toFixed(0); if (seen[k]) return; seen[k] = 1; const n = ll2v(l.lat, l.lon);
+    const pin = new THREE.Mesh(new THREE.ConeGeometry(.012, .05, 10), new THREE.MeshBasicMaterial({ color: i ? 0xd6336c : 0x1e6fd9 })); pin.position.copy(n).multiplyScalar(1.027); pin.quaternion.setFromUnitVectors(Y, n.clone().negate()); gPads.add(pin); hidden.push({ o: pin, n, k: .02, far: 14, pad: 1 });
+    if (!i) { const lab = makeLabel('Next launch', '#1e6fd9'); lab.position.copy(n).multiplyScalar(1.055); lab.center.set(.5, 0); gPads.add(lab); hidden.push({ o: lab, n, k: .12, far: 14, pad: 1 }); } });
+  box.className = ''; box.innerHTML = '<h4>Coming up, tap one to see its pad</h4>' + next.map((l, i) => { const ms = Date.parse(l.net) - now, d = new Date(l.net), soft = l.status === 'TBD'; const cd = ms < 0 ? 'About now' : ms < 172800000 ? `In ${Math.floor(ms / 3600000)} h ${Math.floor(ms % 3600000 / 60000)} min` : `In ${Math.round(ms / 86400000)} days`;
+    return `<button class="ev lrow" data-i="${i}"><b>${esc(l.name)}</b><small>${soft ? 'Around ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', date not set' : cd + ', ' + d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small>${esc(l.place || '')}${l.orbit ? ', to ' + esc(l.orbit) : ''}</button>`; }).join('');
+  box.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { const l = next[+b.dataset.i]; if (!has3D || !isFinite(l.lat)) return; if (sim.active) stopSim(true); leaveClose(); mode = 'earth'; marksView(); controls.minDistance = 1.35; flyCam(ll2v(l.lat, l.lon, 2.9), V3(), 1.4); }));
+}
+
 const clock = new THREE.Clock();
 function loop() {
   requestAnimationFrame(loop);
   const t = clock.getElapsedTime();
   const dt = Math.min(0.05, t - (loop.last ?? t)); loop.last = t;
+  U.time.value = t % 5000;
   if (sim.active) simFrame(dt, t);
-  gField.children.forEach((l, i) => { l.material.opacity = (l.userData.base ??= l.material.opacity) * (0.75 + 0.25 * Math.sin(t * 1.6 + i * 0.13)); });
-  controls.update();
+  wind.u.trav.value = (wind.u.trav.value + dt * eff().v / 400 * .05) % 1; wind.u.px.value = 2.2 * renderer.getPixelRatio();
+  if (!has3D) return;
+  const near = mode === 'ride' ? rideFrame(dt, t) : mode === 'z' ? zFrame(dt, t) : false;
+  if (near) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.render(scene2, cam2); renderer.toneMapping = THREE.NoToneMapping; return; }
+  glideStep(dt);
+  if (!glide && !sim.cam) controls.update(); else camera.lookAt(controls.target);
+  U.sunDir.value.copy(globeSun);
+  const cd = camera.position.length(), cn = camera.position.clone().normalize();
+  for (const h of hidden) { let on = cd < (h.far || 1e9) && mode !== 'sun'; if (on && h.n) on = h.n.dot(cn) > h.k + (h.k > 0 ? 1 / cd * .9 : 0); if (h.sat) { const p = h.o.position, b = p.dot(cn); on = on && h.o.userData.on !== false && !(b < 0 && Math.sqrt(Math.max(0, p.lengthSq() - b * b)) < 1); } h.o.visible = on; }
+  for (const id in satGroups) if (satGroups[id].points) satGroups[id].points.material.size = satGroups[id].def.size * 1.3 * renderer.getPixelRatio() * clamp(14 / cd, .4, 1) * .8;
+  cmeC.pts.material.size = .38 * clamp(cd / 45, .1, 1); proC.pts.material.size = .26 * clamp(cd / 45, .1, 1);
+  gRegions.visible = mode === 'sun'; U.vf.value = mode === 'sun' ? 1 : clamp((cd - 7.5) / 7); field.mat.uniforms.dim.value = .22 + .78 * U.vf.value;
   renderer.render(scene, camera);
 }
+{ const o = subsolar(new Date()); globeSun.copy(ll2v(o.lat, o.lon).normalize()); const e = sideOf(globeSun); camera.position.copy(globeSun).multiplyScalar(4.2).addScaledVector(e, 5.4).add(V3(0, 2, 0)); }
 render();
 loop();
+setTimeout(loadSun, 7000);
 load();
 </script>
 <script src="https://2026-10-30-orange-scores.vercel.app/mtg-footer-v1.js" defer></script>
