@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 27364,
+ "duration_api_ms": 21891,
  "stop_reason": "end_turn",
- "session_id": "f314c179-8fbe-4649-9d77-86f34fa6144f",
- "total_cost_usd": 0.11866080000000001,
+ "session_id": "c7e08e34-c25a-4ded-89fa-653cdb06f45d",
+ "total_cost_usd": 0.1150531,
  "usage": {
-  "input_tokens": 18,
-  "cache_creation_input_tokens": 16910,
-  "cache_read_input_tokens": 213926,
-  "output_tokens": 2931,
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 19049,
+  "cache_read_input_tokens": 179584,
+  "output_tokens": 2074,
   "output_tokens_details": {
-   "thinking_tokens": 410
+   "thinking_tokens": 512
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 16910,
+   "ephemeral_1h_input_tokens": 19049,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 363,
-    "cache_read_input_tokens": 29627,
-    "cache_creation_input_tokens": 685,
+    "output_tokens": 345,
+    "cache_read_input_tokens": 34341,
+    "cache_creation_input_tokens": 195,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 685
+     "ephemeral_1h_input_tokens": 195
     },
     "type": "message"
    }
@@ -40,14 +40,14 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 323,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00028220000000000003,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 303,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 18,
-   "outputTokens": 2931,
-   "cacheReadInputTokens": 213926,
-   "cacheCreationInputTokens": 16910,
+   "inputTokens": 14,
+   "outputTokens": 2074,
+   "cacheReadInputTokens": 179584,
+   "cacheCreationInputTokens": 19049,
    "webSearchRequests": 0,
-   "costUSD": 0.1183786,
+   "costUSD": 0.11492240000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 410,
+   "thinkingTokens": 512,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 16910,
+   "cacheCreationEphemeral1hInputTokens": 19049,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,30 +101,30 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 9,
+ "num_turns": 7,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked three apps today: snapshot-engine-pied, 2026-12-01-orange-pressparts and 2026-12-01-orange-webpath. I made no new fixes.\n\nThe fixes for all three are already written and waiting as open, unmerged pull requests in control-troll. For snapshot-engine-pied, the health url merge fix is in pull request 14. For pressparts and webpath, the lower render minimum is in pull request 13. Both are still open, so the same failures keep showing up.\n\nI skipped tower-builder-one, ghost-kitchen-builder and rtss-sigma. All three were attempted yesterday with the same errors. Their pull requests 11 and 12 are also still open.\n\nI rechecked mary-jane-man. The live site still serves the Vercel Stumbler page, and no repo matches. The owner has to redeploy the maze game or remove the link.\n\nI logged the three jobs in fix-log.json, added notes, and pushed to main.\n\nOpen pull requests: github.com/sudosilo/control-troll/pull/14 and github.com/sudosilo/control-troll/pull/13.",
- "ttft_ms": 2218,
+ "result": "I worked one job today, mary-jane-man, and the other six were skipped.\n\nThe skipped apps were snapshot-engine-pied, tower-builder-one, ghost-kitchen-builder, rtss-sigma, 2026-12-01-orange-pressparts and 2026-12-01-orange-webpath. Each was logged in the last 3 days with the same error, and most already have an open pull request. The open ones are control-troll pull requests 11, 12, 13 and 14, which are still waiting on the developer to merge them.\n\nFor mary-jane-man, the live URL still serves the Vercel Stumbler page, not the maze game. No sudosilo repo matches. The closest name, 2026-12-09-blue-fartman, is an arcade game with joystick play, not a maze game. The tests match the spec, so I changed nothing. I logged it as needs decision. The developer has to redeploy the maze game or remove the link and spec.\n\nI opened no new pull requests. The fix log entry and one new line in the shared notes are committed and pushed to control-troll main.",
+ "ttft_ms": 1602,
  "type": "result",
- "duration_ms": 32581,
- "uuid": "3b96a342-9b87-4058-825d-7b1bb47932b7",
- "ttft_stream_ms": 1822,
- "time_to_request_ms": 485,
- "first_content_frame_ms": 1822,
+ "duration_ms": 27996,
+ "uuid": "32f74ad5-a844-4abe-bfff-e50ffa2f8331",
+ "ttft_stream_ms": 1219,
+ "time_to_request_ms": 480,
+ "first_content_frame_ms": 1219,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 323,
+   "outputTokens": 20,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.00028220000000000003,
+   "costUSD": 0.0001307,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 303,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 18,
-   "outputTokens": 2931,
-   "cacheReadInputTokens": 213926,
-   "cacheCreationInputTokens": 16910,
+   "inputTokens": 14,
+   "outputTokens": 2074,
+   "cacheReadInputTokens": 179584,
+   "cacheCreationInputTokens": 19049,
    "webSearchRequests": 0,
-   "costUSD": 0.1183786,
+   "costUSD": 0.11492240000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 410,
+   "thinkingTokens": 512,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 16910,
+   "cacheCreationEphemeral1hInputTokens": 19049,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-27T18:33:05.433Z"
+ "written_at": "2026-12-28T23:27:49.904Z"
 }
