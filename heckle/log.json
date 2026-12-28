@@ -1,6 +1,27 @@
 {
   "heckles": [
     {
+      "date": "2026-12-28T01:15:59Z",
+      "repo": "2026-12-27-blue-screendoorsubmarine",
+      "sha": "eabaf647bd285be3a9ec851644f3bba35ef8c3f3",
+      "message": "Torpedoes, practice targets, craters",
+      "heckle": "Two commits in one afternoon for the same submarine and you still shipped a pressure gauge and a torpedo system like a toddler dumping a toy bin on the floor. screendoor-main.js grew by 123 lines in a single commit, with a crater function scar() jammed on one line and buildChunk() now carrying a mile long const chain. The cache buster went from ?v=2 to ?v=3 on the models import because you apparently cannot configure a build step, so every feature ships with a prayer. Landscape CSS is one giant run on media query that keeps getting longer, and the new #kFire button sits at a hardcoded top:236px that will collide with the gauge on any small phone. Fire controls and targets with no tests, shipped like a campaign promise.\n\nFix it: Split scar() and buildChunk() in screendoor-main.js into readable functions. Replace the hardcoded top:236px on #kFire in screendoor-style.css with layout that cannot overlap the gauge. Break the landscape media query into separate rules. Stop hand bumping ?v= numbers and use one version constant."
+    },
+    {
+      "date": "2026-12-28T01:15:59Z",
+      "repo": "2026-12-27-blue-screendoorsubmarine",
+      "sha": "80cc63bbcdbf96556cbe0b6a69bec0cd60d1f2ec",
+      "message": "Silt, settling on slopes, surface breach, pressure gauge with cracking glass",
+      "heckle": "Your pressure gauge cracks its glass in three stages, which is more care than you gave the rest of the commit. screendoor-main.js picked up 122 lines and the new uAir branch is stuffed into the shader patch with a magic 0.16 fog constant and no comment explaining it. You bumped the screendoor-style.css link to ?v=2 and the models import to ?v=2 by hand again, like a filibuster where nothing gets cleaned up and everything gets delayed. The gauge is an inline SVG blob of circles pasted into index.html on one line, and the landscape media query grew another rule on the same unreadable line. A shard animation with calc and var inside a keyframe, on a phone, because why not.\n\nFix it: Comment the uAir fog math in screendoor-main.js. Move the gauge SVG out of the one line blob in index.html. Put the landscape rules in screendoor-style.css on separate lines. Centralize the ?v= cache busters so one bump covers everything."
+    },
+    {
+      "date": "2026-12-28T01:15:59Z",
+      "repo": "2026-12-18-orange-boarding",
+      "sha": "4f8755ae50ec61705c7fa95d16b13b049d7a4d40",
+      "message": "Zoom out to the ten mile trip: neighborhoods, roads, curb, garage, terminal hall",
+      "heckle": "You rewrote the whole boarding game canvas in one commit with 215 additions and 35 deletions, all crammed into a single index.html like it was a ransom note. The canvas is now height:66vh with min-height:380px, so on a short phone the map eats the screen and pushes every panel into scroll purgatory. You deleted the devicePixelRatio setup line, so the canvas goes blurry on every retina screen, and touch-action changed to pan-y right when you added pinch zoom, which fights the browser. The hint text is an inline style on a div, and you added a Log panel and an orders panel without a single separation of concerns. Bailout level engineering.\n\nFix it: Restore the devicePixelRatio scaling for the cv canvas in index.html. Change touch-action on canvas to none if pinch zoom is meant to work. Replace 66vh with a size that fits short phones. Move the inline style on the hint div into the stylesheet. Split the script out of index.html."
+    },
+    {
       "date": "2026-12-27T19:50:55Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "56afe48b648dee1033bdb81da72ab7156beecee5",
@@ -1378,27 +1399,6 @@
       "sha": "4ff599f2",
       "message": "Zion city record first draft: stats page, daily job, backfilled history",
       "heckle": "Over a hundred files in one commit and you call it a first draft? That is not a draft, that is a landfill. You backfilled sixty days of JSON into data/days, then wrote the same numbers again into data/history.json and data/latest.json, so every figure lives in three places and will disagree by Friday. scripts/daily.mjs fires a fetch at the top level with no timeout, so one slow API day hangs the whole workflow. The commit step in daily.yml pushes with no pull first, which is exactly how you get a rejected push at midnight. And index.html is 296 lines of inline CSS and script with zero structure, like a bailout bill nobody read. scripts/backfill.mjs wants a local clone path you typed from memory. Did a cereal box teach you this?\n\nFix it: Run git pull --rebase before git push in .github/workflows/daily.yml. Add an AbortSignal timeout to the fetch in scripts/daily.mjs. Stop storing the same totals in data/history.json and data/days, pick one. Split the inline style and script out of index.html. Document or drop the hardcoded path argument in scripts/backfill.mjs."
-    },
-    {
-      "date": "2026-12-16",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "8f049053",
-      "message": "steward 2026-12-16T051416 (#153)",
-      "heckle": "Another one line steward dump, and it is a wall of minified JSON in contrib/steward/2026-12-16T051416.json that no human can review. Every run adds a fresh timestamped file, so the folder grows forever like a filibuster with no cloture. Your crosswalk hatches repeat the same boxes by hand for Pickleweed Avenue and Cholla Street, with the same spacing and angle copy pasted per street, and you merged it as pull request 153 like it was a treaty. Nobody looked at it, and it shows. Intern energy, but automated, which is somehow worse.\n\nFix it: Pretty print the JSON in contrib/steward so diffs mean something. Fold the repeated place_hatch calls into one crosswalk helper instead of pasting coordinates. Prune or archive old files in contrib/steward before the folder becomes a landfill."
-    },
-    {
-      "date": "2026-12-15T23:18:48Z",
-      "repo": "2026-12-15-orange-plc3d",
-      "sha": "324d915",
-      "message": "3D PLC simulator",
-      "heckle": "One commit, 444 lines, one index.html, and every scrap of CSS, markup and logic crammed into it like a filibuster that refuses to end. The viewport tag sets user-scalable=no and maximum-scale=1, so anyone who needs to zoom can go pound sand. The ladder editor and the I/O box get built by stuffing template strings into innerHTML, which is fine until a rung name has a quote in it. The save and load handlers wrap everything in empty catch blocks, so when a load fails the app shrugs and tells nobody. Three.js loads off a CDN with no fallback, so no signal on the shop floor means no simulator, genius.\n\nFix it: Remove user-scalable=no and maximum-scale from the viewport meta in index.html. Report load errors in the #load handler instead of swallowing them in the empty catch. Escape values before they go into innerHTML in the ladder and I/O renderers. Vendor three.js locally or add an offline message when the import fails."
-    },
-    {
-      "date": "2026-12-15T23:18:48Z",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "4cde891",
-      "message": "Schematic button in the top row (v55)",
-      "heckle": "Version 55, and you committed another full 4420 line copy of the entire app as 2026-11-25-blue-manualrebuild-v55.html. That is the same stunt as v54 and v53, three photocopies of one giant file in three commits, like a government printing the same bill again with a new cover. The actual change was a button. A button. The real diff is buried in a wall of duplicated HTML nobody can review. The api file got a two line tweak that the changelog does not mention, and the README Latest change line gets rewritten every time instead of pointing at the changelog.\n\nFix it: Stop committing a new versioned copy of the app and edit one html file, letting git keep the history. Delete the old v53 and v54 files from the repo. Point the README at CHANGELOG.md instead of rewriting a duplicate line each release. Say what changed in api/_2026-11-25-blue-manualrebuild-app.js."
     }
   ]
 }
