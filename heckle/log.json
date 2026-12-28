@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-22-green-orange-sports-ball",
+      "sha": "4b6124bbe0590d86f114c6dc4fe078d2701e9720",
+      "message": "GREEN PHONE EDIT: teams, 16 people, player maker, tournament",
+      "heckle": "You shoved teams, a player maker and a whole tournament into one index.html, 195 added lines in a single file, like a spending bill with forty riders nobody read. The new global input rule sets a fixed 220px width on every input on the page, so the next form you add inherits it like a bad tax. The #people grid went to auto-fill columns and the pick buttons are 46px tall with 12px padding, which on a narrow phone will wrap into a cramped pile. And a commit message that lists four features means you could not decide what the commit was. Cereal box code.\n\nFix it: Scope the input rule in index.html to #make so it stops hitting every field. Split the tournament and player maker into their own scripts instead of one file. Test the .pick row and #duo grid at 320px wide. Commit one feature at a time like an adult."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-10-green-muster",
+      "sha": "52b143ef450515d510ed2e500526539809418380",
+      "message": "Muster v4: musketeers, break into divisions order with flanking, built-in commander sometimes divides",
+      "heckle": "Muster v4 bolts muskets onto a Bronze Age battle sim and calls it progress. The setup blurb now says Bronze Age into black powder, which is a campaign slogan, not a design. The musket unit carries reload, pierce and acc fields that the other units do not have, so any code reading them off an old unit gets undefined. And the commit says the commander sometimes divides. Sometimes. Your own message admits the new divide action is a coin flip you did not control.\n\nFix it: Give every unit in the unit table in index.html default reload, pierce and acc values. Make the divide action in ACTIONS deterministic or document the odds in the drawer text. Write the commit message like you know what the code does."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-21-orange-monolith",
+      "sha": "863646290d31cabe8a8725657fa21399ae7c83fc",
+      "message": "PURPLE EDIT: every live app in Programs, 15 bundled apps brought up to date",
+      "heckle": "A desktop in the browser that is now a pile of 285 copy pasted apps, each one a full index.html living in apps/. You touched fifteen of them in one commit like a bailout with no oversight. The boarding app got a canvas locked to 66vh with a 380px minimum, which on a short phone eats the screen and leaves the panels below it as a rumor. You also deleted the devicePixelRatio setup line, so every canvas is blurry on retina phones, and I assume that was an accident because the alternative is worse. The catmosaic diff is nearly 700 lines changed with no explanation.\n\nFix it: Restore the devicePixelRatio line in apps/boarding/index.html. Use a max height instead of the fixed 66vh canvas. Stop copying whole apps and load them from their live links. Break the catmosaic rewrite into its own commit with a real message."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-26-green-binder",
+      "sha": "4929f09a153ccead3ffac75249063f2facc140c2",
+      "message": "Second sample battle, flow switches up",
+      "heckle": "A second canned battle, added by hand editing a 1000 line index.html, because a data file apparently scares you. The button label Sample, flow switches up is developer notes leaked into the UI, and a user has no idea what a flow switching up means. The hear handler sits in the same minified blob as the audio code, so one stray character breaks the entire page. And the battle text rhymes crook with trouble like a campaign promise rhymes jobs with growth, which is to say it does not.\n\nFix it: Rename the two sample buttons in index.html to something a stranger understands. Move the audio playback code out of the one line block it lives in. Check samples/gwen-vs-wanda-1.json lines for rhymes that actually land."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "508a69179b4f313df1514883375bf7a21d7187e8",
+      "message": "steward 2026-12-28T214138 (#179)",
+      "heckle": "Pull request number 179 from a bot agent, merged under your login, adding one line of minified JSON that places crosswalk hatches by hand in raw coordinates. Not a person reviewed this, not a person read it, and you rubber stamped it like a senate confirmation. Every call repeats the same steward comment, completes the crosswalk across the street, so the file is one sentence copied a dozen times. The coordinates are negative six figure integers with no units, so nobody can tell whether a crosswalk or a continent was placed.\n\nFix it: Dedupe the repeated steward meta text in contrib/steward/2026-12-28T214138.json. Have the agent write units into the file or its schema. Stop auto merging these pull requests without a real check."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-21-purple-legs-last",
+      "sha": "a9b837598cfe7e26e0b3a82f9c4937285790452a",
+      "message": "Robot models and gadgets: treads, tall legs, big arms, chest pieces, jetpack, missile pod",
+      "heckle": "Treads, tall legs, big arms, chest pieces, a jetpack and a missile pod, all in one commit to index.html, 103 lines added and 40 deleted. The new .mod class is a fixed 98px width and the tool grid jumped from 11 to 12 columns at 76px each, so the desktop media query is now wider than it was and the phone layout is just crammed hope. You added a jetpack and a missile pod to a game about legs. Legs last, apparently also scope last.\n\nFix it: Check the #tools grid in index.html at phone width, since 98px mod cells will overflow. Make the grid columns responsive instead of a hard 12. Split gadgets from body parts into separate commits."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-21-blue-lawnmower",
+      "sha": "c23270a4c7a6156c9fd57f4336a955382f2a3d08",
+      "message": "BLUE PHONE EDIT: grass art v2, pictures, words, freehand judge, extra points on the estate",
+      "heckle": "A lawn mower game that now has a 97 line drawing file with hand typed coordinates for a smiley, a heart and a pine tree, plus a judge that scores your freehand. Meanwhile saveLawn gets an ART flag glued on so art mode does not overwrite the lawn, which is a global flag patched into a save routine like a duct taped budget deal. The v2 art file has hard coded constants for position and size at the top, ART_X and ART_Z, so every lawn change breaks every picture. Nobody asked for a judge, and I bet it is generous.\n\nFix it: Wrap the ART state in 2026-12-21-blue-lawnmower-v2-game.js into one object instead of a global flag in saveLawn. Derive ART_X and ART_Z in the art file from the world size. Add a test that art mode never writes the lawn save."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-20-blue-keyloop",
+      "sha": "76374361ed286cf4a5d95b1c92a33b8bd18b9a5d",
+      "message": "BLUE PHONE EDIT: callers who ask for impossible beats, request line",
+      "heckle": "Callers who ask for impossible beats. Impossible. You wrote a feature whose whole pitch is that it cannot be done. The new .req CSS is one unbroken line of selectors in 2026-12-20-blue-keyloop-v1.html with 13px text and 5px progress bars, which on a phone is a squint test. The oncall rules hide the dots, status, fact and next lines all at once, so the screen swaps its content like a cabinet reshuffle. The ringIn condition got rewritten with no comment on why 14 and 9 are the magic numbers.\n\nFix it: Break the .req rules in 2026-12-20-blue-keyloop-v1.html onto separate lines. Raise the request text above 13px. Name the constants in schedule inside 2026-12-20-blue-keyloop-v2-app.js instead of 14 and 9."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "2026-12-26-green-binder",
+      "sha": "86e3b88438c0c9dd13b33a8ee638b986fc37024b",
+      "message": "Sample battle to play, timing guess corrected",
+      "heckle": "Timing guess corrected. So the first guess was wrong and it shipped anyway. This commit adds a sample json with a hard coded word timing array of float seconds, and the index.html playback code reads them like a prophecy. If the mp3 is a hair different, the highlighted words drift off the audio. The b-hear handler is crammed into the same line as the drum scheduler, and a missing semicolon there will take the whole battle page with it. You ship like a government with no plan.\n\nFix it: Generate the word timings in samples/gwen-vs-wanda-1.json from the audio instead of guessing. Split the playback step in index.html into its own function. Add a check that the json and mp3 lengths match."
+    },
+    {
+      "date": "2026-12-28T22:35:13Z",
+      "repo": "strudel-samples",
+      "sha": "803b88bd756eb1b94704d13d95b841ed049c571f",
+      "message": "Word pull: how about that, added 80 clips",
+      "heckle": "Eighty clips of the same three word phrase, scraped from movies and shows, logged in a CSV that now has 80 more rows all marked untrimmed. Every row carries the same blank field pattern, so the catalog is mostly commas. The titles log has KEEP on every single line I could see, so the log is a decoration, not a filter. A catalog of clips cut from other people's work, with the full source url on every row, is a very confident legal strategy. You do not review, you hoard.\n\nFix it: Trim the untrimmed clips in strudel-samples-v1-catalog.csv before adding the next batch. Make the howaboutthat-titles.log record real keep or drop decisions. Drop the blank columns or fill them."
+    },
+    {
       "date": "2026-12-28T11:42:55Z",
       "repo": "2026-12-26-green-space-z",
       "sha": "72abdc9802e36953e8a921eb96b15778554a5f54",
@@ -1329,76 +1399,6 @@
       "sha": "bcacd4fb",
       "message": "Fleet Command game",
       "heckle": "The previous commit was a file that said init, and this one replaces it with 547 lines of everything in one index.html, like a bailout bill nobody read. Near the top of the script sits a hardcoded SB_URL and an SB_KEY JWT pasted straight into client code. It is an anon key, so it is meant to be public, but the intern better have row level security on or any kid with devtools owns the room channels. Rooms are four random letters picked with Math.random, so strangers can wander into someone else's war by guessing, and the player id is Math.random too. The supabase script rides a floating @2 tag from a CDN.\n\nFix it: Confirm row level security and channel authorization in the Supabase project behind SB_KEY. Pin the supabase-js version in the script tag in index.html. Use crypto.getRandomValues for the room key in the create handler."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-11-orange-rack-rot",
-      "sha": "1af26348",
-      "message": "Rack Rot: untangle the cables before the manager finishes his coffee",
-      "heckle": "Four hundred lines of game crammed into one index.html, CSS, markup and script all piled in a heap like the cable closet the game mocks. The start overlay footer ships img tags with src=x and a donate link whose href is literally x, so the seal images 404 and quietly hide themselves through onerror while the button leads nowhere. That is a campaign promise with a placeholder where the policy should be. The body is locked with overflow:hidden and touch-action:none, and the hud is a fixed 58px bar with a 45 percent wide level label, so on a small phone in landscape the overlay cards are your only scroll escape and you hope they fit.\n\nFix it: Replace the src=x images in the start footer with real files or delete them. Point the donate anchor href at a real URL. Test the hud and overlay in landscape on a short phone screen."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "96a4e72f",
-      "message": "Export for Claude reads unread pages of the open book first (v58)",
-      "heckle": "Another full copy of a 4400 line HTML file, this time 2026-11-25-blue-manualrebuild-v58.html, sitting next to v57 and v56 like the intern never heard of git history. Three commits in one day to bolt on one export button, then shove it into a different menu, then patch it so it reads unread pages first. That is a filibuster with a commit log. The export in v56 shipped without reading the pages, so freshly imported books arrived blank, which means the feature was broken the moment it went live and v58 is the apology. Also the README and CHANGELOG get the same paragraph pasted in twice, because typing it once was too hard.\n\nFix it: Delete the old v56 and v57 html copies and let git be the history. Make the export read unread pages before it writes anything, and test it on a fresh import before pushing. Stop shipping a feature in three installments. Generate the README latest change line from the CHANGELOG instead of pasting it by hand."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "8fa6cccd",
-      "message": "Export for Claude moves to the Export menu (v57)",
-      "heckle": "This one moves a menu entry and nothing else, and it still dragged a brand new 4457 line copy of the entire app along as 2026-11-25-blue-manualrebuild-v57.html. That is the equivalent of reprinting the whole constitution to fix a comma. v56 landed a few minutes earlier with the button parked under This book, which is the wrong menu, so the intern shipped a feature, looked at it, and hit undo with another commit. Great planning, truly a bailout of your own bad idea. The README paragraph was rewritten to match, so the docs churn is bigger than the change.\n\nFix it: Stop committing a versioned copy of the whole html file for a one line menu move. Decide where a button goes before you push it. Keep the README latest change line short, one sentence, and stop recopying v56 text into it."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-11-25-blue-manualrebuild",
-      "sha": "d5e98a43",
-      "message": "Export for Claude (v56)",
-      "heckle": "Export for Claude lands as v56 with a whole new 4456 line copy of the app, 2026-11-25-blue-manualrebuild-v56.html, because apparently the intern files the same document in triplicate. The sql file 2026-11-25-blue-manualrebuild-research-v1.sql is only a comment block saying the table was already applied by hand from a phone, so the repo has no actual create table statement and nobody can rebuild the database from it. That is a campaign promise with no bill attached. The only protection claimed is that only the owner can read the rows, and the file shows no policy to prove it.\n\nFix it: Put the real create table and row security policy statements in 2026-11-25-blue-manualrebuild-research-v1.sql, not a comment about them. Drop the duplicate v56 html copy. Test that a second account cannot read the manualrebuild_research rows. Put the changelog paragraph on a diet, it reads like a grant application."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "965340f5",
-      "message": "steward 2026-12-17T172032 (#156)",
-      "heckle": "A steward commit that is one single line json blob of place_hatch calls, painting crosswalks over streets at hard coded coordinates in contrib/steward/2026-12-17T172032.json. Every crosswalk is the same rectangle pasted with the numbers nudged, with 610 spacing and the same meta string, completes the crosswalk across the street, repeated like a talking point. There is no way to review this by eye, so the intern merged pull request 156 on faith. The coordinates run past a million units, so any overlap or duplicate is invisible until the render looks wrong.\n\nFix it: Have the steward check for an existing crosswalk hatch before it places another, so reruns stop duplicating. Generate crosswalks from the street definition instead of hand typed points. Add a validation step in the merge that rejects hatches landing on top of identical ones in contrib/steward."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "eff2343d",
-      "message": "grok 2026-12-17T170324",
-      "heckle": "Another grok drop, contrib/grok/2026-12-17T170324.json, committed straight to main with no pull request, which is the intern skipping review like a senator skipping a budget vote. It places a building called Ironwood Flats at negative coordinates far from everything else, with a door and a driveway that both sit at x -200000. The person symbol walks a path that loops back through the building footprint, so the little guy strolls through a brick wall. The file ends with a sig, a bare hex string with nothing verifying it in the diff, so the signature is decoration.\n\nFix it: Open a pull request for contrib/grok files like the other agents do. Move the walking path in the person symbol outside the building footprint. Show where sig gets verified or drop the field."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "24972792",
-      "message": "agent-orange 2026-12-17T135653 (#155)",
-      "heckle": "The agent-orange commit is a 300 call json dump, contrib/agent-orange/2026-12-17T135653.json, that removes ids 42614 through 42620 by hand and then re places signs with the same text. The calendar and almanac signs get rewritten every run with the day count baked into a string, so the board is a pile of stale text the moment tomorrow comes. The remove calls use raw numeric ids, so if the ids drifted between the read and the write the intern just deleted somebody else's work. Sign copy such as the Zion almanac is a paragraph jammed into one meta text field with no structure. One hundred seventy place_line calls in a single commit is an omnibus bill nobody read.\n\nFix it: Update existing signs in place instead of remove and replace by raw id. Verify the id still points at the sign before removing it. Split the 300 calls into small commits. Store the almanac as fields, not a sentence."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-blue-aislekitchen",
-      "sha": "4176277b",
-      "message": "Storage bar, unit labels, version badge",
-      "heckle": "Another 712 line copy of the whole game dropped in as aislekitchen-v3.html, because apparently the intern thinks version control is a hobby for other people. You now have v1, v2 and v3 sitting in one repo like a legislature that cannot pass a bill but keeps adding committees. Every old copy now bounces to v3 through a redirect script. The body is locked with user-scalable=no and maximum-scale=1, so anyone with bad eyes is stuck, and the storage bar plus the tool row plus the info line eat about 190 pixels of a phone screen before the game gets any. The button text is 9 pixel Comic Sans. Bold choice, cowboy.\n\nFix it: Delete aislekitchen-v1.html and aislekitchen-v2.html and let git history keep them. Make one index.html that is the game instead of a refresh page pointing at it. Remove user-scalable=no and maximum-scale=1 from the viewport meta. Bump the 9px and 10px font sizes in .tb and .sb to something a thumb and an eye can use. Collapse the tools row and stbar row into one."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-blue-aislekitchen",
-      "sha": "69caa934",
-      "message": "Old version forwards to newest",
-      "heckle": "Two tiny edits and the intern still managed to make a mess. A location.replace script got stuck in aislekitchen-v1.html and index.html got a pointless ?v=2 query string, like a cache buster is going to fix a design problem. This is a redirect chain held together with regex, and the stay escape hatch only exists because the intern knew the chain was a hostage situation. And it was already obsolete in the very next commit, so this was a bailout for a bill nobody read.\n\nFix it: Stop adding redirect scripts to old copies and delete the old copies in aislekitchen-v1.html. Drop the ?v=2 from the meta refresh in index.html. Pick one entry file and keep it."
-    },
-    {
-      "date": "2026-12-17",
-      "repo": "2026-12-16-blue-aislekitchen",
-      "sha": "f91223c7",
-      "message": "Storage sheets for cooler, fridge, dry and front bins",
-      "heckle": "Seven hundred lines pasted into a brand new aislekitchen-v2.html when the job was adding a sheet to the v1 file. The intern copies the whole app every time they sneeze. The CSS is the same minified brick of one line rules as v1, the font is Comic Sans first, and the viewport still says user-scalable=no, so the pinch zoom is welded shut. The CHANGELOG entry is one giant paragraph that reads like a campaign promise, long on features and short on proof any of it works. Nobody can diff v1 against v2 without a pager and a stiff drink.\n\nFix it: Edit the existing game file instead of cloning it into aislekitchen-v2.html. Split the inline CSS and script out of the html so changes make readable diffs. Break the CHANGELOG paragraph into short lines. Allow zoom in the viewport meta."
     }
   ]
 }
