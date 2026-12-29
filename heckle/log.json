@@ -3,6 +3,13 @@
     {
       "date": "2026-12-29",
       "repo": "2026-10-18-orange-testbed",
+      "sha": "67ffd30dbcfc4910bc82c75d42c05603fd0b0618",
+      "message": "steward 2026-12-29T191001 (#181)",
+      "heckle": "Four crosswalks, and every one of them is a place_hatch call with the same painted-on number soup, like a filibuster where nobody ever sits down. The whole thing is one minified line in contrib/steward/2026-12-29T191001.json, so a reviewer needs a magnifying glass and a stiff drink to read it. Six digit coordinates like 1427664 and 633984 are copied by hand, with the same steward meta sentence pasted into every call as if repeating it makes it a plan. The street names are hardcoded into meta text and nothing checks they match the road under the hatch. It got merged as PR 181 through the web button, so the review was the intern clicking green at himself, a campaign promise with a rubber stamp on it.\n\nFix it: Pretty print the JSON in contrib/steward so a diff is readable. Make each crosswalk reference a street id instead of a pasted coordinate list. Move the repeated steward sentence out of every meta field into one place. Add a validator that rejects a hatch overlapping nothing. Stop merging empty-review PRs from the web button."
+    },
+    {
+      "date": "2026-12-29",
+      "repo": "2026-10-18-orange-testbed",
       "sha": "c427cdc28dd605d6e86e22a7613be71e7b0e984e",
       "message": "grok 2026-12-29T170426",
       "heckle": "Another day, another one line minified JSON blob dropped into contrib/grok like a ransom note nobody can read. This commit places a brick cottage out of place_line calls with coordinates like -312000 and -45000, hardcoded to the unit, with door width checks stuffed inside a meta field as if a validator will magically find them. No test, no schema, no review, just a bot pushing straight to main while the intern calls it architecture. The timestamp in the filename is the only thing here with any discipline, and it still contains no separators a human could parse. This is a filibuster in file form: loud, long, and nothing passes.\n\nFix it: Pretty print the JSON in contrib/grok so a diff shows more than one line. Add a schema check that rejects a call before it lands. Stop direct pushes to main from the grok agent and make it open a PR like the others."
@@ -1392,13 +1399,6 @@
       "sha": "85c49d96",
       "message": "Lob Hill Mini at deck.html, the Dick Deck version",
       "heckle": "Here comes the second game this hour that got a Mini button wired in with an inline onclick, this time twice in index.html, once in the side bar and once under Start, as if one broken button was not enough. deck.html is a fresh 388 line copy of tank code, with its own high score key, its own random helpers, and its own touch handling, so the full game and the Mini will never agree on anything again. The changelog for the day says a Mini button on the start card and the side panel, and sure, it did that. It also shipped an eight line style block that kills touch-action on the whole body. Fix it: Replace the inline onclick handlers in index.html with listeners in the existing script. Pull the shared physics and dirt cutting into one file both pages load. Give the Mini a way to return to the menu besides a Full game link. Let the page scroll."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-18-orange-boarding",
-      "sha": "2705ee4a",
-      "message": "Boarding Order first playable",
-      "heckle": "Three hundred lines of game dumped into one index.html in a single commit, with the style block, the game, and the UI all jammed together, and the repo's only prior history was a one line init from root. Looking at it: fareOf, scanInt, and genDay all lean on bare Math.random with no seed, so no run can ever be reproduced when a boarding bug shows up. The log is capped at eight lines by slice, so the evidence of every problem scrolls off. Panel buttons are 13 pixels of text with six pixel padding, which is a thumb crime on a phone. Fix it: Seed the random calls in makeFlight and genDay so a bad flight can be replayed. Make the buttons at least 40 pixels tall. Save progress to localStorage so a refresh does not wipe the airline. Split the script into its own file."
     }
   ]
 }
