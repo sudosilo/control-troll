@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "boba-breakeven-x8k4",
+      "sha": "e3ab8b0a4693b4292cf85d2e4c057357b177b679",
+      "message": "BLUE PHONE EDIT: full boba shop simulator with loyalty program",
+      "heckle": "You took a tiny break even calculator and bolted a whole shop simulator onto it, 569 lines of minified-looking JavaScript crammed into one index.html with functions like ui() and cookUi() that each do six things on a single line. It reads like a filibuster: long, loud, and nobody can follow it. The repo name still carries a random suffix like a witness protection alias, and the save key is hardcoded as boba-breakeven-x8k4-v2, so the next rebuild strands everyone's save. Did a cereal box teach you to indent?\n\nFix it: Split the script out of index.html into its own file. Break the one line monsters like ui() and goalUi() into readable functions. Add a migration in load() instead of silently rejecting any save that is not v2. Rename the repo so it stops sounding like a password."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "bpm-finder",
+      "sha": "240537abc3ac140de5e41ecb9aeabc1a5c6c4232",
+      "message": "Add tap tempo button and matching song suggestions",
+      "heckle": "A tap tempo button on a tempo finder that already had a tap button, per your own first release changelog. Congratulations, you reinvented a feature you already shipped, like a government announcing the same bridge for the fourth time. Then you fixed the cramped page by swapping height:100% for min-height:100% and gluing a 140px .footspace div to the bottom, which is a spacer hack a trained intern would be embarrassed by. The song list is 201 added lines of hardcoded matches stuffed into index.html with no way to update it.\n\nFix it: Delete the duplicate tap logic and keep one tap button in index.html. Replace the .footspace spacer with real bottom padding on body. Move the song list into a data file. Check #songList on a small phone, because the flex rows will wrap badly."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "bitfield-synth",
+      "sha": "f8c62c8539a55000ef7809c4d422493e934eb200",
+      "message": "BLUE PHONE: Screens tab with scopes, dead channels, broken screen damage",
+      "heckle": "Four hundred twenty lines added to a single index.html for a tab full of broken monitor pictures, which is fitting because the file structure looks like a broken monitor picture. Sixteen buttons labeled Datamosh, Melt, Old tube and Chewed tape squeezed into a four column grid at 12px font with 2px padding. On a phone that is a fat finger lottery and the labels will clip. The new pane markup also lands with indentation that drifts off like a senator mid speech.\n\nFix it: Drop the .grid in the screens pane to two or three columns on narrow phones. Raise the button font above 12px and the padding above 2px. Move the screens code out of index.html into its own script. Fix the indentation of the data-p=screens pane."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "2026-11-26-orange-bingo",
+      "sha": "8caaf43c608b02d67fbc0afd7a4023e67837ac06",
+      "message": "PURPLE EDIT: how to play, hints, auto mark, voice, server messages",
+      "heckle": "You added voice, auto mark, hints and a how to play drawer to a bingo game in 87 lines, all of it dumped into one index.html next to inline CSS. The body now has a magic padding-bottom of 90px that exists purely because something else covers the page, which is a patch over a problem you never found. Numbers read out loud with no visible mute control in this diff, so enjoy your game night turning into a hostage negotiation. Also the .opt checkbox rule forces every input in it to 24px, bleeding into the global input width rule.\n\nFix it: Find what covers the bottom of the page and remove the 90px padding hack on body. Add a mute toggle for the spoken numbers. Scope the #net and #joinMsg styles so they stop leaning on global input rules. Move the script out of index.html."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "beewars",
+      "sha": "d535be31f4f01e618822d294da59b8781605960b",
+      "message": "Bee Wars honey update: new art, comb building, waggle dances, nests, h",
+      "heckle": "One commit, one file, 1046 lines added and 327 deleted in index.html. No changelog, no notes, no split, just a bailout sized pile of bee game dumped on main with a message that cuts off mid word. New art, comb building, waggle dances and nests in a single commit is an omnibus bill nobody read before voting. If a bug sneaks in, nobody will find it in a diff that size. A real intern would at least have committed twice.\n\nFix it: Split beewars index.html into separate script and style files. Add a CHANGELOG.md entry, since the other repos get one. Break the next update into small commits. Write the full commit message instead of trailing off."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "aliens-win",
+      "sha": "e3c8327242ebf05dc43ae1f5783b581db931095e",
+      "message": "Aliens Win rebuilt from zero: 3D desert bowling league",
+      "heckle": "Rebuilt from zero, which is what people say right after the first version was a mess. You went from a UFO shooter to a bowling game and threw out 804 lines of index.html while keeping the repo name, so the old live link now means something else. You committed game.js, a 4382 line built bundle, right next to the src folder it comes from, so the repo holds the same code twice. The README says esbuild made it, yet this commit shows no package.json or build script, so nobody can rebuild it. Four font files are committed with no license file in sight.\n\nFix it: Add a package.json and a build script so game.js can be rebuilt from src/main.js. Decide whether game.js belongs in git, and say so in README.md. Add license files next to the fonts in assets. Give the bowling game its own repo instead of overwriting the shooter."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "artifactium",
+      "sha": "68993198f6d07611925ccacd3bee289ddfcdf87a",
+      "message": "Artifactium v7: CAD models, mechanisms, slice, finishes, rendered arch",
+      "heckle": "Artifactium-v7.html is 3190 new lines and artifactium-archive-v7.html is another 1294, both copies of the previous version with a number glued on. You keep versioning by duplicating whole pages like a government that fixes a budget by printing a second budget. Add dozens of v7 webp thumbnails and a pile of one line piece JSON files, plus a Python CAD folder with build7.py and buildarch7.py, and the repo is a landfill with a changelog. Version numbers belong in git, intern, which you already have.\n\nFix it: Stop copying artifactium-v7.html into new files each version and edit one index.html instead. Delete the archive-v7 page or move it out. Merge the per piece JSON files into artifactium-pieces-v7.json. Rename build7.py and buildarch7.py to names without a version in them."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "axiom",
+      "sha": "0fb2bf3d5e2d8d5b845554bd990f57ef952a349d",
+      "message": "PURPLE PHONE: Axiom Eight v4, light finishes, new layout, bigger synth",
+      "heckle": "You deleted 1625 lines from index.html and replaced them with a pile of axiom-v4-app.js, axiom-v4-data.js, axiom-v4-engine.js and axiom-v4.css, so every version now gets its own set of files like a campaign promise reissued each cycle. The v4 data file even admits the 50 song templates are carried over from v3 unchanged, meaning the old copy is probably still sitting in the repo. The commit message packs an oscillator, noise, chorus, glide, arpeggio and 13 sounds into one push, with no way to tell what broke.\n\nFix it: Rename the axiom-v4 files to plain names so v5 is not another copy. Delete the v3 templates if they are duplicated. Check the changelog line, which trails off mid sentence. Test that the keys stay reachable on a small phone, since the layout changed completely."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "2026-12-26-green-binder",
+      "sha": "6f3a33eff33d8caef5b1a7d28c5801aa2d199684",
+      "message": "Tech subject, fixing tech battle",
+      "heckle": "A subject called tech arrives by assigning SUBJ.tech on its own line right before the CAST object, wedged in the middle of the file like a rider tacked onto a spending bill. The cast data is one enormous pipe separated string, with words like fried and cranky slow packed into it, so editing it means squinting at a wall of text. The commit message says fixing tech battle, but it also adds a sample mp3 and JSON, so it is two commits wearing one trench coat. Your hint paragraph is also copy pasted onto the same long line as the buttons.\n\nFix it: Move SUBJ.tech into the SUBJ object where the other subjects live. Turn the CAST strings in index.html into a real data object. Put the sample mp3 and JSON in their own commit. Break the button row and hint text onto separate lines."
+    },
+    {
+      "date": "2026-12-29T07:17:18Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "0a26ae86dc820c430340a17eb61f875332d6d56a",
+      "message": "Fix 67 Idea Generator screen types",
+      "heckle": "The whole fix is spelling out type annotations in MainActivity.kt so the compiler stops crying: an explicit ActivityResultLauncher<String> and an ok: Boolean parameter. The message says screen types, but the diff touches the mic launcher, so the message lies. Making the build compile after the previous commit moved the idea generator in suggests that commit shipped broken, like a shutdown averted at midnight by the same people who caused it. Two lazy properties still point at each other, micLauncher needing ideaScreen and ideaScreen needing micLauncher, which works only until someone touches it.\n\nFix it: Build the project before you push to ClipRig, not after. Rewrite the message to say it fixes the mic permission launcher. Untangle micLauncher and ideaScreen in MainActivity.kt so they stop referencing each other. Delete the leftover PHONE EDIT comments."
+    },
+    {
       "date": "2026-12-28T22:35:13Z",
       "repo": "2026-12-22-green-orange-sports-ball",
       "sha": "4b6124bbe0590d86f114c6dc4fe078d2701e9720",
@@ -1329,76 +1399,6 @@
       "sha": "c53db513",
       "message": "Trebuchet Mini at deck.html, the Dick Deck version",
       "heckle": "You bolted a Mini button onto the side panel of 2026-11-28-blue-trebuchet-v1.html with an inline onclick that does location.href, which is the web design equivalent of taping a note to the fridge. The new deck.html is 312 lines of canvas code copied from the handheld sketch, so now there are two trebuchet games that drift apart the first time you fix a bug in one. The page is also still named v1 while the repo already moved on, and the Full game link points at that exact versioned filename, so renaming it next time breaks the link. Fix it: Stop hardcoding the versioned filename in deck.html, link to the root. Give the Mini button a real listener like the other buttons. Share the physics between the full game and the mini or admit they are two games. Remove touch-action none from the whole body so the page can scroll on a short phone."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-18-orange-hamstudy",
-      "sha": "61ba99b4",
-      "message": "init",
-      "heckle": "You made a repo, wrote the word init, and the entire contents are a .nojekyll file that is one empty line. That is it. That is the whole commit. A brand new project named hamstudy with zero code, zero readme, and zero description, so anyone landing here gets a blank page and a mystery. I have seen government shutdowns with more deliverables. Even the empty commit trick for triggering a build at least had a reason, and this one has nothing but a hidden file telling GitHub to leave an empty site alone. Fix it: Add an index.html so the pages site shows something besides a 404. Add a README.md that says what hamstudy is supposed to be. Set a repo description so the fleet list stops guessing. Do not push the next init until there is a first real file in it."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "842c6ca2",
-      "message": "grok 2026-12-18T170358",
-      "heckle": "The grok bot pushed a Brick Market straight to the branch with no pull request, no review, and no adult supervision, under your login, naturally. In contrib/grok/2026-12-18T170358.json the market wall is a single line two thousand millimeters long at negative coordinates, the window sits at height 900 to 2100 on a wall that was placed somewhere else entirely, and the door checks are sitting in meta where nothing enforces them. A building made of one wall and a window floating in space is not a market, it is a campaign promise. Fix it: Make the grok bot open a pull request like the other two bots. Close the Brick Market walls into a real outline so the window lands on one. Move the door and counter checks into a validator that actually fails the run. Stop writing one line files."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "935e1694",
-      "message": "steward 2026-12-18T165617 (#158)",
-      "heckle": "The steward bot is painting crosswalks again, four hundred coordinates deep, and you merged it without blinking. contrib/steward/2026-12-18T165617.json is one more unreadable single line where every crosswalk hatch is a copy of the last with different six digit numbers, like a bailout bill nobody read before the vote. Look at the first hatches: the same street gets a crosswalk on both sides from separate calls, and the corners are listed in different winding orders, so half of them are probably mirrored. Fix it: Add a check in the steward step that rejects hatches whose points wind in different directions. Generate crosswalks from one function per intersection instead of hand listing coordinates. Dedupe against what is already placed before merging. Write the file pretty printed so a human can see what changed."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c1cf0770",
-      "message": "agent-orange 2026-12-18T135725 (#157)",
-      "heckle": "Another day, another one line minified JSON blob merged through the web button under your own login, and this one is a lawn sign factory. contrib/agent-orange/2026-12-18T135725.json removes a handful of ids and then stamps down town clock and almanac signs full of paragraph length prose, as if a canvas of sign symbols is a database. Nobody reviewed this, because nobody can review a single 4000 character line, which makes your merge process a rubber stamp with a pulse. Calling that a pull request is generous, it is a filibuster in file form. Fix it: Stop merging contrib/agent-orange files without a validator that rejects dead ids in the remove calls. Pretty print the JSON so a diff can actually be read. Move the almanac and calendar text out of sign metadata and into one data file. Stop reposting the same board every run and update it in place."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-blue-broadside",
-      "sha": "6c6b9a22",
-      "message": "Send any address under the site to the flasher",
-      "heckle": "A whole 404.html written so every mistyped address under the site gets yanked to the flasher, and the intern stacked a meta refresh and a location.replace on top of each other like two guys holding the same door. Pick one. The redirect target is hardcoded to /2026-12-17-blue-broadside/broadside-v1.html, so the day the intern renames the repo or ships a v2 this becomes a filibuster that never ends in a vote, just a dead link. Every typo, every missing asset and every crawler now lands on a firmware flasher with a 404 status page pretending to be a front door, and the OPEN FLASHER button is a fallback nobody will ever see because the redirect fires first. Cereal box engineering, delivered five minutes before deadline.\n\nFix it: Drop the duplicate redirect in 404.html and keep only the script or the meta tag. Replace the hardcoded versioned path with a stable index.html that the redirect points at. Stop sending every bad URL to the flasher and let real missing pages show a real not found message."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-09-blue-fartman",
-      "sha": "c5754ae2",
-      "message": "Smoother 360 joystick with diagonal zigzag, corner slide and instant reverse",
-      "heckle": "Edited fartman-v6.html yet again, which means the intern still thinks a filename is version control and the CHANGELOG is where the guilt goes. The new pchoose function is a thicket of magic numbers, 0.38, 0.2, 14 and 1.25, with no comment on why any of them are what they are, like a tax code written by committee. It leans on new globals stickV and lastAx that are set in the stick handler and read in the game loop, and p.curse flips the vector in svec while hd flips the direction separately, so a cursed player has two different inversion paths to disagree with each other. The reverse mid tile swap rewrites p.x, p.tx and p.t directly inside the update loop, which is the kind of thing that works until the one frame it does not.\n\nFix it: Move the tuning numbers in pchoose into named constants at the top of fartman-v6.html. Route the curse inversion through one function instead of hd and svec both. Stop copying the page to a new version file every time and use git history."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-orange-warp-speed",
-      "sha": "c9f02895",
-      "message": "Warp Speed loom game",
-      "heckle": "Another single index.html with the whole game stuffed in, plus a pages workflow that uploads path dot, which means the entire repo root goes up to the public site, workflow folder and all, like leaving the door open to look generous. The canvas width is capped at 390px by Math.min, and the cell size is computed once at load from window.innerWidth, so rotate the phone or resize and the layout stays stuck wrong until a refresh. The Clock in overlay is a fixed position full screen blocker with the rules in a block of text nobody will read.\n\nFix it: Recompute W, cell and the canvas size on resize and orientationchange in index.html. Point upload-pages-artifact in .github/workflows/pages.yml at a dist folder holding only the files that ship. Shorten the overlay text."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-orange-warp-speed",
-      "sha": "70d2c073",
-      "message": "Live preview with red X marks, streaks, company store upgrades, Luddites, sound, free loom mode",
-      "heckle": "One commit, 183 lines added, 85 gone, and the intern tossed in a shop, a streak counter, Luddites, sound and a whole second free loom mode all at once. That is an omnibus bill, and nobody reads those. The overlay is one element doing four jobs, with the intro text, a shopList and two buttons fighting for the same screen, and the instructions paragraph is a wall of tiny prose that tells a player to tap hooks, read red boxes, watch for red X marks and click Luddites before a clog flies, all before they have touched anything. The color swatches are 30px circles, which is thumb-miss territory on a phone.\n\nFix it: Split the overlay into separate screens for the intro, shop and free loom in index.html. Cut the oText paragraph down to two sentences. Make the .sw swatches at least 44px. Ship one feature per commit like an adult."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-blue-broadside",
-      "sha": "0a0759b3",
-      "message": "Broadside v1: ESP-NOW artillery duel firmware with touch aim, and web flasher",
-      "heckle": "The intern committed an entire build folder. broadside-firmware/broadside-v1/build/esp32.esp32.esp32c6 holds the elf, a 117 thousand line map file, a 4000 line sdkconfig and three merged bins, while the new .gitignore line only covers bin-build. That is a government shutdown with extra paperwork. Then the whole GFX_Library_for_Arduino got vendored in, including 70 thousand line unifont headers and display drivers for panels this board will never see, so the diff is 99 percent someone else's code. The actual game is one 750 line broadside-v1.ino with the display init byte soup, radio, protocol and game logic all in the same file. It also deleted the only line in README.md and put nothing back, so the repo explains itself to nobody.\n\nFix it: Add broadside-firmware/broadside-v1/build/ to .gitignore and remove it from the index. Drop the unused display drivers and CJK fonts from libraries/GFX_Library_for_Arduino or reference the library by version. Split broadside-v1.ino into radio, game and display files. Write a README.md that says what the thing is and how to flash it."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-orange-battleship",
-      "sha": "bcacd4fb",
-      "message": "Fleet Command game",
-      "heckle": "The previous commit was a file that said init, and this one replaces it with 547 lines of everything in one index.html, like a bailout bill nobody read. Near the top of the script sits a hardcoded SB_URL and an SB_KEY JWT pasted straight into client code. It is an anon key, so it is meant to be public, but the intern better have row level security on or any kid with devtools owns the room channels. Rooms are four random letters picked with Math.random, so strangers can wander into someone else's war by guessing, and the player id is Math.random too. The supabase script rides a floating @2 tag from a CDN.\n\nFix it: Confirm row level security and channel authorization in the Supabase project behind SB_KEY. Pin the supabase-js version in the script tag in index.html. Use crypto.getRandomValues for the room key in the create handler."
     }
   ]
 }
