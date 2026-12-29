@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-28T23:26:41.545Z",
+  "builtAt": "2026-12-29T20:51:14.170Z",
   "budget": {
     "minutes": 15,
     "note": "Stop when the budget runs out, log what was found, move to the next job."
@@ -180,6 +180,64 @@
       ],
       "knownProblem": null,
       "snapshot": "snapshots/mary-jane-man.html"
+    },
+    {
+      "app": "aliens-win",
+      "url": "https://aliens-win.vercel.app",
+      "kind": "test-failing",
+      "since": "2026-12-29",
+      "status": 200,
+      "failing": [
+        {
+          "test": "ship select then harvest starts",
+          "error": "locator.waitFor: Timeout 6000ms exceeded.",
+          "testFile": "tests/aliens-win.json"
+        }
+      ],
+      "errors": [],
+      "features": [
+        "Ship select screen lets the player choose a vessel before Initiate Harvest starts the game.",
+        "Player flies a UFO and fires lasers at targets while enemy shots come back.",
+        "Waves advance with a banner, and HP and remaining count show on screen.",
+        "Obstacles, fire, humans and confetti effects draw on the canvas.",
+        "Game over screen shows with a Try Again button that restarts."
+      ],
+      "knownProblem": null,
+      "snapshot": "snapshots/aliens-win.html"
+    },
+    {
+      "app": "boba-breakeven-x8k4",
+      "url": "https://boba-breakeven-x8k4.vercel.app",
+      "kind": "test-failing",
+      "since": "2026-12-29",
+      "status": 200,
+      "failing": [
+        {
+          "test": "plus button changes result",
+          "error": "locator.click: Timeout 6000ms exceeded.",
+          "testFile": "tests/boba-breakeven-x8k4.json"
+        },
+        {
+          "test": "week game opens a day",
+          "error": "locator.click: Timeout 6000ms exceeded.",
+          "testFile": "tests/boba-breakeven-x8k4.json"
+        },
+        {
+          "test": "info opens",
+          "error": "locator.click: Timeout 6000ms exceeded.",
+          "testFile": "tests/boba-breakeven-x8k4.json"
+        }
+      ],
+      "errors": [],
+      "features": [
+        "Calculator tab shows cups needed to break even from fixed costs per day, price per cup and ingredient cost per cup.",
+        "Plus and minus buttons change each input and the result updates live.",
+        "Play the week runs a 7 day shop game with open for the day and next day.",
+        "End of week summary offers run another week.",
+        "Info button opens and closes an explainer."
+      ],
+      "knownProblem": null,
+      "snapshot": "snapshots/boba-breakeven-x8k4.html"
     }
   ]
 }
