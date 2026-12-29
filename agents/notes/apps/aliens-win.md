@@ -1,0 +1,1 @@
+2026-12-29 fixer. Repo sudosilo/aliens-win serves aliens-win.vercel.app from the root, with no vercel.json. It was rebuilt on 12-28 from a UFO shooter into a 3D bowling game (source in src, built bundle game.js), so the ship select spec and test are stale until the developer sets a new spec.
