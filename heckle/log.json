@@ -1,6 +1,20 @@
 {
   "heckles": [
     {
+      "date": "2026-12-29",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "c427cdc28dd605d6e86e22a7613be71e7b0e984e",
+      "message": "grok 2026-12-29T170426",
+      "heckle": "Another day, another one line minified JSON blob dropped into contrib/grok like a ransom note nobody can read. This commit places a brick cottage out of place_line calls with coordinates like -312000 and -45000, hardcoded to the unit, with door width checks stuffed inside a meta field as if a validator will magically find them. No test, no schema, no review, just a bot pushing straight to main while the intern calls it architecture. The timestamp in the filename is the only thing here with any discipline, and it still contains no separators a human could parse. This is a filibuster in file form: loud, long, and nothing passes.\n\nFix it: Pretty print the JSON in contrib/grok so a diff shows more than one line. Add a schema check that rejects a call before it lands. Stop direct pushes to main from the grok agent and make it open a PR like the others."
+    },
+    {
+      "date": "2026-12-29",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "ee7d0060acfb62eb232df50f142fa39b0139361c",
+      "message": "agent-orange 2026-12-29T135833 (#180)",
+      "heckle": "The agent-orange turn removes three ids, 47431, 47429 and 47430, in an order nobody could explain, then plants a calendar sign about hectodays and decadays with a full paragraph of prose jammed into a meta text field in contrib/agent-orange. Merged as PR 180 through the web button, so the review was the intern clicking green at himself. Deleting objects by raw magic number with no confirmation they exist is a bailout with no audit. Nobody checks whether those ids still point at what the agent thinks, and the whole thing is one unreadable line.\n\nFix it: Make remove calls verify the id exists before deleting. Move the sign text out of the one line JSON into something diffable. Stop self merging agent PRs without a single check running."
+    },
+    {
       "date": "2026-12-29T07:17:18Z",
       "repo": "boba-breakeven-x8k4",
       "sha": "e3ab8b0a4693b4292cf85d2e4c057357b177b679",
@@ -1385,20 +1399,6 @@
       "sha": "2705ee4a",
       "message": "Boarding Order first playable",
       "heckle": "Three hundred lines of game dumped into one index.html in a single commit, with the style block, the game, and the UI all jammed together, and the repo's only prior history was a one line init from root. Looking at it: fareOf, scanInt, and genDay all lean on bare Math.random with no seed, so no run can ever be reproduced when a boarding bug shows up. The log is capped at eight lines by slice, so the evidence of every problem scrolls off. Panel buttons are 13 pixels of text with six pixel padding, which is a thumb crime on a phone. Fix it: Seed the random calls in makeFlight and genDay so a bad flight can be replayed. Make the buttons at least 40 pixels tall. Save progress to localStorage so a refresh does not wipe the airline. Split the script into its own file."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "b38c2b6a",
-      "message": "Trebuchet Mini for the Dick Deck",
-      "heckle": "This is the sixth copy and paste of the same compile step in dickdeck-build.yml, with a build-treb folder, a cp line, and a README list that keeps growing by one name like a bill with a rider. And games/trebuchet/deck_scores.h is sixty six lines of the same header with a comment begging you to keep the copies identical, which is exactly what nobody ever does. The changelog even says it is the same file in every game and then you paste it again anyway. Fix it: Loop over games/* in dickdeck-build.yml instead of adding a compile step per game. Put deck_scores.h in one shared folder and include it from there. Generate the games list in README.md from the folder. Add a check that fails when the copies differ."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-11-28-blue-trebuchet",
-      "sha": "c53db513",
-      "message": "Trebuchet Mini at deck.html, the Dick Deck version",
-      "heckle": "You bolted a Mini button onto the side panel of 2026-11-28-blue-trebuchet-v1.html with an inline onclick that does location.href, which is the web design equivalent of taping a note to the fridge. The new deck.html is 312 lines of canvas code copied from the handheld sketch, so now there are two trebuchet games that drift apart the first time you fix a bug in one. The page is also still named v1 while the repo already moved on, and the Full game link points at that exact versioned filename, so renaming it next time breaks the link. Fix it: Stop hardcoding the versioned filename in deck.html, link to the root. Give the Mini button a real listener like the other buttons. Share the physics between the full game and the mini or admit they are two games. Remove touch-action none from the whole body so the page can scroll on a short phone."
     }
   ]
 }
