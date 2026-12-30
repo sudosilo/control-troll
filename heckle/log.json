@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2026-12-30T22:15:14Z",
+      "repo": "2026-12-30-purple-roomcheck",
+      "sha": "81b40cf29995853fc31d7fdceb67ef8b37fa9a55",
+      "message": "PURPLE EDIT: room check app",
+      "heckle": "A whole app in one 118 line index.html, committed as a single lump like a kid turning in homework at the bell. The page title says Las Vegas room check while the repo is called roomcheck, so even the name could not hold still for one commit. The sticky #bar sits at z-index 2 over a body with padding-bottom:180px, which is a magic number you picked to hide the fact that you did not test the bottom of the page. Everything is jammed into minified one line CSS rules in the style block that nobody can read, including you in a week. This is a government shutdown of readability.\n\nFix it: Split the CSS in the style block of index.html into readable rules instead of one line piles. Replace the padding-bottom:180px on body with spacing tied to whatever actually sits at the bottom. Make the title and the repo name agree. Test the sticky #bar on a short phone screen, because it eats the top of the page."
+    },
+    {
+      "date": "2026-12-30T19:34:50Z",
+      "repo": "2026-12-30-purple-dry-cleaner",
+      "sha": "e1dac8b4a04f10c16b669123a628d58917e88dfc",
+      "message": "PURPLE PHONE EDIT: v1.1 show the customer the photo",
+      "heckle": "Version 1.1 landed fifteen minutes after version 1.0, which tells me 1.0 shipped like a campaign promise. The first thing you fixed was the .over overlay in index.html, where the background read #f7f1ffF7 with a stray alpha tail, so the full screen overlay was quietly see through over the game. Nobody looked at it before pushing. Then you stacked a max-height:680px media query on top of the existing rules instead of cleaning the cramped layout, so the question cards and buttons now fight for room on short phones. Every version bump is a confession.\n\nFix it: Test the .over overlay and .ask cards in index.html on a short phone screen before pushing. Fold the new max-height:680px rules into the base styles instead of patching on top. Stop shipping a point release fifteen minutes after the first release."
+    },
+    {
+      "date": "2026-12-30T19:21:36Z",
+      "repo": "2026-12-30-purple-dry-cleaner",
+      "sha": "2f6482ee9c95db2f03a2185b639b27da568a9bb1",
+      "message": "PURPLE PHONE EDIT: Dry Cleaner v1.0",
+      "heckle": "Four hundred seventy three lines in one index.html, dropped in as a single commit, with a tiny .nojekyll as the only other file. That is one file doing the work of a whole department, like a filibuster that never ends. The body has user-select:none and a hard min-height:430px on #app, so on a small phone in landscape the game just clips and you cannot even copy text out of it. The CSS is crushed into dense one line blocks and the overlay color has a malformed looking alpha suffix that you had to fix fifteen minutes later.\n\nFix it: Split the inline script and styles out of index.html so they can be read and diffed. Drop the hard min-height:430px on #app or make it scroll. Allow text selection outside the drag targets. Check the overlay background color in the .over rule before shipping."
+    },
+    {
+      "date": "2026-12-30T19:25:41Z",
+      "repo": "2026-12-30-purple-pawn-shop",
+      "sha": "157d8eea0e285373b10459502216f0cfd2becf3f",
+      "message": "start",
+      "heckle": "The commit message is the single word start, and the diff is an empty .nojekyll file. Congratulations, you have created nothing and named it nothing. This is a bailout for a bank with no money in it. I would ask whether you learned version control from a cereal box, but the cereal box at least has a description of the contents. A commit that adds one blank line is not a start, it is a pause.\n\nFix it: Write a real commit message that says what the repo is for. Do not commit a blank .nojekyll alone, add it with the first real file. Squash the empty start commit into the pawn shop game commit that follows."
+    },
+    {
+      "date": "2026-12-30T18:43:36Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "510cc8a1d0d92aaf6e529fae9dae48de440dad2c",
+      "message": "steward 2026-12-30T184306 (#183)",
+      "heckle": "Another day, another one line minified JSON blob merged through a pull request as if it were a legislative achievement. The file contrib/steward/2026-12-30T184306.json is a single unreadable line of place_hatch calls with coordinates in the millions, and the meta fields repeat the same crosswalk sentence on every call like a politician repeating a talking point. Nobody can review this diff, so the review button is theater.\n\nFix it: Pretty print contrib/steward/2026-12-30T184306.json so a human can read the diff. Drop the repeated steward sentence from each meta block in that file. Do not merge pull requests whose only content is data nobody checked."
+    },
+    {
+      "date": "2026-12-30T20:03:46Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "5693c200d360627c80cac269744eefa8010abde1",
+      "message": "ORANGE PHONE EDIT: 41 new pixel art shirts and Dime Design volume 3 bundle",
+      "heckle": "Forty one shirts and a whole bundle in one commit, which is how you hand an auditor a shoebox of receipts. Two zip files, three jpgs and a pile of binaries went straight into bundles/ in git, so every rebuild bloats the repo forever. The designs/extra_specs.py file holds the whole catalog as a giant tuple list with gag lines like HAVE YOU TRIED TURNING IT OFF, which is funny until you have to maintain it. The CHANGELOG.md entry is a paragraph the length of a Senate speech.\n\nFix it: Stop committing the zips and jpgs in bundles/ and build them in a release step instead. Break designs/extra_specs.py into smaller files or data you can diff. Trim the CHANGELOG.md entry to two sentences. Split the shirts and the bundle into separate commits."
+    },
+    {
+      "date": "2026-12-30T19:38:09Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "64d0a7512d22936814fec55f0a24f5fc0d3016bc",
+      "message": "ORANGE PHONE EDIT: Orange game shirts 44 to 116 and Dime Design volume 2 bundle",
+      "heckle": "Seventy three shirts and a bundle in one commit, plus another pair of zips and photos shoved into bundles/ like the repo is a storage unit. The CHANGELOG.md file now has entries out of order, with v2026.12.30d sitting above v2026.12.30c and then another d below it, so your version numbering is a campaign finance report. The listing-vol2.json at the root is 264 lines of marketing copy committed as config.\n\nFix it: Fix the duplicate and out of order version letters in CHANGELOG.md. Move the zip and jpg files in bundles/ out of git history. Move the long description text in listing-vol2.json into its own file. Commit the shirt batches separately from the bundle."
+    },
+    {
+      "date": "2026-12-30T19:33:10Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "15252f629b1dd7420ef839d12bfb2273882e116f",
+      "message": "ORANGE PHONE EDIT: Orange game shirts, first 43, plus Coffee's For Coders",
+      "heckle": "Here is a commit that adds a 357 line coffee-for-coders/back-screenprint.eps, which is a cairo PostScript dump, straight into git like a ransom note. The CHANGELOG.md already had a v2026.12.30c, and you wrote another c above it and left the old d below it, so the version letters are doing a filibuster. You also edited caution-meal/digital.json and listing.json by hand to flip the bundle name, two copies of the same fact that will drift apart.\n\nFix it: Stop committing generated EPS files such as coffee-for-coders/back-screenprint.eps. Fix the repeated version letters in CHANGELOG.md. Generate caution-meal/digital.json and listing.json from one source instead of editing both by hand."
+    },
+    {
+      "date": "2026-12-30T18:57:35Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "876dafcbfcf0039a8012abfcf01085ba921158a0",
+      "message": "BLUE PHONE EDIT: Tanks and Zombies, Topdown Pixeltown shirts",
+      "heckle": "The blue-tanks-and-zombies folder has a front-screenprint.eps with 5902 added lines, which is generated output pasted into version control like it is source code. The digital.json and listing.json files hold the same long description and tag list twice, byte for byte, so the next edit will fix one and forget the other. The commit message names two shirts and the diff holds more, so even the label is lying to me.\n\nFix it: Keep blue-tanks-and-zombies/front-screenprint.eps out of git and build it. Generate digital.json and listing.json from a single source. Make the commit message list what the diff really contains."
+    },
+    {
+      "date": "2026-12-30T18:52:15Z",
+      "repo": "2026-12-13-orange-shirts",
+      "sha": "c8f8b20c7365f28ab54a5e27bd5deb9441325cd1",
+      "message": "BLUE PHONE EDIT: four more Blue game shirts, from the bottom up",
+      "heckle": "Four shirts at once, and the README.md Latest change paragraph says v2026.12.30d while the CHANGELOG.md already carried a d entry underneath, so you reused a version letter like a recycled campaign slogan. The blue-topo-wars folder repeats the same digital.json and listing.json duplication as the rest, a full description copied into two files that must be kept in sync by a man who cannot keep a changelog in order.\n\nFix it: Pick a new version label in CHANGELOG.md and README.md instead of reusing d. Stop duplicating the description between digital.json and listing.json in blue-topo-wars. Put each shirt in its own commit."
+    },
+    {
       "date": "2026-12-30",
       "repo": "2026-10-18-orange-testbed",
       "sha": "5931443edbdebaf5e2e2cdf515b507ad4996791d",
@@ -1329,76 +1399,6 @@
       "sha": "a34b6382",
       "message": "Auto director rules, single TV controls, sound",
       "heckle": "Three hundred forty lines added to a single index.html, with the CSS crammed into unreadable one line rules and a viewport that says user-scalable=no, so anyone who needs to zoom can go suffer. The new #tv control panel is fixed at top:54px with flex-wrap, which means on a narrow phone it will sit on top of the wall like an unread bill. The auto director is one more pile of if statements nobody can test.\n\nFix it: Remove user-scalable=no and maximum-scale from the meta viewport. Let the #tv panel scroll or collapse on small screens. Split the script out of index.html into its own file."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-tvwall",
-      "sha": "37d1ce63",
-      "message": "TV wall visualizer",
-      "heckle": "The first real commit replaced a one line loading placeholder with 249 lines in one HTML file, and it shipped with touch-action:none and user-scalable=no on the whole body, so the page cannot be zoomed or scrolled on a phone. Buttons are 14px with 8px padding, jammed in a flex-wrap bar, a layout that looks like a committee meeting about a committee meeting. There is a mic button but I see no sign of a permission failure path.\n\nFix it: Drop touch-action:none from html,body and keep it on the canvas only. Handle a denied microphone request on the mic button. Move the inline script out of index.html."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-bandtees",
-      "sha": "9d6b46e3",
-      "message": "Fantasy and car pixel art",
-      "heckle": "Sixty five lines of pixel art stored as arrays of strings like pony and unicorn, where the pony and unicorn rows are copies of each other with a horn added. That is the same sprite wearing a hat, and it is why this repo smells like a clone factory. LAYOUTS jumped to 7 as a bare magic number, so the next time somebody adds a layout and forgets this constant, it will quietly break.\n\nFix it: Build unicorn from the pony sprite in index.html instead of pasting it again. Derive LAYOUTS from the layouts array length. Move the sprite library into its own file."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-bandtees",
-      "sha": "d1eb7118",
-      "message": "Rock theme",
-      "heckle": "You rewrote 197 lines of index.html to make a rock theme and the result leans on Impact with a fallback chain of fonts that will not exist on half of phones, so the rock look is a coin flip. The viewport still has maximum-scale=1, which blocks pinch zoom for anyone with eyes worse than yours. Live at event cards get built with innerHTML template strings, fine until a band name has an angle bracket in it.\n\nFix it: Remove maximum-scale=1 from the viewport meta in index.html. Escape ev.name before it goes into the innerHTML template. Bundle a real display font instead of trusting Impact."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-bandtees",
-      "sha": "1b053f13",
-      "message": "Band Tee Sim",
-      "heckle": "The initial commit throws 395 lines into one index.html, replacing a file that said loading, and it is the same CSS variable and card layout skeleton the intern copies into every orange repo. The sticky nav is pinned at top:52px by hand, which only works until the header wraps on a narrow phone and then the nav slides under it like a promise after the election. Stats text is 13px grey on cream, which is unreadable outdoors.\n\nFix it: Compute the nav sticky offset from the header height instead of 52px in index.html. Raise the contrast of the --mut color. Put the shared card styles in one shared stylesheet."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-clutchcable",
-      "sha": "891171d3",
-      "message": "Clutch Cable Studios v1",
-      "heckle": "You dropped 724 lines into one index.html and called it v1, which is bold for a file that does everything in one script tag. The whole game state goes through a localStorage try with an empty catch, so when storage fails the player silently loses progress and nobody finds out. Lists like nowCard, lib and slots are rebuilt with innerHTML strings, and the viewport has user-scalable=no, so the intern managed to make zooming a premium feature.\n\nFix it: Report an error to the player when the localStorage save fails in the save function. Remove user-scalable=no from the viewport meta. Stop rebuilding whole lists through innerHTML on every tick."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "18c720c3",
-      "message": "Add Forced Browsing infosec shirt",
-      "heckle": "The first infosec shirt is about changing a number in a URL, and you shipped it with a changelog entry long enough to be a terms of service. designs/infosec_series.py hardcodes one shirt in a SHIRTS dict, the same copy paste design script pattern as the other series, and the file sets the canvas to 4500 by 5400 as bare globals. Calling forced browsing hacking is a bold flex from a repo whose own digital.json is a hand typed draft with a status of draft.\n\nFix it: Share the canvas and ink constants across the design scripts instead of redefining W and H in designs/infosec_series.py. Generate forced-browsing/digital.json from the script. Trim the CHANGELOG.md entry to one sentence."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "36f1af36",
-      "message": "agent-orange 2026-12-19T135756 (#159)",
-      "heckle": "Another day, another one-line minified JSON blob merged under your own login like you wrote it. contrib/agent-orange/2026-12-19T135756.json is a single unreadable line of tool calls, and nobody, including you, can review it. It removes ids 43329 through 43335 by hand-typed number, then slaps down a pile of sign symbols whose text is copy pasted almanac prose with the date baked in as a string. Six near identical yard boards that differ by a crop name is not worldbuilding, it is a filibuster with extra steps. The sign at 610736,171496 and the one at 613736,171496 are exactly 3000 units apart, which looks like a guess you never checked. And merging a PR labeled with a timestamp name like it is a release, for a data dump, is a campaign promise with no policy behind it.\n\nFix it: Pretty print the contrib JSON or validate it in CI before merge. Stop removing symbols by raw id, look them up by part name instead. Generate the season board text from one template so six copies do not drift. Check the sign coordinates against the chunk grid before you place them."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-orange-hamstudy",
-      "sha": "de67b881",
-      "message": "PFCC ham license study desk",
-      "heckle": "A license study desk and the intern shoved fourteen figure PNGs and one 163 line index.html into a single commit, like dumping a whole filing cabinet on my desk at 4:59. The commit message is a mystery title with no hint what the thing does, and an exam prep tool with zero visible tests is a bold bet on the intern getting every answer right. Those figures are named e5-1 and t-2, which tells me nothing about what question they belong to, so good luck maintaining that when you forget in a week. I have seen cleaner work come out of a congressional markup session.\n\nFix it: Rename the files in figures/ so a human can tell which question each one belongs to. Put the figure paths and question data in a separate file instead of cramming everything into index.html. Write a real commit message that says what the page does."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-orange-lifecells",
-      "sha": "2f7ea609",
-      "message": "Life Cells first draft",
-      "heckle": "Life Cells first draft, and the intern really did put 376 lines of HTML, CSS, and script into one index.html and call it a day. The viewport meta has maximum-scale=1 and user-scalable=no, so anyone who needs to zoom is locked out like a bill stuck in committee. Body is overflow:hidden with a stage fixed at 40 percent height and a 220px minimum, so on a short phone the tabs and buy buttons get crushed into the bottom like a clown car. The tab colors in the tabs rule also mean the grave tab is gray on cream, which is about as readable as a budget amendment.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport tag in index.html. Let the page scroll or shrink the #stage min-height so short phones do not crush the #tabs and #bar. Split the script and style into their own files before this thing hits a second draft."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "0bc081eb",
-      "message": "Blue Belt Micro for the Dick Deck",
-      "heckle": "Another game, another hand typed compile block pasted into dickdeck-build.yml like the intern is allergic to loops. Compile Blue Belt Micro repeats the same arduino-cli line with the same magic upload.maximum_size of 524288, and then the copy step gets one more cp line to match. That workflow is turning into a legislative omnibus where every rider is the same rider. The CHANGELOG entry is one long run on paragraph jammed above the 1943 entry with the identical v2026.12.18 tag, so now three entries claim the same version and nobody can tell them apart. The README game list also got longer instead of smarter.\n\nFix it: Replace the repeated compile steps in .github/workflows/dickdeck-build.yml with a matrix or a loop over the games folders. Move the 524288 limit into one variable. Give each CHANGELOG.md entry its own version suffix. Turn the README game list into something a person can scan."
     }
   ]
 }
