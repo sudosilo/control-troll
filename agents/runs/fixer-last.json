@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 39065,
+ "duration_api_ms": 37371,
  "stop_reason": "end_turn",
- "session_id": "a9f69c78-99bf-48a2-bb16-9c42e2b2532a",
- "total_cost_usd": 0.17273809999999998,
+ "session_id": "97fe27bc-b7dc-443b-a859-583458466908",
+ "total_cost_usd": 0.1155989,
  "usage": {
-  "input_tokens": 24,
-  "cache_creation_input_tokens": 24541,
-  "cache_read_input_tokens": 334819,
-  "output_tokens": 4083,
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 17976,
+  "cache_read_input_tokens": 163762,
+  "output_tokens": 2704,
   "output_tokens_details": {
-   "thinking_tokens": 864
+   "thinking_tokens": 580
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 24541,
+   "ephemeral_1h_input_tokens": 17976,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 515,
-    "cache_read_input_tokens": 36849,
-    "cache_creation_input_tokens": 1094,
+    "output_tokens": 517,
+    "cache_read_input_tokens": 30632,
+    "cache_creation_input_tokens": 746,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 1094
+     "ephemeral_1h_input_tokens": 746
     },
     "type": "message"
    }
@@ -40,14 +40,14 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 187,
+   "outputTokens": 260,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002142,
+   "costUSD": 0.00025069999999999997,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 169,
+   "thinkingTokens": 242,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 24,
-   "outputTokens": 4083,
-   "cacheReadInputTokens": 334819,
-   "cacheCreationInputTokens": 24541,
+   "inputTokens": 14,
+   "outputTokens": 2704,
+   "cacheReadInputTokens": 163762,
+   "cacheCreationInputTokens": 17976,
    "webSearchRequests": 0,
-   "costUSD": 0.17252389999999998,
+   "costUSD": 0.11534820000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 864,
+   "thinkingTokens": 580,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 24541,
+   "cacheCreationEphemeral1hInputTokens": 17976,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,30 +101,30 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 12,
+ "num_turns": 7,
  "subtype": "success",
  "api_error_status": null,
- "result": "I worked two of the nine jobs, and neither ended in a fix or a pull request. The other seven I skipped. Each was logged within the last 3 days with the same error and a needs decision outcome, and none of those was for a missing tool. They are snapshot-engine-pied, tower-builder-one, ghost-kitchen-builder, rtss-sigma, 2026-12-01-orange-pressparts, 2026-12-01-orange-webpath and mary-jane-man.\n\nThe two I worked, aliens-win and boba-breakeven-x8k4, are both new failures that began today. The developer rebuilt each app on 12-28, so the old tests no longer match the live app.\n\n- **aliens-win:** It changed from a UFO shooter into a 3D desert bowling game. The ship select screen the test looks for is gone.\n- **boba-breakeven-x8k4:** It became a full boba shop simulator. The old calculator and week game now sit behind the hamburger menu, and the old info button and modal ids are gone.\n\nRewriting these tests would mean changing the specs, which I'm not allowed to do. I logged both as needs decision, because the developer has to set the new specs.\n\nI committed the fix log and the new notes to control-troll main. The notes cover both apps and the pattern of apps rebuilt with stale specs. The push printed no errors, but I didn't check that it reached the remote. No pull requests were opened this run.",
- "ttft_ms": 1805,
+ "result": "I worked three of the nine jobs and opened no new pull requests. Nothing needed new code, and I committed the fix log and notes to main.\n\nI skipped six jobs because fix-log.json shows them attempted since 2026-12-27 with the same errors. They are snapshot-engine-pied, 2026-12-01-orange-pressparts, 2026-12-01-orange-webpath, mary-jane-man, aliens-win and boba-breakeven-x8k4.\n\n- **tower-builder-one:** The live page matches the saved snapshot exactly. The test fix is already in pull request 11, which is still open. I logged it as needs decision.\n- **ghost-kitchen-builder:** The live app is still the rebuilt RDSS V3 survey. The only push since is a footer change. The developer has to set the new spec. I logged it as needs decision.\n- **rtss-sigma:** The live page is unchanged. The test fix is in pull request 12, which is still open. I logged it as needs decision. The GitHub commits lookup for a repo named rtss-sigma returned 404, so I did not look at its history.\n\nOpen pull requests: github.com/sudosilo/control-troll/pull/11 and github.com/sudosilo/control-troll/pull/12. Merging them should clear the tower-builder-one and rtss-sigma failures.\n\nI added one note to agents/notes/general.md. It says to check `gh pr list` before redoing work, because fix pull requests sit unmerged for days.",
+ "ttft_ms": 1570,
  "type": "result",
- "duration_ms": 42267,
- "uuid": "27af4767-1009-4860-9ad2-f414c0ad8ce1",
- "ttft_stream_ms": 1431,
- "time_to_request_ms": 496,
- "first_content_frame_ms": 1431,
+ "duration_ms": 41891,
+ "uuid": "19f45b12-88ca-4175-8ad9-1c064546da64",
+ "ttft_stream_ms": 1165,
+ "time_to_request_ms": 463,
+ "first_content_frame_ms": 1166,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 187,
+   "outputTokens": 260,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002142,
+   "costUSD": 0.00025069999999999997,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 169,
+   "thinkingTokens": 242,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 24,
-   "outputTokens": 4083,
-   "cacheReadInputTokens": 334819,
-   "cacheCreationInputTokens": 24541,
+   "inputTokens": 14,
+   "outputTokens": 2704,
+   "cacheReadInputTokens": 163762,
+   "cacheCreationInputTokens": 17976,
    "webSearchRequests": 0,
-   "costUSD": 0.17252389999999998,
+   "costUSD": 0.11534820000000001,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 864,
+   "thinkingTokens": 580,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 24541,
+   "cacheCreationEphemeral1hInputTokens": 17976,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-29T20:52:28.481Z"
+ "written_at": "2026-12-30T20:20:05.869Z"
 }
