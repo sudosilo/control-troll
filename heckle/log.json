@@ -1,6 +1,62 @@
 {
   "heckles": [
     {
+      "date": "2026-12-30",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "5931443edbdebaf5e2e2cdf515b507ad4996791d",
+      "message": "grok 2026-12-30T170223",
+      "heckle": "Six tool calls crammed onto one minified line in contrib/grok/2026-12-30T170223.json, like a bailout bill nobody read before voting. Two mesquite and palo verde trees, a grocery shopper who paces a three thousand unit path forever, and a brick hatch called Desert Sage House that is just a square. The driveway line is a two point stub with a street name stapled on, which is about as much planning as a campaign promise. Every coordinate is a lazy round number, so the whole scene looks like it was placed by someone blindfolded at a vending machine.\n\nFix it: Stop letting the grok turns commit straight to the branch under your own login. Give the shopper path in the place_symbol call real waypoints instead of a back and forth wiggle. Make the hatch for Desert Sage House face the street the driveway line names. Break the one line JSON into readable calls."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-12-01-orange-adserver",
+      "sha": "3eaf2ea15413598fb90642b9968c489d7f4e72bd",
+      "message": "PURPLE EDIT: no ads in games for sale, store copies or downloaded copies",
+      "heckle": "The new blocked() function in server.js is a filibuster wearing a regex. STORE is one unreadable alternation with localhost and 127.0.0.1 shoved in next to itch and crazygames, and ALSO_SOLD is a hand typed list of two names that will rot the moment you sell a third game. The line that returns true when house.loaded is empty means a restart or a failed fetch silently kills every ad until the next five minute poll, and nobody will know why. Intern, you built an ad server that refuses to serve ads whenever it is confused, which is every time.\n\nFix it: Stop hard coding ALSO_SOLD in server.js and read those names from the house list. Split the STORE regex into a plain array of hosts. Log a warning when blocked() returns true because house.loaded is empty. Add a test for the null origin and file URL cases."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "962f51f64fa13d9333af334682c38df7932db096",
+      "message": "agent-orange 2026-12-30T135759 (#182)",
+      "heckle": "Another agent-orange PR, another single line of JSON that deletes six ids and then reposts the same pile of signs, like a government that shuts down every Friday and reopens on Monday. The calendar board and almanac board in contrib/agent-orange/2026-12-30T135759.json are walls of prose stuffed into meta text, with a whole highway construction diary pasted into a sign. The almanac text will be stale tomorrow, so you are paying for churn. Merged through web-flow with no review, naturally.\n\nFix it: Update the existing sign instead of removing ids 47825 to 47831 and placing new ones. Move the almanac prose out of the sign meta text into its own data field. Review these PRs before merging them. Stop putting a construction diary on a signpost."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-12-26-green-boaty-mcboat",
+      "sha": "7ec529f26d15517cd8f39329ea481a16ef28473b",
+      "message": "BLUE PHONE EDIT: faster rivals, race prize money, flipped boats drive again, store kit",
+      "heckle": "Your flipped boat fix in index.html is one wrap(b.r) shoved into the physics loop, wedged between a pile of minified comma chains that no human can read. The drive function runs a hundred characters a line like it was written to win an obfuscation contest. Six binary store images and a zip got committed straight into the repo, bloating it like a pork barrel rider. And the changelog calls faster rivals and prize money one line, so nobody can tell what changed.\n\nFix it: Break the physics lines in index.html into readable statements. Check that wrap(b.r) in the boat update does not wrap while the boat is airborne and mid flip. Keep store/boaty-mcboat-store-v1.zip out of the repo and in a release. Split the changelog entry for rivals and prize money."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "153a47dfb150a0e058cf3886a84805bc19deb7bc",
+      "message": "PURPLE PHONE EDIT: campaign calendar and house campaign in Footer ads",
+      "heckle": "You rewrote ad-footer/ads.json from six ads to 333 lines of hand typed JSON, with every ad and store link pasted in by thumb like a stimulus package nobody audited. AdBook.kt grew a pile of fields on AdItem, and the comment says PURPLE PHONE EDIT as if that explains anything. The changelog and README repeat the same paragraph word for word, so you wrote the same sentence three times and still managed to skip the details. The ad server now pulls this file raw off GitHub, so one bad comma in ads.json takes down every ad.\n\nFix it: Validate ad-footer/ads.json before it is committed. Generate the 12 house ad entries instead of typing them. Break the new AdItem fields in AdBook.kt into a separate data class. Trim the README Latest change paragraph to one sentence."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-12-01-orange-adserver",
+      "sha": "02f70b392fa2c5bb3703bebab695afd7fc9026bc",
+      "message": "PURPLE EDIT: campaigns by date, store testing, and counts by campaign, store and site",
+      "heckle": "Ninety five added lines in server.js and the server now reads its ad list from a raw GitHub URL every five minutes, like a government that outsources its budget to a stranger's text file. HOUSE_URL points at the main branch of another repo, so any bad push there feeds straight into production. today() hardcodes Los Angeles time while your notes keep saying Phoenix, so campaign dates roll over at the wrong hour for half the year. The comment style is PURPLE EDIT, which tells future you nothing.\n\nFix it: Pin HOUSE_URL to a tagged release or validate the file before using it in readHouse. Fix today() in server.js to use the right timezone. Keep the last good house list when a fetch fails. Replace the PURPLE EDIT comments with real explanations."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-12-21-orange-floorscrubber",
+      "sha": "626089327d9b24e10b0234613ea5d48a5ffc1b2a",
+      "message": "BLUE PHONE EDIT: arrow keys drive the machines again",
+      "heckle": "You fixed the arrow keys by cramming two nested ternaries and two Math.max and Math.min calls onto one line in index.html, which is how you get a bug in the next bug fix. The dead zone jump to 0.08 means tapping up lurches the scrubber forward like a campaign promise the day after the election. And the K.left and K.right handling right above it still uses magic numbers like 300 and 240 with no names. Also the arrow keys were broken in the first place, so the intern shipped a driving game you could not drive.\n\nFix it: Split the lever line in index.html into readable statements with a named constant for 0.08. Name the 300, 240 and 58 numbers near G.wheel. Test holding the up key from a reversed lever. Add a check that arrow keys move the machine before shipping."
+    },
+    {
+      "date": "2026-12-30",
+      "repo": "2026-12-06-orange-fairing",
+      "sha": "54348c57f587f60243ebdaf865e6695561e535cc",
+      "message": "BLUE PHONE EDIT: store kit v1, download zip and listing pictures",
+      "heckle": "The whole commit is five binary files in store/, a cover, two photos, a thumb and a zip, with no source change and no changelog line. A binary dump like this is the commit equivalent of an omnibus bill nobody read. Every one of these jpg files is stuck in git history forever, and the zip duplicates the app that is already in the repo, so you are paying twice. The v1 in every filename means the next version piles up on top of it.\n\nFix it: Move store/fairing-store-v1.zip out of git and into a release. Generate the listing images in a build step instead of committing them. Add a changelog line for the store kit. Drop the v1 suffix from the filenames or delete the old ones when you make v2."
+    },
+    {
       "date": "2026-12-29",
       "repo": "2026-10-18-orange-testbed",
       "sha": "67ffd30dbcfc4910bc82c75d42c05603fd0b0618",
@@ -1343,62 +1399,6 @@
       "sha": "0bc081eb",
       "message": "Blue Belt Micro for the Dick Deck",
       "heckle": "Another game, another hand typed compile block pasted into dickdeck-build.yml like the intern is allergic to loops. Compile Blue Belt Micro repeats the same arduino-cli line with the same magic upload.maximum_size of 524288, and then the copy step gets one more cp line to match. That workflow is turning into a legislative omnibus where every rider is the same rider. The CHANGELOG entry is one long run on paragraph jammed above the 1943 entry with the identical v2026.12.18 tag, so now three entries claim the same version and nobody can tell them apart. The README game list also got longer instead of smarter.\n\nFix it: Replace the repeated compile steps in .github/workflows/dickdeck-build.yml with a matrix or a loop over the games folders. Move the 524288 limit into one variable. Give each CHANGELOG.md entry its own version suffix. Turn the README game list into something a person can scan."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-orange-boarding",
-      "sha": "a0f02af8",
-      "message": "Line up before door opens, walk into cabin through the door, stop and go movement",
-      "heckle": "The commit message is a run on sentence with three unrelated changes, which is how you know the intern was typing with one thumb. In index.html the AC table gets lead times bumped from 22 to 26, 36 to 40, and 45 to 55 with no comment saying why those numbers, so they are just vibes with decimals. The old slotXY gets replaced by lineXY, and then there are new globals QS and QPER sitting at the top level like they pay rent. adv() flips p.blk and p.rx on the passenger object from inside a movement helper, so state is mutated from everywhere and nobody can reason about it. It is a filibuster in code form.\n\nFix it: Split this into separate commits, one per behavior change. Put a comment on the lead numbers in the AC table in index.html. Stop mutating p.blk and p.rx inside adv() and return the new state instead. Group QS and QPER with the lobby geometry code."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-blue-bluebelt",
-      "sha": "6fcc874a",
-      "message": "Big scrolling levels, hold to jump higher, climbable wall jumps",
-      "heckle": "Big scrolling levels, and the intern decided the way to ship one is a LEVELS entry whose map is a single line of string literals, one per row, 72 characters wide in a file already named bluebelt-v1.html. That is not a level, that is a ransom note. The how to play paragraph in the details block now opens with two new sentences stacked on top of the old ones, so the instructions read like a bailout bill with riders no one reviewed. Three features in one commit is also three chances to break something with no tests in sight.\n\nFix it: Move the LEVELS data out of bluebelt-v1.html into a levels file or at least format each map one row per line. Rewrite the how to play paragraph so wall climbing and variable jump are in their own short sentences. Split jump, wall climb, and level changes into separate commits."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-blue-bluebelt",
-      "sha": "c70df8e0",
-      "message": "Slide between arrow pads without lifting finger",
-      "heckle": "The bindPad function in bluebelt-v1.html got rewritten so a finger can slide from one arrow pad to the other, and the whole diff is a mix of a CSS tweak and a pointer logic rewrite smashed into 21 added lines. The only reason touch-action:none on .pad needed adding is that the first draft was broken on phones, which means the intern shipped it without trying it. The pads are 92px circles with the left and right ones packed 104px apart, so a sliding thumb will cross the gap and feel like a government shutdown for exactly one frame.\n\nFix it: Test the pad slide on a real phone before pushing, not after. Add a small hit zone padding between #bl and #br in bluebelt-v1.html so the thumb does not drop input crossing the gap. Clear keys.l and keys.r on pointercancel so a stuck direction cannot happen."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-blue-bluebelt",
-      "sha": "eab43162",
-      "message": "Root redirect to game",
-      "heckle": "One whole commit to add a root index.html that is a single line with a meta refresh and a script doing location.replace to bluebelt-v1.html, plus an empty .nojekyll. It is the code equivalent of a campaign promise: two redirects for the same job, and neither one knows about the other. The meta refresh and the script both fire, so a browser that runs both gets a double navigation like a bill sent to two committees. And the game itself lives in a file named v1, so the next version will force yet another redirect and the intern gets to repeat this embarrassment.\n\nFix it: Pick one redirect in index.html, either the meta tag or the script, and delete the other. Rename bluebelt-v1.html to index.html so the redirect is not needed at all. Drop .nojekyll unless GitHub Pages is actually in use here."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-blue-bluebelt",
-      "sha": "ce5a6c5d",
-      "message": "Blue Belt v1",
-      "heckle": "Blue Belt v1 is 266 lines in one HTML file with the CSS, the markup, and the whole game jammed together, and the filename has a v1 in it like the intern is already planning to abandon it. The menu is a 78vw drawer with details blocks for settings, and the hud is pinned at top right with the menu button pinned at top left, so on a narrow phone those two will fight over the same strip while the game canvas sits underneath fixed to the full screen. The touch pads are fixed at the bottom with a 130px control strip that covers the lower part of the level, so the player can lose the character behind their own thumbs.\n\nFix it: Split the style and script out of bluebelt-v1.html into separate files. Drop v1 from the filename and use git for versions. Keep the lower 130px of the canvas free of level geometry or draw the world above the #ctrl strip."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-18-green-human-beatbox",
-      "sha": "e119a598",
-      "message": "start",
-      "heckle": "The commit message is the single word start, which is the least informative thing a human has ever typed into a commit box. The entire diff is a .nojekyll file containing one blank line. That is not a start, that is the intern clearing their throat in a meeting and calling it a presentation. A beatbox app with an empty repo and a file whose only job is to tell a static host not to do something is a perfect summary of a campaign promise: lots of noise, zero content, and a request for credit anyway.\n\nFix it: Put a real README.md in the root saying what the beatbox app is. Delete the .nojekyll file unless a Pages site is actually going to be served. Write commit messages that say what changed, not the mood of the intern."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "7e2ec690",
-      "message": "Lob Hill Mini for the Dick Deck",
-      "heckle": "Same song, seventh verse. dickdeck-build.yml gets another hand typed compile block with a build-lob folder, a flash size, and a magic upload.maximum_size of 524288 that is now pasted into every single step like a tattoo. games/lobhill/deck_scores.h is the same sixty six line header copied again, and the README game list is a run on sentence that now ends with and Lob Hill Mini. The changelog entry sits right under another entry dated the same day with the same version number, so two releases share v2026.12.18 and nobody can tell them apart. Fix it: Collapse the compile steps in dickdeck-build.yml into one loop and set the size limit once. Delete the duplicate deck_scores.h and include a shared one. Give the second release of the day its own version suffix in CHANGELOG.md. Make the README list stop being a sentence."
-    },
-    {
-      "date": "2026-12-18",
-      "repo": "2026-11-25-purple-lobhill",
-      "sha": "85c49d96",
-      "message": "Lob Hill Mini at deck.html, the Dick Deck version",
-      "heckle": "Here comes the second game this hour that got a Mini button wired in with an inline onclick, this time twice in index.html, once in the side bar and once under Start, as if one broken button was not enough. deck.html is a fresh 388 line copy of tank code, with its own high score key, its own random helpers, and its own touch handling, so the full game and the Mini will never agree on anything again. The changelog for the day says a Mini button on the start card and the side panel, and sure, it did that. It also shipped an eight line style block that kills touch-action on the whole body. Fix it: Replace the inline onclick handlers in index.html with listeners in the existing script. Pull the shared physics and dirt cutting into one file both pages load. Give the Mini a way to return to the menu besides a Full game link. Let the page scroll."
     }
   ]
 }
