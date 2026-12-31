@@ -1,6 +1,27 @@
 {
   "heckles": [
     {
+      "date": "2026-12-31T06:37:01Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "311dbfacf843b1f4c28bfae8c439d3316b617817",
+      "message": "PURPLE EDIT: Dick Print, business cards on a Kodak Mini 2 Retro over Bluetooth",
+      "heckle": "Thirteen files and a 546 line dickprint.ino landed in one lump, like the intern emptied the whole desk drawer onto my keyboard and called it a pull request. The workflow in dickdeck-build.yml now compiles a third firmware just to copy dickprint.bin and then copies the same bin a second time into site/dickprintboard/app.bin, which is the sort of redundancy you normally only find in a government shutdown. The only guard is a bare test on file size, so a bad build ships as long as it is small. And the same printer app is being built in a separate repo today, so you are running a clone farm and calling it a platform.\n\nFix it: Pick one home for Dick Print and delete the other copy. Split the big sketch dickprint.ino into the pieces you already half made in printer.h. Add a real smoke check to dickprint-build.yml beyond the size test. Stop copying the same bin twice in the site step."
+    },
+    {
+      "date": "2026-12-31T06:37:01Z",
+      "repo": "2026-12-30-purple-dickprint",
+      "sha": "9d1afb6bc80d926be2e9ad1510734786182000d0",
+      "message": "PURPLE EDIT: Dick Print Android app, business cards on a Kodak Mini 2 Retro",
+      "heckle": "A whole Android app dumped in one commit with a test file the size of a napkin, which is how you ship when you are scared of the review. MainActivity.java hands the WebView a JavaScript bridge named Phone that controls Bluetooth and your card files, so any page that ever loads in there gets the keys to the printer. Sure, shouldOverrideUrlLoading returns true for everything, but that also kills every link the page legitimately needs, and a promise like that is worth about what a campaign promise is. AndroidManifest.xml leaves allowBackup on, so your saved cards leak into cloud backups. Classic.java swallows the IOException in the printer ear thread with an empty catch, so a dropped connection just looks like silence.\n\nFix it: Turn allowBackup off in AndroidManifest.xml. Log or surface the IOException in the Classic.print listener thread. Add the JavaScript bridge only for the local app.html origin and check it. Write more than one test in android/test/T.java."
+    },
+    {
+      "date": "2026-12-31T06:37:01Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "1b0751a2043d112678ccdf2fd55abb2ae7f32fee",
+      "message": "BLUE PHONE EDIT: queue Build Stories Bloxx video for January 2 at 9 AM",
+      "heckle": "You committed an mp4 straight into git under cliprig-uploader/videos, so this repo bloats with every upload like a bailout that never stops getting bigger. The queue json hardcodes publishAt as 2027-01-02T09:00:00-08:00 while other videos in this same queue were just shoved onto January 2 at noon, and nothing checks for slot collisions, which is how you got a re-queue fiasco earlier tonight. The description also promises 501 parts in a text blob you typed by hand, so the next count change will make it a lie.\n\nFix it: Move the video files to release assets or LFS instead of git. Add a slot collision check to the queue json step in cliprig-uploader. Generate the part count in the description from the model instead of typing it."
+    },
+    {
       "date": "2026-12-30T22:15:14Z",
       "repo": "2026-12-30-purple-roomcheck",
       "sha": "81b40cf29995853fc31d7fdceb67ef8b37fa9a55",
@@ -1378,27 +1399,6 @@
       "sha": "e06b4724",
       "message": "grok 2026-12-19T190539",
       "heckle": "Congratulations, the intern's bot dumped another single line of minified JSON into contrib/grok and the intern merged it under their own login like it was homework they did themselves. Nobody can review a one line blob of place_symbol calls with hardcoded coordinates like -152000 and -62000, so this is a rubber stamp wearing a code review costume. It is the review equivalent of a filibuster: lots of motion, zero reading.\n\nFix it: Pretty print contrib/grok/2026-12-19T190539.json so a diff means something. Add a schema check in CI that rejects calls with out of range coordinates. Stop committing bot output straight to the branch."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "f77e80be",
-      "message": "steward 2026-12-19T160327 (#160)",
-      "heckle": "Another steward blob, another PR merged without a single human eyeball. contrib/steward/2026-12-19T160327.json is one unreadable line of place_hatch calls with the same meta note, completes the crosswalk across the street, pasted on every entry like a campaign slogan. Hatch pattern, spacing and angle are copied over and over by hand, which tells me nobody here learned what a loop is.\n\nFix it: Generate crosswalks from one function instead of repeating the same hatch object in contrib/steward. Format the JSON across lines. Make the merge bot fail when a PR has no readable diff."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-tvwall",
-      "sha": "4fce742c",
-      "message": "Sites and Mosaic modes",
-      "heckle": "You stuffed a hand typed SITES list into index.html and then iframe the intern's own apps into a TV wall, with sandbox set to allow-scripts allow-same-origin together. That pair lets the framed page strip its own sandbox, so the attribute is decoration, like a bailout with no strings. Also rotateSite swaps iframe src on a timer, so every tile reloads a full app over and over on a phone, and a 36 tile wall will cook the battery.\n\nFix it: Drop allow-same-origin from the iframe sandbox in index.html. Cap live iframes to a small pool on mobile. Load SITES from a json file instead of one giant template string."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-tvwall",
-      "sha": "a34b6382",
-      "message": "Auto director rules, single TV controls, sound",
-      "heckle": "Three hundred forty lines added to a single index.html, with the CSS crammed into unreadable one line rules and a viewport that says user-scalable=no, so anyone who needs to zoom can go suffer. The new #tv control panel is fixed at top:54px with flex-wrap, which means on a narrow phone it will sit on top of the wall like an unread bill. The auto director is one more pile of if statements nobody can test.\n\nFix it: Remove user-scalable=no and maximum-scale from the meta viewport. Let the #tv panel scroll or collapse on small screens. Split the script out of index.html into its own file."
     }
   ]
 }
