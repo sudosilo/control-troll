@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 265734,
+ "duration_api_ms": 254130,
  "stop_reason": "end_turn",
- "session_id": "070142b2-aa33-4245-942f-41dd2ef99504",
- "total_cost_usd": 0.6942729999999998,
+ "session_id": "6b6c5bc0-2a97-4991-86b1-1b906ed57b27",
+ "total_cost_usd": 0.8995268999999999,
  "usage": {
-  "input_tokens": 66,
-  "cache_creation_input_tokens": 77234,
-  "cache_read_input_tokens": 2039488,
-  "output_tokens": 18101,
+  "input_tokens": 80,
+  "cache_creation_input_tokens": 89576,
+  "cache_read_input_tokens": 2490792,
+  "output_tokens": 29185,
   "output_tokens_details": {
-   "thinking_tokens": 3745
+   "thinking_tokens": 7292
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 77234,
+   "ephemeral_1h_input_tokens": 89576,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 430,
-    "cache_read_input_tokens": 89624,
-    "cache_creation_input_tokens": 1012,
+    "output_tokens": 413,
+    "cache_read_input_tokens": 101785,
+    "cache_creation_input_tokens": 1193,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 1012
+     "ephemeral_1h_input_tokens": 1193
     },
     "type": "message"
    }
@@ -40,14 +40,14 @@
  "modelUsage": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 251,
+   "outputTokens": 26,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002462,
+   "costUSD": 0.0001337,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 231,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 66,
-   "outputTokens": 18101,
-   "cacheReadInputTokens": 2039488,
-   "cacheCreationInputTokens": 77234,
+   "inputTokens": 80,
+   "outputTokens": 29185,
+   "cacheReadInputTokens": 2490792,
+   "cacheCreationInputTokens": 89576,
    "webSearchRequests": 0,
-   "costUSD": 0.6940267999999997,
+   "costUSD": 0.8993932,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 3745,
+   "thinkingTokens": 7292,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 77234,
+   "cacheCreationEphemeral1hInputTokens": 89576,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,30 +101,30 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 33,
+ "num_turns": 41,
  "subtype": "success",
  "api_error_status": null,
- "result": "I documented 12 repos and added 12 titles to the retro catalog. No backfills remain except control-troll and sudosilo, which stay undocumented on purpose.\n\nThe 12 repos were espilo, muster, fingerlift, ghost-wall, junglepedal, lawnmower, monolith, legs-last, aliens-win, artifactium, axiom and tickle-boxie. Each got a docs push and a release job in scribe/publish.json. About 45 other repos still have real commits waiting, mostly small phone edits. I only refreshed their lastSeenPush values.\n\nThe profile README in the sudosilo repo was regenerated and pushed. The catalog now holds 233 titles. I added the missing apps casino, zion, keydecode, codelens, icefiles, drive-thru-dental, field-dispatch, decimalday, smash, dialbeat, tomatomo and tile-topia. The checker printed ok before I pushed.\n\nMy first catalog commit changed the date on an existing entry, just-five-more, by mistake. I restored the date in a second commit, so the final catalog has no changes to old entries.\n\nThe locker-screen app answers 404, so I left it out of the catalog. Every repo I needed was reachable. I added the day's notes to agents/notes/general.md and pushed everything to control-troll main.",
- "ttft_ms": 6724,
+ "result": "I documented 12 repos this run. The five new backfills and the seven updates are all pushed.\n\nThe backfills were five new 2026-12-30-purple repos: pullup, dickprint, roomcheck, dry-cleaner and pawn-shop. The updates were bingo, buffet-tycoon, fairing, floorscrubber, adserver, dickdeck and shirts. Shirts needed only release jobs, because its changelog was already complete. No repo needed a root vercel.json.\n\nNone of the backfills remain except control-troll and sudosilo, which stay undocumented on purpose. About 55 repos still hold real unprocessed commits. The biggest are binder, cliprig, the testbed, pajamastanradio and mohavetech-website.\n\nI added 11 titles to the retro catalog, which now has 244. The checker printed ok before I pushed it.\n\nI updated the sudosilo profile README. The scribe state, publish jobs and agent notes are committed to control-troll main.\n\nOne repo has no live page. The dickprint site returns a 404 at github.io, so it has no homepage in its publish job and is not in the catalog. Its build workflow needs a signing secret that may be missing. I did not condense general.md, which is about 290 lines.\n\nAll repos were reachable.",
+ "ttft_ms": 2698,
  "type": "result",
- "duration_ms": 341089,
- "uuid": "898c1736-9451-4056-9bb3-2f6f9f7fbc83",
- "ttft_stream_ms": 6317,
- "time_to_request_ms": 488,
- "first_content_frame_ms": 6317,
+ "duration_ms": 342628,
+ "uuid": "6e9061f1-1de0-47ab-bbbb-2e566763207e",
+ "ttft_stream_ms": 2301,
+ "time_to_request_ms": 484,
+ "first_content_frame_ms": 2301,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
   "claude-haiku-5-5": {
    "inputTokens": 1207,
-   "outputTokens": 251,
+   "outputTokens": 26,
    "cacheReadInputTokens": 0,
    "cacheCreationInputTokens": 0,
    "webSearchRequests": 0,
-   "costUSD": 0.0002462,
+   "costUSD": 0.0001337,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 231,
+   "thinkingTokens": 0,
    "cacheCreationEphemeral5mInputTokens": 0,
    "cacheCreationEphemeral1hInputTokens": 0,
    "canonicalModel": "claude-haiku-5-5",
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 66,
-   "outputTokens": 18101,
-   "cacheReadInputTokens": 2039488,
-   "cacheCreationInputTokens": 77234,
+   "inputTokens": 80,
+   "outputTokens": 29185,
+   "cacheReadInputTokens": 2490792,
+   "cacheCreationInputTokens": 89576,
    "webSearchRequests": 0,
-   "costUSD": 0.6940267999999997,
+   "costUSD": 0.8993932,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 3745,
+   "thinkingTokens": 7292,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 77234,
+   "cacheCreationEphemeral1hInputTokens": 89576,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-30T14:48:02.894Z"
+ "written_at": "2026-12-31T14:59:17.502Z"
 }
