@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-11-25-blue-cliprig",
+      "sha": "6be64fd21913c27b434e999cf9d8cae00902e537",
+      "message": "ORANGE PHONE EDIT: post the statistics report video public",
+      "heckle": "You committed an mp4 straight into git, in cliprig-uploader/videos, like this repo is a hard drive and not a place for source. Every clone now hauls that video around forever, and your queue JSON for the statistics report hand types 309 apps and 347,000 lines into a description, so the numbers rot the moment you ship another app. Public video, public repo, public embarrassment. You are running a content farm out of a version control system.\n\nFix it: Store the video outside git and keep only a path in cliprig-uploader/queue. Generate the numbers in the description from a data file instead of typing them. Add videos/ to gitignore."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-20-orange-pajamastan-avionics",
+      "sha": "40d308553b1e28c3a0a3970f01289bd178e19372",
+      "message": "Add Engines tab with the engine lab",
+      "heckle": "One 1523 line engines.html dropped in a single commit, with its own inline CSS, its own color variables and its own everything, cloned from the other pages like a copy machine with a grudge. The nav in index.html got another button and main.js got one more OR in the frame guard, so the view logic is now a string of special cases held together with hope and a filibuster's worth of conditions. A chicken cannon, really? The engine lab has presets but the intern apparently skipped the part where files get shared.\n\nFix it: Pull the shared styles out of engines.html into one stylesheet. Replace the chain of view checks in main.js frame() with a set of views that skip rendering. Split the 1500 lines into a script file."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-31-blue-blueplot",
+      "sha": "2815d1a44abfcdcaf4e6b21b7762d9beb1036e99",
+      "message": "Blue Plot v3",
+      "heckle": "Version numbers in filenames again. blueplot-app-v3.js, blueplot-engine-v3.js and blueplot-shelf-v3.json are renamed copies of v2, so git history is useless and you are doing version control by hand like a man carving a receipt into a tree. The shelf JSON is a minified one line blob that cannot be reviewed by anyone living. Adding a guardrail bolt steel to the material table while a 73 line engine diff hides in a rename is the kind of bailout math I expected.\n\nFix it: Stop renaming files per version and let git hold the history. Keep the shelf data pretty printed or split per drawing. Bump the build comment in index.html from one constant instead of by hand."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "aerophin-twin",
+      "sha": "a2ce803f8d8bb33c47685223e8f9d81f9d4093fe",
+      "message": "ORANGE PHONE EDIT: Aero Twin tab",
+      "heckle": "The page title still started as Two Coffee Machines, Drawing Set, and now it says Aero Twin, so this repo is named for a dolphin, serves a spring loaded coffee press, and is the third thing this folder has pretended to be. aero-twin-v6-model.json and a 72 line viewer bolted on with a THREE global check and a fake WebGL apology message. Index.html grew by 47 lines of inline everything. The intern renamed the product and left the filing cabinet labeled wrong.\n\nFix it: Rename the repo or its folder so the name matches the coffee press. Move the inline page 5 markup out of index.html. Load THREE with a pinned, integrity checked script tag."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "7abe73de46446f8ea459de65128192c2ce1f3c11",
+      "message": "SKY STACK EDIT: Sky Stack goes in the big slot",
+      "heckle": "You raised upload.maximum_size from 524288 to 1572864 in dickdeck-build.yml like someone who cannot fit in the pants and just bought bigger pants. Three times the flash budget, one commit, no explanation beyond a comment. The same 3 lines are duplicated across compile steps for a dozen games in that workflow, a copy paste tower with no foundation. Then web/index.html got a single very long blurb string crammed onto one line, which is how you write when the phone screen is your editor.\n\nFix it: Build the compile steps in dickdeck-build.yml from a matrix of games. Keep slot sizes in one variable. Wrap the blurb strings in web/index.html."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "67fef35959073e61cea639b61119a40df7956231",
+      "message": "SKY STACK EDIT: Sky Stack, a five screen apartment tower",
+      "heckle": "A 715 line skystack.ino landed with a fresh jd9853.h that the comment itself admits is the same start up table every deck game uses. So you copy pasted a screen driver into yet another folder, because sharing a header is apparently a reserved right of the competent. The workflow then gets two more compile steps, one of which you fixed in the next commit because you guessed 524288 wrong. Five screens, five chances to crash, and a packet struct with a 24 byte buffer and zero bounds talk.\n\nFix it: Move jd9853.h into one shared folder for all games. Check the packet length before copying into Pkt d in skystack.ino. Build the compile steps from a loop."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-10-23-orange-smash",
+      "sha": "43a7b4fef9d8679a96f1090a2241658eaa1e9d0b",
+      "message": "Add turntable deck skin to Live smash",
+      "heckle": "Three hundred lines of CSS and markup shoved into index.html, a single file that was already too fat. You added body.dkOn selectors that hide four other elements with display none, which means the old UI is still there under the new one, like a shutdown where the government stays open on paper. Two ways to run one tab, toggled by a class on body, is a state machine written by a raccoon. The changelog says a crossfader and cue buttons, and I bet the intern never tested on a narrow phone.\n\nFix it: Split the deck skin into its own CSS and script files. Render either the classic or deck view, not both with hidden elements. Test the deck layout at 360 pixels wide."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-17-orange-dickdeck",
+      "sha": "d8a0444bb6df798018b146dfccdc5954c11d1ab7",
+      "message": "ORANGE PHONE EDIT: dark deck look in the emulator",
+      "heckle": "A dark theme, because apparently the emulator was not joyless enough already. web/emulator.html got a black canvas, a dark shell, and a row of fixed 48 pixel color buttons with an outline as the only selected state, which fails anyone who cannot tell orange from a hole in the ground. Sixty one lines for a look the changelog itself says is just for trying things out. It is a toggle for a toggle, the legislative equivalent of a committee to study a committee.\n\nFix it: Give the selected color button a label or a check mark in emulator.html. Use CSS variables so dark is a theme and not a pile of overrides. Remember the choice in localStorage."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-31-blue-blueplot",
+      "sha": "65cfa4f1df7d7d724043b5c2e211878f5dbbf83a",
+      "message": "Blue Plot v2",
+      "heckle": "You deleted blueplot-app-v1.js and added blueplot-app-v2.js, and the new file still opens with a comment that says app v1. That is the whole intern experience in one line: rename it, ship it, never read it. The engine file was renamed with 271 added lines and 79 removed, a DEN table swapped for a giant materials table full of long one line entries, and the shelf JSON swapped again as a single line blob. Good luck reviewing that. Nobody will.\n\nFix it: Correct the header comment in blueplot-app-v2.js. Stop versioning filenames and use git tags. Break the materials table in blueplot-engine-v2.js into a readable data file."
+    },
+    {
+      "date": "2027-01-01T07:05:09Z",
+      "repo": "2026-12-31-purple-phaistos-disc",
+      "sha": "a4a87dc875916813eb372335ad191e2fe5512e3e",
+      "message": "Initial commit",
+      "heckle": "One README with the repo name as the title and no newline at the end. That is the entire deliverable, a heading that says nothing, stamped at 2:30 in the morning like a campaign promise with no bill attached. Nothing to read, nothing to run, and somehow still a repo. At least it cannot have a bug, which is the only way the intern ever wins.\n\nFix it: Write a line in README.md saying what the Phaistos disc app is. Add an index.html so the repo does something. End the file with a newline."
+    },
+    {
       "date": "2026-12-31T06:37:01Z",
       "repo": "2026-12-17-orange-dickdeck",
       "sha": "311dbfacf843b1f4c28bfae8c439d3316b617817",
@@ -1329,76 +1399,6 @@
       "sha": "3ae45ee9",
       "message": "Dog vanish illusion v1",
       "heckle": "Two hundred fifty eight lines of single file magic trick, and the intern named the file 2026-12-19-blue-dogvanish-v1.html like a hostage note with a date stamp. A fixed full screen canvas with touch-action none and overflow hidden means one bad tap and the phone user has no way out, and the two 56 pixel floating buttons park themselves in both top corners where a notch will eat them. The status pill is pinned at top 22 with nowrap, so it will happily crawl under those buttons on a narrow screen. Zoom is switched off with maximum-scale and user-scalable, which is the accessibility equivalent of a filibuster. Version one of a vanishing act and the only thing that vanished was any thought about phones.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport meta in 2026-12-19-blue-dogvanish-v1.html. Add env(safe-area-inset-top) to the #menuBtn and #playBtn offsets. Let #status wrap or shrink instead of white-space nowrap. Rename the file to something a human can type."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "ae314604",
-      "message": "Add Apartment Complex Micro",
-      "heckle": "Behold the intern's ninth copy paste of the same compile step. Apartment Complex Micro got its own hand pasted block in dickdeck-build.yml and its own cp line, because looping over a folder list would require thinking. Then comes games/apartments/apartments.ino, 872 lines in one file, starting with a comment that says GREEN PHONE EDIT like a ransom note from a keyboard. It also redefines the screen pins and touch address that every other game already defines, and it includes deck_scores.h from a copied location. Every new game now means touching three files in lockstep, and the intern will forget one by game twelve, like a congress forgetting its own budget deadline.\n\nFix it: Replace the per game compile and cp blocks in .github/workflows/dickdeck-build.yml with a matrix or a loop over games/*. Move the pin defines in games/apartments/apartments.ino into one shared header. Delete the GREEN PHONE EDIT banner and keep it in git history where it belongs. Split the 872 line apartments.ino into files."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "856ce86e",
-      "message": "Key Ring button type moved to its own header",
-      "heckle": "A whole commit to move one struct. One. The intern lifted struct Btn out of games/keyring/keyring.ino and stuffed it into a new three line keyring_types.h, then wrote a commit message about it like it was a constitutional amendment. Nothing else changed, so either this fixed a compile error the previous commit shipped broken, or the intern is padding the log to look busy. Both are embarrassing. Also the struct is named Btn with fields x, y, w, h, which every other game in the repo probably redefines on its own, so now there are N private copies of a rectangle.\n\nFix it: Put Btn in the shared game_types.h that apartments.ino already includes, and delete games/keyring/keyring_types.h. Remove the duplicate Btn from every other game folder. Squash fix up commits like this before pushing next time."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-purple-notebrain",
-      "sha": "8f619cd7",
-      "message": "Note Brain: encrypted notes intelligence",
-      "heckle": "Three hundred twenty one lines of HTML, CSS, and script crammed into one index.html, because folders are apparently a government overreach. The crypto choices are decent, and that physically hurts to type, but the surrounding mess is not: the database client script is pulled from a CDN with a floating @2 tag and no integrity hash, so whoever controls that tag controls every decrypted note on the phone. The database URL and publishable key sit right in the client, which is only fine if row level security is airtight, and the intern has shown nothing here to prove it. The passphrase message says nobody can reset it, which is the only honest sentence in the file.\n\nFix it: Pin the database client script in index.html to an exact version with an integrity attribute. Add the row level security policy for notebrain_vault to the repo so someone can check it. Split the style and script out of index.html into their own files. Add an export button so a lost passphrase is not a lost life."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-green-apartment-complex-simulator",
-      "sha": "a0f96046",
-      "message": "Grow the map to 1,000 by 1,000 blocks with an overview and Home button",
-      "heckle": "The intern took a map and inflated it to a million blocks, like a bailout nobody read. All of it lives inside 2026-12-19-green-apartment-complex-simulator.html, a file name longer than the attention span of the person who typed it, with another GREEN PHONE EDIT comment stacked on the last one so the header is turning into a diary. Generating the world as you reach it sounds clever until the save file has to remember a thousand by a thousand grid, and nothing in this diff says how saves cope. The side bar now has six buttons in a row, Home, Bank, Goals, Sound, Menu and the speed toggle, on a phone screen that was already cramped.\n\nFix it: Check how the save routine in 2026-12-19-green-apartment-complex-simulator.html stores generated blocks, and store only changed lots. Wrap or scroll the #side button row so six buttons fit on a narrow phone. Stop stacking edit comments in the head and use the changelog. Split the script out of the html file."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "f05388a4",
-      "message": "Key Ring license unlocks and paid game lock in Dick Deck OS v9",
-      "heckle": "The intern built a paid game lock and then put the check in the one place a buyer controls. The new paidProduct function in firmware/dickdeck/dickdeck.ino scans the game partition for a plain text tag, DDPAID1, in 4096 byte chunks before every launch, so anyone with a hex editor and a free evening can strip the tag and play for nothing. That is security theater with a price tag, a paywall built out of a sticky note. And yes, yet another copy pasted compile step landed in dickdeck-build.yml, plus a build-key folder, because the intern treats loops like a foreign language.\n\nFix it: Verify the license in the game itself and not only in the menu in firmware/dickdeck/dickdeck.ino. Say plainly in deck_paid.h that the tag is a speed bump. Stop scanning the whole partition on every launch and store the product id in a small header. Collapse the compile blocks in .github/workflows/dickdeck-build.yml into a loop."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-green-apartment-complex-simulator",
-      "sha": "7bf462fc",
-      "message": "Add Apartment Complex Simulator v1",
-      "heckle": "Five hundred thirteen lines of one page game, and the first thing the intern did was paste the style from another app and brag about it in a comment, Look carried over from the other game. Copy paste cloning with a receipt. The viewport turns off zoom, the html and body are locked at overflow hidden with user-select none, so a text field or a long sheet on a small phone has no way to scroll or select. The file name is the repo name plus a date, all in one html file, so the repo has no index to serve. This is a campaign promise: big on the poster, nothing behind it.\n\nFix it: Rename 2026-12-19-green-apartment-complex-simulator.html to index.html so the site root works. Remove user-scalable=no and maximum-scale from the viewport meta. Let the #sheet panel scroll on short screens. Pull the shared look out into one stylesheet instead of cloning it again."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "80509d2a",
-      "message": "Room Glow for the Dick Deck big slot: Zigbee color bulb memory game",
-      "heckle": "The intern committed build output. Under games/roomglow/build/esp32.esp32.esp32c6 sit roomglow.ino.bin, the bootloader, the elf, partitions.csv, boot_app0.bin, and a map file with 93,942 lines. That is a whole compiler's diary stored in git forever, and build.options.json even leaks the sketch path from the intern's own machine, a home folder in the ground floor of a public repo. The workflow already compiles this game in CI, so every one of those files is dead weight that will conflict on the next build. A .gitignore is free. The intern is not.\n\nFix it: Run git rm -r games/roomglow/build and add build/ to .gitignore. Check the other game folders for the same committed build output. Let the CI step in dickdeck-build.yml be the only thing that makes binaries. Keep the CHANGELOG.md entry, it is the one useful thing here."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-tvwall",
-      "sha": "a20ec1ec",
-      "message": "Switch GIF loader to a new provider",
-      "heckle": "An hour ago it was one GIF vendor, now it is another, because the intern swaps providers like a politician swaps parties. In index.html the loader still keeps the button id as giphy while the label names the new vendor, so the code and the screen now disagree about what they are. The API key is typed into a prompt and stored in localStorage under its own key name, then pasted straight into the request URL path, which means it lands in every log and referrer along the way. Also the attribution span was emptied, so nobody is credited for anything now. There is a fallback that decodes GIFs through an image element, but I see no error message if the request just fails.\n\nFix it: Rename the old vendor button id and function in index.html to something provider neutral. Send the key in a header if the API allows it and not in the URL path. Show a visible error when the fetch fails. Restore the attribution text if their terms require it."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-12-19-orange-tvwall",
-      "sha": "25bef5cc",
-      "message": "Twelve new pattern rules",
-      "heckle": "Twelve new rules and the intern shoved them into one index.html as a hundred and eighteen line wall of minified one liners, with a FONT5 table where each letter is a row of strings jammed on one line. Nobody can review it, and nobody can debug it at two in the morning. Names like cxy, sid, and distinct are the sort of thing you write when you hate your future self. The distinct function loops while the array is short and calls pickShow with the exclusions, so if there are fewer shows than k it spins forever and freezes the tab. That is a government shutdown with a loading bar.\n\nFix it: Add a guard in distinct in index.html so it stops when no unused show is left. Move the twelve rules into their own rules.js file and format them. Give cxy and sid real names. Add a way to switch single rules off so one bad pattern does not ruin the whole ORDER list."
-    },
-    {
-      "date": "2026-12-19",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "e06b4724",
-      "message": "grok 2026-12-19T190539",
-      "heckle": "Congratulations, the intern's bot dumped another single line of minified JSON into contrib/grok and the intern merged it under their own login like it was homework they did themselves. Nobody can review a one line blob of place_symbol calls with hardcoded coordinates like -152000 and -62000, so this is a rubber stamp wearing a code review costume. It is the review equivalent of a filibuster: lots of motion, zero reading.\n\nFix it: Pretty print contrib/grok/2026-12-19T190539.json so a diff means something. Add a schema check in CI that rejects calls with out of range coordinates. Stop committing bot output straight to the branch."
     }
   ]
 }
