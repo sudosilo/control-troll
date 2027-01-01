@@ -1,6 +1,76 @@
 {
   "heckles": [
     {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2026-10-18-orange-testbed",
+      "sha": "34f02e5d6160601c81f9aa877a02ba2015256050",
+      "message": "steward 2027-01-01T190348 (#187)",
+      "heckle": "Another machine generated pull request, number 187, merged without anyone looking at it. One minified json line of place_hatch calls with coordinates in the millions, and every crosswalk note says the steward completes the crosswalk across the street, a sentence copied over and over like a campaign speech. Several streets get crosswalks whose hatch rectangles are three thousand units wide on one side and five thousand four hundred on the other. Nobody checked that any of this lines up.\n\nFix it: Add a check in the merge step that rejects contrib files with overlapping or duplicate hatches. Pretty print the json in contrib/steward so diffs can be read. Require the steward to vary its meta text instead of repeating one sentence."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-blue-teleprompter",
+      "sha": "2ce2ba1e2054a7b7916f2bd57ccb471f888f3ba6",
+      "message": "BLUE PHONE BUILD v1 teleprompter with the year loaded",
+      "heckle": "You replaced a page that said Loading with a teleprompter, fine, but then bolted a 357 line year recap script into a JS file as a String.raw blob, so the content of your video lives inside code. The title is literally [Teleprompter] with the brackets left in, like a placeholder someone forgot to finish. Setting body overflow hidden and height 100 percent on html means any phone that needs to scroll the menu just gets stuck. You bragged about 953 dollars spent and 52 earned like a senator touting a surplus.\n\nFix it: Remove the square brackets from the title tag in index.html. Move the script text out of 2027-01-01-blue-teleprompter-v1-script.js into a plain text file that gets loaded. Check that overflow hidden on html and body does not trap the menu on small screens."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-blue-teleprompter",
+      "sha": "0df424f636c1ae926a80dd91cdf848d8bfcb0707",
+      "message": "BLUE PHONE EDIT v2 front camera recording",
+      "heckle": "Camera recording written in one dense record.js where the whole setup is a single var line juggling a dozen variables, including a global window.tpRecording flag like a 1999 tutorial. The recording pick function falls back to an empty string when nothing is supported, and then you hand that straight to MediaRecorder like a bailout with no conditions. The preview video #cam is pointer-events none and pinned over the text, so it can sit right on top of the words the presenter is trying to read.\n\nFix it: Split the giant var line at the top of record.js into separate declarations. Show a clear message when pick returns an empty string instead of starting MediaRecorder anyway. Replace the window.tpRecording global with a module level state. Let the presenter move or hide #cam so it does not cover the script."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-blue-teleprompter",
+      "sha": "f1af5927821f3e3ac42d013e1d15041f567b3f31",
+      "message": "BLUE PHONE EDIT v3 line editor and file import",
+      "heckle": "Version three gets its own files named 2027-01-01-blue-teleprompter-v3-import.js, so the repo is now a junk drawer of versioned filenames stacked like a stalled legislature. The import reader hand rolls a zip parser with u16 and u32 bit twiddling in a few dense lines, and the catch just throws Error with the word bad, which tells a user nothing. A full Apache license text for the pdf library got committed as a loose txt file next to your code. Nobody who learned from a proper course names files like this.\n\nFix it: Put the v1, v2 and v3 files in a folder and drop the version from the filenames. Replace throw Error('bad') in unzip in the import script with a message a person can read. Move the license text into a LICENSES or vendor folder. Add tests for the zip parsing."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-orange-gamefactory",
+      "sha": "aedf656cb6bb1d3f6dffe4a1ed10a3dee84c80ee",
+      "message": "ORANGE PHONE EDIT: Game Factory, first version",
+      "heckle": "5893 lines in one index.html in a single commit. That is not a first version, that is a hostage negotiation. Nobody can review it, nobody can diff it, and the first time something breaks you will be scrolling a file longer than a congressional budget with nothing but prayer. Whole games, the test harness and the styling are all mashed together, and the self test lives inside the shipped page where every visitor downloads it. The intern approach to architecture is clearly just keep typing.\n\nFix it: Split index.html into separate html, css and js files. Move the self test block out of the shipped page into its own test file. Build games as separate modules instead of one giant script. Add a README that says what Game Factory is."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-orange-gamefactory",
+      "sha": "38a4dab72d21ac000cc7432ce85b4ee41e8ce927",
+      "message": "ORANGE PHONE EDIT: sudoku no longer gives away wrong moves",
+      "heckle": "So the sudoku was telling players when they were wrong, which is like a referee announcing the penalty before the foul. You fixed it by deleting the Mistakes and Strikes counters and swapping in a Left counter, which quietly guts the campaign strikes rule that HACK_STRIKES still points at. The new self test clicks the wrong number on the first open cell but is written so tightly to the DOM ids that one rename kills it. Half of this diff is removal, and nobody asked where the strikes went.\n\nFix it: Check that HACK_STRIKES and dk.strikes are still used somewhere in index.html or delete them. Confirm campaign mode still ends on failure now that the Strikes label is gone. Loosen the selector coupling in the new test near dokuGridEl."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-orange-gamefactory",
+      "sha": "b173724c6c6770326e878c98c79c51df0572e401",
+      "message": "ORANGE PHONE EDIT: draw your own pictures, edit every part, share and export, finished games stay in view",
+      "heckle": "386 lines added and 100 ripped out of one index.html that was already a monster, and the commit message lists four features like a bloated omnibus bill. Drawing, editing, sharing and exporting all landed in one push, so if any of it breaks you cannot revert one piece. The new #pad overlay pads 190 pixels of bottom space and the canvas is sized by 52vh, which will squash on a short phone in landscape. Buttons at 40px high in #swatches also dip under the tap target you keep preaching.\n\nFix it: Split this into one commit per feature next time. Break index.html into separate css and js files before it collapses. Test #padcanvas sizing in landscape and raise the #swatches button height to 44px. Cut the 190px bottom padding on .padin down to what the footer needs."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2026-12-31-green-helicopter",
+      "sha": "659c4b898b2b3b2a866ac941e136e8bc0d82cec7",
+      "message": "GREEN PHONE EDIT first helicopter build",
+      "heckle": "You deleted the README and left the repo with no explanation, then dumped a flight model into flight.js where single lines run past 300 characters like a campaign promise that never ends. Magic numbers like 97000 and .0304 sit in the P object with zero sources, and the create function returns a state blob with thirty odd fields all jammed on one line. Nobody, including you in a week, can debug that. A flight sim you cannot read is a crash waiting for a pilot.\n\nFix it: Restore a README.md with controls and how to run. Split the long one liners in flight.js, especially create and rot, across lines. Comment where each constant in P comes from. Give the state object in create grouped, named sections."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2026-12-31-green-helicopter",
+      "sha": "ac43d1a6aa9cf9630bdf227b1fdc991867436e1f",
+      "message": "GREEN PHONE EDIT say so when 3D graphics are off",
+      "heckle": "You wrapped the WebGLRenderer constructor in a try, wrote a message to the loading screen, and then rethrew the error anyway, so the console still screams like a senate hearing. The whole solid() function in main.js is one line long enough to need its own zip code, and the fix for a missing GPU is a sentence on a loading div. Cache busting by hand-editing ?v=2 into index.html is what interns do before they discover build tools.\n\nFix it: Stop rethrowing in the renderer catch in main.js and return cleanly after showing the message. Break solid() in main.js into several readable lines. Replace the hand bumped ?v=2 on main.js with a real cache strategy."
+    },
+    {
+      "date": "2027-01-01T23:47:37Z",
+      "repo": "2027-01-01-blue-snakeskins",
+      "sha": "29a477dbaae04a67f74e04e590d91d9c901a486b",
+      "message": "Snake Skins first build",
+      "heckle": "688 lines of snake game crammed into a single index.html, because apparently folders are a government program you refuse to fund. The viewport locks out pinch zoom with user-scalable=no, so anyone with bad eyes is stuck squinting at 9 pixel stat labels. The body carries 160 pixels of bottom padding like a bailout slush fund nobody can explain, and the CSS, markup and game loop are all tangled together like a filibuster transcript. Snake with skins is the most cloned idea in app history and you still shipped it with a cereal box tutorial feel.\n\nFix it: Drop user-scalable=no and maximum-scale from the viewport meta in index.html. Raise the 9px .stat b labels to something readable. Split the style and script blocks out of index.html into their own files. Explain or cut the 160px bottom padding on body."
+    },
+    {
       "date": "2027-01-01T17:31:31Z",
       "repo": "2026-12-20-orange-pajamastan-avionics",
       "sha": "3147b8572ff4cdbb28631550be858a3ce861cd0a",
@@ -1329,76 +1399,6 @@
       "sha": "d699b8b7",
       "message": "agent-orange 2026-12-20T135633 (#161)",
       "heckle": "The agent removes ids 43818, 43816, 43817, 43819 and onward blind, then replaces them with sign symbols whose meta.text is a whole paragraph of town clock, almanac and harvest prose crammed into a single JSON string. Every day the same boards get deleted and rebuilt with new dates, which is a hamster wheel with a commit message. It was merged via the web button as if somebody read it. A sign with orbit, hectoday and decaday numbers is not a feature, it is a cry for help.\n\nFix it: Update the existing signs in contrib/agent-orange instead of removing and re placing them each day. Keep the sign text short and move the almanac data into a separate field. List what each removed id was before deleting it. Read the diff before you merge."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "c5840044",
-      "message": "steward 2026-12-20T161952 (#162)",
-      "heckle": "The steward bot sent a pull request full of crosswalks and the owner merged it through the web button without a glance, which is what I call oversight by filibuster. The hatch calls in contrib/steward/2026-12-20T161952.json repeat the same meta line, completes the crosswalk across the street, over and over, a copy paste machine with a signature. Coordinates like 1110672 and 158496 are raw numbers nobody can sanity check. It is one unreadable line, so if one hatch lands in the wrong lane nobody will ever find it.\n\nFix it: Write steward output as one call per line in contrib/steward. Dedupe the repeated crosswalk meta text. Add a validator that checks each hatch lands inside its named street. Review one of these before merging a hundred."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-17-orange-dickdeck",
-      "sha": "350021b9",
-      "message": "Add Easy Mellow: sixteen pad controller and its Android app",
-      "heckle": "A sixteen pad controller, an Android app, sixteen binary wav files and a build script, all landed in one commit like a spending bill with riders. The dickdeck-build.yml workflow is now a scroll of copy pasted compile steps, each one the same arduino-cli stanza with a different folder, and this commit adds another instead of a loop or a matrix. The APK name 2026-12-20-green-easy-mellow-v1.apk is hardcoded in two places in that file. The AndroidManifest.xml has only a MAIN filter, so plugging the deck in launches nothing.\n\nFix it: Collapse the repeated compile steps in dickdeck-build.yml into a matrix. Define the APK filename once as a variable in the workflow. Add a USB device attached filter to android/easymellow/AndroidManifest.xml. Split the app, firmware and wav assets into separate commits next time."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "d727aedb",
-      "message": "grok 2026-12-20T170250",
-      "heckle": "One more minified JSON blob in contrib/grok, one line, no newline, no explanation, merged straight into main like a rubber stamp at a bailout hearing. It opens by removing id 42205 with no hint of what that was, then drops two trees and a jogger on a looped path. The window line in the structure discipline is a closed rectangle of points with checks smuggled into meta, so a reviewer cannot tell if the sill check even passes. Nobody could diff this by eye, and a signature at the end proves nothing about whether the content is sane.\n\nFix it: Pretty print the files in contrib/grok so a diff shows something. Log what the removed id 42205 was in the meta of the call that removes it. Add a CI step that validates each contrib file and fails the push on a bad call. Stop pushing agent output to main without a check."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-20-blue-keyloop",
-      "sha": "5307a67f",
-      "message": "Keyloop v1",
-      "heckle": "Three hundred fifty three lines of single file HTML, and the first thing in the viewport tag is maximum-scale=1 with user-scalable=no, so anyone who needs bigger text can go pound sand. The body is overflow hidden with a fixed 200 pixel .screen, which means any small phone in landscape clips the thing and the intern cannot scroll to fix it. The burger button in .top is a nice 42 pixel square that opens nothing I could see wired to a proper menu. Pale blue on white with muted grey text in .status will be unreadable in sunlight. And the file is named with a date and v1 like a ransom note.\n\nFix it: Remove maximum-scale and user-scalable=no from the viewport meta tag. Swap the fixed 200 pixel height on .screen for min-height so it can grow. Drop overflow hidden on body so small screens can scroll. Raise the contrast of the --muted color used in .status. Wire up the .burger button or delete it."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "64f1873c",
-      "message": "Shared footer v1, one money tap and paid tracking per site, one money by site page",
-      "heckle": "A 241 line mtg-footer-v1.js with a flag stuffed in as a base64 data URI, shipped as the one footer to rule every app, with a comment threatening anyone who changes it. Congratulations, you built a single point of failure and loaded it from a free hosting subdomain on every site you own. api/onemoney.js sends Access-Control-Allow-Origin star and returns every site's taps and paid cents to anyone who asks. The footer then pointed at /api/onemoney, an endpoint the next commit had to murder, so this was dead on arrival. The stripe-webhook.js change treats any non uuid reference as a donation, which is a loose door with a lock painted on it.\n\nFix it: Restrict the no site totals response in api/onemoney.js to an authenticated caller. Reject unknown references in api/stripe-webhook.js against a list of real site names. Move the flag data URI out of mtg-footer-v1.js into its own cached file. Pin the footer with a version or integrity check so a bad deploy cannot break every app at once."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-10-30-orange-scores",
-      "sha": "e9dbf8d7",
-      "message": "Fold one money tracking into the hit function to stay under the function cap",
-      "heckle": "Yesterday's brilliant idea was a standalone api/onemoney.js, and today the intern discovered the host has a function cap, so it got stuffed inside api/hit.js behind a query flag like a hobo in a trench coat. The one line in _onemoney.js that changed is a function rename that does literally nothing, which is the most honest summary of this commit. The BOTS regex is now copy pasted into two files, so enjoy fixing it twice. The no site branch still sends Access-Control-Allow-Origin star, so every random website on earth can pull your donation totals per site. Your footer was shipped calling a dead endpoint until this patch, which is quality assurance by hope.\n\nFix it: Import the BOTS regex from _lib.js instead of pasting it into hit.js and _onemoney.js. Lock the totals branch in _onemoney.js to an admin check or your own origin. Delete the pointless named function in _onemoney.js. Add one smoke test that hits /api/hit?onemoney=1 before you push footer changes to every site."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-19-orange-catmosaic",
-      "sha": "1bfe68af",
-      "message": "Cat mosaic first build",
-      "heckle": "Three hundred nineteen lines in one index.html and the intern shipped a first build with maximum-scale=1 in the viewport tag, so nobody on a phone can pinch zoom the thing. The #bar controls wrap under the canvas, which means on a small screen the Pause button lands below the fold like it is hiding from you. The frame loop in requestAnimationFrame calls getImageData on every pass, a readback that stalls the GPU, and the file loader never checks that the video decoded before it starts sampling videoWidth, so a bad file gives you a blank mosaic and zero explanation. Impressive, in the way a filibuster is impressive.\n\nFix it: Drop maximum-scale=1 from the viewport meta in index.html. Add an error handler on the video element in the file loader so a bad file shows a message. Throttle the getImageData sampling in frame() to the grid rate instead of every paint. Put the control bar above the canvas or pin it so Pause never scrolls away."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "149d39fa",
-      "message": "Forced Browsing: add IDOR with Insecure Direct Object Reference at the bottom",
-      "heckle": "Four commits in a row to change the same paragraph of shirt text, and each one regenerated front.png, the EPS, the PDF, the SVG and the zip pack. That is a bloated repo history bought one typo at a time, like a bailout that keeps needing another bailout. This one bolts IDOR onto the bottom of the design, shoves the whole group up by 701 units in front.svg, and the EPS diff is a thousand lines of cairo noise nobody will ever review. Sure, the text is in five JSON files too, copy pasted by hand like it is 1998.\n\nFix it: Make designs/infosec_series.py the single source and generate the description in listing.json, digital.json and shirts.json from it. Stop committing rebuilt EPS and PDF binaries until the wording is final. Squash these wording tweaks before pushing instead of leaving four commits for one sentence. Add a check that the 4500 by 5400 art still fits after the new IDOR block."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "4b04e47d",
-      "message": "Forced Browsing: add CWE-425 to heading",
-      "heckle": "Adding a seven character tag, CWE-425, to one heading line, and the intern rebuilt the entire art set plus the download pack for it. The changelog entry is longer than the code change. Every generated file holds the same sentence, so one string edit fanned out into eight files, a perfect little government program where the paperwork outweighs the work. The EPS even changed its own CreationDate, so the diff is half timestamp.\n\nFix it: Edit the fact lines in designs/infosec_series.py once and derive the JSON text from them. Add generated EPS and PDF files to a build step so their dates stop polluting diffs. Fold this commit into the commit before it."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-12-13-orange-shirts",
-      "sha": "5147def1",
-      "message": "Forced Browsing: CWE definition only, bottom line removed",
-      "heckle": "Third rewrite of the same shirt text in a few hours. The first idea was a witty question about an open door, then a definition, now a pasted definition that runs five lines of tiny all caps text. Nobody is going to read FORCED BROWSING: THE WEB APPLICATION DOES NOT ADEQUATELY ENFORCE APPROPRIATE AUTHORIZATION ON ALL RESTRICTED URLS from across a room, so the intern turned a shirt into a compliance form. The ask=None switch also leaves dead branches in build() that nobody cleaned up.\n\nFix it: Cut the fact block in designs/infosec_series.py to one short line a human can read from six feet. Delete the now unused ask handling in build(). Decide on the wording before regenerating forced-browsing/front.png again."
     }
   ]
 }
