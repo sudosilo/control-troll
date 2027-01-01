@@ -1,33 +1,78 @@
 {
- "duration_api_ms": 0,
- "stop_reason": "stop_sequence",
- "session_id": "72d9dabf-a218-4040-a454-ca9842e51d7d",
- "total_cost_usd": 0,
+ "duration_api_ms": 74075,
+ "stop_reason": "end_turn",
+ "session_id": "7da58051-b1fe-462b-b4c9-a2af85905907",
+ "total_cost_usd": 0.2507756,
  "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 40592,
+  "cache_read_input_tokens": 281478,
+  "output_tokens": 6009,
   "output_tokens_details": {
-   "thinking_tokens": 0
+   "thinking_tokens": 573
   },
-  "input_tokens": 0,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 0,
   "server_tool_use": {
    "web_search_requests": 0,
    "web_fetch_requests": 0
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 40592,
    "ephemeral_5m_input_tokens": 0
   },
-  "inference_geo": "",
-  "iterations": [],
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 67,
+    "cache_read_input_tokens": 53510,
+    "cache_creation_input_tokens": 484,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 484
+    },
+    "type": "message"
+   }
+  ],
   "speed": "standard",
   "fallback_credit": null
  },
- "modelUsage": {},
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1208,
+   "outputTokens": 26,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001338,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 6009,
+   "cacheReadInputTokens": 281478,
+   "cacheCreationInputTokens": 40592,
+   "webSearchRequests": 0,
+   "costUSD": 0.25064179999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 573,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 40592,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
  "permission_denials": [],
- "terminal_reason": "api_error",
+ "terminal_reason": "completed",
  "fast_mode_state": "off",
  "fast_mode_disabled_reason": "sdk_opt_in_required",
  "subagent_stats": {
@@ -55,19 +100,53 @@
   "by_type": {}
  },
  "safety_stops": 0,
- "is_error": true,
- "num_turns": 1,
+ "is_error": false,
+ "num_turns": 9,
  "subtype": "success",
- "api_error_status": 429,
- "api_error_type": "rate_limit_error",
- "api_error_origin": "first_party",
- "api_error": "usage_limit_reached",
- "result": "You've hit your weekly limit \u00b7 resets 12am (UTC)",
+ "api_error_status": null,
+ "result": "I heckled 10 commits and did not write a fleet verdict, because the last one (2026-12-26) is under 7 days old. The heckle log, state and notes are committed and pushed to control-troll main.",
+ "ttft_ms": 1664,
  "type": "result",
- "duration_ms": 609,
- "uuid": "23cd583f-6319-4968-aba3-0cb2ecd2d284",
+ "duration_ms": 103727,
+ "uuid": "4e1ffa7e-0bdc-4c66-8039-bec1ea4a4b48",
+ "ttft_stream_ms": 1268,
+ "time_to_request_ms": 441,
+ "first_content_frame_ms": 1269,
  "queued_turn_count": 0,
  "result_index": 0,
- "model_usage_since_last_result": {},
- "written_at": "2026-12-31T23:41:08.853Z"
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1208,
+   "outputTokens": 26,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001338,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 6009,
+   "cacheReadInputTokens": 281478,
+   "cacheCreationInputTokens": 40592,
+   "webSearchRequests": 0,
+   "costUSD": 0.25064179999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 573,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 40592,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "written_at": "2027-01-01T07:07:09.436Z"
 }
