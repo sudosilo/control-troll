@@ -1,33 +1,78 @@
 {
- "duration_api_ms": 0,
- "stop_reason": "stop_sequence",
- "session_id": "95ce933a-d493-4199-bb27-0d353018d235",
- "total_cost_usd": 0,
+ "duration_api_ms": 22934,
+ "stop_reason": "end_turn",
+ "session_id": "4da3c816-ed5f-4bd5-af4f-2b94a40cc6ac",
+ "total_cost_usd": 0.12160130000000001,
  "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 19098,
+  "cache_read_input_tokens": 187671,
+  "output_tokens": 2628,
   "output_tokens_details": {
-   "thinking_tokens": 0
+   "thinking_tokens": 291
   },
-  "input_tokens": 0,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 0,
   "server_tool_use": {
    "web_search_requests": 0,
    "web_fetch_requests": 0
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 19098,
    "ephemeral_5m_input_tokens": 0
   },
-  "inference_geo": "",
-  "iterations": [],
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 405,
+    "cache_read_input_tokens": 31714,
+    "cache_creation_input_tokens": 786,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 786
+    },
+    "type": "message"
+   }
+  ],
   "speed": "standard",
   "fallback_credit": null
  },
- "modelUsage": {},
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1207,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00013020000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 2628,
+   "cacheReadInputTokens": 187671,
+   "cacheCreationInputTokens": 19098,
+   "webSearchRequests": 0,
+   "costUSD": 0.1214711,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 291,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19098,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
  "permission_denials": [],
- "terminal_reason": "api_error",
+ "terminal_reason": "completed",
  "fast_mode_state": "off",
  "fast_mode_disabled_reason": "sdk_opt_in_required",
  "subagent_stats": {
@@ -55,19 +100,53 @@
   "by_type": {}
  },
  "safety_stops": 0,
- "is_error": true,
- "num_turns": 1,
+ "is_error": false,
+ "num_turns": 8,
  "subtype": "success",
- "api_error_status": 429,
- "api_error_type": "rate_limit_error",
- "api_error_origin": "first_party",
- "api_error": "usage_limit_reached",
- "result": "You've hit your weekly limit \u00b7 resets 12am (UTC)",
+ "api_error_status": null,
+ "result": "Four of the nine jobs were eligible, and I couldn't fix any of them. Each is waiting on the developer. The other five were skipped because each was logged within the last 3 days.\n\n- **snapshot-engine-pied:** The root URL still returns 404. Control-troll pull request 14, which lets a health URL replace the root check, is still open and unmerged.\n- **2026-12-01-orange-pressparts and 2026-12-01-orange-webpath:** Both still fail the render check. Control-troll pull request 13, which lowers the minimum text length, is still open and unmerged.\n- **mary-jane-man:** The live page is byte for byte the saved Stumbler snapshot, and no repo matches. The developer needs to redeploy the maze game or remove the link.\n\nI logged all four as needs decision and added a line to the shared notes. I pushed both to control-troll main.\n\nPull requests: github.com/sudosilo/control-troll/pull/13 and github.com/sudosilo/control-troll/pull/14. Merging them would clear snapshot-engine-pied, pressparts and webpath. Pull requests 11 and 12 are also still open. They cover tower-builder-one and rtss-sigma, which I skipped this run.",
+ "ttft_ms": 1523,
  "type": "result",
- "duration_ms": 647,
- "uuid": "1ea9fd08-be07-4ad8-9b0a-a8f8b16dcbc7",
+ "duration_ms": 26708,
+ "uuid": "d82cd105-f186-44f8-aade-415e63f64ee0",
+ "ttft_stream_ms": 1153,
+ "time_to_request_ms": 465,
+ "first_content_frame_ms": 1153,
  "queued_turn_count": 0,
  "result_index": 0,
- "model_usage_since_last_result": {},
- "written_at": "2026-12-31T20:36:49.824Z"
+ "model_usage_since_last_result": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1207,
+   "outputTokens": 19,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00013020000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 2628,
+   "cacheReadInputTokens": 187671,
+   "cacheCreationInputTokens": 19098,
+   "webSearchRequests": 0,
+   "costUSD": 0.1214711,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 291,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19098,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "written_at": "2027-01-01T20:56:43.532Z"
 }
