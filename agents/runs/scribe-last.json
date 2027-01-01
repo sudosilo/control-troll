@@ -1,15 +1,15 @@
 {
- "duration_api_ms": 254130,
+ "duration_api_ms": 244257,
  "stop_reason": "end_turn",
- "session_id": "6b6c5bc0-2a97-4991-86b1-1b906ed57b27",
- "total_cost_usd": 0.8995268999999999,
+ "session_id": "0d415d6d-0250-4e50-bedb-8879f0166ae8",
+ "total_cost_usd": 0.8034441999999999,
  "usage": {
-  "input_tokens": 80,
-  "cache_creation_input_tokens": 89576,
-  "cache_read_input_tokens": 2490792,
-  "output_tokens": 29185,
+  "input_tokens": 78,
+  "cache_creation_input_tokens": 75822,
+  "cache_read_input_tokens": 2216065,
+  "output_tokens": 27826,
   "output_tokens_details": {
-   "thinking_tokens": 7292
+   "thinking_tokens": 5754
   },
   "server_tool_use": {
    "web_search_requests": 0,
@@ -17,19 +17,19 @@
   },
   "service_tier": "standard",
   "cache_creation": {
-   "ephemeral_1h_input_tokens": 89576,
+   "ephemeral_1h_input_tokens": 75822,
    "ephemeral_5m_input_tokens": 0
   },
   "inference_geo": "global",
   "iterations": [
    {
     "input_tokens": 2,
-    "output_tokens": 413,
-    "cache_read_input_tokens": 101785,
-    "cache_creation_input_tokens": 1193,
+    "output_tokens": 422,
+    "cache_read_input_tokens": 88157,
+    "cache_creation_input_tokens": 1067,
     "cache_creation": {
      "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 1193
+     "ephemeral_1h_input_tokens": 1067
     },
     "type": "message"
    }
@@ -55,17 +55,17 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 80,
-   "outputTokens": 29185,
-   "cacheReadInputTokens": 2490792,
-   "cacheCreationInputTokens": 89576,
+   "inputTokens": 78,
+   "outputTokens": 27826,
+   "cacheReadInputTokens": 2216065,
+   "cacheCreationInputTokens": 75822,
    "webSearchRequests": 0,
-   "costUSD": 0.8993932,
+   "costUSD": 0.8033105,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 7292,
+   "thinkingTokens": 5754,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 89576,
+   "cacheCreationEphemeral1hInputTokens": 75822,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
@@ -101,17 +101,17 @@
  },
  "safety_stops": 0,
  "is_error": false,
- "num_turns": 41,
+ "num_turns": 39,
  "subtype": "success",
  "api_error_status": null,
- "result": "I documented 12 repos this run. The five new backfills and the seven updates are all pushed.\n\nThe backfills were five new 2026-12-30-purple repos: pullup, dickprint, roomcheck, dry-cleaner and pawn-shop. The updates were bingo, buffet-tycoon, fairing, floorscrubber, adserver, dickdeck and shirts. Shirts needed only release jobs, because its changelog was already complete. No repo needed a root vercel.json.\n\nNone of the backfills remain except control-troll and sudosilo, which stay undocumented on purpose. About 55 repos still hold real unprocessed commits. The biggest are binder, cliprig, the testbed, pajamastanradio and mohavetech-website.\n\nI added 11 titles to the retro catalog, which now has 244. The checker printed ok before I pushed it.\n\nI updated the sudosilo profile README. The scribe state, publish jobs and agent notes are committed to control-troll main.\n\nOne repo has no live page. The dickprint site returns a 404 at github.io, so it has no homepage in its publish job and is not in the catalog. Its build workflow needs a signing secret that may be missing. I did not condense general.md, which is about 290 lines.\n\nAll repos were reachable.",
- "ttft_ms": 2698,
+ "result": "I documented 12 repos this run. I added 12 titles to the retro catalog. Everything is pushed, and the catalog check printed ok (256 titles).\n\nSix of the 12 were new backfills: phonepower, micarray, blueplot, phaistos-disc, specialtech and autodirector. All are GitHub Pages repos with a root index.html, so none needed a vercel.json. Six were updates: binder, field-twin, bpm-finder and rainbow-run got new docs. Shirts and dickdeck got only release jobs, because their developer agents already keep their changelogs current.\n\nThe sudosilo profile README was rebuilt and pushed.\n\nThe backfill queue is now empty except control-troll, which was skipped on purpose. About 15 more repos with real new commits still wait for the next run.\n\nThe repo list had been cut off at 300 repos. I reran it with a limit of 400 and found 358. The extra ones were empty repos or a fork, which stay out on purpose. Avionics is empty and was skipped.\n\nSpecialtech holds private-style people notes on a public page, so I documented it in generic terms and kept it out of the catalog. The starwake-game URL in repos.json serves a different page than its README names, so I left it out of the catalog.\n\nI saved these points in agents/notes/general.md.",
+ "ttft_ms": 1534,
  "type": "result",
- "duration_ms": 342628,
- "uuid": "6e9061f1-1de0-47ab-bbbb-2e566763207e",
- "ttft_stream_ms": 2301,
+ "duration_ms": 343105,
+ "uuid": "ecb5a3c8-4d65-4c5b-8b71-6c947d3a2715",
+ "ttft_stream_ms": 1161,
  "time_to_request_ms": 484,
- "first_content_frame_ms": 2301,
+ "first_content_frame_ms": 1161,
  "queued_turn_count": 0,
  "result_index": 0,
  "model_usage_since_last_result": {
@@ -132,21 +132,21 @@
    "costBasis": "list"
   },
   "claude-sonnet-5-5": {
-   "inputTokens": 80,
-   "outputTokens": 29185,
-   "cacheReadInputTokens": 2490792,
-   "cacheCreationInputTokens": 89576,
+   "inputTokens": 78,
+   "outputTokens": 27826,
+   "cacheReadInputTokens": 2216065,
+   "cacheCreationInputTokens": 75822,
    "webSearchRequests": 0,
-   "costUSD": 0.8993932,
+   "costUSD": 0.8033105,
    "contextWindow": 1000000,
    "maxOutputTokens": 128000,
-   "thinkingTokens": 7292,
+   "thinkingTokens": 5754,
    "cacheCreationEphemeral5mInputTokens": 0,
-   "cacheCreationEphemeral1hInputTokens": 89576,
+   "cacheCreationEphemeral1hInputTokens": 75822,
    "canonicalModel": "claude-sonnet-5-5",
    "provider": "firstParty",
    "costBasis": "list"
   }
  },
- "written_at": "2026-12-31T14:59:17.502Z"
+ "written_at": "2027-01-01T15:28:34.652Z"
 }
