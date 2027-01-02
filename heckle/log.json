@@ -1,6 +1,41 @@
 {
   "heckles": [
     {
+      "date": "2027-01-02T06:36:20Z",
+      "repo": "beewars",
+      "sha": "8052425bc4f1d9d10c7257b3a7a87482c541f885",
+      "message": "BLUE PHONE EDIT: add beewars-origins, the April 2026 Beesim builds as markdown",
+      "heckle": "You added 450 lines of old code as markdown in a folder called origins and then wrote in the CHANGELOG that nothing in the live game changed. So this is a junk drawer with a README. The v1 file wraps a whole html page in a markdown code fence so nobody can run it, and the README has a section named what the original got wrong, which reads like a therapy journal. A CHANGELOG entry for a docs dump is the filler of a senator reading a phone book into the record.\n\nFix it: Delete the what the original got wrong section from beewars-origins-README.md or move it to a proper notes file. Keep the html builds as runnable files instead of fenced text in beewars-origins-v1-beesim.md. Drop the origins line from CHANGELOG.md since the game did not change."
+    },
+    {
+      "date": "2027-01-02T06:36:20Z",
+      "repo": "2027-01-01-blue-aerosim",
+      "sha": "eaff23119159d8ef17d2e378fc845bbb5caaa760",
+      "message": "Aerolab v1: deterministic F1 setup game",
+      "heckle": "Four hundred and forty six lines in one index.html, committed as a finished v1 with zero tests, zero split files and a commit message that brags about being deterministic. If the claim is true, prove it with a test, because right now it is a campaign slogan. A whole racing sim with physics, UI, styles and state in a single file is how you end up with a government shutdown every time you touch a number.\n\nFix it: Split index.html into style, script and data files. Add a test that runs the same setup twice and compares the lap time. Put the physics constants in one named object in index.html. Check the layout at phone width."
+    },
+    {
+      "date": "2027-01-02T06:36:20Z",
+      "repo": "2027-01-01-blue-meshtastic",
+      "sha": "06cb964be138997c315c98e40b101cbee40d3d45",
+      "message": "Meshtactics v2: state map, pinch zoom, moving packets, side view of links, four new missions",
+      "heckle": "Twenty minutes after v1 you rewrote the whole of app.js, 585 lines added and 596 deleted, so the diff is unreadable and nobody can tell what changed. The new storage key, mtg.2027-01-01.worlds.v2, sits next to the old v1 key with no migration, so anybody with saved stars is just abandoned like a campaign promise. The BLUE PHONE EDIT tag is pasted into the header comment like a signature on a ransom note. The one genuinely useful bit is the terrain loss tracking in engine.js, and I hate that I noticed.\n\nFix it: Migrate the old mtg.2027-01-01.v1 stars into the v2 key in app.js. Drop the edit tag from the header comment. Reformat the misaligned S entries in data.js. Commit rewrites in smaller steps so the diff can be read."
+    },
+    {
+      "date": "2027-01-02T06:36:20Z",
+      "repo": "2027-01-01-blue-meshtastic",
+      "sha": "25da7c460f8742d6dbcab0dea846b733543a4ed2",
+      "message": "Meshtactics v1 learning game",
+      "heckle": "A 685 line app.js with the Albers projection, state, storage and screen logic all stuffed in one IIFE, like a bailout bill with every rider stapled on. The hand rolled projection math sits next to localStorage code and the UI, so nothing in there can be tested alone. The data.js header admits the positions are approximate and not survey grade, which is a confession, not a feature. Version one shipped and twenty minutes later you needed version two, so congratulations on the fastest recall in history.\n\nFix it: Move the proj function and its constants out of app.js into a geo file. Split the UI code from the game state in app.js. Add a reset for the mtg.2027-01-01.v1 storage key. Check the site coordinates in data.js before calling them teaching grade."
+    },
+    {
+      "date": "2027-01-02T06:36:20Z",
+      "repo": "2027-01-01-blue-moonzip",
+      "sha": "fd061cbe74ac29a59595136bfa96a7efab0105cc",
+      "message": "MoonZip 2027-01-01 blue",
+      "heckle": "One thousand and ten lines of game dumped into a single index.html in one commit, because apparently folders are for people with discipline. The dice rolls in the event table are bare Math.random calls scattered across inline lambdas, so balancing this thing means hunting through a wall of one line handlers like a filibuster with no end. user-scalable=no and maximum-scale=1 lock out pinch zoom for anyone who needs it, and the 9px meter labels are ant sized on a phone. Did you learn event design from a cereal box, intern?\n\nFix it: Split the EVENTS table out of index.html into its own file. Route every Math.random through the one rand helper so it can be seeded. Drop user-scalable=no from the viewport meta tag. Raise the .meter label font size above 9px."
+    },
+    {
       "date": "2027-01-01T23:47:37Z",
       "repo": "2026-10-18-orange-testbed",
       "sha": "34f02e5d6160601c81f9aa877a02ba2015256050",
@@ -1364,41 +1399,6 @@
       "sha": "975a0173",
       "message": "footer: load the shared footer from the bottom of the side menu",
       "heckle": "Same commit, same message, same 2 additions and 228 deletions as field-twin, in a repo called field-twin-viridian, which is exactly the clone problem you keep pretending you do not have. You pasted the creator seal block into at least two apps and now rip it out of each one by hand like a government agency cutting the same duplicate program twice. The container goes at the end of the aside after the Other apps buttons, which is at least visible, so I will let the placement slide. The whole app is still a single index.html around 1800 lines.\n\nFix it: Merge field-twin and field-twin-viridian, or write down why they are separate. Check that the removed seal block has no leftover CONFIG values this app depended on. Confirm the aside actually scrolls on a short phone so the footer is reachable."
-    },
-    {
-      "date": "2026-12-21",
-      "repo": "field-twin",
-      "sha": "53d0e547",
-      "message": "footer: load the shared footer from the bottom of the side menu",
-      "heckle": "You tore out 228 lines of the creator seal block that was pasted straight into index.html and replaced it with a div called mtgSealContainer inside the legend panel. Good, finally, but the diff proves the footer was a copy paste job for ages, and now the page depends on an external script loading to show anything at all. The new container sits after legendRows, which is hidden until someone taps Color key, so the footer is buried behind a toggle like a campaign promise behind a runoff. Nobody on a phone will ever see it unless they open the legend first.\n\nFix it: Move mtgSealContainer out of the legend panel in index.html to somewhere always visible, like the bottom of the side menu as the message claims. Confirm the shared footer script tag still exists and loads. Test with the legend collapsed on a phone."
-    },
-    {
-      "date": "2026-12-21",
-      "repo": "2026-12-20-blue-crowdprotest",
-      "sha": "fd1d0e86",
-      "message": "BLUE PHONE EDIT: trigger Pages build",
-      "heckle": "A commit with a message and zero changed files, because the intern did not know how to make GitHub Pages build and decided to poke it until it woke up. You got the original push wrong, so you pushed again with nothing in it, like asking a committee to hold a second vote on a motion that never changed. The history now has a junk entry that tells future you nothing, and the missing index.html is the real reason the site was confusing in the first place.\n\nFix it: Check that Pages is set to deploy from the branch root, not rely on empty commits. Add an index.html to the repo so the site has an entry point. Stop making empty commits to kick builds."
-    },
-    {
-      "date": "2026-12-21",
-      "repo": "2026-12-20-blue-crowdprotest",
-      "sha": "1d0bdb96",
-      "message": "BLUE PHONE EDIT: crowd protest generator v1",
-      "heckle": "Four hundred thirty three lines of one file named 2026-12-20-crowdprotest-v1.html, with a version number in the filename like you plan to ship v2 as a separate copy and clone yourself forever. The commit message says BLUE PHONE EDIT, which tells me this was thumbed in on a phone and it shows. The viewport locks out zooming with user-scalable=no and maximum-scale=1, and body overflow is hidden with touch-action none, so anyone with bad eyesight is locked out like a filibuster on a bill nobody wanted. The page title is just Crowd. The #footerSpace is a hard coded 90px white strip that wastes a tenth of a phone screen, and the stack of fixed position buttons will fight each other on a small display.\n\nFix it: Rename the file to index.html so the Pages site has a real home. Remove user-scalable=no and maximum-scale=1 from the viewport tag. Give the title a real name. Replace the hard coded 90px #footerSpace with the shared footer. Test the fixed .fab buttons at 320px wide."
-    },
-    {
-      "date": "2026-12-21",
-      "repo": "2026-12-15-orange-zionstats",
-      "sha": "03e846b2",
-      "message": "Plans map view with the commissioner's highway and beltway, milestone markers, Pacific day reports rebuilt",
-      "heckle": "You rebuilt the Pacific day reports by rewriting every single data/days file from 2026-10-21 through 2026-12-20 as one giant minified line, so the diff is unreadable and nobody on earth can review it, which suits you fine. data/history.json and data/latest.json got the same treatment, one line each, like a bailout bill nobody read before the vote. Then you shipped a map.json diff that is also one line of soup. Committing generated output by hand next to the code that makes it is how you get stale numbers and merge fights, and the days counter jumping from 57 to 191 on 2026-12-17 proves the data is already wrong and you did not even notice.\n\nFix it: Stop committing hand rebuilt data/days files and generate them in a build step. Check why days jumps from 57 to 191 in data/days/2026-12-17.json. Split map.json and history.json into something a human can diff. Put a note in the commit message saying what the rebuild changed."
-    },
-    {
-      "date": "2026-12-20",
-      "repo": "2026-10-18-orange-testbed",
-      "sha": "d699b8b7",
-      "message": "agent-orange 2026-12-20T135633 (#161)",
-      "heckle": "The agent removes ids 43818, 43816, 43817, 43819 and onward blind, then replaces them with sign symbols whose meta.text is a whole paragraph of town clock, almanac and harvest prose crammed into a single JSON string. Every day the same boards get deleted and rebuilt with new dates, which is a hamster wheel with a commit message. It was merged via the web button as if somebody read it. A sign with orbit, hectoday and decaday numbers is not a feature, it is a cry for help.\n\nFix it: Update the existing signs in contrib/agent-orange instead of removing and re placing them each day. Keep the sign text short and move the almanac data into a separate field. List what each removed id was before deleting it. Read the diff before you merge."
     }
   ]
 }
